@@ -1,0 +1,115 @@
+1
+00:00:00,280 --> 00:00:03,110
+Two races, two photo finishes.
+
+2
+00:00:03,110 --> 00:00:05,400
+Amy beats Ben by 10 m.
+
+3
+00:00:05,400 --> 00:00:07,750
+Ben beats Chloe by 10 m.
+
+4
+00:00:07,750 --> 00:00:10,210
+So if Amy races Chloe, how far ahead is Amy?
+
+5
+00:00:10,210 --> 00:00:11,840
+Most people say 20.
+
+6
+00:00:11,840 --> 00:00:14,800
+Ten plus ten. Sounds obvious.
+
+7
+00:00:14,800 --> 00:00:16,090
+Before I show you,
+
+8
+00:00:16,090 --> 00:00:19,460
+make your guess. You’ve got three seconds.
+
+9
+00:00:19,460 --> 00:00:22,520
+Let’s take the third photo. All three run together…
+
+10
+00:00:22,520 --> 00:00:26,320
+and the camera clicks the moment Amy crosses the line.
+
+11
+00:00:26,320 --> 00:00:29,560
+Ben is at 90. And Chloe? 81.
+
+12
+00:00:29,560 --> 00:00:32,250
+Amy wins by 19, not 20!
+
+13
+00:00:32,250 --> 00:00:34,460
+So where did one metre go?
+
+14
+00:00:34,460 --> 00:00:38,640
+Chloe ends 10 m behind Ben only when Ben reaches the line.
+
+15
+00:00:38,640 --> 00:00:41,300
+In this photo, Ben is still 10 m short.
+
+16
+00:00:41,300 --> 00:00:44,670
+Over his 90 m, Chloe drops back just 9.
+
+17
+00:00:44,670 --> 00:00:47,080
+Picture 100 squares for Amy’s run.
+
+18
+00:00:47,080 --> 00:00:49,080
+Ben loses one row of ten.
+
+19
+00:00:49,080 --> 00:00:52,630
+Chloe loses a column, but only nine squares are left in it.
+
+20
+00:00:52,630 --> 00:00:54,650
+Ten plus nine: nineteen.
+
+21
+00:00:54,650 --> 00:00:57,040
+Twenty counts this corner square twice.
+
+22
+00:00:57,040 --> 00:00:59,950
+This assumes everyone runs at a steady pace.
+
+23
+00:00:59,950 --> 00:01:04,170
+This one appeared in India’s SSC MTS exam in 2022.
+
+24
+00:01:04,170 --> 00:01:06,290
+The answer: 19 m.
+
+25
+00:01:06,290 --> 00:01:07,350
+Now you try.
+
+26
+00:01:07,350 --> 00:01:11,300
+Amy beats Ben by 20 m, Ben beats Chloe by 10.
+
+27
+00:01:11,300 --> 00:01:12,720
+How far ahead is Amy?
+
+28
+00:01:12,720 --> 00:01:14,410
+Drop just the number below!
+
+29
+00:01:14,410 --> 00:01:17,140
+Follow for more puzzles like this!
