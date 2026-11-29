@@ -1,0 +1,265 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>World 3 — Three.js</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+// World 3 — Three.js: low-poly, flat-shaded real-time 3D with soft shadows and pollen particles.
+import * as THREE from 'three';
+import {W, H, FPS, N, charState} from '../timing.js';
+
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const FOV = 30;
+const camera = new THREE.PerspectiveCamera(FOV, W / H, 0.1, 200);
+camera.position.set(0, 1.7, 12);
+camera.lookAt(0, 1.7, 0);
+const halfH = 12 * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+const halfW = halfH * W / H;
+
+// sky: gradient dome
+const skyGeo = new THREE.SphereGeometry(100, 32, 16);
+const skyCols = [];
+const pos = skyGeo.attributes.position;
+const top = new THREE.Color('#3a8fd9'), hor = new THREE.Color('#ffd9b0');
+for (let i = 0; i < pos.count; i++) {
+  const y = Math.max(0, pos.getY(i) / 100);
+  const c = hor.clone().lerp(top, Math.pow(y, 0.55));
+  skyCols.push(c.r, c.g, c.b);
+}
+skyGeo.setAttribute('color', new THREE.Float32BufferAttribute(skyCols, 3));
+scene.add(new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.BackSide, fog: false})));
+scene.fog = new THREE.Fog('#d9e7f0', 18, 60);
+
+// lights
+scene.add(new THREE.HemisphereLight('#cfe8ff', '#5a7a3a', 1.1));
+const sun = new THREE.DirectionalLight('#fff1d6', 2.6);
+sun.position.set(-6, 10, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -14, right: 14, top: 8, bottom: -6, near: 1, far: 40});
+sun.shadow.radius = 4;
+scene.add(sun);
+
+// seeded random
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+const flat = (color, extra = {}) => new THREE.MeshStandardMaterial({color, flatShading: true, roughness: 0.9, ...extra});
+
+// ground with faceted bumps, darker towards the back
+const g = new THREE.PlaneGeometry(90, 50, 90, 50);
+g.rotateX(-Math.PI / 2);
+const gp = g.attributes.position;
+const gcol = [];
+const cA = new THREE.Color('#7cc24a'), cB = new THREE.Color('#4e9a35');
+for (let i = 0; i < gp.count; i++) {
+  const x = gp.getX(i), z = gp.getZ(i);
+  const back = Math.max(0, -z - 3);
+  const h = back * 0.08 * (Math.sin(x * 0.35) + Math.sin(x * 0.13 + 1) * 1.5 + 1.2) + (rnd() - 0.5) * 0.12;
+  gp.setY(i, h);
+  const c = cA.clone().lerp(cB, Math.min(1, back / 15 + rnd() * 0.25));
+  gcol.push(c.r, c.g, c.b);
+}
+g.setAttribute('color', new THREE.Float32BufferAttribute(gcol, 3));
+g.computeVertexNormals();
+const ground = new THREE.Mesh(g, new THREE.MeshStandardMaterial({vertexColors: true, flatShading: true, roughness: 1}));
+ground.position.z = -10;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// path
+const pathG = new THREE.PlaneGeometry(40, 1.3, 40, 2);
+pathG.rotateX(-Math.PI / 2);
+const pp = pathG.attributes.position;
+for (let i = 0; i < pp.count; i++) pp.setY(i, 0.02 + rnd() * 0.03);
+pathG.computeVertexNormals();
+const path = new THREE.Mesh(pathG, flat('#e8cf98'));
+path.receiveShadow = true;
+scene.add(path);
+
+// distant low-poly mountains
+for (const [x, z, s, c] of [[-14, -40, 9, '#6d8fb0'], [-2, -46, 12, '#7d9cbb'], [12, -42, 10, '#6d8fb0'], [26, -48, 13, '#8aa7c4']]) {
+  const m = new THREE.Mesh(new THREE.ConeGeometry(s, s * 0.9, 5), flat(c));
+  m.position.set(x, s * 0.4, z);
+  m.rotation.y = rnd() * 3;
+  scene.add(m);
+}
+
+// trees
+function tree(x, z, s) {
+  const t = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 0.9, 5), flat('#7a5235'));
+  trunk.position.y = 0.45;
+  t.add(trunk);
+  const cols = ['#2f8f4e', '#3ea35a', '#4bb866'];
+  for (let i = 0; i < 3; i++) {
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.85 - i * 0.2, 1.0, 6), flat(cols[i]));
+    cone.position.y = 1.1 + i * 0.5;
+    cone.rotation.y = rnd() * 2;
+    t.add(cone);
+  }
+  t.traverse(o => { o.castShadow = true; o.receiveShadow = true; });
+  t.position.set(x, 0, z);
+  t.scale.setScalar(s);
+  scene.add(t);
+}
+for (const [x, z, s] of [[-7.5, -3, 1.2], [-4, -7, 1.0], [-10, -9, 1.3], [3.5, -5, 1.1], [7, -3.5, 1.3], [9.5, -8, 1.0], [0, -11, 1.4], [-1.5, -4.5, 0.8], [12, -5, 1.2], [-13, -5, 1.1]]) tree(x, z, s);
+
+// rocks
+for (let i = 0; i < 9; i++) {
+  const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.2 + rnd() * 0.25, 0), flat('#9aa3ad'));
+  r.position.set(-10 + rnd() * 20, 0.08, 1.2 + rnd() * 2.5);
+  r.rotation.set(rnd() * 3, rnd() * 3, 0);
+  r.castShadow = true;
+  scene.add(r);
+}
+// grass tufts: small cones, one instanced mesh
+const tuftGeo = new THREE.ConeGeometry(0.05, 0.3, 3);
+const tufts = new THREE.InstancedMesh(tuftGeo, flat('#5fae3c'), 700);
+const mtx = new THREE.Matrix4();
+for (let i = 0; i < 700; i++) {
+  let z = -6 + rnd() * 10;
+  if (Math.abs(z) < 0.8) z += 1.6;
+  mtx.makeRotationFromEuler(new THREE.Euler((rnd() - 0.5) * 0.5, rnd() * 3, (rnd() - 0.5) * 0.5));
+  mtx.setPosition(-14 + rnd() * 28, 0.12, z);
+  tufts.setMatrixAt(i, mtx);
+}
+tufts.castShadow = true;
+scene.add(tufts);
+// flowers
+const flowerCols = ['#ffffff', '#ffd23f', '#ff7eb3', '#b38cff'];
+for (let i = 0; i < 80; i++) {
+  const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.06, 0), flat(flowerCols[i % 4], {emissive: flowerCols[i % 4], emissiveIntensity: 0.15}));
+  let z = -5 + rnd() * 9;
+  if (Math.abs(z) < 0.8) z += 1.7;
+  f.position.set(-13 + rnd() * 26, 0.2, z);
+  scene.add(f);
+}
+
+// clouds
+const clouds = [];
+for (const [x, y, z, s] of [[-9, 5.6, -14, 1.2], [-1, 6.6, -18, 1.6], [7, 5.2, -12, 1.0], [15, 6.2, -16, 1.4]]) {
+  const c = new THREE.Group();
+  for (let i = 0; i < 6; i++) {
+    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6 + rnd() * 0.6, 0), flat('#ffffff', {emissive: '#ffffff', emissiveIntensity: 0.45}));
+    b.position.set((i - 2.5) * 0.65, rnd() * 0.5, rnd() * 0.5);
+    b.rotation.set(rnd() * 3, rnd() * 3, 0);
+    c.add(b);
+  }
+  c.scale.setScalar(s);
+  c.position.set(x, y, z);
+  scene.add(c);
+  clouds.push({c, x0: x});
+}
+
+// pollen particles
+const PC = 140;
+const pg = new THREE.BufferGeometry();
+const pBase = [];
+for (let i = 0; i < PC; i++) pBase.push([-14 + rnd() * 28, 0.3 + rnd() * 3.5, -4 + rnd() * 6, rnd() * 6.28]);
+pg.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(PC * 3), 3));
+const pollen = new THREE.Points(pg, new THREE.PointsMaterial({color: '#fff6c8', size: 0.07, transparent: true, opacity: 0.85}));
+scene.add(pollen);
+
+// ---- Oren (low-poly)
+const OR = flat('#ff7a2f', {roughness: 0.6});
+const oren = new THREE.Group();
+const bodyPiv = new THREE.Group();
+oren.add(bodyPiv);
+const R = 0.6;
+const body = new THREE.Mesh(new THREE.IcosahedronGeometry(R, 2), OR);
+body.scale.set(1, 1.05, 0.95);
+body.position.y = R * 1.05 + 0.16;
+body.castShadow = true;
+bodyPiv.add(body);
+const BZ = body.position.y;
+const eyeM = flat('#1d1b26', {roughness: 0.3});
+for (const s of [-1, 1]) {
+  const e = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), eyeM);
+  e.scale.set(0.075, 0.11, 0.05);
+  e.position.set(s * 0.2, BZ + 0.06, R * 0.88);
+  bodyPiv.add(e);
+  const hl = new THREE.Mesh(new THREE.IcosahedronGeometry(0.025, 0), new THREE.MeshBasicMaterial({color: '#ffffff'}));
+  hl.position.set(s * 0.2 + 0.025, BZ + 0.11, R * 0.92);
+  bodyPiv.add(hl);
+  const ck = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), flat('#ff5f6d'));
+  ck.scale.set(0.08, 0.04, 0.03);
+  ck.position.set(s * 0.33, BZ - 0.08, R * 0.8);
+  bodyPiv.add(ck);
+}
+const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.3, 5), flat('#4cc35c'));
+stem.position.set(0, BZ + R * 1.05 + 0.12, 0);
+bodyPiv.add(stem);
+const leaf = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), flat('#4cc35c'));
+leaf.scale.set(0.2, 0.05, 0.09);
+leaf.position.set(0.15, BZ + R * 1.05 + 0.25, 0);
+leaf.rotation.z = 0.4;
+bodyPiv.add(leaf);
+const arms = [];
+for (const s of [-1, 1]) {
+  const piv = new THREE.Group();
+  piv.position.set(s * R * 0.92, BZ, 0);
+  const a = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), flat('#e8621c'));
+  a.scale.set(0.1, 0.17, 0.1);
+  a.position.set(s * 0.04, -0.15, 0);
+  a.castShadow = true;
+  piv.add(a);
+  bodyPiv.add(piv);
+  arms.push(piv);
+}
+const feet = [];
+for (const s of [-1, 1]) {
+  const f = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), flat('#3b2b2b'));
+  f.scale.set(0.17, 0.1, 0.22);
+  f.castShadow = true;
+  oren.add(f);
+  feet.push(f);
+}
+oren.traverse(o => { if (o.isMesh) o.castShadow = true; });
+scene.add(oren);
+
+window.renderFrame = (f) => {
+  const t = f / FPS;
+  const s = charState(t, 2);
+  for (const {c, x0} of clouds) {
+    const span = 40;
+    c.position.x = ((x0 + 20 - t * 0.35) % span + span) % span - 20;
+    c.rotation.y = t * 0.05;
+  }
+  const pa = pg.attributes.position;
+  pBase.forEach(([x, y, z, p], i) => pa.setXYZ(i, x + Math.sin(t * 0.7 + p) * 0.3 + t * 0.08, y + Math.sin(t * 1.3 + p * 2) * 0.15, z));
+  pa.needsUpdate = true;
+  if (!s.present) {
+    oren.visible = false;
+  } else {
+    oren.visible = true;
+    const x = (s.x - 0.5) * 2 * halfW;
+    const hop = s.hop * 1.6 * 0.75;
+    oren.position.set(x, hop, 0);
+    oren.rotation.y = s.moving ? 0.75 : 0;
+    const bob = s.moving ? Math.abs(Math.sin(s.phase)) * 0.08 : 0;
+    const sq = 1 + 0.08 * s.hop;
+    bodyPiv.position.y = bob;
+    bodyPiv.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq));
+    bodyPiv.rotation.z = s.moving ? Math.sin(s.phase) * 0.06 : 0;
+    feet.forEach((ft, i) => {
+      const k = s.moving ? Math.sin(s.phase + i * Math.PI) : 0;
+      ft.position.set((i - 0.5) * 0.36, 0.09 + Math.max(0, k) * 0.12, k * 0.22);
+    });
+    arms[0].rotation.x = s.moving ? Math.sin(s.phase) * 0.6 : 0;
+    arms[1].rotation.x = s.moving ? -Math.sin(s.phase) * 0.6 : 0;
+  }
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>
