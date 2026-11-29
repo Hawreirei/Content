@@ -1,0 +1,115 @@
+1
+00:00:00,270 --> 00:00:02,990
+47 × 53.
+
+2
+00:00:02,990 --> 00:00:04,690
+Bisa jawab dalam 2 detik?
+
+3
+00:00:04,690 --> 00:00:07,230
+Budi langsung menulis perkalian bersusun.
+
+4
+00:00:07,230 --> 00:00:10,510
+Tujuh kali tiga, 21, simpan dua…
+
+5
+00:00:10,510 --> 00:00:11,650
+Lama sekali!
+
+6
+00:00:11,650 --> 00:00:13,720
+Ani cuma melirik, lalu bilang:
+
+7
+00:00:13,720 --> 00:00:15,850
+lihat dulu angka tengahnya.
+
+8
+00:00:15,850 --> 00:00:22,350
+47 dan 53 sama-sama berjarak 3 dari 50.
+
+9
+00:00:22,350 --> 00:00:24,580
+50 ada tepat di tengah.
+
+10
+00:00:24,580 --> 00:00:26,870
+Syaratnya, jaraknya harus sama.
+
+11
+00:00:26,870 --> 00:00:29,260
+Triknya: kuadratkan angka tengahnya,
+
+12
+00:00:29,260 --> 00:00:31,320
+lalu kurangi kuadrat jaraknya.
+
+13
+00:00:31,320 --> 00:00:35,420
+50², 2500. 3², 9.
+
+14
+00:00:35,420 --> 00:00:39,670
+2500 − 9… 2491!
+
+15
+00:00:39,670 --> 00:00:41,580
+Simpan dulu, biar nggak lupa.
+
+16
+00:00:41,580 --> 00:00:44,770
+Coba lagi. 98 × 102.
+
+17
+00:00:44,770 --> 00:00:46,950
+Tengahnya 100, jaraknya 2.
+
+18
+00:00:46,950 --> 00:00:50,960
+10000 − 4: 9996!
+
+19
+00:00:50,960 --> 00:00:54,520
+Tapi hati-hati. Jaraknya harus dikuadratkan.
+
+20
+00:00:54,520 --> 00:00:57,060
+2500 − 3? Salah!
+
+21
+00:00:57,060 --> 00:00:59,220
+Kurangnya 9, bukan 3.
+
+22
+00:00:59,220 --> 00:01:01,990
+Kenapa bisa? Potong pita selebar 3
+
+23
+00:01:01,990 --> 00:01:05,280
+dari persegi panjang 47 × 53.
+
+24
+00:01:05,280 --> 00:01:09,290
+Pindahkan ke bawah… jadilah persegi 50 × 50,
+
+25
+00:01:09,290 --> 00:01:11,740
+kurang satu kotak kecil 3 × 3.
+
+26
+00:01:11,740 --> 00:01:14,880
+Dan sekarang, Budi juga bisa, dalam 2 detik.
+
+27
+00:01:14,880 --> 00:01:18,310
+Sekarang giliranmu. 38 × 42.
+
+28
+00:01:18,310 --> 00:01:20,050
+Tulis angkanya saja di komentar!
+
+29
+00:01:20,050 --> 00:01:23,300
+Follow untuk trik hitung cepat lainnya!
