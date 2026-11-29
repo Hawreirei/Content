@@ -1,0 +1,14 @@
+Malam Keempat Puluh — Horor Nusantara (9:16)
+
+Picture: everything is drawn by code in this folder — three.js scenes built from primitives, pixel textures and pixel
+characters drawn per pixel (chars.js, nus_art.js, board.js, film.js, ui.js). No photos, no 3D asset packs, no AI images.
+Engine files px.js, kit.js, fx.js, post_ts.js and forest_art.js are copied from the Lemo-Opuscar library
+(styles/hd-2d/demo, MIT licence); the style "Horor Nusantara" is based on its 2.5D Pixel Art style.
+
+Voices: ElevenLabs (eleven_v3) — Voice Library voices "Samsul - Warm & Clear Narrator" (Bayu),
+"A Serak - Deep, hoarse." (Pak Darmo) and "BunayaHorror" (Simbah). Details: ../VOICE_CAST.md.
+
+Music and sound: synthesised in mix.py with numpy/scipy and the library's core/audio/sfx.py (gamelan-like bars in pelog,
+gongs, kentongan, crickets, wind, flame, footsteps, heartbeat, birds, broom). No recorded samples.
+
+Font: IM Fell English (SIL Open Font License 1.1), served from the library's core/fonts.

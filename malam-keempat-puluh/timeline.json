@@ -1,0 +1,343 @@
+{
+ "dur": 96.506,
+ "shots": [
+  {
+   "n": 1,
+   "a": 0.0,
+   "b": 7.164
+  },
+  {
+   "n": 2,
+   "a": 7.164,
+   "b": 9.764
+  },
+  {
+   "n": 3,
+   "a": 9.764,
+   "b": 15.91
+  },
+  {
+   "n": 4,
+   "a": 15.91,
+   "b": 29.1
+  },
+  {
+   "n": 5,
+   "a": 29.1,
+   "b": 37.248
+  },
+  {
+   "n": 6,
+   "a": 37.248,
+   "b": 43.887
+  },
+  {
+   "n": 7,
+   "a": 43.887,
+   "b": 53.298
+  },
+  {
+   "n": 8,
+   "a": 53.298,
+   "b": 58.098
+  },
+  {
+   "n": 9,
+   "a": 58.098,
+   "b": 61.898
+  },
+  {
+   "n": 10,
+   "a": 61.898,
+   "b": 70.913
+  },
+  {
+   "n": 11,
+   "a": 70.913,
+   "b": 83.156
+  },
+  {
+   "n": 0,
+   "a": 83.156,
+   "b": 83.756
+  },
+  {
+   "n": 12,
+   "a": 83.756,
+   "b": 88.76
+  },
+  {
+   "n": 13,
+   "a": 88.76,
+   "b": 96.506
+  }
+ ],
+ "vo": [
+  {
+   "id": "S01",
+   "t": 1.6,
+   "d": 3.318,
+   "kind": "voice",
+   "text": "Le… Bayu…"
+  },
+  {
+   "id": "N01",
+   "t": 5.168,
+   "d": 1.646,
+   "kind": "vo",
+   "text": "Jangan menoleh."
+  },
+  {
+   "id": "N02",
+   "t": 10.264,
+   "d": 5.146,
+   "kind": "vo",
+   "text": "Malam keempat puluh setelah Simbah meninggal… Pak Darmo menitipkan dua pesan."
+  },
+  {
+   "id": "D01",
+   "t": 16.21,
+   "d": 5.146,
+   "kind": "dlg",
+   "text": "Teplok di teras… jangan sampai mati sampai subuh.",
+   "who": "Pak Darmo"
+  },
+  {
+   "id": "D02",
+   "t": 21.856,
+   "d": 6.844,
+   "kind": "dlg",
+   "text": "Dan kalau ada yang manggil pakai suara simbahmu… jangan dijawab.",
+   "who": "Pak Darmo"
+  },
+  {
+   "id": "N03",
+   "t": 29.7,
+   "d": 6.348,
+   "kind": "vo",
+   "text": "Jam sebelas malam, teplok di rumah-rumah tetangga padam. Satu per satu."
+  },
+  {
+   "id": "N04",
+   "t": 38.048,
+   "d": 3.239,
+   "kind": "vo",
+   "text": "Lalu berhenti… tepat di rumah sebelah."
+  },
+  {
+   "id": "N05",
+   "t": 44.287,
+   "d": 4.049,
+   "kind": "vo",
+   "text": "Minyakku hampir habis. Jeriken di teras… hilang."
+  },
+  {
+   "id": "N06",
+   "t": 48.636,
+   "d": 4.362,
+   "kind": "vo",
+   "text": "Lalu aku melihatnya. Di bawah beringin."
+  },
+  {
+   "id": "S02",
+   "t": 62.398,
+   "d": 4.989,
+   "kind": "voice",
+   "text": "Le… Bayu…"
+  },
+  {
+   "id": "N07",
+   "t": 67.687,
+   "d": 2.926,
+   "kind": "vo",
+   "text": "Jangan menoleh… jangan jawab."
+  },
+  {
+   "id": "S03",
+   "t": 72.413,
+   "d": 3.709,
+   "kind": "dlg",
+   "text": "Dalem, Mbah. Aku di sini.",
+   "who": "Bayu"
+  },
+  {
+   "id": "N08",
+   "t": 76.722,
+   "d": 6.034,
+   "kind": "vo",
+   "text": "Aku tidak menjawab. Tapi ada yang menjawab… dengan suaraku."
+  },
+  {
+   "id": "N09",
+   "t": 84.356,
+   "d": 3.004,
+   "kind": "vo",
+   "text": "Paginya, semua orang bilang aku pulang dengan selamat."
+  },
+  {
+   "id": "N10",
+   "t": 89.76,
+   "d": 5.146,
+   "kind": "vo",
+   "text": "Padahal sampai sekarang… aku masih di bawah beringin ini."
+  }
+ ],
+ "ev": [
+  {
+   "t": 0.0,
+   "type": "crickets_on"
+  },
+  {
+   "t": 1.05,
+   "type": "crickets_stop"
+  },
+  {
+   "t": 7.414,
+   "type": "kentongan"
+  },
+  {
+   "t": 7.414,
+   "type": "gong",
+   "g": 0.7
+  },
+  {
+   "t": 8.114,
+   "type": "kentongan"
+  },
+  {
+   "t": 8.814,
+   "type": "kentongan"
+  },
+  {
+   "t": 29.4,
+   "type": "kentongan",
+   "g": 0.35,
+   "far": 1
+  },
+  {
+   "t": 30.1,
+   "type": "lamp_out",
+   "id": 0
+  },
+  {
+   "t": 31.75,
+   "type": "lamp_out",
+   "id": 1
+  },
+  {
+   "t": 33.4,
+   "type": "lamp_out",
+   "id": 2
+  },
+  {
+   "t": 35.05,
+   "type": "lamp_out",
+   "id": 3
+  },
+  {
+   "t": 37.598,
+   "type": "lamp_out",
+   "id": 4
+  },
+  {
+   "t": 41.687,
+   "type": "shadow_reveal"
+  },
+  {
+   "t": 49.536,
+   "type": "rack"
+  },
+  {
+   "t": 52.898,
+   "type": "gong",
+   "g": 0.9
+  },
+  {
+   "t": 53.698,
+   "type": "step"
+  },
+  {
+   "t": 54.248,
+   "type": "step"
+  },
+  {
+   "t": 54.398,
+   "type": "flicker",
+   "k": 0
+  },
+  {
+   "t": 54.798,
+   "type": "step"
+  },
+  {
+   "t": 55.348,
+   "type": "step"
+  },
+  {
+   "t": 55.598,
+   "type": "flicker",
+   "k": 1
+  },
+  {
+   "t": 55.898,
+   "type": "step"
+  },
+  {
+   "t": 56.448,
+   "type": "step"
+  },
+  {
+   "t": 56.698,
+   "type": "flicker",
+   "k": 2
+  },
+  {
+   "t": 56.998,
+   "type": "step"
+  },
+  {
+   "t": 57.548,
+   "type": "step"
+  },
+  {
+   "t": 57.598,
+   "type": "flicker",
+   "k": 3
+  },
+  {
+   "t": 58.598,
+   "type": "gong",
+   "g": 1.0,
+   "low": 1
+  },
+  {
+   "t": 62.198,
+   "type": "swell"
+  },
+  {
+   "t": 70.913,
+   "type": "drop"
+  },
+  {
+   "t": 76.222,
+   "type": "boom"
+  },
+  {
+   "t": 82.806,
+   "type": "lamp_die"
+  },
+  {
+   "t": 83.756,
+   "type": "morning"
+  },
+  {
+   "t": 94.206,
+   "type": "crickets_blip"
+  },
+  {
+   "t": 95.956,
+   "type": "kentongan",
+   "g": 0.6
+  }
+ ]
+}

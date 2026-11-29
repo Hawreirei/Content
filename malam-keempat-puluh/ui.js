@@ -9,15 +9,15 @@ export function drawUI(cv, s) {
   const g = cv.getContext('2d'), W = cv.width, H = cv.height;
   g.clearRect(0, 0, W, H);
   if (s.title) {
-    g.save(); g.textAlign = 'center'; g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, W, H);
+    g.save(); g.globalAlpha = s.titleA ?? 1; g.textAlign = 'center'; g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, W, H);
     g.fillStyle = '#e9e4d6'; g.font = '400 92px "IM Fell English"'; g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 18;
     g.fillText('MALAM', W / 2, H * .44); g.fillText('KEEMPAT PULUH', W / 2, H * .44 + 104);
     g.shadowBlur = 0; g.fillStyle = 'rgba(150,26,20,.95)'; g.fillRect(W / 2 - 50, H * .44 + 146, 100, 3);
-    g.restore(); return;
+    g.restore();
   }
   if (s.sub) {
     const voice = s.sub.kind === 'voice';
-    g.save(); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.save(); g.globalAlpha = s.subA ?? 1; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     g.font = voice ? 'italic 400 64px "IM Fell English"' : 'italic 400 56px "IM Fell English"';
     const text = voice ? '— ' + s.sub.text : s.sub.text, lines = wrap(g, text, W - 170), lh = voice ? 78 : 70;
     const y1 = H - 440, y0 = y1 - (lines.length - 1) * lh, tw = Math.max(...lines.map(l => g.measureText(l).width));
@@ -29,8 +29,8 @@ export function drawUI(cv, s) {
   }
   if (s.dlg) {   // dark plate, thin dried-blood border, bone-white text, name plate on the top edge
     const bw = W - 110, x = 55, lines = (() => { g.font = '400 50px "IM Fell English"'; return wrap(g, s.dlg.text, bw - 110); })();
-    const bh = 90 + lines.length * 64, y = H - 400 - bh;
-    g.save();
+    const bh = 90 + lines.length * 64, y = H - 400 - bh + (1 - (s.dlgA ?? 1)) * 14;
+    g.save(); g.globalAlpha = s.dlgA ?? 1;
     const bg = g.createLinearGradient(0, y, 0, y + bh); bg.addColorStop(0, 'rgba(12,16,14,.88)'); bg.addColorStop(1, 'rgba(6,8,7,.92)');
     g.fillStyle = bg; g.fillRect(x, y, bw, bh);
     g.strokeStyle = 'rgba(140,34,26,.9)'; g.lineWidth = 2; g.strokeRect(x + .5, y + .5, bw - 1, bh - 1);
@@ -39,7 +39,10 @@ export function drawUI(cv, s) {
     g.fillStyle = 'rgba(8,10,9,.96)'; g.fillRect(x + 36, y - 30, nw, 58); g.strokeStyle = 'rgba(140,34,26,.9)'; g.lineWidth = 1.5; g.strokeRect(x + 36.5, y - 29.5, nw - 1, 57);
     g.fillStyle = '#e9e4d6'; g.textBaseline = 'middle'; g.fillText(s.dlg.who, x + 64, y - 1);
     g.font = '400 50px "IM Fell English"'; g.fillStyle = '#f0ebdc'; g.textBaseline = 'alphabetic';
-    lines.forEach((l, i) => g.fillText(l, x + 56, y + 96 + i * 64));
+    let k = s.dlgShown ?? 1e9;   // typewriter: characters shown so far
+    lines.forEach((l, i) => { g.fillText(l.slice(0, Math.max(0, k)), x + 56, y + 96 + i * 64); k -= l.length + 1; });
+    if ((s.dlgShown ?? 1e9) >= s.dlg.text.length && s.caret) { g.fillStyle = 'rgba(140,34,26,.95)'; const tx = x + bw - 50, ty = y + bh - 34; g.beginPath(); g.moveTo(tx - 9, ty - 5); g.lineTo(tx + 9, ty - 5); g.lineTo(tx, ty + 6); g.fill(); }
     g.restore();
   }
+  if (s.black) { g.fillStyle = `rgba(0,0,0,${Math.min(1, s.black)})`; g.fillRect(0, 0, W, H); }
 }

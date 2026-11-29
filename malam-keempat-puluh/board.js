@@ -16,7 +16,7 @@ const LOOK = {
   morning: { bg: '#909c94', fog: '#a8b2a8', fogD: .045, hemi: ['#e4ece4', '#4a5048', 1.7], key: ['#f2eedc', 1.5, [-6, 18, 10]], exp: 1.12, bloom: [.3, .9], vig: .6, sat: .7, con: .2, win: 0 },
 };
 
-export async function start(W, H, ov, Q) {
+async function buildWorld(W, H, Q) {
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setSize(W, H);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;   // crisper: the shadows carry story here
@@ -102,6 +102,18 @@ export async function start(W, H, ov, Q) {
   caster.mesh.material.colorWrite = false; caster.mesh.material.depthWrite = false;
   const wPr = makeSprite('wargaPr'), wLk = makeSprite('wargaLk');
   const ALL = [bayu, other, darmo, fig, caster, wPr, wLk]; ALL.forEach(s => scene.add(s.root));
+  // the second shadow: a long-haired silhouette cast on the gedek wall, soft-edged, with no one standing there
+  const ghostShadow = (() => {
+    const c = document.createElement('canvas'); c.width = 96; c.height = 192; const x = c.getContext('2d');
+    x.filter = 'blur(2.5px)'; x.fillStyle = '#000';
+    x.beginPath(); x.ellipse(48, 30, 13, 15, 0, 0, Math.PI * 2); x.fill();                       // head
+    x.beginPath(); x.moveTo(33, 28); x.quadraticCurveTo(28, 70, 30, 112); x.lineTo(66, 112); x.quadraticCurveTo(68, 70, 63, 28); x.fill();   // hair down past the waist
+    x.beginPath(); x.moveTo(34, 50); x.lineTo(62, 50); x.lineTo(74, 186); x.lineTo(22, 186); x.closePath(); x.fill();   // dress to the floor
+    x.fillRect(24, 60, 6, 60); x.fillRect(66, 60, 6, 60);                                           // arms hanging
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 2.1), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: .62, depthWrite: false, fog: false }));
+    m.position.set(-4.45, .45 + 1.05, -6.985); m.renderOrder = 2; m.visible = false; scene.add(m); return m;
+  })();
   const eyeG = glow('#ff2a1a', .14, 1.1); scene.add(eyeG);
   const lamp = new THREE.PointLight('#ffa448', 11, 15, 1.3); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.bias = -.003; lamp.shadow.camera.near = .08; scene.add(lamp);
   const lampG = glow('#ffc070', 1.0, 1.1), lampG2 = glow('#ff9a40', 3.6, .3); scene.add(lampG, lampG2);
@@ -131,9 +143,9 @@ export async function start(W, H, ov, Q) {
   }
   const place = (S, x, y, z, frame, cam, flip) => { S.root.visible = true; S.root.position.set(x, y, z); if (frame) S.frame(frame); S.face(cam, flip); };
 
-  window.DUR = SHOTS.length + 1;
-  window.render = n => {
-    const s = SHOTS[Math.max(1, Math.min(SHOTS.length, Math.round(n))) - 1], t = 3 + s.n * 1.7, L = LOOK[s.look];
+  // draw one shot configuration `s` at time t (t drives flicker, particles); the storyboard calls it with a fixed t, the film every frame
+  function drawShot(s, t) {
+    const L = LOOK[s.look];
     applyLook(L);
     if (s.exp) renderer.toneMappingExposure = s.exp;
     if (s.fogD != null) scene.fog.density = s.fogD;
@@ -170,10 +182,19 @@ export async function start(W, H, ov, Q) {
     flies.visible = night; flies.userData.update(t); smoke.userData.update(t); mist.userData.update(t);
     // focus: on the subject, tilt band from the shot
     const fp = new THREE.Vector3(...(s.focus ?? cl));
-    post.dof.focus = camera.position.distanceTo(fp); post.dof.aper = s.aper ?? 300; post.dof.maxCoc = 18;
+    post.dof.focus = s.focusD ?? camera.position.distanceTo(fp); post.dof.aper = s.aper ?? 300; post.dof.maxCoc = 18;
     post.dof.tiltAmt = s.tilt ? 12 : 0; post.dof.tiltC = s.tilt ?? .5; post.dof.tiltW = .13; post.dof.tiltF = .35;
+    ghostShadow.visible = !!(s.actors && s.actors.caster); caster.root.visible = false;
+    if (s.jitter) for (const k of Object.keys(s.jitter)) { const S = { bayu, other, darmo, fig, caster, wPr, wLk }[k]; S.root.position.x += s.jitter[k]; }
     post.composer.render();
-    drawUI(ov, s);
-  };
+  }
+  return { drawShot, SHOTS };
+}
+
+export async function start(W, H, ov, Q) {
+  const world = await buildWorld(W, H, Q);
+  if (Q.has('film')) { const { startFilm } = await import('./film.js'); await startFilm(world, ov, W, H); return; }
+  window.DUR = SHOTS.length + 1;
+  window.render = n => { const s = SHOTS[Math.max(1, Math.min(SHOTS.length, Math.round(n))) - 1]; world.drawShot(s, 3 + s.n * 1.7); drawUI(ov, s); };
   window.READY = true;
 }

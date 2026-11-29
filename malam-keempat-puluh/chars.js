@@ -254,6 +254,8 @@ export const TABLES = {
     walkDim: { pose: 'walk', step: 1, bob: -1, expr: 'scared', lit: .4 }, standDim: { pose: 'stand', expr: 'scared', lit: .45 },
     frozen: { pose: 'frozen', expr: 'shut', lit: .9 }, kneel: { pose: 'kneel', expr: 'down', lit: .35 },
     noLamp: { pose: 'stand', noLamp: true }, other: { pose: 'sit', expr: 'grin', tilt: 1 },
+    wd0: { pose: 'walk', step: 0, expr: 'scared', lit: .45 }, wd1: { pose: 'walk', step: 1, bob: -1, expr: 'scared', lit: .45 }, wd2: { pose: 'walk', step: 2, expr: 'scared', lit: .45 }, wd3: { pose: 'walk', step: 3, bob: -1, expr: 'scared', lit: .45 },
+    wdDark: { pose: 'walk', step: 1, bob: -1, expr: 'scared', lit: .06 }, frozenDark: { pose: 'frozen', expr: 'shut', lit: .05 },
     lost: { pose: 'stand', expr: 'blank', lit: 0 },
   },
   darmo: { grip: { pose: 'grip' }, glance: { pose: 'grip', expr: 'glance' }, whisper: { pose: 'whisper', expr: 'glance' } },
@@ -286,4 +288,4 @@ export function makeSprite(kind, o = {}) {
   return S;
 }
 // teplok chimney centre per Bayu frame, in frame pixels
-export const LAMP_PX = { stand: [28.5, 19], walk: [28.5, 18], standScared: [28.5, 19], walkDim: [28.5, 18], standDim: [28.5, 19], frozen: [24.5, 20], kneel: [31.5, 37] };
+export const LAMP_PX = { wd0: [28.5, 18.5], wd1: [28.5, 17.5], wd2: [28.5, 18.5], wd3: [28.5, 17.5], wdDark: [28.5, 17.5], frozenDark: [24.5, 20], stand: [28.5, 19], walk: [28.5, 18], standScared: [28.5, 19], walkDim: [28.5, 18], standDim: [28.5, 19], frozen: [24.5, 20], kneel: [31.5, 37] };
