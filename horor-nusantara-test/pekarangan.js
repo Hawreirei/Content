@@ -26,8 +26,9 @@ export const LOOKS = {
   },
 };
 
-export function buildPekarangan(LOOK = 'nus') {
+export function buildPekarangan(LOOK = 'nus', O = {}) {
   const L = LOOKS[LOOK], R = mulberry(17);
+  const [SX, SZ] = O.vert ? [3.75, -.35] : [4.05, -.75];   // sesajen spot (closer to the figure in 9:16)
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(L.bg); scene.fog = new THREE.FogExp2(L.fog, L.fogD);
 
@@ -52,9 +53,9 @@ export function buildPekarangan(LOOK = 'nus') {
   // —— the banyan, sesajen at its foot ——
   beringin(scene, 4.6, -3.3, { seed: 7, barkCols: ['#121210', '#22211d', '#36342d', '#4c4940', '#646056', '#7e786c'], canopyCols: LOOK === 'nus' ? ['#08100b', '#122218', '#1e3424', '#2c4a32', '#3e6444', '#548058'] : ['#03070a', '#081210', '#0e1f19', '#163024', '#21432f', '#2f5a3c'] });
   const ses = sesajen(), sesB = billboard(texOf(ses.c), 1.2, .7, { em: texOf(ses.e), emCol: '#ffffff', emI: 1.6, shadow: false });
-  sesB.position.set(4.05, 0, -.75); sesB.rotation.x = -.35; scene.add(sesB);
-  const emb = new THREE.PointLight('#ff8a3a', 1.2, 3, 2); emb.position.set(4.05, .5, -.45); scene.add(emb);
-  const smoke = particles(40, (i, t, o) => { const k = (i / 40 + t * .05) % 1, sx = i % 2 ? 4.4 : 3.7; o.x = sx + Math.sin(k * 9 + i) * .08 * k * 3; o.y = .35 + k * 2.6; o.z = -.7; o.a = (1 - k) * .22; o.s = .06 + k * .25; o.r = .75; o.g = .8; o.b = .78; }, { soft: 1, blend: THREE.NormalBlending });
+  sesB.position.set(SX, 0, SZ); sesB.rotation.x = -.35; scene.add(sesB);
+  const emb = new THREE.PointLight('#ff8a3a', 1.2, 3, 2); emb.position.set(SX, .5, SZ + .3); scene.add(emb);
+  const smoke = particles(40, (i, t, o) => { const k = (i / 40 + t * .05) % 1, sx = SX + (i % 2 ? .35 : -.35); o.x = sx + Math.sin(k * 9 + i) * .08 * k * 3; o.y = .35 + k * 2.6; o.z = SZ + .05; o.a = (1 - k) * .22; o.s = .06 + k * .25; o.r = .75; o.g = .8; o.b = .78; }, { soft: 1, blend: THREE.NormalBlending });
   scene.add(smoke);
 
   // —— grass tufts ——
@@ -87,9 +88,10 @@ export function buildPekarangan(LOOK = 'nus') {
   scene.add(mist);
 
   function update(t, cam, post, renderer) {
-    cam.fov = 30; cam.updateProjectionMatrix();
-    cam.position.set(.4, 7.0, 12.6); cam.lookAt(.5, .9, -1.2);
-    const bx = -1.6, bz = pathZ(bx) * .9;
+    // 16:9: wide high 3/4. 9:16: same angle, taller lens, so the banyan canopy and the joglo roof stack above the pair
+    if (O.vert) { cam.fov = 44; cam.updateProjectionMatrix(); cam.position.set(1.7, 6.2, 9.6); cam.lookAt(1.75, 1.15, -1.4); }
+    else { cam.fov = 30; cam.updateProjectionMatrix(); cam.position.set(.4, 7.0, 12.6); cam.lookAt(.5, .9, -1.2); }
+    const bx = O.vert ? .15 : -1.6, bz = pathZ(bx) * .9;
     bayu.root.position.set(bx, 0, bz); bayu.frame('w1'); bayu.face(cam);
     const lp = bayu.lampPos('w1'), toCam = cam.position.clone().sub(lp).setY(0).normalize();
     const fk = LOOK === 'nus' ? 1 + .16 * Math.sin(t * 17.3) * Math.sin(t * 5.1) - .08 : flick(t, 3);
@@ -104,7 +106,7 @@ export function buildPekarangan(LOOK = 'nus') {
     const V = post.vig.uniforms; V.amt.value = L.vig; V.sat.value = L.sat; V.contrast.value = L.contrast; V.warm.value = L.warm;
     post.dof.focus = cam.position.distanceTo(new THREE.Vector3(bx + 2, .8, bz - .6)); post.dof.aper = 360; post.dof.maxCoc = 22;
     // tilt-shift band across Bayu and the figure
-    post.dof.tiltAmt = 12; post.dof.tiltC = .45; post.dof.tiltW = .13; post.dof.tiltF = .35; post.dof.maxCoc = 18;
+    post.dof.tiltAmt = 12; post.dof.tiltC = O.vert ? .56 : .45; post.dof.tiltW = .13; post.dof.tiltF = .35; post.dof.maxCoc = 18;
   }
   return { scene, update };
 }
