@@ -1,5 +1,7 @@
 # Malam Keempat Puluh — Teks Siap Tempel ke ElevenLabs
 
+> **Sudah digenerate** (29 Nov 2026). Hasil pilihan ada di `voices/`, pilihan take di `voices/picks.json`, dan suara yang dipakai di `../VOICE_CAST.md`. Untuk generate ulang, pakai voice_id dan model dari `VOICE_CAST.md` supaya suaranya tetap sama.
+
 **Model:** pilih **Eleven v3** (atau Eleven v4 kalau tersedia di akun Anda). Tag dalam kurung siku `[...]` hanya bekerja di model ini. Di Multilingual v2, Flash atau Turbo, tag itu malah ikut dibacakan.
 
 **Bahasa:** Indonesia. Tag sengaja ditulis dalam bahasa Inggris karena ElevenLabs membacanya sebagai arahan, bukan sebagai teks.

@@ -1,0 +1,15 @@
+{
+  "provider": "elevenlabs",
+  "model_id": "eleven_v3",
+  "language": "id",
+  "voice_settings": "default (stability: Natural)",
+  "takes_per_line": 2,
+  "characters": {
+    "bayu": { "voice_name": "Samsul - Warm & Clear Narrator", "voice_id": "AfkBqzsATOuueGnLAvJi", "source": "ElevenLabs Voice Library (professional)", "base_tags": { "narration": "[softly] [slowly]", "fear": "[nervous]", "tremble": "[trembling voice]", "whisper": "[whispers] [breathless]", "tired": "[tired] [softly]", "other_self": "[calmly] [slowly]" }, "reference": "malam-keempat-puluh/voices/N02.mp3" },
+    "pak_darmo": { "voice_name": "A Serak - Deep, hoarse.", "voice_id": "LxiqOV1uxBCgYTeitAHf", "source": "ElevenLabs Voice Library (professional)", "base_tags": { "speak": "[elderly voice] [deep voice] [slowly]", "whisper": "[elderly voice] [whispers]" }, "reference": "malam-keempat-puluh/voices/D01.mp3" },
+    "simbah": { "voice_name": "BunayaHorror", "voice_id": "dvWFQHCY2Y64dYruqGaE", "source": "ElevenLabs Voice Library (professional)", "base_tags": { "call": "[elderly voice] [whispers] [slowly]" }, "reference": "malam-keempat-puluh/voices/S01.mp3" }
+  },
+  "films": {
+    "malam-keempat-puluh": { "date": "2026-11-29", "elevenlabs_flow_id": "q1cPLZqj6IrHucET7xvB", "lines": "malam-keempat-puluh/ELEVENLABS.md", "picks": "malam-keempat-puluh/voices/picks.json", "credits": 2186 }
+  }
+}
