@@ -103,6 +103,6 @@ Semua suara ini berasal dari **Voice Library**, artinya milik pengisi suara lain
 
 | Video | Tanggal | Baris | Kredit |
 |---|---|---|---|
-| Malam Keempat Puluh | 29 Nov 2026 | 15 baris × 2 take (`malam-keempat-puluh/voices/`, `order-terakhir/voices/` dan `sirup-merah/voices/`) | ±2.190 |
+| Malam Keempat Puluh | 29 Nov 2026 | 15 baris × 2 take (`malam-keempat-puluh/voices/` dan `order-terakhir/voices/`) | ±2.190 |
 | Order Terakhir | 30 Nov 2026 | 9 baris × 2 take (`order-terakhir/voices/`) | ±1.520 |
 | Sirup Merah | 30 Nov 2026 | 11 baris × 2 take (`sirup-merah/voices/`) | ±1.840 |
