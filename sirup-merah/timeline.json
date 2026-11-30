@@ -1,0 +1,324 @@
+{
+ "dur": 95.17,
+ "shots": [
+  {
+   "n": 1,
+   "a": 0.0,
+   "b": 4.0
+  },
+  {
+   "n": 2,
+   "a": 4.0,
+   "b": 9.171
+  },
+  {
+   "n": 3,
+   "a": 9.171,
+   "b": 12.457
+  },
+  {
+   "n": 4,
+   "a": 12.457,
+   "b": 15.057
+  },
+  {
+   "n": 5,
+   "a": 15.057,
+   "b": 16.857
+  },
+  {
+   "n": 6,
+   "a": 16.857,
+   "b": 18.157
+  },
+  {
+   "n": 7,
+   "a": 18.157,
+   "b": 19.657
+  },
+  {
+   "n": 8,
+   "a": 19.657,
+   "b": 21.586
+  },
+  {
+   "n": 9,
+   "a": 21.586,
+   "b": 29.696
+  },
+  {
+   "n": 10,
+   "a": 29.696,
+   "b": 37.14
+  },
+  {
+   "n": 11,
+   "a": 37.14,
+   "b": 38.94
+  },
+  {
+   "n": 12,
+   "a": 38.94,
+   "b": 42.74
+  },
+  {
+   "n": 13,
+   "a": 42.74,
+   "b": 45.14
+  },
+  {
+   "n": 14,
+   "a": 45.14,
+   "b": 49.478
+  },
+  {
+   "n": 15,
+   "a": 49.478,
+   "b": 51.278
+  },
+  {
+   "n": 16,
+   "a": 51.278,
+   "b": 56.078
+  },
+  {
+   "n": 17,
+   "a": 56.078,
+   "b": 61.429
+  },
+  {
+   "n": 18,
+   "a": 61.429,
+   "b": 63.829
+  },
+  {
+   "n": 19,
+   "a": 63.829,
+   "b": 66.029
+  },
+  {
+   "n": 20,
+   "a": 66.029,
+   "b": 70.268
+  },
+  {
+   "n": 0,
+   "a": 70.268,
+   "b": 71.468
+  },
+  {
+   "n": 21,
+   "a": 71.468,
+   "b": 74.668
+  },
+  {
+   "n": 22,
+   "a": 74.668,
+   "b": 77.068
+  },
+  {
+   "n": 23,
+   "a": 77.068,
+   "b": 79.068
+  },
+  {
+   "n": 24,
+   "a": 79.068,
+   "b": 81.868
+  },
+  {
+   "n": 25,
+   "a": 81.868,
+   "b": 84.668
+  },
+  {
+   "n": 26,
+   "a": 84.668,
+   "b": 87.754
+  },
+  {
+   "n": 27,
+   "a": 87.754,
+   "b": 90.57
+  },
+  {
+   "n": 28,
+   "a": 90.57,
+   "b": 92.37
+  },
+  {
+   "n": 99,
+   "a": 92.37,
+   "b": 95.17
+  }
+ ],
+ "vo": [
+  {
+   "id": "N01",
+   "file": "N01",
+   "t": 1.2,
+   "d": 7.471,
+   "kind": "vo",
+   "text": "Setiap sore, selesai main bola… selalu dia. Selalu segelas. Selalu untukku."
+  },
+  {
+   "id": "L01",
+   "file": "L01",
+   "t": 9.471,
+   "d": 2.586,
+   "kind": "dlg",
+   "text": "Diminum, Mas… biar seger.",
+   "who": "Laras"
+  },
+  {
+   "id": "N02",
+   "file": "N02",
+   "t": 15.357,
+   "d": 5.329,
+   "kind": "vo",
+   "text": "Lama-lama… aku menunggu sore, lebih dari menunggu pertandingan."
+  },
+  {
+   "id": "R01",
+   "file": "R01",
+   "t": 21.986,
+   "d": 4.284,
+   "kind": "dlg",
+   "text": "Dim, kamu ngobrol sama siapa sih tiap sore?",
+   "who": "Riko"
+  },
+  {
+   "id": "D01",
+   "file": "D01",
+   "t": 26.57,
+   "d": 2.926,
+   "kind": "dlg",
+   "text": "Laras. Yang rumahnya di pinggir lapangan.",
+   "who": "Dimas"
+  },
+  {
+   "id": "R02",
+   "file": "R02",
+   "t": 29.996,
+   "d": 6.844,
+   "kind": "dlg",
+   "text": "Rumah itu yang tinggal Mbah Sum, Dim. Dari zaman bapakku kecil.",
+   "who": "Riko"
+  },
+  {
+   "id": "N03",
+   "file": "N03",
+   "t": 39.74,
+   "d": 8.438,
+   "kind": "vo",
+   "text": "Rumahnya rapi. Tidak ada satu pun foto. Semua cermin ditutup kain… seperti rumah yang tidak mau dilihat."
+  },
+  {
+   "id": "N04",
+   "file": "N04",
+   "t": 51.678,
+   "d": 8.751,
+   "kind": "vo",
+   "text": "Di dapurnya, puluhan botol sirup. Semuanya pakai nama laki-laki. Yang paling depan… namaku."
+  },
+  {
+   "id": "L02",
+   "file": "L02",
+   "t": 66.529,
+   "d": 3.239,
+   "kind": "dlg",
+   "text": "Minum dulu, Mas. Kamu pucat.",
+   "who": "Laras"
+  },
+  {
+   "id": "L01b",
+   "file": "L01",
+   "t": 84.968,
+   "d": 2.586,
+   "kind": "dlg",
+   "text": "Diminum, Mas… biar seger.",
+   "who": "Laras"
+  },
+  {
+   "id": "R03",
+   "file": "R03",
+   "t": 87.954,
+   "d": 2.116,
+   "kind": "dlg",
+   "text": "Makasih, Mbak.",
+   "who": "Riko"
+  }
+ ],
+ "ev": [
+  {
+   "t": 0.6,
+   "type": "whistle"
+  },
+  {
+   "t": 4.3,
+   "type": "door"
+  },
+  {
+   "t": 9.271,
+   "type": "clink"
+  },
+  {
+   "t": 12.507,
+   "type": "title"
+  },
+  {
+   "t": 15.257,
+   "type": "clink"
+  },
+  {
+   "t": 17.007,
+   "type": "clink"
+  },
+  {
+   "t": 37.24,
+   "type": "crickets_stop"
+  },
+  {
+   "t": 62.329,
+   "type": "cloth"
+  },
+  {
+   "t": 63.829,
+   "type": "sting"
+  },
+  {
+   "t": 70.718,
+   "type": "clink",
+   "k": 1.3
+  },
+  {
+   "t": 74.968,
+   "type": "whistle",
+   "k": 0.6
+  },
+  {
+   "t": 79.268,
+   "type": "spoon"
+  },
+  {
+   "t": 82.068,
+   "type": "door"
+  },
+  {
+   "t": 82.168,
+   "type": "whistle"
+  },
+  {
+   "t": 84.768,
+   "type": "clink"
+  },
+  {
+   "t": 88.154,
+   "type": "clink"
+  },
+  {
+   "t": 90.82,
+   "type": "clink"
+  }
+ ]
+}
