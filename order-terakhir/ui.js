@@ -27,7 +27,7 @@ function appHeader(g, x, y, w, title) {
   g.font = `500 ${4 * u}px Fredoka`; g.textAlign = 'right'; g.fillText(title, x + w - 6 * u, y + 8 * u);
 }
 const SCREENS = {
-  order(g, x, y, w, h) {
+  order(g, x, y, w, h, o) {
     const u = w / 100; g.fillStyle = '#ece8f2'; g.fillRect(x, y, w, h); statusBar(g, x, y, w, '01.04'); appHeader(g, x, y + 8 * u, w, 'Driver · Online');
     g.fillStyle = '#fff'; rr(g, x + 5 * u, y + 28 * u, 90 * u, 34 * u, 4 * u); g.fill();
     g.fillStyle = '#6a6474'; g.font = `500 ${4.4 * u}px Fredoka`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('Target hari ini', x + 10 * u, y + 38 * u);
@@ -35,6 +35,7 @@ const SCREENS = {
     g.fillStyle = '#ddd6e8'; rr(g, x + 10 * u, y + 54 * u, 80 * u, 3.4 * u, 1.7 * u); g.fill(); g.fillStyle = PUR; rr(g, x + 10 * u, y + 54 * u, 76 * u, 3.4 * u, 1.7 * u); g.fill();
     g.fillStyle = PUR2; g.font = `600 ${4.4 * u}px Fredoka`; g.textAlign = 'right'; g.fillText('Bonus Rp80.000', x + 90 * u, y + 47 * u);
     // the incoming order, sliding over everything
+    const pk = o?.popup ?? 1; if (pk <= 0) return; g.save(); g.globalAlpha = Math.min(1, pk * 1.5); g.translate(0, (1 - pk) * h * .5);
     const cy = y + 68 * u; g.fillStyle = 'rgba(20,10,30,.35)'; g.fillRect(x, y + 64 * u, w, h - 64 * u);
     g.fillStyle = '#fff'; rr(g, x + 4 * u, cy, 92 * u, 92 * u, 5 * u); g.fill();
     g.fillStyle = PUR; rr(g, x + 4 * u, cy, 92 * u, 14 * u, 5 * u); g.fill(); g.fillRect(x + 4 * u, cy + 8 * u, 92 * u, 6 * u);
@@ -44,6 +45,7 @@ const SCREENS = {
     photo(g, x + 10 * u, cy + 50 * u, 13 * u); g.fillStyle = INK; g.font = `600 ${5 * u}px Fredoka`; g.fillText('Sari W.', x + 27 * u, cy + 55 * u);
     g.fillStyle = '#8a8494'; g.font = `500 ${3.8 * u}px Fredoka`; g.fillText('Tunai · Rp18.000', x + 27 * u, cy + 61 * u);
     g.fillStyle = PUR; rr(g, x + 10 * u, cy + 70 * u, 80 * u, 14 * u, 7 * u); g.fill(); g.fillStyle = '#fff'; g.font = `700 ${6 * u}px Fredoka`; g.textAlign = 'center'; g.fillText('TERIMA', x + 50 * u, cy + 77.4 * u);
+    g.restore();
   },
   profile(g, x, y, w, h) {
     const u = w / 100; g.fillStyle = '#ece8f2'; g.fillRect(x, y, w, h); statusBar(g, x, y, w, '01.09'); appHeader(g, x, y + 8 * u, w, 'Penjemputan');
@@ -124,7 +126,7 @@ function drawPhone(g, cx, top, w, screen, o = {}) {
 }
 
 // —— rider's eye: handlebar, hands, speedometer, the phone in its clamp ——
-function drawPOV(g, W, H, screen) {
+function drawPOV(g, W, H, screen, po = {}) {
   const S = 8, P = new PX(W / S | 0, H / S | 0), w = P.w, h = P.h, B = ramp(['#050506', '#0e0e10', '#1a1a1e', '#2a2a30'], .3), SL = ramp(['#1a0e2a', '#30184c', '#4a2872', '#6a3e9c'], .3), GL = ramp(['#0a0a0c', '#16161a', '#24242a'], .3);
   const by = h - 52;
   P.poly([[w * .5 - 34, by + 4], [w * .5 + 34, by + 4], [w * .5 + 24, h], [w * .5 - 24, h]], (x, y) => B(.55 - (y - by) * .012, x, y));    // headlight cowl / dash
@@ -141,7 +143,7 @@ function drawPOV(g, W, H, screen) {
   // phone in the clamp, above the speedometer
   const pw = W * .34, top = (by - 4) * S - pw * 2.05;
   g.fillStyle = '#101012'; g.fillRect(W / 2 - pw * .08, top + pw * 2.0, pw * .16, (by + 6) * S - (top + pw * 2.0)); g.fillRect(W / 2 - pw * .58, top + pw * .9, pw * 1.16, pw * .14);
-  drawPhone(g, W / 2, top, pw, screen);
+  drawPhone(g, W / 2, top, pw, screen, po);
 }
 
 function drawMirror(g, W, H, kind, tint, a = 1) {
@@ -159,10 +161,12 @@ function drawMirror(g, W, H, kind, tint, a = 1) {
 export function drawUI(cv, s) {
   const g = cv.getContext('2d'), W = cv.width, H = cv.height;
   g.clearRect(0, 0, W, H); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-  if (s.pov) drawPOV(g, W, H, s.pov);
+  g.save(); g.translate(s.jx ?? 0, s.jy ?? 0);
+  if (s.pov) drawPOV(g, W, H, s.pov, { popup: s.popup });
   if (s.closeup === 'anto') { const c = _anto ?? (_anto = antoArt({ tint: [255, 40, 30] })), k = Math.max(W / c.width, H / c.height); g.save(); g.globalAlpha = s.cuA ?? 1; g.imageSmoothingEnabled = false; g.drawImage(c, (W - c.width * k) / 2, (H - c.height * k) / 2, c.width * k, c.height * k); g.restore(); }
   if (s.mirror) drawMirror(g, W, H, s.mirror, s.tint, s.mirA ?? 1);
-  if (s.phone) { g.save(); g.globalAlpha = s.phA ?? 1; drawPhone(g, W * (s.phX ?? .5), s.phY ?? 300, W * (s.phW ?? .56), s.phone, { hand: !!s.hand, shake: s.shake, dim: s.dim, refl: s.refl }); g.restore(); }
+  if (s.phone) { g.save(); g.globalAlpha = s.phA ?? 1; drawPhone(g, W * (s.phX ?? .5), s.phY ?? 300, W * (s.phW ?? .56), s.phone, { hand: !!s.hand, shake: s.shake, dim: s.dim, refl: s.refl, popup: s.popup }); g.restore(); }
+  g.restore();
   if (s.title) {
     g.save(); g.globalAlpha = s.titleA ?? 1; g.textAlign = 'center'; g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, W, H);
     g.fillStyle = '#e9e4d6'; g.font = '400 100px "IM Fell English"'; g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 18;

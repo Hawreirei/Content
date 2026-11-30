@@ -1,0 +1,256 @@
+{
+ "dur": 95.973,
+ "shots": [
+  {
+   "n": 1,
+   "a": 0.0,
+   "b": 8.866
+  },
+  {
+   "n": 2,
+   "a": 8.866,
+   "b": 12.066
+  },
+  {
+   "n": 3,
+   "a": 12.066,
+   "b": 15.666
+  },
+  {
+   "n": 4,
+   "a": 15.666,
+   "b": 24.102
+  },
+  {
+   "n": 5,
+   "a": 24.102,
+   "b": 27.404
+  },
+  {
+   "n": 6,
+   "a": 27.404,
+   "b": 34.115
+  },
+  {
+   "n": 7,
+   "a": 34.115,
+   "b": 41.884
+  },
+  {
+   "n": 8,
+   "a": 41.884,
+   "b": 49.793
+  },
+  {
+   "n": 9,
+   "a": 49.793,
+   "b": 52.793
+  },
+  {
+   "n": 10,
+   "a": 52.793,
+   "b": 58.093
+  },
+  {
+   "n": 11,
+   "a": 58.093,
+   "b": 62.464
+  },
+  {
+   "n": 12,
+   "a": 62.464,
+   "b": 65.464
+  },
+  {
+   "n": 13,
+   "a": 65.464,
+   "b": 68.464
+  },
+  {
+   "n": 14,
+   "a": 68.464,
+   "b": 74.052
+  },
+  {
+   "n": 0,
+   "a": 74.052,
+   "b": 75.652
+  },
+  {
+   "n": 15,
+   "a": 75.652,
+   "b": 79.252
+  },
+  {
+   "n": 16,
+   "a": 79.252,
+   "b": 83.252
+  },
+  {
+   "n": 17,
+   "a": 83.252,
+   "b": 90.973
+  },
+  {
+   "n": 18,
+   "a": 90.973,
+   "b": 95.973
+  }
+ ],
+ "vo": [
+  {
+   "id": "N01",
+   "t": 1.4,
+   "d": 6.766,
+   "kind": "vo",
+   "text": "Satu order lagi, bonus harian cair. Itu yang kupikir… jam satu malam itu."
+  },
+  {
+   "id": "N02",
+   "t": 16.066,
+   "d": 7.236,
+   "kind": "vo",
+   "text": "Nama di aplikasi: Sari. Fotonya beda… tapi siapa sih yang pakai foto terbaru."
+  },
+  {
+   "id": "P01",
+   "t": 24.602,
+   "d": 1.802,
+   "kind": "dlg",
+   "text": "Pak… cepet ya.",
+   "who": "Penumpang"
+  },
+  {
+   "id": "P02",
+   "t": 28.204,
+   "d": 4.911,
+   "kind": "dlg",
+   "text": "Pak… jangan lewat jalan biasa. Ada yang ngikutin saya dari tadi.",
+   "who": "Penumpang"
+  },
+  {
+   "id": "N03",
+   "t": 34.615,
+   "d": 6.269,
+   "kind": "vo",
+   "text": "Di spion, satu lampu motor. Jaraknya… selalu sama."
+  },
+  {
+   "id": "N04",
+   "t": 42.384,
+   "d": 6.609,
+   "kind": "vo",
+   "text": "Aku potong lewat gang. Tiga kali belok. Lampu itu tetap di belakang kami."
+  },
+  {
+   "id": "A01",
+   "t": 54.193,
+   "d": 7.471,
+   "kind": "dlg",
+   "text": "Pak! Turunin dia! HP yang dia pakai itu punya istri saya… Sari belum pulang dari kemarin!",
+   "who": "Pengendara"
+  },
+  {
+   "id": "P03",
+   "t": 69.564,
+   "d": 3.788,
+   "kind": "dlg",
+   "text": "Jalan, Pak. Lampunya sudah hijau.",
+   "who": "Penumpang"
+  },
+  {
+   "id": "N05",
+   "t": 84.052,
+   "d": 5.721,
+   "kind": "vo",
+   "text": "Aku tidak pernah cerita ke siapa pun… ke mana aku mengantarnya malam itu."
+  }
+ ],
+ "ev": [
+  {
+   "t": 0.9,
+   "type": "notif"
+  },
+  {
+   "t": 9.016,
+   "type": "boom"
+  },
+  {
+   "t": 12.266,
+   "type": "arrive"
+  },
+  {
+   "t": 24.402,
+   "type": "pull_off",
+   "k": 0
+  },
+  {
+   "t": 27.404,
+   "type": "ride"
+  },
+  {
+   "t": 28.004,
+   "type": "follower"
+  },
+  {
+   "t": 35.715,
+   "type": "throttle"
+  },
+  {
+   "t": 42.784,
+   "type": "bark"
+  },
+  {
+   "t": 43.384,
+   "type": "bark"
+  },
+  {
+   "t": 43.884,
+   "type": "bark"
+  },
+  {
+   "t": 45.284,
+   "type": "bump"
+  },
+  {
+   "t": 45.484,
+   "type": "bump"
+  },
+  {
+   "t": 52.793,
+   "type": "stop"
+  },
+  {
+   "t": 52.893,
+   "type": "anto_arrive"
+  },
+  {
+   "t": 62.464,
+   "type": "hush"
+  },
+  {
+   "t": 68.964,
+   "type": "green"
+  },
+  {
+   "t": 73.852,
+   "type": "horn"
+  },
+  {
+   "t": 74.052,
+   "type": "black"
+  },
+  {
+   "t": 75.652,
+   "type": "morning"
+  },
+  {
+   "t": 79.752,
+   "type": "notif"
+  },
+  {
+   "t": 91.373,
+   "type": "screen_off"
+  }
+ ]
+}
