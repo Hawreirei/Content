@@ -15,7 +15,7 @@ export const SHOTS = [
     cahaya: 'Putih kebiruan dari kaca SERBA 24 menumpah ke halaman; jalan di belakangnya oranye.', suara: 'Dengung kulkas minimarket, mesin motor mendekat lalu langsam.' },
   { n: 4, look: 'night', t: '0:15–0:23', frame: 'Insert HP · over the shoulder', cam: [[-26.6, 1.55, -2.6], [-29.77, 1.3, -6.82], 40], focus: [-29.3, 1.3, -7.1], aper: 260, exp: .95,
     actors: { woman: [-29.3, .15, -7.1, 'phone'] }, parked: [[-34.6, -8.6], [-33.4, -9.4]],
-    ui: { phone: 'profile', phX: .33, phW: .5, phY: 420, sub: { text: 'Nama di aplikasi: Sari. Fotonya beda… tapi siapa sih yang pakai foto terbaru.' } },
+    ui: { phone: 'profile', phX: .32, phW: .44, phY: 340, sub: { text: 'Nama di aplikasi: Sari. Fotonya beda… tapi siapa sih yang pakai foto terbaru.' } },
     vo: 'N02 · Nama di aplikasi: Sari. Fotonya beda… tapi siapa sih yang pakai foto terbaru.', ekspresi: 'Di layar: Sari berambut PENDEK, tersenyum. Di belakang HP: penumpang berambut PANJANG, bermasker.',
     cahaya: 'Layar HP paling terang di frame; penumpang di latar tajam, sengaja: penonton bisa membandingkan sendiri.', suara: 'Hening; hanya dengung kulkas.' },
   { n: 5, look: 'night', t: '0:23–0:27', frame: 'Medium, dari jalan', cam: [[-23.2, 1.75, 1.8], [-27.2, 1.0, -3.3], 36], focus: [-27.2, 1.2, -3.2], aper: 300,

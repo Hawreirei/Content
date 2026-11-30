@@ -166,9 +166,9 @@
   ],
   "ui": {
    "phone": "profile",
-   "phX": 0.33,
-   "phW": 0.5,
-   "phY": 420,
+   "phX": 0.32,
+   "phW": 0.44,
+   "phY": 340,
    "sub": {
     "text": "Nama di aplikasi: Sari. Fotonya beda… tapi siapa sih yang pakai foto terbaru."
    }
