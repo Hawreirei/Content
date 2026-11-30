@@ -1,98 +1,146 @@
 {
-  "provider": "elevenlabs",
-  "model_id": "eleven_v3",
-  "language": "id",
-  "voice_settings": "default (stability: Natural)",
-  "takes_per_line": 2,
-  "characters": {
-    "bayu": {
-      "voice_name": "Samsul - Warm & Clear Narrator",
-      "voice_id": "AfkBqzsATOuueGnLAvJi",
-      "source": "ElevenLabs Voice Library (professional)",
-      "base_tags": {
-        "narration": "[softly] [slowly]",
-        "fear": "[nervous]",
-        "tremble": "[trembling voice]",
-        "whisper": "[whispers] [breathless]",
-        "tired": "[tired] [softly]",
-        "other_self": "[calmly] [slowly]"
-      },
-      "reference": "malam-keempat-puluh/voices/N02.mp3",
-      "model_id": "eleven_v3"
-    },
-    "pak_darmo": {
-      "voice_name": "A Serak - Deep, hoarse.",
-      "voice_id": "LxiqOV1uxBCgYTeitAHf",
-      "source": "ElevenLabs Voice Library (professional)",
-      "base_tags": {
-        "speak": "[elderly voice] [deep voice] [slowly]",
-        "whisper": "[elderly voice] [whispers]"
-      },
-      "reference": "malam-keempat-puluh/voices/D01.mp3",
-      "model_id": "eleven_v3"
-    },
-    "simbah": {
-      "voice_name": "BunayaHorror",
-      "voice_id": "dvWFQHCY2Y64dYruqGaE",
-      "source": "ElevenLabs Voice Library (professional)",
-      "base_tags": {
-        "call": "[elderly voice] [whispers] [slowly]"
-      },
-      "reference": "malam-keempat-puluh/voices/S01.mp3",
-      "model_id": "eleven_v3"
-    },
-    "rudi": {
-      "voice_name": "Ucan - Warm Indonesian Storyteller",
-      "voice_id": "9xbpr4eAs6X2XRr5hfZ3",
-      "model_id": "eleven_v4",
-      "source": "ElevenLabs Voice Library (professional)",
-      "base_tags": {
-        "narration": "[tired] [softly]",
-        "fear": "[nervous]",
-        "chase": "[breathless]",
-        "whisper": "[whispers] [trembling voice]"
-      },
-      "reference": "order-terakhir/voices/N02.mp3"
-    },
-    "penumpang": {
-      "voice_name": "Dhawa - Storytelling, Calm & Cinematic",
-      "voice_id": "XfCZjUv5sDvo6hkmjV6d",
-      "model_id": "eleven_v4",
-      "source": "ElevenLabs Voice Library (professional)",
-      "base_tags": {
-        "scared": "[nervous] [softly]",
-        "whisper": "[whispers] [nervous]",
-        "cold": "[calmly] [slowly]"
-      },
-      "reference": "order-terakhir/voices/P03.mp3"
-    },
-    "anto": {
-      "voice_name": "Rafandra - Casual, Warm and Expressive",
-      "voice_id": "QyA8e1kNBFg3cIlYmwLn",
-      "model_id": "eleven_v4",
-      "source": "ElevenLabs Voice Library (professional)",
-      "base_tags": {
-        "panic": "[shouting]",
-        "break": "[crying]"
-      },
-      "reference": "order-terakhir/voices/A01.mp3"
-    }
+ "provider": "elevenlabs",
+ "model_id": "eleven_v3",
+ "language": "id",
+ "voice_settings": "default (stability: Natural)",
+ "takes_per_line": 2,
+ "characters": {
+  "bayu": {
+   "voice_name": "Samsul - Warm & Clear Narrator",
+   "voice_id": "AfkBqzsATOuueGnLAvJi",
+   "source": "ElevenLabs Voice Library (professional)",
+   "base_tags": {
+    "narration": "[softly] [slowly]",
+    "fear": "[nervous]",
+    "tremble": "[trembling voice]",
+    "whisper": "[whispers] [breathless]",
+    "tired": "[tired] [softly]",
+    "other_self": "[calmly] [slowly]"
+   },
+   "reference": "malam-keempat-puluh/voices/N02.mp3",
+   "model_id": "eleven_v3"
   },
-  "films": {
-    "malam-keempat-puluh": {
-      "date": "2026-11-29",
-      "elevenlabs_flow_id": "q1cPLZqj6IrHucET7xvB",
-      "lines": "malam-keempat-puluh/ELEVENLABS.md",
-      "picks": "malam-keempat-puluh/voices/picks.json",
-      "credits": 2186
-    },
-    "order-terakhir": {
-      "date": "2026-11-30",
-      "elevenlabs_flow_id": "o5tcUXganXWoMnKMc6Po",
-      "lines": "order-terakhir/NASKAH.md",
-      "picks": "order-terakhir/voices/picks.json",
-      "credits": 1522
-    }
+  "pak_darmo": {
+   "voice_name": "A Serak - Deep, hoarse.",
+   "voice_id": "LxiqOV1uxBCgYTeitAHf",
+   "source": "ElevenLabs Voice Library (professional)",
+   "base_tags": {
+    "speak": "[elderly voice] [deep voice] [slowly]",
+    "whisper": "[elderly voice] [whispers]"
+   },
+   "reference": "malam-keempat-puluh/voices/D01.mp3",
+   "model_id": "eleven_v3"
   },
-  "model_note": "Each character keeps the model it was first generated with (model_id per character overrides the top-level default)."
+  "simbah": {
+   "voice_name": "BunayaHorror",
+   "voice_id": "dvWFQHCY2Y64dYruqGaE",
+   "source": "ElevenLabs Voice Library (professional)",
+   "base_tags": {
+    "call": "[elderly voice] [whispers] [slowly]"
+   },
+   "reference": "malam-keempat-puluh/voices/S01.mp3",
+   "model_id": "eleven_v3"
+  },
+  "rudi": {
+   "voice_name": "Ucan - Warm Indonesian Storyteller",
+   "voice_id": "9xbpr4eAs6X2XRr5hfZ3",
+   "model_id": "eleven_v4",
+   "source": "ElevenLabs Voice Library (professional)",
+   "base_tags": {
+    "narration": "[tired] [softly]",
+    "fear": "[nervous]",
+    "chase": "[breathless]",
+    "whisper": "[whispers] [trembling voice]"
+   },
+   "reference": "order-terakhir/voices/N02.mp3"
+  },
+  "penumpang": {
+   "voice_name": "Dhawa - Storytelling, Calm & Cinematic",
+   "voice_id": "XfCZjUv5sDvo6hkmjV6d",
+   "model_id": "eleven_v4",
+   "source": "ElevenLabs Voice Library (professional)",
+   "base_tags": {
+    "scared": "[nervous] [softly]",
+    "whisper": "[whispers] [nervous]",
+    "cold": "[calmly] [slowly]"
+   },
+   "reference": "order-terakhir/voices/P03.mp3"
+  },
+  "anto": {
+   "voice_name": "Rafandra - Casual, Warm and Expressive",
+   "voice_id": "QyA8e1kNBFg3cIlYmwLn",
+   "model_id": "eleven_v4",
+   "source": "ElevenLabs Voice Library (professional)",
+   "base_tags": {
+    "panic": "[shouting]",
+    "break": "[crying]"
+   },
+   "reference": "order-terakhir/voices/A01.mp3"
+  },
+  "dimas": {
+   "voice_name": "Yoko - Warm, clear, Javanese Indonesian",
+   "voice_id": "zb8waj9j5FkpmqwwbnTB",
+   "model_id": "eleven_v4",
+   "source": "ElevenLabs Voice Library (professional)",
+   "base_tags": {
+    "narration": "[softly] [warmly]",
+    "love": "[softly] [smiling]",
+    "unease": "[uneasy] [softly]",
+    "fear": "[nervous] [whispers]"
+   },
+   "reference": "sirup-merah/voices/N02.mp3"
+  },
+  "laras": {
+   "voice_name": "Siti - Clean, chill, expresive, casual",
+   "voice_id": "WAotVoK2Yv2ufjocfYYs",
+   "model_id": "eleven_v4",
+   "source": "ElevenLabs Voice Library (professional)",
+   "base_tags": {
+    "sweet": "[sweetly] [softly]",
+    "offer": "[sweetly] [slowly]"
+   },
+   "true_form": {
+    "character": "simbah",
+    "tags": "[elderly voice] [whispers] [slowly]",
+    "layer": "40 ms behind the young voice, -2 dB"
+   },
+   "reference": "sirup-merah/voices/L01.mp3"
+  },
+  "riko": {
+   "voice_name": "Rijki - Warm, Calm and Clear",
+   "voice_id": "UFHqTMrq8xJwvZqvLPBv",
+   "model_id": "eleven_v4",
+   "source": "ElevenLabs Voice Library (professional)",
+   "base_tags": {
+    "tease": "[teasing] [playfully]",
+    "uneasy": "[nervous laugh] [uneasy]",
+    "shy": "[shy] [softly]"
+   },
+   "reference": "sirup-merah/voices/R01.mp3"
+  }
+ },
+ "films": {
+  "malam-keempat-puluh": {
+   "date": "2026-11-29",
+   "elevenlabs_flow_id": "q1cPLZqj6IrHucET7xvB",
+   "lines": "malam-keempat-puluh/ELEVENLABS.md",
+   "picks": "malam-keempat-puluh/voices/picks.json",
+   "credits": 2186
+  },
+  "order-terakhir": {
+   "date": "2026-11-30",
+   "elevenlabs_flow_id": "o5tcUXganXWoMnKMc6Po",
+   "lines": "order-terakhir/NASKAH.md",
+   "picks": "order-terakhir/voices/picks.json",
+   "credits": 1522
+  },
+  "sirup-merah": {
+   "date": "2026-11-30",
+   "elevenlabs_flow_id": "S7vYrce9JVAcQu4eOe40",
+   "lines": "sirup-merah/NASKAH.md",
+   "picks": "sirup-merah/voices/picks.json",
+   "credits": 1838
+  }
+ },
+ "model_note": "Each character keeps the model it was first generated with (model_id per character overrides the top-level default)."
 }

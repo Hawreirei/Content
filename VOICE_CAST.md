@@ -7,7 +7,7 @@ Ini catatan tetap semua suara ElevenLabs yang dipakai. **Selalu pakai suara, mod
 | Pengaturan | Nilai |
 |---|---|
 | Layanan | ElevenLabs, Text to Speech |
-| **Model** | **Setiap tokoh tetap memakai model saat ia pertama dibuat.** Bayu, Pak Darmo dan Simbah memakai `eleven_v3`. Pemeran *Order Terakhir* (Rudi, Penumpang, Anto) memakai `eleven_v4`. Jangan mengganti model seorang tokoh di tengah seri, karena warna suaranya ikut berubah. |
+| **Model** | **Setiap tokoh tetap memakai model saat ia pertama dibuat.** Bayu, Pak Darmo dan Simbah memakai `eleven_v3`. Pemeran *Order Terakhir* (Rudi, Penumpang, Anto) dan *Sirup Merah* (Dimas, Laras, Riko) memakai `eleven_v4`. Jangan mengganti model seorang tokoh di tengah seri, karena warna suaranya ikut berubah. |
 | Bahasa teks | Indonesia, dengan sedikit istilah Jawa |
 | Stability | Default (Natural) |
 | Speed | Tidak ada slider di v3 maupun v4; tempo diatur lewat tag `[slowly]`, `[pause]` dan `…` |
@@ -60,6 +60,25 @@ Ini catatan tetap semua suara ElevenLabs yang dipakai. **Selalu pakai suara, mod
 - **Karakter:** laki-laki ± 30 tahun, panik, suara pecah
 - **Tag dasar:** `[shouting]`, lalu `[crying]` saat suaranya pecah
 
+### 7. Dimas: pemuda desa, narator *Sirup Merah*
+- **Voice:** Yoko – Warm, clear, Javanese Indonesian
+- **voice_id:** `zb8waj9j5FkpmqwwbnTB` · **model:** `eleven_v4`
+- **Karakter:** laki-laki ± 22 tahun, hangat, logat Jawa tipis, sedikit malu-malu
+- **Tag dasar:** narasi `[softly] [warmly]`; jatuh cinta `[softly] [smiling]`; gelisah `[uneasy] [softly]`; takut `[nervous] [whispers]`
+
+### 8. Laras: perempuan di pinggir lapangan, *Sirup Merah*
+- **Voice:** Siti – Clean, chill, expressive, casual
+- **voice_id:** `WAotVoK2Yv2ufjocfYYs` · **model:** `eleven_v4`
+- **Karakter:** perempuan ± 25 tahun, lembut, manis, logat Jawa tipis. Jangan pernah terdengar jahat.
+- **Tag dasar:** `[sweetly] [softly]` atau `[sweetly] [slowly]`
+- **Wujud aslinya** memakai suara **Simbah** (BunayaHorror, `eleven_v3`) dengan tag `[elderly voice] [whispers] [slowly]`, dilapis 40 ms di belakang suara Laras muda.
+
+### 9. Riko: teman bola Dimas, *Sirup Merah*
+- **Voice:** Rijki – Warm, Calm and Clear
+- **voice_id:** `UFHqTMrq8xJwvZqvLPBv` · **model:** `eleven_v4`
+- **Karakter:** laki-laki ± 22 tahun, ceria, suka meledek, nadanya lebih tinggi dari Dimas
+- **Tag dasar:** meledek `[teasing] [playfully]`; takut tapi menutupi `[nervous laugh] [uneasy]`; malu `[shy] [softly]`
+
 ## Suara acuan (untuk mencocokkan dengan telinga)
 
 Kalau suatu saat ragu apakah suaranya masih sama, bandingkan hasil baru dengan file acuan ini:
@@ -69,17 +88,21 @@ Kalau suatu saat ragu apakah suaranya masih sama, bandingkan hasil baru dengan f
 - Rudi: `order-terakhir/voices/N02.mp3`
 - Penumpang: `order-terakhir/voices/P03.mp3`
 - Anto: `order-terakhir/voices/A01.mp3`
+- Dimas: `sirup-merah/voices/N02.mp3`
+- Laras: `sirup-merah/voices/L01.mp3`
+- Riko: `sirup-merah/voices/R01.mp3`
 
 ## Supaya suara tidak hilang
 
 Semua suara ini berasal dari **Voice Library**, artinya milik pengisi suara lain yang membagikannya. Pemiliknya bisa saja menariknya suatu hari. Untuk berjaga-jaga:
-1. Di ElevenLabs, buka **Voice Library**, cari keenam nama di atas, lalu klik **Add to My Voices**.
-2. Semua audio yang sudah jadi tersimpan permanen di repo ini (`malam-keempat-puluh/voices/` dan `order-terakhir/voices/`), jadi film yang sudah dibuat tidak akan terpengaruh.
+1. Di ElevenLabs, buka **Voice Library**, cari kesembilan nama di atas, lalu klik **Add to My Voices**.
+2. Semua audio yang sudah jadi tersimpan permanen di repo ini (`malam-keempat-puluh/voices/`, `order-terakhir/voices/` dan `sirup-merah/voices/`), jadi film yang sudah dibuat tidak akan terpengaruh.
 3. Kalau ingin suara yang **100% milik sendiri**, buat suara baru dengan **Voice Design** di akun Anda. Suara itu tidak bisa ditarik orang lain, tapi warna suaranya akan sedikit berbeda dari yang sekarang.
 
 ## Riwayat pemakaian
 
 | Video | Tanggal | Baris | Kredit |
 |---|---|---|---|
-| Malam Keempat Puluh | 29 Nov 2026 | 15 baris × 2 take (`malam-keempat-puluh/voices/` dan `order-terakhir/voices/`) | ±2.190 |
+| Malam Keempat Puluh | 29 Nov 2026 | 15 baris × 2 take (`malam-keempat-puluh/voices/`, `order-terakhir/voices/` dan `sirup-merah/voices/`) | ±2.190 |
 | Order Terakhir | 30 Nov 2026 | 9 baris × 2 take (`order-terakhir/voices/`) | ±1.520 |
+| Sirup Merah | 30 Nov 2026 | 11 baris × 2 take (`sirup-merah/voices/`) | ±1.840 |
