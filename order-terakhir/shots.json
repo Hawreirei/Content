@@ -1,0 +1,735 @@
+[
+ {
+  "n": 1,
+  "look": "night",
+  "t": "0:00–0:08",
+  "frame": "POV dari balik helm",
+  "cam": [
+   [
+    -70,
+    1.45,
+    -1.8
+   ],
+   [
+    -40,
+    1.05,
+    -1.8
+   ],
+   64
+  ],
+  "headCam": true,
+  "aper": 120,
+  "ui": {
+   "pov": "order",
+   "subY": 360,
+   "sub": {
+    "text": "Satu order lagi, bonus harian cair. Itu yang kupikir… jam satu malam itu."
+   }
+  },
+  "vo": "N01 · Satu order lagi, bonus harian cair. Itu yang kupikir… jam satu malam itu.",
+  "ekspresi": "— (POV Rudi: tangan bersarung di setang, sedikit gemetar karena dingin dan lelah)",
+  "cahaya": "Jalan basah kosong, lampu natrium oranye memantul di aspal. Layar HP ungu di holder: target 19/20, lalu ORDER BARU 01.04.",
+  "suara": "Mesin motor bebek langsam, ban di aspal basah, bunyi notifikasi \"ting\"."
+ },
+ {
+  "n": 2,
+  "look": "night",
+  "t": "0:08–0:11",
+  "frame": "Wide sangat tinggi",
+  "cam": [
+   [
+    -62,
+    13,
+    4.5
+   ],
+   [
+    -42,
+    0,
+    -1.8
+   ],
+   48
+  ],
+  "tilt": 0.5,
+  "fogD": 0.02,
+  "actors": {
+   "motor": [
+    -47,
+    0,
+    -1.8,
+    "solo"
+   ]
+  },
+  "ui": {
+   "title": true
+  },
+  "vo": "—",
+  "ekspresi": "—",
+  "cahaya": "Kota tidur: deretan ruko tertutup, kabel listrik melintang, satu motor kecil di jalur kiri.",
+  "suara": "Dengung rendah masuk. Satu dentuman berat saat judul muncul."
+ },
+ {
+  "n": 3,
+  "look": "night",
+  "t": "0:11–0:15",
+  "frame": "Wide, minimarket",
+  "cam": [
+   [
+    -21.5,
+    3.4,
+    5.6
+   ],
+   [
+    -29.4,
+    1.3,
+    -6.4
+   ],
+   42
+  ],
+  "actors": {
+   "woman": [
+    -29.3,
+    0.15,
+    -7.1,
+    "look"
+   ],
+   "motor": [
+    -25.8,
+    0,
+    -3,
+    "solo"
+   ]
+  },
+  "parked": [
+   [
+    -34.6,
+    -8.6
+   ],
+   [
+    -33.4,
+    -9.4
+   ]
+  ],
+  "focus": [
+   -29.3,
+   1,
+   -7.1
+  ],
+  "aper": 220,
+  "ui": {},
+  "vo": "— (jeda)",
+  "ekspresi": "Penumpang: berdiri kaku di depan kaca minimarket, berulang kali menoleh ke ujung jalan, memeluk tas.",
+  "cahaya": "Putih kebiruan dari kaca SERBA 24 menumpah ke halaman; jalan di belakangnya oranye.",
+  "suara": "Dengung kulkas minimarket, mesin motor mendekat lalu langsam."
+ },
+ {
+  "n": 4,
+  "look": "night",
+  "t": "0:15–0:23",
+  "frame": "Insert HP · over the shoulder",
+  "cam": [
+   [
+    -26.6,
+    1.55,
+    -2.6
+   ],
+   [
+    -29.77,
+    1.3,
+    -6.82
+   ],
+   40
+  ],
+  "focus": [
+   -29.3,
+   1.3,
+   -7.1
+  ],
+  "aper": 260,
+  "exp": 0.95,
+  "actors": {
+   "woman": [
+    -29.3,
+    0.15,
+    -7.1,
+    "phone"
+   ]
+  },
+  "parked": [
+   [
+    -34.6,
+    -8.6
+   ],
+   [
+    -33.4,
+    -9.4
+   ]
+  ],
+  "ui": {
+   "phone": "profile",
+   "phX": 0.33,
+   "phW": 0.5,
+   "phY": 420,
+   "sub": {
+    "text": "Nama di aplikasi: Sari. Fotonya beda… tapi siapa sih yang pakai foto terbaru."
+   }
+  },
+  "vo": "N02 · Nama di aplikasi: Sari. Fotonya beda… tapi siapa sih yang pakai foto terbaru.",
+  "ekspresi": "Di layar: Sari berambut PENDEK, tersenyum. Di belakang HP: penumpang berambut PANJANG, bermasker.",
+  "cahaya": "Layar HP paling terang di frame; penumpang di latar tajam, sengaja: penonton bisa membandingkan sendiri.",
+  "suara": "Hening; hanya dengung kulkas."
+ },
+ {
+  "n": 5,
+  "look": "night",
+  "t": "0:23–0:27",
+  "frame": "Medium, dari jalan",
+  "cam": [
+   [
+    -23.2,
+    1.75,
+    1.8
+   ],
+   [
+    -27.2,
+    1,
+    -3.3
+   ],
+   36
+  ],
+  "focus": [
+   -27.2,
+   1.2,
+   -3.2
+  ],
+  "aper": 300,
+  "actors": {
+   "motor": [
+    -27.2,
+    0,
+    -3.2,
+    "duo"
+   ]
+  },
+  "parked": [
+   [
+    -34.6,
+    -8.6
+   ],
+   [
+    -33.4,
+    -9.4
+   ]
+  ],
+  "ui": {
+   "dlg": {
+    "who": "Penumpang",
+    "text": "Pak… cepet ya."
+   }
+  },
+  "vo": "P01 · Pak… cepet ya.",
+  "ekspresi": "Penumpang duduk terlalu rapat, tas dipeluk di antara mereka. Rudi menoleh setengah, bingung.",
+  "cahaya": "Lampu depan motor menyala, kaca minimarket di belakang.",
+  "suara": "Standar motor dinaikkan, gas pelan."
+ },
+ {
+  "n": 6,
+  "look": "night",
+  "t": "0:27–0:33",
+  "frame": "Medium, menjajari motor",
+  "cam": [
+   [
+    -2.8,
+    1.45,
+    4.2
+   ],
+   [
+    -5.2,
+    1.15,
+    -1.8
+   ],
+   34
+  ],
+  "focus": [
+   -5.2,
+   1.3,
+   -1.8
+  ],
+  "aper": 340,
+  "actors": {
+   "motor": [
+    -5.2,
+    0,
+    -1.8,
+    "duoLean"
+   ]
+  },
+  "ui": {
+   "dlg": {
+    "who": "Penumpang",
+    "text": "Pak… jangan lewat jalan biasa. Ada yang ngikutin saya dari tadi."
+   }
+  },
+  "vo": "P02 · Pak… jangan lewat jalan biasa. Ada yang ngikutin saya dari tadi.",
+  "ekspresi": "Penumpang mendekatkan wajah ke helm Rudi, berbisik; matanya tidak ikut takut.",
+  "cahaya": "Lampu jalan lewat satu per satu di belakang; ruko tertutup.",
+  "suara": "Angin, mesin; suaranya terdengar sangat dekat di telinga (mono, kering)."
+ },
+ {
+  "n": 7,
+  "look": "night",
+  "t": "0:33–0:40",
+  "frame": "Close-up spion",
+  "cam": [
+   [
+    14,
+    1.5,
+    -1.8
+   ],
+   [
+    44,
+    1.2,
+    -1.8
+   ],
+   50
+  ],
+  "focusD": 0.6,
+  "aper": 500,
+  "ui": {
+   "mirror": "road",
+   "sub": {
+    "text": "Di spion, satu lampu motor. Jaraknya… selalu sama."
+   }
+  },
+  "vo": "N03 · Di spion, satu lampu motor. Jaraknya… selalu sama.",
+  "ekspresi": "— (di tepi cermin: bahu dan rambut penumpang)",
+  "cahaya": "Satu lampu putih di tengah cermin, lampu jalan oranye di kiri-kanan. Jalan di depan buram.",
+  "suara": "Gas ditarik: mesin naik… lampu di cermin tidak menjauh."
+ },
+ {
+  "n": 8,
+  "look": "night",
+  "t": "0:40–0:48",
+  "frame": "Tinggi 3/4, gang",
+  "cam": [
+   [
+    320.5,
+    2.9,
+    0.3
+   ],
+   [
+    309,
+    0.6,
+    -0.1
+   ],
+   50
+  ],
+  "aper": 150,
+  "focus": [
+   309.5,
+   0.8,
+   0
+  ],
+  "exp": 1.6,
+  "fill": 3,
+  "actors": {
+   "motor": [
+    309.5,
+    0,
+    -0.2,
+    "duo"
+   ],
+   "dog": [
+    319.6,
+    0,
+    -1,
+    "a",
+    true
+   ]
+  },
+  "follower": [
+   291.5,
+   0.95,
+   -0.3
+  ],
+  "ui": {
+   "sub": {
+    "text": "Aku potong lewat gang. Tiga kali belok. Lampu itu tetap di belakang kami."
+   }
+  },
+  "vo": "N04 · Aku potong lewat gang. Tiga kali belok. Lampu itu tetap di belakang kami.",
+  "ekspresi": "Rudi membungkuk di setang; penumpang tidak pernah menoleh ke belakang.",
+  "cahaya": "Gang sempit: jemuran, pot cat, pos ronda, bohlam kuning. Di mulut gang: lampu motor itu muncul lagi.",
+  "suara": "Mesin bergema di antara tembok, anjing menggonggong, polisi tidur: duk-duk."
+ },
+ {
+  "n": 9,
+  "look": "night",
+  "t": "0:48–0:52",
+  "frame": "Close-up spion, gang",
+  "cam": [
+   [
+    313,
+    1.5,
+    0
+   ],
+   [
+    336,
+    1.2,
+    0
+   ],
+   50
+  ],
+  "focusD": 0.6,
+  "aper": 500,
+  "ui": {
+   "mirror": "gang"
+  },
+  "vo": "— (jeda)",
+  "ekspresi": "—",
+  "cahaya": "Lampu itu kini lebih dekat dan lebih besar; tembok gang di kiri-kanan cermin.",
+  "suara": "Gonggongan menjauh. Mesin di belakang makin keras."
+ },
+ {
+  "n": 10,
+  "look": "night",
+  "t": "0:52–0:58",
+  "frame": "Wide, perempatan",
+  "cam": [
+   [
+    41.8,
+    2.3,
+    4
+   ],
+   [
+    34.9,
+    1.2,
+    -1.4
+   ],
+   40
+  ],
+  "focus": [
+   34.6,
+   1.2,
+   -0.6
+  ],
+  "aper": 260,
+  "signal": "red",
+  "actors": {
+   "motor": [
+    34.8,
+    0,
+    -2.4,
+    "duoStop"
+   ],
+   "anto": [
+    34.3,
+    0,
+    -0.55,
+    "stop"
+   ]
+  },
+  "ui": {
+   "dlg": {
+    "who": "Pengendara",
+    "text": "Pak! Turunin dia! HP yang dia pakai itu punya istri saya…"
+   }
+  },
+  "vo": "A01 · Pak! Turunin dia! HP yang dia pakai itu punya istri saya… Sari belum pulang dari kemarin!",
+  "ekspresi": "Anto membuka visor: wajah basah keringat, mata merah, suara pecah.",
+  "cahaya": "Lampu merah besar memantul merah di aspal basah. Perempatan kosong.",
+  "suara": "Mesin langsam dua motor, detak lampu penyeberangan, lalu teriakan."
+ },
+ {
+  "n": 11,
+  "look": "night",
+  "t": "0:58–1:02",
+  "frame": "Close-up Anto",
+  "cam": [
+   [
+    37.6,
+    1.65,
+    1.5
+   ],
+   [
+    34.3,
+    1.2,
+    -0.55
+   ],
+   24
+  ],
+  "focus": [
+   34.6,
+   1.5,
+   -0.55
+  ],
+  "aper": 520,
+  "signal": "red",
+  "actors": {
+   "motor": [
+    34.8,
+    0,
+    -2.4,
+    "duoStop"
+   ],
+   "anto": [
+    34.3,
+    0,
+    -0.55,
+    "stop"
+   ]
+  },
+  "ui": {
+   "closeup": "anto",
+   "dlg": {
+    "who": "Pengendara",
+    "text": "…Sari belum pulang dari kemarin!"
+   }
+  },
+  "vo": "A01 (lanjutan) · …Sari belum pulang dari kemarin!",
+  "ekspresi": "Anto: mulut terbuka berteriak, mata merah, keringat; tangan mencengkeram setang sampai gemetar.",
+  "cahaya": "Wajahnya diterangi merah dari lampu lalu lintas dan putih dari lampu motor Rudi.",
+  "suara": "Teriakannya pecah jadi tangis di kata \"kemarin\"."
+ },
+ {
+  "n": 12,
+  "look": "night",
+  "t": "1:02–1:05",
+  "frame": "Insert HP · foto diperbesar",
+  "cam": [
+   [
+    35.4,
+    1.5,
+    -2.4
+   ],
+   [
+    38,
+    0.6,
+    -2.4
+   ],
+   50
+  ],
+  "focusD": 0.5,
+  "aper": 500,
+  "signal": "red",
+  "ui": {
+   "phone": "zoom",
+   "phW": 0.62,
+   "phY": 330
+  },
+  "vo": "— (jeda)",
+  "ekspresi": "— (jempol Rudi memperbesar foto: rambut pendek, senyum lebar)",
+  "cahaya": "Foto profil memenuhi layar. Latar merah buram.",
+  "suara": "Hening mendadak. Hanya detak lampu penyeberangan."
+ },
+ {
+  "n": 13,
+  "look": "night",
+  "t": "1:05–1:08",
+  "frame": "Close-up spion · merah",
+  "cam": [
+   [
+    35.6,
+    1.5,
+    -2.4
+   ],
+   [
+    44,
+    1.2,
+    -2.4
+   ],
+   50
+  ],
+  "focusD": 0.6,
+  "aper": 500,
+  "signal": "red",
+  "ui": {
+   "mirror": "away",
+   "tint": "red"
+  },
+  "vo": "— (jeda)",
+  "ekspresi": "Penumpang berambut panjang, tidak menoleh sedikit pun ke arah Anto. Tidak berkedip.",
+  "cahaya": "Merah dari lampu lalu lintas menyapu wajahnya di cermin.",
+  "suara": "Anto masih berteriak, tapi suaranya mulai teredam (muffled)."
+ },
+ {
+  "n": 14,
+  "look": "night",
+  "t": "1:08–1:14",
+  "frame": "Close-up spion · hijau",
+  "cam": [
+   [
+    35.6,
+    1.5,
+    -2.4
+   ],
+   [
+    44,
+    1.2,
+    -2.4
+   ],
+   50
+  ],
+  "focusD": 0.6,
+  "aper": 500,
+  "signal": "green",
+  "ui": {
+   "mirror": "stare",
+   "tint": "green",
+   "dlg": {
+    "who": "Penumpang",
+    "text": "Jalan, Pak. Lampunya sudah hijau."
+   }
+  },
+  "vo": "P03 · Jalan, Pak. Lampunya sudah hijau.",
+  "ekspresi": "Ia menatap lurus ke mata Rudi lewat cermin. Masker sedikit turun: bibir tertutup, diam. Sesuatu yang keras menekan pinggang Rudi.",
+  "cahaya": "Lampu berganti hijau: pantulan hijau di cermin dan di matanya.",
+  "suara": "Semua suara hilang kecuali napas. Lalu klakson truk panjang → HITAM."
+ },
+ {
+  "n": 15,
+  "look": "morning",
+  "t": "1:14–1:18",
+  "frame": "Wide, pangkalan pagi",
+  "cam": [
+   [
+    -96.6,
+    1.9,
+    3
+   ],
+   [
+    -100.4,
+    1,
+    7.4
+   ],
+   40
+  ],
+  "focus": [
+   -100.4,
+   1,
+   7.2
+  ],
+  "aper": 260,
+  "actors": {
+   "rudiSit": [
+    -100.4,
+    0,
+    7.15,
+    "a"
+   ]
+  },
+  "parked": [
+   [
+    -97.2,
+    4.4,
+    true
+   ],
+   [
+    -103.6,
+    4.6
+   ]
+  ],
+  "ui": {},
+  "vo": "— (jeda)",
+  "ekspresi": "Rudi duduk di bangku warung, helm di samping, kopi tidak disentuh, mata tidak berkedip ke layar HP.",
+  "cahaya": "Pagi pucat abu-abu kebiruan. Jalan masih basah.",
+  "suara": "Burung, motor lewat, sendok diaduk di gelas."
+ },
+ {
+  "n": 16,
+  "look": "morning",
+  "t": "1:18–1:23",
+  "frame": "Insert HP · notifikasi",
+  "cam": [
+   [
+    -98.4,
+    1.5,
+    6
+   ],
+   [
+    -104,
+    0.8,
+    9
+   ],
+   46
+  ],
+  "focusD": 0.5,
+  "aper": 500,
+  "ui": {
+   "phone": "rating",
+   "shake": true,
+   "phW": 0.6,
+   "phY": 330
+  },
+  "vo": "— (jeda)",
+  "ekspresi": "— (tangan Rudi gemetar)",
+  "cahaya": "Layar kunci: ⭐⭐⭐⭐⭐ dari Sari W. — \"Makasih Pak, sudah ngerti.\"",
+  "suara": "Notifikasi \"ting\" yang sama seperti di awal."
+ },
+ {
+  "n": 17,
+  "look": "morning",
+  "t": "1:23–1:30",
+  "frame": "Insert HP · grup driver",
+  "cam": [
+   [
+    -98.4,
+    1.5,
+    6
+   ],
+   [
+    -104,
+    0.8,
+    9
+   ],
+   46
+  ],
+  "focusD": 0.5,
+  "aper": 500,
+  "ui": {
+   "phone": "chat",
+   "shake": true,
+   "phW": 0.6,
+   "phY": 330,
+   "sub": {
+    "text": "Aku tidak pernah cerita ke siapa pun… ke mana aku mengantarnya malam itu."
+   }
+  },
+  "vo": "N05 · Aku tidak pernah cerita ke siapa pun… ke mana aku mengantarnya malam itu.",
+  "ekspresi": "— (poster DICARI: foto yang sama, rambut pendek)",
+  "cahaya": "Poster putih dengan pita merah DICARI di tengah layar.",
+  "suara": "Musik hilang. Hanya suara pagi yang terlalu normal."
+ },
+ {
+  "n": 18,
+  "look": "morning",
+  "t": "1:30–1:36",
+  "frame": "Layar mati · kartu akhir",
+  "cam": [
+   [
+    -98.4,
+    1.5,
+    6
+   ],
+   [
+    -104,
+    0.8,
+    9
+   ],
+   46
+  ],
+  "focusD": 0.5,
+  "aper": 500,
+  "exp": 0.5,
+  "ui": {
+   "phone": "dark",
+   "phW": 0.6,
+   "phY": 330,
+   "black": 0.55,
+   "end": true
+  },
+  "vo": "—",
+  "ekspresi": "Di layar hitam: pantulan wajah Rudi sendiri.",
+  "cahaya": "Layar meredup sendiri. Kartu akhir: Fiksi, terinspirasi dari kejadian nyata · hubungi 110.",
+  "suara": "Sunyi."
+ }
+]
