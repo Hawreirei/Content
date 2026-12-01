@@ -1,0 +1,135 @@
+1
+00:00:00,260 --> 00:00:04,120
+1/2, atau 4/8.
+
+2
+00:00:04,120 --> 00:00:05,560
+Mana yang lebih banyak?
+
+3
+00:00:05,560 --> 00:00:09,210
+Ani dan Budi berbagi cokelat batang yang sama besar.
+
+4
+00:00:09,210 --> 00:00:12,370
+Budi dapat 1/2: satu potong besar.
+
+5
+00:00:12,370 --> 00:00:15,700
+Ani dapat 4/8: empat potong kecil.
+
+6
+00:00:15,700 --> 00:00:17,120
+Budi protes.
+
+7
+00:00:17,120 --> 00:00:20,980
+Ani dapat 4 potong, aku cuma 1! Nggak adil!
+
+8
+00:00:20,980 --> 00:00:24,050
+Coba kita tumpuk. Empat potong Ani…
+
+9
+00:00:24,050 --> 00:00:27,110
+pas menutup satu potong Budi. Sama banyak!
+
+10
+00:00:27,110 --> 00:00:29,840
+Jadi, pecahan senilai artinya:
+
+11
+00:00:29,840 --> 00:00:33,030
+jumlahnya sama, cara memotongnya yang berbeda.
+
+12
+00:00:33,030 --> 00:00:34,840
+Kenapa angkanya bisa berubah?
+
+13
+00:00:34,840 --> 00:00:37,190
+Kita belah setiap potongan jadi dua.
+
+14
+00:00:37,190 --> 00:00:40,550
+Potongan Budi jadi 2, seluruh cokelat jadi 4.
+
+15
+00:00:40,550 --> 00:00:43,460
+1/2 sama dengan 2/4.
+
+16
+00:00:43,460 --> 00:00:47,220
+Belah dua lagi. Budi punya 4, seluruhnya 8.
+
+17
+00:00:47,220 --> 00:00:48,780
+4/8.
+
+18
+00:00:48,780 --> 00:00:50,690
+Lihat: setiap kali dibelah,
+
+19
+00:00:50,690 --> 00:00:53,530
+angka atas dan bawah sama-sama dikali 2.
+
+20
+00:00:53,530 --> 00:00:56,050
+Karena keduanya menghitung potongan yang sama.
+
+21
+00:00:56,050 --> 00:01:00,810
+Di garis bilangan, 1/2, 2/4, dan 4/8
+
+22
+00:01:00,810 --> 00:01:02,630
+jatuh di titik yang sama.
+
+23
+00:01:02,630 --> 00:01:04,830
+Satu bilangan, banyak nama.
+
+24
+00:01:04,830 --> 00:01:07,390
+Budi punya ide: kalau dikali boleh,
+
+25
+00:01:07,390 --> 00:01:08,950
+ditambah juga boleh dong?
+
+26
+00:01:08,950 --> 00:01:13,030
+1/2, tambah 1 di atas dan bawah: 2/3.
+
+27
+00:01:13,030 --> 00:01:14,740
+Ani mengecek pakai cokelat.
+
+28
+00:01:14,740 --> 00:01:18,660
+2/3 ternyata lebih banyak dari 1/2! Salah!
+
+29
+00:01:18,660 --> 00:01:21,470
+Yang boleh hanya dikali atau dibagi.
+
+30
+00:01:21,470 --> 00:01:25,900
+Budi tertawa. Dari awal, cokelatnya memang sama banyak.
+
+31
+00:01:25,900 --> 00:01:27,150
+Sekarang giliranmu.
+
+32
+00:01:27,150 --> 00:01:30,040
+3/4 sama dengan berapa per 12?
+
+33
+00:01:30,040 --> 00:01:31,790
+Tulis angkanya saja di komentar!
+
+34
+00:01:31,790 --> 00:01:35,360
+Follow untuk matematika sehari-hari lainnya!
