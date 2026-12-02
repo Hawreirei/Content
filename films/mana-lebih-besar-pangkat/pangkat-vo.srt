@@ -1,0 +1,171 @@
+1
+00:00:00,230 --> 00:00:04,160
+9⁸, atau 8⁹.
+
+2
+00:00:04,160 --> 00:00:05,360
+Mana yang lebih besar?
+
+3
+00:00:05,360 --> 00:00:07,520
+Budi dan Ani main tebak-tebakan.
+
+4
+00:00:07,520 --> 00:00:09,760
+Yang tebakannya salah, traktir es krim!
+
+5
+00:00:09,760 --> 00:00:11,770
+Budi pilih 9⁸.
+
+6
+00:00:11,770 --> 00:00:13,860
+Sembilan kan lebih besar dari delapan!
+
+7
+00:00:13,860 --> 00:00:16,100
+Ani pilih 8⁹.
+
+8
+00:00:16,100 --> 00:00:17,760
+Kita adu seperti balapan.
+
+9
+00:00:17,760 --> 00:00:20,450
+Setiap langkah, kalikan dengan angkanya sendiri.
+
+10
+00:00:20,450 --> 00:00:23,180
+Langkah pertama: 9 lawan 8.
+
+11
+00:00:23,180 --> 00:00:26,430
+Langkah kedua: 81 lawan 64.
+
+12
+00:00:26,430 --> 00:00:27,810
+Tim 9 memimpin!
+
+13
+00:00:27,810 --> 00:00:30,590
+Sampai langkah kedelapan, 9 terus di depan.
+
+14
+00:00:30,590 --> 00:00:33,310
+43 juta lawan 16 juta.
+
+15
+00:00:33,310 --> 00:00:34,880
+Budi sudah senyum-senyum.
+
+16
+00:00:34,880 --> 00:00:37,690
+Tapi tim 8 masih punya satu langkah lagi.
+
+17
+00:00:37,690 --> 00:00:39,410
+16 juta, kali 8…
+
+18
+00:00:39,410 --> 00:00:41,620
+134 juta!
+
+19
+00:00:41,620 --> 00:00:43,400
+Ani menang, 3 kali lipat!
+
+20
+00:00:43,400 --> 00:00:44,470
+Kenapa bisa?
+
+21
+00:00:44,470 --> 00:00:45,840
+Selama 8 langkah,
+
+22
+00:00:45,840 --> 00:00:48,790
+keunggulan 9 cuma sekitar 2,5 kali lipat.
+
+23
+00:00:48,790 --> 00:00:51,320
+Satu langkah tambahan, langsung kali 8.
+
+24
+00:00:51,320 --> 00:00:54,320
+Jadi, apakah pangkat yang lebih besar selalu menang?
+
+25
+00:00:54,320 --> 00:00:55,750
+Kita cek dari angka kecil.
+
+26
+00:00:55,750 --> 00:00:59,590
+2³, 8. 3², 9.
+
+27
+00:00:59,590 --> 00:01:00,890
+Pangkat besar kalah!
+
+28
+00:01:00,890 --> 00:01:04,350
+2⁴ dan 4², sama-sama 16.
+
+29
+00:01:04,350 --> 00:01:05,040
+Seri!
+
+30
+00:01:05,040 --> 00:01:07,740
+Tapi 3⁴, 81,
+
+31
+00:01:07,740 --> 00:01:10,250
+mengalahkan 4³, 64.
+
+32
+00:01:10,250 --> 00:01:12,730
+Dan setelah itu, pangkat besar terus menang.
+
+33
+00:01:12,730 --> 00:01:14,730
+Kesimpulannya: tidak selalu.
+
+34
+00:01:14,730 --> 00:01:16,520
+Angka 2 itu pengecualian.
+
+35
+00:01:16,520 --> 00:01:18,900
+Tapi kalau kedua angkanya 3 atau lebih,
+
+36
+00:01:18,900 --> 00:01:22,360
+angka kecil yang dipangkatkan angka besar, pasti menang.
+
+37
+00:01:22,360 --> 00:01:24,110
+Budi traktir Ani es krim.
+
+38
+00:01:24,110 --> 00:01:26,220
+Tapi dia punya tebak-tebakan balasan,
+
+39
+00:01:26,220 --> 00:01:28,130
+dan angkanya jauh lebih besar.
+
+40
+00:01:28,130 --> 00:01:32,120
+100¹⁰¹, atau 101¹⁰⁰?
+
+41
+00:01:32,120 --> 00:01:33,220
+Pakai aturan tadi.
+
+42
+00:01:33,220 --> 00:01:35,980
+Tulis 100 atau 101 di komentar!
+
+43
+00:01:35,980 --> 00:01:39,050
+Follow untuk matematika seru lainnya!

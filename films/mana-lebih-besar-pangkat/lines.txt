@@ -1,0 +1,14 @@
+Sembilan pangkat delapan, atau delapan pangkat sembilan. Mana yang lebih besar?
+Budi dan Ani main tebak-tebakan. Yang tebakannya salah, traktir es krim! Budi pilih sembilan pangkat delapan. Sembilan kan lebih besar dari delapan!
+Ani pilih delapan pangkat sembilan. Kita adu seperti balapan. Setiap langkah, kalikan dengan angkanya sendiri.
+Langkah pertama: sembilan lawan delapan. Langkah kedua: delapan puluh satu lawan enam puluh empat. Tim sembilan memimpin!
+Sampai langkah kedelapan, sembilan terus di depan. Empat puluh tiga juta, lawan enam belas juta. Budi sudah senyum-senyum.
+Tapi tim delapan masih punya satu langkah lagi. Enam belas juta, kali delapan... seratus tiga puluh empat juta! Ani menang, tiga kali lipat!
+Kenapa bisa? Selama delapan langkah, keunggulan sembilan cuma sekitar dua setengah kali lipat. Satu langkah tambahan, langsung kali delapan.
+Jadi, apakah pangkat yang lebih besar selalu menang? Kita cek dari angka kecil.
+Dua pangkat tiga, delapan. Tiga pangkat dua, sembilan. Pangkat besar kalah! Dua pangkat empat dan empat pangkat dua, sama-sama enam belas. Seri!
+Tapi tiga pangkat empat, delapan puluh satu, mengalahkan empat pangkat tiga, enam puluh empat. Dan setelah itu, pangkat besar terus menang.
+Kesimpulannya: tidak selalu. Angka dua itu pengecualian. Tapi kalau kedua angkanya tiga atau lebih, angka kecil yang dipangkatkan angka besar, pasti menang.
+Budi traktir Ani es krim. Tapi dia punya tebak-tebakan balasan, dan angkanya jauh lebih besar.
+Seratus pangkat seratus satu, atau seratus satu pangkat seratus? Pakai aturan tadi. Tulis seratus, atau seratus satu, di komentar!
+Follow untuk matematika seru lainnya!
