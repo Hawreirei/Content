@@ -8,9 +8,9 @@ const R2D = 180 / Math.PI;
 function limb(g, key, J, ang, s, mirror) {   // place pivot p at J, turn so p→d points along ang (radians)
   const m = K3.meta[key], im = K3.img[key]; if (!im) return;
   const vx = (m.d[0] - m.p[0]) * (mirror ? -1 : 1), vy = m.d[1] - m.p[1];
-  g.save(); g.translate(J[0], J[1]); g.rotate(ang - Math.atan2(vy, vx)); g.scale(mirror ? -s : s, s); g.drawImage(im, -m.p[0], -m.p[1]); g.restore();
+  g.save(); g.translate(J[0], J[1]); g.rotate(ang - Math.atan2(vy, vx)); const ks = s * (m.scale || 1); g.scale(mirror ? -ks : ks, ks); g.drawImage(im, -m.p[0], -m.p[1]); g.restore();
 }
-const llen = key => { const m = K3.meta[key]; return Math.hypot(m.d[0] - m.p[0], m.d[1] - m.p[1]); };
+const llen = key => { const m = K3.meta[key]; return Math.hypot(m.d[0] - m.p[0], m.d[1] - m.p[1]) * (m.scale || 1); };
 function ik2(S, H, L1, L2, bend) {   // returns [upper angle, fore angle]
   let dx = H[0] - S[0], dy = H[1] - S[1], D = Math.hypot(dx, dy); const Dm = Math.min(Math.max(D, Math.abs(L1 - L2) + 1), L1 + L2 - .5);
   const base = Math.atan2(dy, dx), a = Math.acos(clampK((L1 * L1 + Dm * Dm - L2 * L2) / (2 * L1 * Dm), -1, 1));
