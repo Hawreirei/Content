@@ -27,9 +27,9 @@ async function boot() {
   try { ALIGN = await fetch('vo/el/align.json').then(r => { if (!r.ok) throw 0; return r.json(); }); VOENV = await fetch('vo/el/env.json').then(r => r.json()); }
   catch (e) { ALIGN = null; VOENV = []; VO_OFF = 0; }
   buildCaps(); window.EV = buildEvents();
-  buildPuppets(); LAYER = canvas(W, H); await loadKids3('kids/');
+  buildPuppets(); LAYER = canvas(W, H);
   const load = async (key, src) => { const im = new Image(); im.src = src; await im.decode(); SPR[key] = im; };
-  await Promise.all([...['open_a', 'open_b', 'fist_a', 'fist_b', 'one_a', 'one_b', 'two_a', 'three_b', 'four_a', 'four_b', 'two2_a', 'one2_b'].map(k => load('h_' + k, `hands/${k}.png`)), ...[0, 1, 2, 3, 4, 5].map(i => load('a' + i, `sprites/hw_${i}.png`)), ...Array.from({ length: 30 }, (_, i) => load('b' + (i + 1), `sprites30/p${String(i + 1).padStart(2, '0')}.png`))]);
+  await Promise.all([...['idle', 'scratch', 'think', 'idea', 'wow', 'cheer', 'sad', 'card', 'wave', 'give'].flatMap(p => ['budi', 'ani'].map(w => load('k_' + w + '_' + p, `stickers/${w}_${p}.png`))), ...['open_a', 'open_b', 'fist_a', 'fist_b', 'one_a', 'one_b', 'two_a', 'three_b', 'four_a', 'four_b', 'two2_a', 'one2_b'].map(k => load('h_' + k, `hands/${k}.png`)), ...[0, 1, 2, 3, 4, 5].map(i => load('a' + i, `sprites/hw_${i}.png`)), ...Array.from({ length: 30 }, (_, i) => load('b' + (i + 1), `sprites30/p${String(i + 1).padStart(2, '0')}.png`))]);
   const plain = (w, h, seed, col) => bakeCard({ path: rectPath(w, h), bw: w, bh: h, col: '#FBF3DF', seed, dashed: false, rim: 9, print: g => { g.strokeStyle = col; g.lineWidth = 5; g.strokeRect(-w / 2 + 20, -h / 2 + 20, w - 40, h - 40); } });
   PAT.hook = bakeCard({ path: rectPath(1000, 720), bw: 1000, bh: 720, col: '#FBF8F0', seed: 61, dashed: false, rim: 9, print: g => {
     g.strokeStyle = 'rgba(95,147,166,.45)'; g.lineWidth = 2; for (let y = -230; y < 340; y += 64) { g.beginPath(); g.moveTo(-480, y); g.lineTo(480, y); g.stroke(); }

@@ -28,6 +28,13 @@ function example(g, id, t, [x, Y], o) {
   if (t > o.rowD) popRich(g, id + '-rd', [['terlipat: ', '#4F7FAE'], [da + ' × ' + db + ' = ' + da * db, C.ink]], x, sy(1170), 52, t, o.rowD);
 }
 
+// ---------------------------------------------------------------- kid stickers (same language as the host): bottom-anchored, pop on a pose change, gentle idle sway
+function kidSticker(g, key, x, fy, hgt, t, t0, ph) {
+  const im = SPR['k_' + key]; if (!im) return; const s = hgt / im.height, u = t - t0;
+  const pop = t0 > 0 && u >= 0 ? 1 + .09 * Math.exp(-u * 7) * Math.sin(Math.min(u, 3) * 18) : 1, sway = Math.sin(t * 1.9 + ph) * 1.6, bob = Math.abs(Math.sin(t * 2.6 + ph)) * 4;
+  g.save(); g.translate(x, fy - bob); g.rotate(sway * D2R); g.scale(s * (2 - pop), s * pop); g.drawImage(im, -im.width / 2, -im.height); g.restore();
+}
+
 // ---------------------------------------------------------------- hook (frame 1 = thumbnail)
 function hookCard(g, t) {
   drawCard(g, PAT.hook, { c: P.hook, rot: -1.2, h: 0 });
@@ -43,15 +50,12 @@ function hookCard(g, t) {
 // ---------------------------------------------------------------- Budi's homework, Ani lifts her hands
 function budiScene(g, t, cam) {
   const [cx, cy] = P.budi, ky = cy + 80, S = .7, m = S / .5, bx = cx - 300, ax = cx + 320, won = t > T.win, unsure = t > T.toBudi && !won && t < T.toR1 + 1;
-  const fy = ky + 290, KS = .58, bobB = Math.abs(Math.sin(t * 2.6)) * 5, bobA = Math.abs(Math.sin(t * 2.6 + 1.3)) * 5, m3 = 1.4;
-  drawLayer(g, cam, q => {
-    drawKid3(q, 'budi', bx, fy, KS, won ? { head: 'wow', handA: 'fist', handB: 'fist', hA: [bx - 130, ky - 380 + Math.sin(t * 9) * 14], hB: [bx + 130, ky - 380 - Math.sin(t * 9) * 14] }
-      : unsure ? { head: 'worried', headRot: -5, hB: [bx + 100 + Math.sin(t * 13) * 6, ky - 215] } : { head: 'n', bob: bobB });
-    drawKid3(q, 'ani', ax, fy, KS, t > T.aniUp && t < T.toR1 + 1 ? { head: 'n', hA: [ax - 130, ky - 380], hB: [ax + 130, ky - 380] }
-      : won ? { head: 'wow', hA: [ax - 130, ky - 380], hB: [ax + 130, ky - 380] } : { head: 'n', bob: bobA });
-  });
-  if (t < T.aniUp) { nameTag(g, 'budi', 'Budi', bx, ky - 365, COLB); nameTag(g, 'ani', 'Ani', ax, ky - 365, COLA); }
-  const px = cx - 20, py = cy - 530, vis = t < T.cta - .4 || t > T.out;
+  const fy = ky + 290, SH = 560;
+  const bPose = won ? ['cheer', T.win] : t > T.doubt && t < T.toR1 + 1 ? ['scratch', T.doubt] : t > T.toBudi + .3 && t < T.toR1 + 1 ? ['think', T.toBudi + .3] : ['idle', 0];
+  const aPose = won ? ['wave', T.win + .15] : t > T.aniUp && t < T.toR1 + 1 ? ['wow', T.aniUp] : ['idle', 0];
+  drawLayer(g, cam, q => { kidSticker(q, 'budi_' + bPose[0], bx, fy, SH, t, bPose[1], 0); kidSticker(q, 'ani_' + aPose[0], ax, fy, SH, t, aPose[1], 1.3); });
+  if (t < T.aniUp) { nameTag(g, 'budi', 'Budi', bx, ky - 305, COLB); nameTag(g, 'ani', 'Ani', ax, ky - 305, COLA); }
+  const px = cx - 20, py = cy - 470, vis = t < T.cta - .4 || t > T.out;
   if (t > T.toBudi + .3 && vis) { const k = popIn(t, T.toBudi + .3, .25); g.save(); g.translate(px, py); g.rotate(2 * D2R); g.scale(k, k);
     g.shadowColor = 'rgba(30,20,10,.3)'; g.shadowBlur = 12; g.shadowOffsetX = 6; g.shadowOffsetY = 9; g.fillStyle = '#FBF8F0'; g.fillRect(-240, -200, 480, 400); g.shadowColor = 'transparent';
     g.strokeStyle = 'rgba(95,147,166,.45)'; g.lineWidth = 2; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-230, -95 + i * 64); g.lineTo(230, -95 + i * 64); g.stroke(); }
@@ -61,7 +65,7 @@ function budiScene(g, t, cam) {
     if (won) line('b-l2', '7 × 8 = 56 ✓'.replace(' ✓', ''), 22, GRN);
     else { line('b-l2', '7 × 8 = ', 22, PEN); if (t > T.doubt) { const blink = Math.floor((t - T.doubt) * 2.2) % 2; line('b-l3', blink ? '54?' : '56?', 90, RED); } }
     g.restore(); }
-  if (won && vis) stampWord(g, cx + 150, cy - 400, -6, t, T.win, 'YAKIN!', 54, GRN);
+  if (won && vis) stampWord(g, cx + 150, cy - 340, -6, t, T.win, 'YAKIN!', 54, GRN);
 }
 
 // ---------------------------------------------------------------- 7 × 8

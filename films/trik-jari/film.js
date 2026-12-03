@@ -203,52 +203,6 @@ function bubble(g, id, x, y, w, h, parts, size, tail) {
   g.shadowColor = 'transparent'; g.lineWidth = 4; g.strokeStyle = C.ink; g.stroke(); g.restore();
   rich(g, id, parts, x, y + size * .36, size);
 }
-// 3D cut-out kids (Budi, Ani): image parts from a parts sheet + meta.json pivots; 2-bone IK arms.
-const K3 = { img: {}, meta: null };
-async function loadKids3(base) {
-  K3.meta = await fetch(base + 'meta.json').then(r => r.json());
-  await Promise.all(Object.keys(K3.meta).map(async k => { const im = new Image(); im.src = base + k + '.png'; await im.decode(); K3.img[k] = im; }));
-}
-const R2D = 180 / Math.PI;
-function limb(g, key, J, ang, s, mirror) {   // place pivot p at J, turn so p→d points along ang (radians)
-  const m = K3.meta[key], im = K3.img[key]; if (!im) return;
-  const vx = (m.d[0] - m.p[0]) * (mirror ? -1 : 1), vy = m.d[1] - m.p[1];
-  g.save(); g.translate(J[0], J[1]); g.rotate(ang - Math.atan2(vy, vx)); const ks = s * (m.scale || 1); g.scale(mirror ? -ks : ks, ks); g.drawImage(im, -m.p[0], -m.p[1]); g.restore();
-}
-const llen = key => { const m = K3.meta[key]; return Math.hypot(m.d[0] - m.p[0], m.d[1] - m.p[1]) * (m.scale || 1); };
-function ik2(S, H, L1, L2, bend) {   // returns [upper angle, fore angle]
-  let dx = H[0] - S[0], dy = H[1] - S[1], D = Math.hypot(dx, dy); const Dm = Math.min(Math.max(D, Math.abs(L1 - L2) + 1), L1 + L2 - .5);
-  const base = Math.atan2(dy, dx), a = Math.acos(clampK((L1 * L1 + Dm * Dm - L2 * L2) / (2 * L1 * Dm), -1, 1));
-  const ua = base + bend * a, E = [S[0] + Math.cos(ua) * L1, S[1] + Math.sin(ua) * L1];
-  return [ua, Math.atan2(H[1] - E[1], H[0] - E[0]), E];
-}
-function clampK(v, a, b) { return Math.max(a, Math.min(b, v)); }
-// o: { head: 'n'|'worried'|'shout'|'wow', hA/hB: [x,y] hand targets (world) or null for rest, handA/handB: 'open'|'point'|'fist', headRot (deg), bob }
-function drawKid3(g, who, x, yFoot, s, o = {}) {
-  const T = K3.meta[who + '_torso'], legL = llen(who + '_leg_A') + 18;
-  const T0 = [x - T.neck[0] * s, yFoot - (T.hipA[1] + legL) * s - (o.bob || 0)], J = p => [T0[0] + p[0] * s, T0[1] + p[1] * s];
-  // legs
-  limb(g, who + '_leg_A', J(T.hipA), (90 + (o.legA ?? 3)) / R2D, s, false);
-  limb(g, who + '_leg_B', J(T.hipB), (90 - (o.legB ?? 3)) / R2D, s, false);
-  const sides = { A: { sh: J(T.shA), rest: 103, ua: who + '_uarm_A' }, B: { sh: J(T.shB), rest: 77, ua: who + '_uarm_B' } };
-  const plan = {};
-  for (const sd of ['A', 'B']) {
-    const S = sides[sd], kind = (sd === 'A' ? o.handA : o.handB) || 'open';
-    const fk = who + '_farm_' + (kind === 'open' ? (sd === 'A' ? 'open' : 'open2') : kind), mir = kind !== 'open' && sd === 'A';
-    const L1 = llen(S.ua) * s, L2 = llen(fk) * s, H = sd === 'A' ? o.hA : o.hB;
-    let ua, fa, E;
-    if (H) [ua, fa, E] = ik2(S.sh, H, L1, L2, sd === 'A' ? 1 : -1);
-    else { ua = S.rest / R2D; E = [S.sh[0] + Math.cos(ua) * L1, S.sh[1] + Math.sin(ua) * L1]; fa = (S.rest + (sd === 'A' ? -6 : 6)) / R2D; }
-    plan[sd] = { S, ua, fa, E, fk, mir };
-  }
-  for (const sd of ['A', 'B']) { const p = plan[sd]; limb(g, p.fk, p.E, p.fa, s, p.mir); }
-  g.save(); g.drawImage(K3.img[who + '_torso'], T0[0], T0[1], T.w * s, T.h * s); g.restore();
-  for (const sd of ['A', 'B']) { const p = plan[sd]; limb(g, p.S.ua, p.S.sh, p.ua, s, false); }
-  // head: chin sits on the neck
-  const hk = who + '_head_' + (o.head || 'n'), hm = K3.meta[hk], N = J(T.neck);
-  g.save(); g.translate(N[0], N[1] + 34 * s); g.rotate((o.headRot || 0) / R2D); g.scale(s * (o.pop || 1), s * (o.pop || 1)); g.drawImage(K3.img[hk], -hm.chin[0], -hm.chin[1]); g.restore();
-  return { neck: N, shA: sides.A.sh, shB: sides.B.sh, top: [N[0], N[1] - hm.chin[1] * s] };
-}
 
 const SYp = (Y, sy) => Y - 960 + sy;
 const GREY = '#A79C8C';
@@ -279,6 +233,13 @@ function example(g, id, t, [x, Y], o) {
   if (t > o.rowD) popRich(g, id + '-rd', [['terlipat: ', '#4F7FAE'], [da + ' × ' + db + ' = ' + da * db, C.ink]], x, sy(1170), 52, t, o.rowD);
 }
 
+// ---------------------------------------------------------------- kid stickers (same language as the host): bottom-anchored, pop on a pose change, gentle idle sway
+function kidSticker(g, key, x, fy, hgt, t, t0, ph) {
+  const im = SPR['k_' + key]; if (!im) return; const s = hgt / im.height, u = t - t0;
+  const pop = t0 > 0 && u >= 0 ? 1 + .09 * Math.exp(-u * 7) * Math.sin(Math.min(u, 3) * 18) : 1, sway = Math.sin(t * 1.9 + ph) * 1.6, bob = Math.abs(Math.sin(t * 2.6 + ph)) * 4;
+  g.save(); g.translate(x, fy - bob); g.rotate(sway * D2R); g.scale(s * (2 - pop), s * pop); g.drawImage(im, -im.width / 2, -im.height); g.restore();
+}
+
 // ---------------------------------------------------------------- hook (frame 1 = thumbnail)
 function hookCard(g, t) {
   drawCard(g, PAT.hook, { c: P.hook, rot: -1.2, h: 0 });
@@ -294,15 +255,12 @@ function hookCard(g, t) {
 // ---------------------------------------------------------------- Budi's homework, Ani lifts her hands
 function budiScene(g, t, cam) {
   const [cx, cy] = P.budi, ky = cy + 80, S = .7, m = S / .5, bx = cx - 300, ax = cx + 320, won = t > T.win, unsure = t > T.toBudi && !won && t < T.toR1 + 1;
-  const fy = ky + 290, KS = .58, bobB = Math.abs(Math.sin(t * 2.6)) * 5, bobA = Math.abs(Math.sin(t * 2.6 + 1.3)) * 5, m3 = 1.4;
-  drawLayer(g, cam, q => {
-    drawKid3(q, 'budi', bx, fy, KS, won ? { head: 'wow', handA: 'fist', handB: 'fist', hA: [bx - 130, ky - 380 + Math.sin(t * 9) * 14], hB: [bx + 130, ky - 380 - Math.sin(t * 9) * 14] }
-      : unsure ? { head: 'worried', headRot: -5, hB: [bx + 100 + Math.sin(t * 13) * 6, ky - 215] } : { head: 'n', bob: bobB });
-    drawKid3(q, 'ani', ax, fy, KS, t > T.aniUp && t < T.toR1 + 1 ? { head: 'n', hA: [ax - 130, ky - 380], hB: [ax + 130, ky - 380] }
-      : won ? { head: 'wow', hA: [ax - 130, ky - 380], hB: [ax + 130, ky - 380] } : { head: 'n', bob: bobA });
-  });
-  if (t < T.aniUp) { nameTag(g, 'budi', 'Budi', bx, ky - 365, COLB); nameTag(g, 'ani', 'Ani', ax, ky - 365, COLA); }
-  const px = cx - 20, py = cy - 530, vis = t < T.cta - .4 || t > T.out;
+  const fy = ky + 290, SH = 560;
+  const bPose = won ? ['cheer', T.win] : t > T.doubt && t < T.toR1 + 1 ? ['scratch', T.doubt] : t > T.toBudi + .3 && t < T.toR1 + 1 ? ['think', T.toBudi + .3] : ['idle', 0];
+  const aPose = won ? ['wave', T.win + .15] : t > T.aniUp && t < T.toR1 + 1 ? ['wow', T.aniUp] : ['idle', 0];
+  drawLayer(g, cam, q => { kidSticker(q, 'budi_' + bPose[0], bx, fy, SH, t, bPose[1], 0); kidSticker(q, 'ani_' + aPose[0], ax, fy, SH, t, aPose[1], 1.3); });
+  if (t < T.aniUp) { nameTag(g, 'budi', 'Budi', bx, ky - 305, COLB); nameTag(g, 'ani', 'Ani', ax, ky - 305, COLA); }
+  const px = cx - 20, py = cy - 470, vis = t < T.cta - .4 || t > T.out;
   if (t > T.toBudi + .3 && vis) { const k = popIn(t, T.toBudi + .3, .25); g.save(); g.translate(px, py); g.rotate(2 * D2R); g.scale(k, k);
     g.shadowColor = 'rgba(30,20,10,.3)'; g.shadowBlur = 12; g.shadowOffsetX = 6; g.shadowOffsetY = 9; g.fillStyle = '#FBF8F0'; g.fillRect(-240, -200, 480, 400); g.shadowColor = 'transparent';
     g.strokeStyle = 'rgba(95,147,166,.45)'; g.lineWidth = 2; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-230, -95 + i * 64); g.lineTo(230, -95 + i * 64); g.stroke(); }
@@ -312,7 +270,7 @@ function budiScene(g, t, cam) {
     if (won) line('b-l2', '7 × 8 = 56 ✓'.replace(' ✓', ''), 22, GRN);
     else { line('b-l2', '7 × 8 = ', 22, PEN); if (t > T.doubt) { const blink = Math.floor((t - T.doubt) * 2.2) % 2; line('b-l3', blink ? '54?' : '56?', 90, RED); } }
     g.restore(); }
-  if (won && vis) stampWord(g, cx + 150, cy - 400, -6, t, T.win, 'YAKIN!', 54, GRN);
+  if (won && vis) stampWord(g, cx + 150, cy - 340, -6, t, T.win, 'YAKIN!', 54, GRN);
 }
 
 // ---------------------------------------------------------------- 7 × 8
@@ -503,9 +461,9 @@ async function boot() {
   try { ALIGN = await fetch('vo/el/align.json').then(r => { if (!r.ok) throw 0; return r.json(); }); VOENV = await fetch('vo/el/env.json').then(r => r.json()); }
   catch (e) { ALIGN = null; VOENV = []; VO_OFF = 0; }
   buildCaps(); window.EV = buildEvents();
-  buildPuppets(); LAYER = canvas(W, H); await loadKids3('kids/');
+  buildPuppets(); LAYER = canvas(W, H);
   const load = async (key, src) => { const im = new Image(); im.src = src; await im.decode(); SPR[key] = im; };
-  await Promise.all([...['open_a', 'open_b', 'fist_a', 'fist_b', 'one_a', 'one_b', 'two_a', 'three_b', 'four_a', 'four_b', 'two2_a', 'one2_b'].map(k => load('h_' + k, `hands/${k}.png`)), ...[0, 1, 2, 3, 4, 5].map(i => load('a' + i, `sprites/hw_${i}.png`)), ...Array.from({ length: 30 }, (_, i) => load('b' + (i + 1), `sprites30/p${String(i + 1).padStart(2, '0')}.png`))]);
+  await Promise.all([...['idle', 'scratch', 'think', 'idea', 'wow', 'cheer', 'sad', 'card', 'wave', 'give'].flatMap(p => ['budi', 'ani'].map(w => load('k_' + w + '_' + p, `stickers/${w}_${p}.png`))), ...['open_a', 'open_b', 'fist_a', 'fist_b', 'one_a', 'one_b', 'two_a', 'three_b', 'four_a', 'four_b', 'two2_a', 'one2_b'].map(k => load('h_' + k, `hands/${k}.png`)), ...[0, 1, 2, 3, 4, 5].map(i => load('a' + i, `sprites/hw_${i}.png`)), ...Array.from({ length: 30 }, (_, i) => load('b' + (i + 1), `sprites30/p${String(i + 1).padStart(2, '0')}.png`))]);
   const plain = (w, h, seed, col) => bakeCard({ path: rectPath(w, h), bw: w, bh: h, col: '#FBF3DF', seed, dashed: false, rim: 9, print: g => { g.strokeStyle = col; g.lineWidth = 5; g.strokeRect(-w / 2 + 20, -h / 2 + 20, w - 40, h - 40); } });
   PAT.hook = bakeCard({ path: rectPath(1000, 720), bw: 1000, bh: 720, col: '#FBF8F0', seed: 61, dashed: false, rim: 9, print: g => {
     g.strokeStyle = 'rgba(95,147,166,.45)'; g.lineWidth = 2; for (let y = -230; y < 340; y += 64) { g.beginPath(); g.moveTo(-480, y); g.lineTo(480, y); g.stroke(); }
