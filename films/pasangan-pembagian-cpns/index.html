@@ -52,7 +52,7 @@ const SAY = {
   13: ['A. 168 : 4 = 42. 28 × 42 = 1.176.', 'Pas! Jawabannya A.', 'Pas!'],
   14: ['Ingat: digital root untuk menyaring, selisih untuk memastikan.'],
   15: ['Giliranmu! Pasangan mana yang sama? Tulis hurufnya di komentar.'],
-  16: ['Mau trik cepat soal CPNS lainnya? Follow Hawreirei, ya!'],
+  16: ['Follow, kalau mau trik cepat soal CPNS lainnya!'],
   17: ['Sekarang coba lagi, 10 detik saja.'],
 };
 let CAPS = [];
@@ -254,14 +254,14 @@ function buildPage() {
 
   // ================= v16 · FOLLOW =================
   PILL('FOLLOW', 1640, 2000, 54, C.blue, LA(16) - 0.25, { sp: 1.12 });
-  LINE([['Mau trik cepat', 'graph']], 1640, 2140, 84, { align: 'center' }, WD(16, 'Mau'), 0.45);
-  LINE([['soal ', 'graph'], ['CPNS', 'coral'], [' lainnya?', 'graph']], 1640, 2240, 84, { align: 'center' }, WD(16, 'soal'), 0.5);
-  const fw = LINE([['follow ', 'graph'], ['@hawreirei', 'coral']], 1640, 2345, 70, { align: 'center' }, WD(16, 'Follow'), 0.5);
-  BLOB(box(fw.at(1) - 6, 2290, fw.x1 + 8, 2358), C.mustard, { dx: 10, dy: 8, a: 0.8, amp: 2, sp: 12 }, fw.end, 0.25);
-  const px = fw.x0 - 60, py = 2322;   // a hand-drawn plus, like a follow button
+  const fw = LINE([['follow ', 'graph'], ['@hawreirei', 'coral']], 1640, 2140, 80, { align: 'center' }, WD(16, 'Follow'), 0.5);
+  BLOB(box(fw.at(1) - 6, 2078, fw.x1 + 8, 2155), C.mustard, { dx: 10, dy: 8, a: 0.8, amp: 2, sp: 12 }, fw.end, 0.25);
+  const px = fw.x0 - 62, py = 2116;   // a hand-drawn plus, like a follow button
   PEN([[px - 22, py], [px + 22, py]], { layer: 'coral', w: 5, ta: 0.05, tb: 0.05 }, fw.end + 0.2, 0.1);
   PEN([[px, py - 22], [px, py + 22]], { layer: 'coral', w: 5, ta: 0.05, tb: 0.05 }, fw.end + 0.3, 0.1);
   circleStroke(px, py, 36, { layer: 'coral', w: 3.4, ry: 36 }, fw.end + 0.4, 0.2);
+  LINE([['kalau mau trik cepat', 'graph']], 1640, 2255, 72, { align: 'center' }, WD(16, 'kalau'), 0.45);
+  LINE([['soal ', 'graph'], ['CPNS', 'coral'], [' lainnya', 'graph']], 1640, 2345, 72, { align: 'center' }, WD(16, 'soal'), 0.5);
 
   // ================= the loop =================
   const NLn = ALIGN.length;
