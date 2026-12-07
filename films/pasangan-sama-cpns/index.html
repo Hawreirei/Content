@@ -252,6 +252,7 @@ function buildPage() {
     ctx.strokeStyle = '#c9bdab'; ctx.lineWidth = 1.3; ctx.strokeRect(-22, 34, 44, 560); ctx.restore(); } });
   SFX.push({ t: CUE.e0, type: 'erase', d: CUE.e1 - CUE.e0, pan: 0 });
   CUE.done = CUE.e1;
+  decoSetup(OL, OY, CUE);
   DUR = Math.max(CUE.e1 + 0.6, LB(17) + 0.4);
 
   // ================= camera =================
@@ -351,6 +352,101 @@ function drawWatermark(t) {
   SHOWN.push({ id: 'wm', text: 'HAWREIREI', x0: W / 2 - 180, y0: WM_Y - 24, x1: W / 2 + 190, y1: WM_Y + 24, pass: true });
 }
 
+
+// ---------------------------------------------------------------- depth & decoration (preview: ?deco=a | ?deco=b)
+// a: far layer (pale watercolour per area + faint seed-tray grid, moves at 0.85× the camera), cards lifted as sheets
+//    with a soft shadow, near layer (big blurred leaves in the corners that swing against camera moves)
+// b: a + sprouts that grow when an option passes and open at the answer, paper-cut leaves at the page edges
+const DECO = QS.get('deco') ?? 'p';   // default: question cards as paper sheets
+const DK = { zones: [], sheets: [], sprouts: [], cuts: [] };
+function decoSetup(OL, OY, CUEx) {
+  const rr = mulberry(777), rn = (a, b) => a + (b - a) * rr();
+  const Z = [[0, 120, 1080, 1720, C.mustard], [0, 2230, 1080, 3120, C.sage], [1120, 140, 2160, 1020, '#e8907a'], [1120, 1060, 2160, 1580, C.blue]];
+  for (const [x0, y0, x1, y1, col] of Z) for (let k = 0; k < 7; k++) DK.zones.push({ x: rn(x0 + 80, x1 - 80), y: rn(y0 + 80, y1 - 80), r: rn(260, 480), col, a: rn(0.10, 0.18) });
+  DK.sheets = [[40, 150, 1050, 1705], [40, 2240, 1050, 3090], [1165, 160, 2115, 1005], [1165, 1075, 2115, 1560]];
+  const mid = L => L.at(4) + L.w(4) / 2;
+  DK.sprouts = [{ x: mid(OL[1]), y: OY(1) - 52, t0: WD(5, 'Sama'), t1: WD(11, 'Coret') + 0.3, bloom: 1e9 },
+                { x: mid(OL[4]), y: OY(4) - 52, t0: WD(8, 'Lolos'), t1: 1e9, bloom: CUEx.ketemu }];
+  DK.cuts = [[70, 1765, -0.5, 1.0], [205, 1790, 0.35, 0.8], [1040, 120, 2.6, 0.9], [2120, 1600, -2.3, 1.0], [2060, 1650, -1.6, 0.75], [1030, 3150, 2.9, 0.9]];
+}
+const farXY = (c, x, y, f) => { const dx = (x - c.x) * c.z * f, dy = (y - c.y) * c.z * f, cs = Math.cos(c.r), sn = Math.sin(c.r); return [W / 2 + dx * cs - dy * sn, H / 2 + dx * sn + dy * cs]; };
+function leafPath(g, L) { g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(L * 0.35, -L * 0.42, L * 0.8, -L * 0.3, L, 0); g.bezierCurveTo(L * 0.8, L * 0.3, L * 0.35, L * 0.42, 0, 0); g.closePath(); }
+function drawPaperSheets(c, rects) {   // the question cards as paper sheets on the canvas: the canvas around them a shade darker, a soft shadow below
+  const Q = rects.map(([a, b2, cc, d]) => [[a, b2], [cc, b2], [cc, d], [a, d]].map(([x, y]) => toScreen(c, x, y)));
+  const hole = (P) => { ctx.moveTo(...P[3]); for (const q of [P[2], P[1], P[0]]) ctx.lineTo(...q); ctx.closePath(); };
+  ctx.save(); ctx.globalCompositeOperation = 'multiply';
+  ctx.beginPath(); ctx.rect(0, 0, W, H); Q.forEach(hole); ctx.fillStyle = 'rgba(214,200,178,0.55)'; ctx.fill('evenodd');
+  ctx.beginPath(); ctx.rect(0, 0, W, H); Q.forEach(hole); ctx.clip('evenodd');
+  for (const P of Q) { ctx.save(); ctx.filter = `blur(${Math.max(5, 18 * c.z)}px)`; ctx.fillStyle = 'rgba(105,80,55,0.42)';
+    ctx.beginPath(); ctx.moveTo(P[0][0] + 6 * c.z, P[0][1] + 24 * c.z); for (const q of P.slice(1)) ctx.lineTo(q[0] + 6 * c.z, q[1] + 24 * c.z); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  ctx.restore();
+  ctx.save(); ctx.strokeStyle = 'rgba(140,120,98,0.45)'; ctx.lineWidth = 1.3;
+  for (const P of Q) { ctx.beginPath(); ctx.moveTo(...P[0]); for (const q of P.slice(1)) ctx.lineTo(...q); ctx.closePath(); ctx.stroke(); }
+  ctx.restore();
+}
+function drawDecoBack(t, c) {
+  if (DECO === 'p') return drawPaperSheets(c, [[40, 150, 1050, 1705], [1165, 160, 2115, 1050]]);
+  if (!DECO) return;
+  const f = 0.85, k = c.z * f;
+  ctx.save(); ctx.globalCompositeOperation = 'multiply';
+  for (const b of DK.zones) { const [X, Y] = farXY(c, b.x, b.y, f), R = b.r * k; if (X < -R || X > W + R || Y < -R || Y > H + R) continue;
+    const gr = ctx.createRadialGradient(X, Y, 0, X, Y, R); const h = b.col;
+    gr.addColorStop(0, h + Math.round(b.a * 255).toString(16).padStart(2, '0')); gr.addColorStop(0.7, h + Math.round(b.a * 120).toString(16).padStart(2, '0')); gr.addColorStop(1, h + '00');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(X, Y, R, R * 0.8, 0.4, 0, TAU); ctx.fill(); }
+  // faint seed-tray cells in light pencil
+  const cell = 170, x0 = c.x - W / 2 / k - cell, x1 = c.x + W / 2 / k + cell, y0 = c.y - H / 2 / k - cell, y1 = c.y + H / 2 / k + cell;
+  ctx.strokeStyle = 'rgba(150,135,118,0.22)'; ctx.lineWidth = Math.max(1, 1.6 * k);
+  for (let gx0 = Math.floor(x0 / cell) * cell; gx0 < x1; gx0 += cell) for (let gy0 = Math.floor(y0 / cell) * cell; gy0 < y1; gy0 += cell) {
+    const j = Math.sin(gx0 * 12.9898 + gy0 * 78.233) * 43758.5453, w = (j - Math.floor(j)) * 6;
+    const [X, Y] = farXY(c, gx0 + 14 + w, gy0 + 14, f), S = (cell - 28) * k;
+    ctx.save(); ctx.translate(X, Y); ctx.rotate(c.r); ctx.beginPath(); ctx.roundRect(0, 0, S, S, 22 * k); ctx.stroke(); ctx.restore(); }
+  // cards lifted off the canvas: a soft shadow round each sheet (outside it only)
+  for (const [a, b2, cc, d] of DK.sheets) {
+    const P = [[a, b2], [cc, b2], [cc, d], [a, d]].map(([x, y]) => toScreen(c, x, y));
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.moveTo(...P[3]); for (const q of [P[2], P[1], P[0]]) ctx.lineTo(...q); ctx.closePath(); ctx.clip('evenodd');
+    ctx.filter = `blur(${Math.max(4, 22 * c.z)}px)`; ctx.fillStyle = 'rgba(115,90,62,0.30)';
+    ctx.beginPath(); ctx.moveTo(P[0][0] + 10 * c.z, P[0][1] + 16 * c.z); for (const q of P.slice(1)) ctx.lineTo(q[0] + 10 * c.z, q[1] + 16 * c.z); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = 'rgba(150,130,108,0.35)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(...P[0]); for (const q of P.slice(1)) ctx.lineTo(...q); ctx.closePath(); ctx.stroke(); }
+  ctx.restore();
+}
+function sprout(X, Y, s, grow, bloom, a) {   // pencil stem + two sage leaves; bloom opens a third leaf and a coral bud
+  ctx.save(); ctx.translate(X, Y); ctx.scale(s, s); ctx.globalAlpha = a;
+  const h = 70 * eo(grow);
+  ctx.strokeStyle = C.graphite; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(6, -h * 0.5, 0, -h); ctx.stroke();
+  for (const [ang, L, at] of [[-2.5, 34, 0.55], [-0.65, 38, 0.75]]) { const u = clamp((grow - at + 0.4) / 0.4); if (u <= 0) continue;
+    ctx.save(); ctx.translate(0, -h * at); ctx.rotate(ang); ctx.scale(u, u); leafPath(ctx, L);
+    ctx.fillStyle = C.sage; ctx.globalCompositeOperation = 'multiply'; ctx.fill(); ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = C.graphite; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore(); }
+  if (bloom > 0) { const u = 1 + 2.7 * Math.pow(bloom - 1, 3) + 1.7 * Math.pow(bloom - 1, 2); ctx.save(); ctx.translate(0, -h); ctx.scale(u, u);
+    for (const ang of [-1.2, -1.95]) { ctx.save(); ctx.rotate(ang); leafPath(ctx, 30); ctx.fillStyle = '#8fb57c'; ctx.fill(); ctx.strokeStyle = C.graphite; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); }
+    ctx.fillStyle = C.coral; ctx.beginPath(); ctx.arc(0, -4, 9, 0, TAU); ctx.fill(); ctx.restore(); }
+  ctx.restore();
+}
+function drawDecoMid(t, c) {
+  if (DECO !== 'b') return;
+  for (const [x, y, rot, sc] of DK.cuts) {   // paper-cut leaves, three layers, each with its own little shadow
+    const [X, Y] = toScreen(c, x, y); if (X < -300 || X > W + 300 || Y < -300 || Y > H + 300) continue;
+    const layers = [['#7f9f6a', 150, 0], ['#a9c79a', 120, 0.35], ['#cfe0b8', 92, -0.3]];
+    layers.forEach(([col, L, dr], i) => { ctx.save(); ctx.translate(X, Y); ctx.rotate(rot + dr + c.r); ctx.scale(c.z * sc, c.z * sc);
+      ctx.shadowColor = 'rgba(70,55,40,.32)'; ctx.shadowBlur = 10; ctx.shadowOffsetX = 5; ctx.shadowOffsetY = 7;
+      leafPath(ctx, L); ctx.fillStyle = col; ctx.fill(); ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = 'rgba(67,54,46,.45)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(L * 0.85, 0); ctx.stroke(); ctx.restore(); });
+  }
+  for (const sp of DK.sprouts) { if (t < sp.t0) continue;
+    const g = clamp((t - sp.t0) / 0.8), a = clamp((sp.t1 - t) / 0.5), bl = clamp((t - sp.bloom) / 0.5); if (a <= 0) continue;
+    const [X, Y] = toScreen(c, sp.x, sp.y); sprout(X, Y, c.z * 1.0, g, bl, a); }
+}
+let NEAR_PREV = null;
+function drawDecoNear(t, c) {
+  if (DECO !== 'a' && DECO !== 'b') return;
+  const p = cam(Math.max(0, t - 0.3)), lagX = (c.x - p.x) * c.z, lagY = (c.y - p.y) * c.z, zz = Math.sqrt(c.z);
+  const L = [[-110, 20, 0.35, 290, '#5f7f4d'], [1190, -10, 2.75, 330, '#6f8f5a'], [-130, 1235, -0.15, 250, '#7f9f6a'], [1210, 1480, 3.3, 230, '#5f7f4d']];   // corners only: never over text
+  ctx.save(); ctx.filter = 'blur(9px)';
+  for (const [x, y, rot, len, col] of L) {
+    const X = x - lagX * 0.6, Y = y - lagY * 0.6;
+    ctx.save(); ctx.translate(X, Y); ctx.rotate(rot + Math.sin(t * 0.9 + x) * 0.04); ctx.scale(zz, zz); ctx.globalAlpha = 0.55;
+    leafPath(ctx, len); ctx.fillStyle = col; ctx.fill(); ctx.rotate(0.5); leafPath(ctx, len * 0.75); ctx.globalAlpha = 0.4; ctx.fill(); ctx.restore(); }
+  ctx.restore();
+}
 // one option at a time: the rest of the page fades back under a veil of paper
 function drawFocus(t, c) {
   for (const [t0, t1, rects] of FOCUS) {
@@ -372,11 +468,14 @@ function renderFull(t) {
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(WC, x0, y0, w, h, x0, y0, w, h);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  drawDecoBack(t, c);
   for (const d of DYN) if (t >= d.t0 && t < d.t1) d.draw(t, c);
+  drawDecoMid(t, c);
   const gr = ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 0.85);
   gr.addColorStop(0, 'rgba(120,100,80,0)'); gr.addColorStop(1, 'rgba(120,100,80,0.10)');
   ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
   drawFocus(t, c);
+  drawDecoNear(t, c);
   if (CLEAN) return;
   drawStylus(t);
   drawHost(t);
