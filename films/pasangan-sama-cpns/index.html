@@ -61,8 +61,10 @@ function buildCaps() {
   const NL = ALIGN.length;
   for (let i = 2; i <= NL; i++) {
     const s = SAY[i]; if (!s) continue;
-    const a = LA(i) - 0.1, next = i < NL ? LA(i + 1) - 0.08 : DUR - 0.6, end = Math.min(next, LB(i) + 1.0);
-    if (s.length === 3) { const cut = WD(i, s[2]) - 0.05; CAPS.push([a, cut, s[0]], [cut, end, s[1]]); }
+    const a = LA(i) - 0.1, next = i < NL ? LA(i + 1) - 0.08 : DUR - 0.35, end = Math.min(next, LB(i) + 1.0);
+    const both = s.length === 3 ? s[0] + ' ' + s[1] : null;
+    if (both && both.length <= 70) CAPS.push([a, end, both]);   // one caption per line (two rows) whenever it fits: longer on screen
+    else if (s.length === 3) { const cut = WD(i, s[2]) - 0.05; CAPS.push([a, cut, s[0]], [cut, end, s[1]]); }
     else CAPS.push([a, end, s[0]]);
   }
   window.SUBS = CAPS;
@@ -231,12 +233,12 @@ function buildPage() {
   arrow([[kc.x1 + 30, 1445], [kc.x1 + 34, 1490], [kc.x1 + 30, 1525]], { head: 16, w: 4 }, kc.end, 0.25);
 
   // ================= the loop: whole page, title, back into the soal card, rub-out → frame 1 =================
-  CUE.out = LB(16) + 0.1; CUE.whole = CUE.out + 0.9;
-  const ti = LINE([['Pasangan yang ', 'graph'], ['Sama', 'graph']], 90, 3230, 120, {}, CUE.whole - 0.1, 0.8);
+  CUE.out = LB(16) + 0.05; CUE.whole = CUE.out + 0.7;
+  const ti = LINE([['Pasangan yang ', 'graph'], ['Sama', 'graph']], 90, 3230, 120, {}, CUE.whole - 0.2, 0.6);
   BLOB(box(ti.at(1) - 6, 3155, ti.x1 + 8, 3242), C.mustard, { dx: 12, dy: 10, a: 0.85, amp: 2.6, sp: 14 }, ti.end, 0.2);
   PEN([[96, 3272], [330, 3266], [600, 3274], [ti.x1, 3264]], { layer: 'coral', w: 6, ta: 0.06, tb: 0.25, wob: 1.1 }, ti.end + 0.2, 0.2);
-  CUE.back0 = Math.max(ti.end + 0.5, LA(17) + 0.2); CUE.back1 = CUE.back0 + 1.0;
-  CUE.e0 = CUE.back1 - 0.15; const eStep = 0.085, NB = BANDS.length - 1;
+  CUE.back0 = Math.max(ti.end + 0.2, LA(17) + 0.3); CUE.back1 = CUE.back0 + 0.8;
+  CUE.e0 = CUE.back1 - 0.1; const eStep = 0.06, NB = BANDS.length - 1;
   for (let i = 0; i < NB; i++) { const te = CUE.e0 + i * eStep;
     OCC(box(-40, BANDS[i], 1120, BANDS[i + 1]), te, ['light', 'graph', 'coral'], true); cardBand(i, te + 0.001, true); }
   R = mulberry(20261209);
@@ -253,7 +255,7 @@ function buildPage() {
   SFX.push({ t: CUE.e0, type: 'erase', d: CUE.e1 - CUE.e0, pan: 0 });
   CUE.done = CUE.e1;
   decoSetup(OL, OY, CUE);
-  DUR = Math.max(CUE.e1 + 0.6, LB(17) + 0.4);
+  DUR = Math.max(CUE.e1 + 0.35, LB(17) + 0.3);
 
   // ================= camera =================
   const K = (t, s, k, dz = 1, dr = 0) => ({ t, x: SHOT[s][0], y: SHOT[s][1], z: SHOT[s][2] * dz, r: SHOT[s][3] + dr, k });
@@ -275,7 +277,7 @@ function buildPage() {
   go(LA(8) - 0.15, 'r4b'); hold(LB(8), 'r4b', 1.02);
   go(LA(9) - 0.15, 'be'); hold(LB(9), 'be', 1.02);
   go(LA(10) - 0.1, 'tips'); hold(LB(10), 'tips', 1.02);
-  go(LA(11) - 0.15, 'r1'); hold(LB(11), 'r1', 1.02);
+  go(LA(11) + 0.3, 'r1'); hold(LB(11), 'r1', 1.02);
   go(LA(12) - 0.15, 'r4'); hold(CUE.ketemu - 0.05, 'r4', 1.03);
   CAM.push(K(CUE.ketemu + 0.12, 'r4', 'p', 1.12));
   CAM.push(K(CUE.ketemu + 0.9, 'r4', 'g', 1.0)); hold(LB(13), 'r4', 1.01);
@@ -326,7 +328,10 @@ let SHOWN = [];
 function capLines(tx, size) {
   if (meas(tx, size) <= 880) return [tx];
   const ws = tx.split(' '); let best = null;
-  for (let k = 1; k < ws.length; k++) { const A = ws.slice(0, k).join(' '), B = ws.slice(k).join(' '), m = Math.max(meas(A, size), meas(B, size)); if (!best || m < best.m) best = { m, L: [A, B] }; }
+  for (let k = 1; k < ws.length; k++) {   // break at a sentence end when it fits; never next to × or =
+    const A = ws.slice(0, k).join(' '), B = ws.slice(k).join(' '), wA = meas(A, size), wB = meas(B, size);
+    let m = Math.max(wA, wB) + (/[.?!:,]$/.test(ws[k - 1]) ? 0 : 160) + (/^[×=]$/.test(ws[k]) || /^[×=]$/.test(ws[k - 1]) ? 2000 : 0) + (Math.max(wA, wB) > 880 ? 5000 : 0);
+    if (!best || m < best.m) best = { m, L: [A, B] }; }
   return best.L;
 }
 function drawCaption(t) {
