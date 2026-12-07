@@ -12,7 +12,9 @@ Mode gaya untuk soal CPNS (TIU SKD: numerik, perbandingan, silogisme, dan sebaga
 | Huruf | Lilita / IM Fell | Caveat Bold (judul, soal) dan Medium (catatan); watermark tetap Lilita |
 | Caption | kotak krem bergaris tinta | chip kertas (strip krem di atas blok gelap yang bergeser), wipe kiri→kanan, Caveat 62 px, maks. 2 baris, sisi bawah y 1480 |
 
-Tetap sama: kartu soal utuh di frame 1 (y 240–1680), host stiker (sprites/, sprites30/) dengan peta pose, watermark HAWREIREI 40% di y 1530, kosong di bawah y 1560, kartu TANTANGAN lalu KOMENTAR, dan pull-back ke seluruh halaman. Satu ide per video, tanpa teaser video lain.
+Tetap sama: kartu soal utuh di frame 1 (y 240–1680), host stiker (sprites/, sprites30/) dengan peta pose, watermark HAWREIREI 40% di y 1530, kosong di bawah y 1560, kartu TANTANGAN lalu KOMENTAR, dan pull-back ke seluruh halaman.
+
+**Akhir = awal (loop).** Setelah KOMENTAR: cubit keluar ke seluruh halaman, judul ditulis, lalu kamera kembali ke kartu soal. Ujung penghapus stylus menyapu kartu pita demi pita: tiap pita dihapus (OCC) lalu digambar ulang (`cardBand(i, t, ghost)` dengan seed per pita), sehingga kartu kembali persis seperti frame 1. Frame terakhir = frame 1: kamera hook, host BIG dengan pose palms, tanpa caption dan tanpa watermark (watermark memudar sebelum kembali). Baris VO terakhir menyambung ke baris pertama, mis. "Sekarang coba lagi, sepuluh detik saja." lalu "Jumlah bibit sama dengan…". Cek: selisih piksel frame 0 dan frame terakhir harus mendekati nol. Satu ide per video, tanpa teaser video lain.
 
 ## Ciri khas CPNS
 - **Pill label**: `TIU SKD · <MODEL>` dengan blok mustard.

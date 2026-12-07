@@ -223,7 +223,7 @@ function TXT(s, x, y, size, o, t0, d) {
   const x0 = Math.max(0, Math.floor(PX(x - size * 0.4))), y0 = Math.max(0, Math.floor(PY(y - size * 1.25 - Math.abs(T.rot) * T.tot))),
     x1 = Math.min(BW, Math.ceil(PX(x + T.tot + size * 0.5))), y1 = Math.min(BH, Math.ceil(PY(y + size * 0.6 + Math.abs(T.rot) * T.tot))), w = x1 - x0, h = y1 - y0;
   T.box = [x - size * 0.1, y - size * 0.85, x + T.tot, y + size * 0.3];
-  const e = { t0, d: d ?? T.L / (o.cps || 900), kind: 'write', T, wx: [x + T.tot / 2, y], nib: p => textNib(T, p),
+  const e = { t0, ghost: o.ghost, d: d ?? T.L / (o.cps || 900), kind: 'write', T, wx: [x + T.tot / 2, y], nib: p => textNib(T, p),
     apply(prog) {
       const target = clamp(prog) * T.L; if (target <= 0) return;
       tmpSize(TMP, w, h); tx.setTransform(1, 0, 0, 1, 0, 0); tx.clearRect(0, 0, w, h);
@@ -258,7 +258,7 @@ function TXT(s, x, y, size, o, t0, d) {
 // ---------- parts ----------
 function circleStroke(cx, cy, r, o, t0, d) {   // sketched circle: start anywhere, overlap a little
   const a0 = o.a0 ?? rnd(0, TAU), turn = o.turn ?? 1.07, ry = o.ry ?? r;
-  return PEN(ell(cx, cy, r, ry, o.rot || 0, a0, a0 + TAU * turn, Math.max(16, r * 0.7 | 0)), { w: o.w ?? 2.2, layer: o.layer, ta: 0.1, tb: 0.12, wob: o.wob ?? 0.5, p: o.p, kind: o.kind }, t0, d);
+  return PEN(ell(cx, cy, r, ry, o.rot || 0, a0, a0 + TAU * turn, Math.max(16, r * 0.7 | 0)), { w: o.w ?? 2.2, layer: o.layer, ta: 0.1, tb: 0.12, wob: o.wob ?? 0.5, p: o.p, kind: o.kind, ghost: o.ghost }, t0, d);
 }
 function arrow(P, o, t0, d) {
   const lay = o.layer || 'coral', w = o.w ?? 4.6;
