@@ -41,18 +41,20 @@ const SAY = {
   2: ['Menghitung 10 perkalian? Kelamaan.', 'Pakai 2 cek cepat.', 'Pakai'],
   3: ['Cek 1: angka satuan. Kalikan satuannya saja.'],
   4: ['A. 4 × 6, ujungnya 4. 8 × 6, ujungnya 8.', 'Beda, coret!', 'Beda'],
-  5: ['C. 2 × 8, 6. 8 × 3, 4. Coret!'],
-  6: ['D. 7 × 4, 8. 0 × 2, 0. Coret!'],
-  7: ['B dan E satuannya sama.', 'Tapi belum tentu hasilnya sama.', 'Tapi'],
-  8: ['Cek 2: faktor prima.', 'Ada faktor prima di satu sisi saja? Pasti beda.', 'Ada'],
-  9: ['B. 38 = 2 × 19.', 'Kanan tidak punya 19. Coret!', 'Kanan'],
-  10: ['E. 26 = 2 × 13. 39 = 3 × 13.', 'Sama-sama punya 13.', 'Sama-sama'],
-  11: ['Coret 13-nya. 2 × 36 = 72. 24 × 3 = 72.', 'Sama! Jawabannya E.', 'Sama!'],
-  12: ['Buktinya: ambil 2 petak, 72 bibit.', 'Bagikan ke 24 petak sisanya, tiap petak tambah 3. Jadi 24 × 39.', 'Bagikan'],
-  13: ['Ingat: satuan untuk menyaring, faktor prima untuk memastikan.'],
-  14: ['Giliranmu! Pasangan mana yang sama?', 'Tulis hurufnya di komentar.', 'Tulis'],
-  15: ['Mau dibahas soal apa lagi? Tulis di komentar, ya!'],
-  16: ['Sekarang coba lagi, 10 detik saja.'],
+  5: ['B. 5 × 8, ujungnya 0. 0 × 6, 0.', 'Sama, lolos dulu.', 'Sama'],
+  6: ['C. 2 × 8, 6. 8 × 3, 4. Coret!'],
+  7: ['D. 7 × 4, 8. 0 × 2, 0. Coret!'],
+  8: ['E. 6 × 6, ujungnya 6. 4 × 9, ujungnya 6.', 'Lolos juga.', 'Lolos'],
+  9: ['Tapi satuan sama belum tentu hasilnya sama.'],
+  10: ['Cek 2: faktor prima.', 'Ada faktor prima di satu sisi saja? Pasti beda.', 'Ada'],
+  11: ['B. 38 = 2 × 19.', 'Kanan tidak punya 19. Coret!', 'Kanan'],
+  12: ['E. 26 = 2 × 13. 39 = 3 × 13.', 'Sama-sama punya 13.', 'Sama-sama'],
+  13: ['Coret 13-nya. 2 × 36 = 72. 24 × 3 = 72.', 'Sama! Jawabannya E.', 'Sama!'],
+  14: ['Buktinya: ambil 2 petak, 72 bibit.', 'Bagikan ke 24 petak sisanya, tiap petak tambah 3. Jadi 24 × 39.', 'Bagikan'],
+  15: ['Ingat: satuan untuk menyaring, faktor prima untuk memastikan.'],
+  16: ['Giliranmu! Pasangan mana yang sama?', 'Tulis hurufnya di komentar.', 'Tulis'],
+  17: ['Mau dibahas soal apa lagi? Tulis di komentar, ya!'],
+  18: ['Sekarang coba lagi, 10 detik saja.'],
 };
 let CAPS = [];
 function buildCaps() {
@@ -169,46 +171,48 @@ function buildPage() {
   const row = (k, t0) => { strike(OL[k].x0 - 8, OL[k].x1 + 10, OY(k) - 24, t0, 0.24); ljkOut(k, t0 + 0.26); };
   unitNote(OL[0], 0, 0, '4×6=24', WD(4, 'Empat kali')); unitNote(OL[0], 0, 1, '8×6=48', WD(4, 'Delapan kali'));
   row(0, WD(4, 'Beda'));
-  unitNote(OL[2], 2, 0, '2×8=16', WD(5, 'Dua kali')); unitNote(OL[2], 2, 1, '8×3=24', WD(5, 'Delapan kali'));
-  row(2, WD(5, 'Coret'));
-  unitNote(OL[3], 3, 0, '7×4=28', WD(6, 'Tujuh')); unitNote(OL[3], 3, 1, '0×2=0', WD(6, 'Nol kali'));
-  row(3, WD(6, 'Coret'));
-  t = WD(7, 'B dan E');
-  unitNote(OL[1], 1, 0, '5×8=40', t); unitNote(OL[1], 1, 1, '0×6=0', t + 0.5);
-  unitNote(OL[4], 4, 0, '6×6=36', t + 1.0); unitNote(OL[4], 4, 1, '4×9=36', t + 1.5);
-  LINE([['belum tentu!', 'coral']], 700, OY(1) - 4, 46, { f: 'CM', rot: -0.06 }, WD(7, 'Tapi'), 0.5);
+  unitNote(OL[2], 2, 0, '2×8=16', WD(6, 'Dua kali')); unitNote(OL[2], 2, 1, '8×3=24', WD(6, 'Delapan kali'));
+  row(2, WD(6, 'Coret'));
+  unitNote(OL[3], 3, 0, '7×4=28', WD(7, 'Tujuh')); unitNote(OL[3], 3, 1, '0×2=0', WD(7, 'Nol kali'));
+  row(3, WD(7, 'Coret'));
+  const lolos = (k, t0) => BLOB(box(OL[k].x0 + 70, OY(k) - 64, OL[k].x1 + 6, OY(k) + 8), C.sage, { dx: 9, dy: 7, a: 0.55, amp: 2, sp: 12 }, t0, 0.3);
+  unitNote(OL[1], 1, 0, '5×8=40', WD(5, 'Lima kali')); unitNote(OL[1], 1, 1, '0×6=0', WD(5, 'Nol kali'));
+  lolos(1, WD(5, 'Sama'));
+  unitNote(OL[4], 4, 0, '6×6=36', WD(8, 'Enam kali')); unitNote(OL[4], 4, 1, '4×9=36', WD(8, 'Empat kali'));
+  lolos(4, WD(8, 'Lolos'));
+  LINE([['belum tentu!', 'coral']], 700, OY(1) - 4, 46, { f: 'CM', rot: -0.06 }, WD(9, 'Tapi'), 0.5);
 
   // ================= v08 · CEK 2 =================
-  PILL('CEK 2', 210, 2840, 50, C.sage, LA(8) - 0.1, { sp: 1.12 });
-  LINE([['faktor prima di satu sisi saja?', 'graph']], 90, 2950, 58, { f: 'CM' }, WD(8, 'Ada'), 0.9);
-  LINE([['pasti ', 'graph'], ['BEDA', 'coral']], 90, 3030, 64, {}, WD(8, 'Pasti'), 0.45);
+  PILL('CEK 2', 210, 2840, 50, C.sage, LA(10) - 0.1, { sp: 1.12 });
+  LINE([['faktor prima di satu sisi saja?', 'graph']], 90, 2950, 58, { f: 'CM' }, WD(10, 'Ada'), 0.9);
+  LINE([['pasti ', 'graph'], ['BEDA', 'coral']], 90, 3030, 64, {}, WD(10, 'Pasti'), 0.45);
   // B: 38 = 2×19, nothing with 19 on the right
   const fNote = (L, k, i, txt, t0, d = 0.35) => LINE([[txt, 'coral']], ctrN(L, i), OY(k) - 62, 42, { align: 'center' }, t0, d);
-  OCC(box(OL[1].x0, OY(1) - 100, OL[1].x1 + 10, OY(1) - 50), LA(9) - 0.2, ['coral'], false);
-  OCC(box(OL[1].x1 + 12, OY(1) - 60, 1040, OY(1) + 20), LA(9) - 0.2, ['coral'], false);   // 'belum tentu!' has done its job     // make room: the units notes on B step aside
-  const n19 = fNote(OL[1], 1, 3, '2×19', WD(9, 'Tiga puluh delapan'));
-  circleStroke(n19.x1 - meas('19', 42) / 2, OY(1) - 75, 20, { layer: 'coral', w: 2.4, ry: 18 }, WD(9, 'sembilan belas'), 0.15);
-  LINE([['tanpa 19', 'coral']], ctrR(OL[1]), OY(1) - 62, 42, { align: 'center', f: 'CM' }, WD(9, 'Kanan'), 0.4);
-  row(1, WD(9, 'Coret'));
+  OCC(box(OL[1].x0, OY(1) - 100, OL[1].x1 + 10, OY(1) - 50), LA(11) - 0.2, ['coral'], false);
+  OCC(box(OL[1].x1 + 12, OY(1) - 60, 1040, OY(1) + 20), LA(11) - 0.2, ['coral'], false);   // 'belum tentu!' has done its job     // make room: the units notes on B step aside
+  const n19 = fNote(OL[1], 1, 3, '2×19', WD(11, 'Tiga puluh delapan'));
+  circleStroke(n19.x1 - meas('19', 42) / 2, OY(1) - 75, 20, { layer: 'coral', w: 2.4, ry: 18 }, WD(11, 'sembilan belas'), 0.15);
+  LINE([['tanpa 19', 'coral']], ctrR(OL[1]), OY(1) - 62, 42, { align: 'center', f: 'CM' }, WD(11, 'Kanan'), 0.4);
+  row(1, WD(11, 'Coret'));
   // E: 26 = 2×13, 39 = 3×13
-  OCC(box(OL[4].x0, OY(4) - 100, OL[4].x1 + 10, OY(4) - 50), LA(10) - 0.2, ['coral'], false);
-  const e1 = fNote(OL[4], 4, 1, '2×13', WD(10, 'Dua puluh enam')), e2 = fNote(OL[4], 4, 7, '3×13', WD(10, 'Tiga puluh sembilan'));
-  BLOB(box(OL[4].x0 + 70, OY(4) - 64, OL[4].x1 + 6, OY(4) + 8), C.mustard, { dx: 9, dy: 7, a: 0.7, amp: 2, sp: 12 }, WD(10, 'Sama-sama'), 0.3);
+  OCC(box(OL[4].x0, OY(4) - 100, OL[4].x1 + 10, OY(4) - 50), LA(12) - 0.2, ['coral'], false);
+  const e1 = fNote(OL[4], 4, 1, '2×13', WD(12, 'Dua puluh enam')), e2 = fNote(OL[4], 4, 7, '3×13', WD(12, 'Tiga puluh sembilan'));
+  BLOB(box(OL[4].x0 + 70, OY(4) - 64, OL[4].x1 + 6, OY(4) + 8), C.mustard, { dx: 9, dy: 7, a: 0.7, amp: 2, sp: 12, replace: true }, WD(12, 'Sama-sama'), 0.3);
   // v11: cancel the 13s, compare what is left
-  t = WD(11, 'Coret tiga');
+  t = WD(13, 'Coret tiga');
   const s13 = (N) => { const x = N.x1 - meas('13', 42) / 2; return PEN([[x - 18, OY(4) - 58], [x + 18, OY(4) - 94]], { layer: 'coral', w: 3.6, ta: 0.05, tb: 0.1 }, t, 0.12); };
   s13(e1); t += 0.2; s13(e2);
-  LINE([['2 × 36 = ', 'graph'], ['72', 'coral']], 110, 1532, 56, {}, WD(11, 'Dua kali'), 0.6);
-  LINE([['24 × 3 = ', 'graph'], ['72', 'coral']], 470, 1532, 56, {}, WD(11, 'Dua puluh empat'), 0.6);
-  t = WD(11, 'Sama!'); CUE.ketemu = t;
+  LINE([['2 × 36 = ', 'graph'], ['72', 'coral']], 110, 1532, 56, {}, WD(13, 'Dua kali'), 0.6);
+  LINE([['24 × 3 = ', 'graph'], ['72', 'coral']], 470, 1532, 56, {}, WD(13, 'Dua puluh empat'), 0.6);
+  t = WD(13, 'Sama!'); CUE.ketemu = t;
   circleStroke(ctrN(OL[4], 0) - 18, OY(4) - 26, 48, { layer: 'coral', w: 5, ry: 44 }, t, 0.25);
   burst(ctrN(OL[4], 0) - 18, OY(4) - 26, 66, 100, 6, t + 0.2, -2.9, -0.3);
-  t = WD(11, 'Jawabannya');
+  t = WD(13, 'Jawabannya');
   BLOB(ell(bub(4), LJ, 27, 27, 0, 0, TAU, 28), C.graphite, { dx: 2, dy: 2, a: 0.88, sp: 5, amp: 1 }, t, 0.45);   // the 2B pencil fills E
   check(bub(4) + 70, LJ - 6, 60, t + 0.5);
 
   // ================= v12 · proof: 26 × 36 seedbed → 24 × 39 =================
-  t = LA(12) - 0.55;
+  t = LA(14) - 0.55;
   PEN(rrect(1196, 160, 1226, 190, 6).concat([[1202, 160]]), { w: 1.8, ta: 0.1, tb: 0.1 }, t, 0.1);
   BLOB(box(1196, 160, 1226, 190), C.sage, { dx: 6, dy: 5, a: 0.85, sp: 8 }, t + 0.1, 0.05);
   LINE([['= 1 bibit', 'graph']], 1240, 188, 40, { f: 'CM' }, t + 0.15, 0.25);
@@ -224,11 +228,11 @@ function buildPage() {
   LINE([['36', 'coral'], [' bibit', 'graph']], (gx(0) + gx(36)) / 2, 272, 52, { align: 'center' }, t + 0.1, 0.4);
   LINE([['26', 'coral']], gx(0) - 20, (gy(0) + gy(26)) / 2 + 8, 64, { align: 'right' }, t + 0.5, 0.25);
   LINE([['petak', 'graph']], gx(0) - 20, (gy(0) + gy(26)) / 2 + 58, 38, { align: 'right', f: 'CM' }, t + 0.75, 0.25);
-  t = Math.max(t + 1.0, WD(12, 'ambil'));
+  t = Math.max(t + 1.0, WD(14, 'ambil'));
   PEN([[gx(0) - 8, gy(2)], [gx(36) + 8, gy(2)]], { layer: 'coral', w: 3.4, ta: 0.05, tb: 0.05 }, t, 0.3);
   BLOB(stripP, C.strip, { dx: 7, dy: 6, a: 0.9, sp: 8, ang: 0, replace: true }, t + 0.3, 0.4);
   LINE([['2 × 36 = ', 'graph'], ['72', 'coral']], 1300, 850, 56, {}, t + 0.4, 0.6);
-  const tSh = WD(12, 'Bagikan'), stag = 0.011, fly = 0.55, tLand = tSh + 71 * stag + fly;
+  const tSh = WD(14, 'Bagikan'), stag = 0.011, fly = 0.55, tLand = tSh + 71 * stag + fly;
   CUE.tSh = tSh; CUE.tLand = tLand;
   OCC(box(gx(0) - 2, gy(0) - 2, gx(36) + 12, gy(2) + 7), tSh, [], true);
   const chips = [];
@@ -250,8 +254,8 @@ function buildPage() {
   t = PEN([[gx(0), gy(2)], [gx(39), gy(2)], [gx(39), gy(26)], [gx(36), gy(26)]], { w: 2.6, smooth: false, ta: 0.02, tb: 0.02 }, tLand + 0.1, 0.4);
   for (let c = 37; c < 39; c++) PEN([[gx(c), gy(2)], [gx(c), gy(26)]], { layer: 'light', w: 1.15, p: 0.65 }, t + (c - 37) * 0.05, 0.05);
   for (let r = 3; r < 26; r++) PEN([[gx(36), gy(r)], [gx(39), gy(r)]], { layer: 'light', w: 1.15, p: 0.65 }, t + 0.1 + (r - 3) * 0.012, 0.012);
-  LINE([['72 : 24 = ', 'graph'], ['3', 'coral']], 1680, 850, 56, {}, Math.max(t + 0.4, WD(12, 'tiap petak')), 0.6);
-  t = WD(12, 'Jadi');
+  LINE([['72 : 24 = ', 'graph'], ['3', 'coral']], 1680, 850, 56, {}, Math.max(t + 0.4, WD(14, 'tiap petak')), 0.6);
+  t = WD(14, 'Jadi');
   OCC(box(gx(0) - 140, gy(0) + 160, gx(0) - 6, gy(26) - 140), t - 0.05, ['light', 'graph', 'coral'], false);
   OCC(box(1480, 218, 1820, 292), t - 0.05, ['light', 'graph', 'coral'], false);
   LINE([['24', 'coral']], gx(0) - 20, (gy(2) + gy(26)) / 2 + 8, 64, { align: 'right' }, t, 0.3);
@@ -262,31 +266,31 @@ function buildPage() {
   CUE.n936 = big.end;
 
   // ================= v13 · recap on the tips card =================
-  LINE([['= saring cepat', 'coral']], 380, 2595, 56, { f: 'CM' }, WD(13, 'satuan'), 0.5);
-  LINE([['= memastikan', 'coral']], 380, 2855, 56, { f: 'CM' }, WD(13, 'faktor prima'), 0.5);
+  LINE([['= saring cepat', 'coral']], 380, 2595, 56, { f: 'CM' }, WD(15, 'satuan'), 0.5);
+  LINE([['= memastikan', 'coral']], 380, 2855, 56, { f: 'CM' }, WD(15, 'faktor prima'), 0.5);
 
   // ================= v14 · TANTANGAN =================
-  t = PILL('TANTANGAN', 1640, 1215, 54, '#e8907a', LA(14) - 0.15, { sp: 1.12 });
-  LINE([['Pasangan mana yang ', 'graph'], ['SAMA?', 'coral']], 1640, 1345, 70, { align: 'center' }, WD(14, 'Pasangan'), 0.6);
+  t = PILL('TANTANGAN', 1640, 1215, 54, '#e8907a', LA(16) - 0.15, { sp: 1.12 });
+  LINE([['Pasangan mana yang ', 'graph'], ['SAMA?', 'coral']], 1640, 1345, 70, { align: 'center' }, WD(16, 'Pasangan'), 0.6);
   const TO = [['A.', 21, 16, 14, 25], ['B.', 22, 15, 33, 10], ['C.', 35, 12, 28, 16], ['D.', 26, 15, 25, 16]];
-  t = WD(14, 'Pasangan') + 0.65;
+  t = WD(16, 'Pasangan') + 0.65;
   TO.forEach(([l, a, b, c, d], k) => LINE([[l + '  ', 'graph'], [`${a} × ${b}`, 'graph'], ['  vs  ', 'light'], [`${c} × ${d}`, 'graph']], 1250, 1470 + k * 108, 66, {}, t + k * 0.25, 0.26));
-  const tc = LINE([['tulis hurufnya di komentar', 'coral']], 1250, 1900, 52, { f: 'CM' }, WD(14, 'Tulis'), 0.7);
+  const tc = LINE([['tulis hurufnya di komentar', 'coral']], 1250, 1900, 52, { f: 'CM' }, WD(16, 'Tulis'), 0.7);
   arrow([[tc.x1 + 30, 1852], [tc.x1 + 34, 1895], [tc.x1 + 30, 1930]], { head: 16, w: 4 }, tc.end, 0.25);
 
   // ================= v15 · KOMENTAR =================
-  t = PILL('KOMENTAR', 1640, 2110, 54, C.blue, LA(15) - 0.25, { sp: 1.12 });
-  LINE([['Mau dibahas', 'graph']], 1640, 2250, 90, { align: 'center' }, WD(15, 'Mau'), 0.45);
-  LINE([['soal ', 'graph'], ['apa lagi?', 'coral']], 1640, 2350, 90, { align: 'center' }, WD(15, 'soal'), 0.5);
-  const kc = LINE([['tulis di komentar', 'graph']], 1640, 2440, 54, { align: 'center', f: 'CM' }, WD(15, 'Tulis'), 0.5);
+  t = PILL('KOMENTAR', 1640, 2110, 54, C.blue, LA(17) - 0.25, { sp: 1.12 });
+  LINE([['Mau dibahas', 'graph']], 1640, 2250, 90, { align: 'center' }, WD(17, 'Mau'), 0.45);
+  LINE([['soal ', 'graph'], ['apa lagi?', 'coral']], 1640, 2350, 90, { align: 'center' }, WD(17, 'soal'), 0.5);
+  const kc = LINE([['tulis di komentar', 'graph']], 1640, 2440, 54, { align: 'center', f: 'CM' }, WD(17, 'Tulis'), 0.5);
   arrow([[kc.x1 + 30, 2395], [kc.x1 + 34, 2440], [kc.x1 + 30, 2475]], { head: 16, w: 4 }, kc.end, 0.25);
 
   // ================= the loop: whole page, title, back into the soal card, rub-out → frame 1 =================
-  CUE.out = LB(15) + 0.1; CUE.whole = CUE.out + 0.9;
+  CUE.out = LB(17) + 0.1; CUE.whole = CUE.out + 0.9;
   const ti = LINE([['Pasangan yang ', 'graph'], ['Sama', 'graph']], 90, 3230, 120, {}, CUE.whole - 0.1, 0.8);
   BLOB(box(ti.at(1) - 6, 3155, ti.x1 + 8, 3242), C.mustard, { dx: 12, dy: 10, a: 0.85, amp: 2.6, sp: 14 }, ti.end, 0.2);
   PEN([[96, 3272], [330, 3266], [600, 3274], [ti.x1, 3264]], { layer: 'coral', w: 6, ta: 0.06, tb: 0.25, wob: 1.1 }, ti.end + 0.2, 0.2);
-  CUE.back0 = Math.max(ti.end + 0.5, LA(16) + 0.2); CUE.back1 = CUE.back0 + 1.0;
+  CUE.back0 = Math.max(ti.end + 0.5, LA(18) + 0.2); CUE.back1 = CUE.back0 + 1.0;
   CUE.e0 = CUE.back1 - 0.15; const eStep = 0.085, NB = BANDS.length - 1;
   for (let i = 0; i < NB; i++) { const te = CUE.e0 + i * eStep;
     OCC(box(-40, BANDS[i], 1120, BANDS[i + 1]), te, ['light', 'graph', 'coral'], true); cardBand(i, te + 0.001, true); }
@@ -303,7 +307,7 @@ function buildPage() {
     ctx.strokeStyle = '#c9bdab'; ctx.lineWidth = 1.3; ctx.strokeRect(-22, 34, 44, 560); ctx.restore(); } });
   SFX.push({ t: CUE.e0, type: 'erase', d: CUE.e1 - CUE.e0, pan: 0 });
   CUE.done = CUE.e1;
-  DUR = Math.max(CUE.e1 + 0.6, LB(16) + 0.4);
+  DUR = Math.max(CUE.e1 + 0.6, LB(18) + 0.4);
 
   // ================= camera =================
   const K = (t, s, k, dz = 1, dr = 0) => ({ t, x: SHOT[s][0], y: SHOT[s][1], z: SHOT[s][2] * dz, r: SHOT[s][3] + dr, k });
@@ -314,40 +318,42 @@ function buildPage() {
   // one option at a time, close up (row baseline at screen y 700)
   const rowShot = (k, z, cx, r) => [cx, OY(k) + (960 - 700) / z, z, r];
   SHOT.r0 = rowShot(0, 1.5, 398, -1.2); SHOT.r2 = rowShot(2, 1.5, 398, 1.0); SHOT.r3 = rowShot(3, 1.5, 398, -0.8);
-  SHOT.r1 = rowShot(1, 1.5, 398, 0.9); SHOT.r4 = rowShot(4, 1.3, 430, -0.6); SHOT.be = [520, 1515, 1.05, 0.4];
+  SHOT.r1 = rowShot(1, 1.5, 398, 0.9); SHOT.r4 = rowShot(4, 1.3, 430, -0.6); SHOT.be = [520, 1515, 1.05, 0.4]; SHOT.r4b = rowShot(4, 1.5, 398, 0.8);
   const band = k => [40, OY(k) - 112, 1010, OY(k) + 40];
-  FOCUS = [[LA(4) + 0.1, LB(4) + 0.35, [band(0)]], [LA(5) + 0.1, LB(5) + 0.35, [band(2)]], [LA(6) + 0.1, LB(6) + 0.35, [band(3)]],
-    [LA(7) + 0.1, LB(7) + 0.35, [band(1), band(4)]], [LA(9) + 0.1, LB(9) + 0.35, [band(1)]], [LA(10) + 0.1, LB(11) + 0.35, [[40, OY(4) - 112, 1010, LJ + 48]]]];
+  FOCUS = [[LA(4) + 0.1, LB(4) + 0.35, [band(0)]], [LA(5) + 0.1, LB(5) + 0.35, [band(1)]], [LA(8) + 0.1, LB(8) + 0.35, [band(4)]], [LA(6) + 0.1, LB(6) + 0.35, [band(2)]], [LA(7) + 0.1, LB(7) + 0.35, [band(3)]],
+    [LA(9) + 0.1, LB(9) + 0.35, [band(1), band(4)]], [LA(11) + 0.1, LB(11) + 0.35, [band(1)]], [LA(12) + 0.1, LB(13) + 0.35, [[40, OY(4) - 112, 1010, LJ + 48]]]];
   go(LA(4) - 0.15, 'r0'); hold(LB(4), 'r0', 1.02);
-  go(LA(5) - 0.15, 'r2'); hold(LB(5), 'r2', 1.02);
-  go(LA(6) - 0.15, 'r3'); hold(LB(6), 'r3', 1.02);
-  go(LA(7) - 0.15, 'be'); hold(LB(7), 'be', 1.02);
-  go(LA(8) - 0.1, 'tips'); hold(LB(8), 'tips', 1.02);
-  go(LA(9) - 0.15, 'r1'); hold(LB(9), 'r1', 1.02);
-  go(LA(10) - 0.15, 'r4'); hold(CUE.ketemu - 0.05, 'r4', 1.03);
+  go(LA(5) - 0.15, 'r1'); hold(LB(5), 'r1', 1.02);
+  go(LA(6) - 0.15, 'r2'); hold(LB(6), 'r2', 1.02);
+  go(LA(7) - 0.15, 'r3'); hold(LB(7), 'r3', 1.02);
+  go(LA(8) - 0.15, 'r4b'); hold(LB(8), 'r4b', 1.02);
+  go(LA(9) - 0.15, 'be'); hold(LB(9), 'be', 1.02);
+  go(LA(10) - 0.1, 'tips'); hold(LB(10), 'tips', 1.02);
+  go(LA(11) - 0.15, 'r1'); hold(LB(11), 'r1', 1.02);
+  go(LA(12) - 0.15, 'r4'); hold(CUE.ketemu - 0.05, 'r4', 1.03);
   CAM.push(K(CUE.ketemu + 0.12, 'r4', 'p', 1.12));
-  CAM.push(K(CUE.ketemu + 0.9, 'r4', 'g', 1.0)); hold(LB(11), 'r4', 1.01);
-  go(LA(12) - 0.4, 'hall'); hold(CUE.tSh - 0.05, 'hall', 1.03, 0.5);
-  CAM.push(K(CUE.tLand, 'hall', 'g', 1.1, 1.2)); hold(WD(12, 'Jadi'), 'hall', 1.08, 0.8);
+  CAM.push(K(CUE.ketemu + 0.9, 'r4', 'g', 1.0)); hold(LB(13), 'r4', 1.01);
+  go(LA(14) - 0.4, 'hall'); hold(CUE.tSh - 0.05, 'hall', 1.03, 0.5);
+  CAM.push(K(CUE.tLand, 'hall', 'g', 1.1, 1.2)); hold(WD(14, 'Jadi'), 'hall', 1.08, 0.8);
   CAM.push(K(CUE.n936 + 0.3, 'hall', 'g', 0.98, 0));
-  go(LA(13), 'tips'); hold(LB(13), 'tips', 1.03);
-  go(LA(14) - 0.2, 'tant'); hold(LB(14), 'tant', 1.02, -0.3);
-  go(LA(15) - 0.3, 'kom'); hold(CUE.out, 'kom', 1.02);
+  go(LA(15), 'tips'); hold(LB(15), 'tips', 1.03);
+  go(LA(16) - 0.2, 'tant'); hold(LB(16), 'tant', 1.02, -0.3);
+  go(LA(17) - 0.3, 'kom'); hold(CUE.out, 'kom', 1.02);
   const zW = 0.38, yW = 1700 + (960 - 770) / zW;
   CAM.push({ t: CUE.whole, x: 1080, y: yW, z: zW, r: 0, k: 'g' }, { t: CUE.back0, x: 1080, y: yW, z: zW * 1.01, r: 0, k: 'd' });
   CAM.push(K(CUE.back1, 'hook', 'g'), K(DUR, 'hook', 'd'));   // ends exactly on the frame-1 framing: the video loops
   CAM.sort((a, b) => a.t - b.t);
   CAM.forEach((b, i) => { if (i && (b.k === 'g' || b.k === 'p') && b.t > CAM[i - 1].t) SFX.push({ t: CAM[i - 1].t, type: b.k === 'p' ? 'punch' : 'gesture', d: b.t - CAM[i - 1].t, pan: 0 }); });
   SFX.push({ t: CUE.ketemu, type: 'bell', d: 0, pan: -0.3 }, { t: tSh, type: 'shatter', d: tLand - tSh, pan: 0.3 }, { t: tLand, type: 'land', d: 0, pan: 0.5 },
-    { t: WD(9, 'Coret'), type: 'buzz', d: 0, pan: -0.2 }, { t: CUE.n936, type: 'bell2', d: 0, pan: 0.2 }, { t: CUE.whole, type: 'whole', d: 0, pan: 0 });
+    { t: WD(11, 'Coret'), type: 'buzz', d: 0, pan: -0.2 }, { t: CUE.n936, type: 'bell2', d: 0, pan: 0.2 }, { t: CUE.whole, type: 'whole', d: 0, pan: 0 });
 
   // ================= host =================
   const BR = [890, 1290], BIG = [890, 1720];
   const SM = [945, 1290, 0.55];   // smaller, tucked in the corner while one option fills the screen
-  HOSTK = [[0, ...BIG, 0.8], [LA(2) - 0.4, ...BR, 0.72], [LA(4) - 0.4, ...SM], [LA(8) - 0.4, ...BR, 0.72], [LA(9) - 0.4, ...SM], [LA(12) - 0.4, ...BR, 0.72], [CUE.out, ...BR, 0.72], [CUE.whole, 950, 1370, 0.52], [CUE.back1 - 0.1, ...BIG, 0.8]];
-  POSES = [[0, 'palms'], [LA(2), 'confused'], [LA(3), 'idea'], [LA(4), 'pointer'], [LA(7), 'think'], [LA(8), 'idea'], [LA(9), 'pointer'],
-    [WD(9, 'Coret') - 0.1, 'wrong'], [LA(10), 'think'], [CUE.ketemu - 0.05, 'cheer'], [LA(12), 'write'], [tSh, 'cheeks'], [CUE.n936 - 0.4, 'thumbs'],
-    [LA(13), 'pointer'], [LA(14), 'pointyou'], [LA(15), 'present'], [CUE.out + 0.4, 'wave'], [CUE.back1 - 0.1, 'palms']];
+  HOSTK = [[0, ...BIG, 0.8], [LA(2) - 0.4, ...BR, 0.72], [LA(4) - 0.4, ...SM], [LA(10) - 0.4, ...BR, 0.72], [LA(11) - 0.4, ...SM], [LA(14) - 0.4, ...BR, 0.72], [CUE.out, ...BR, 0.72], [CUE.whole, 950, 1370, 0.52], [CUE.back1 - 0.1, ...BIG, 0.8]];
+  POSES = [[0, 'palms'], [LA(2), 'confused'], [LA(3), 'idea'], [LA(4), 'pointer'], [WD(5, 'Sama'), 'thumbs'], [LA(6), 'pointer'], [WD(8, 'Lolos'), 'thumbs'], [LA(9), 'think'], [LA(10), 'idea'], [LA(11), 'pointer'],
+    [WD(11, 'Coret') - 0.1, 'wrong'], [LA(12), 'think'], [CUE.ketemu - 0.05, 'cheer'], [LA(14), 'write'], [tSh, 'cheeks'], [CUE.n936 - 0.4, 'thumbs'],
+    [LA(15), 'pointer'], [LA(16), 'pointyou'], [LA(17), 'present'], [CUE.out + 0.4, 'wave'], [CUE.back1 - 0.1, 'palms']];
 }
 
 // ---------------------------------------------------------------- host (sticker sprites from the channel's set)

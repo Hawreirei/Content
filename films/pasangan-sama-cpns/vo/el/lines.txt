@@ -2,9 +2,11 @@ Jumlah bibit sama dengan jumlah petak kali bibit per petak. Pasangan mana yang h
 Menghitung sepuluh perkalian? Kelamaan. Pakai dua cek cepat.
 Cek satu: angka satuan. Kalikan satuannya saja.
 A. Empat kali enam, ujungnya empat. Delapan kali enam, ujungnya delapan. Beda, coret!
+B. Lima kali delapan, ujungnya nol. Nol kali enam, nol. Sama, lolos dulu.
 C. Dua kali delapan, enam. Delapan kali tiga, empat. Coret!
 D. Tujuh kali empat, delapan. Nol kali dua, nol. Coret!
-B dan E satuannya sama. Tapi belum tentu hasilnya sama.
+E. Enam kali enam, ujungnya enam. Empat kali sembilan, ujungnya enam. Lolos juga.
+Tapi satuan sama belum tentu hasilnya sama.
 Cek dua: faktor prima. Ada faktor prima di satu sisi saja? Pasti beda.
 B. Tiga puluh delapan, dua kali sembilan belas. Kanan tidak punya sembilan belas. Coret!
 E. Dua puluh enam, dua kali tiga belas. Tiga puluh sembilan, tiga kali tiga belas. Sama-sama punya tiga belas.
