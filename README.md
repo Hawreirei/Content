@@ -14,6 +14,7 @@ Aset dan mesin video matematika 9:16 channel **Hawreirei**.
 | `tools/cut_stickers.py` | Potong sheet stiker baru menjadi sprite PNG |
 | `refs/` | Sheet stiker sumber |
 | `examples/` | Naskah dan subtitle film yang sudah jadi |
+| `modes/cpns-sketch/` | **Mode CPNS** (Tablet Sketch Explainer): `MODE.md` + template (`engine.js`, `index.html`, `mix.py`, font Caveat). Contoh: `films/pasangan-sama-cpns` |
 
 Butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 

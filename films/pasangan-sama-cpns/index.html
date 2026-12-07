@@ -1,0 +1,425 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pasangan yang Sama</title>
+<style>
+@font-face{font-family:CB;src:url(fonts/Caveat-Bold.ttf);font-display:block}
+@font-face{font-family:CM;src:url(fonts/Caveat-Medium.ttf);font-display:block}
+@font-face{font-family:Lilita;src:url(fonts/Lilita.woff2);font-display:block}
+html,body{margin:0;background:#f3eadb;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// HAWREIREI × Tablet Sketch Explainer, CPNS mode — "Pasangan yang Sama" (TIU SKD, model 1), 9:16.
+// One cream tablet canvas: pencil lines go down first, offset colour blocks after; the canvas is panned, pinched and turned
+// between ideas. House rules kept: hook card whole on frame 1, the creator's sticker host, caption box ending at y 1480,
+// HAWREIREI watermark at y 1530 (40 %), TANTANGAN + KOMENTAR cards, pull-back at the end. Timing comes from vo/el/align.json
+// (draft estimate until the creator's own recording is aligned), +VO_OFF.
+const W = 1080, H = 1920, FPS = 24;
+const QS = new URLSearchParams(location.search), CLEAN = QS.get('clean') === '1';
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const X0 = -200, Y0 = -260, DW = 2560, DH = 4300, S = 1.12;
+const BW = Math.round(DW * S), BH = Math.round(DH * S);
+const PX = x => (x - X0) * S, PY = y => (y - Y0) * S;
+const C = { paper: '#f3eadb', graphite: '#43362e', light: '#a8998a', coral: '#dc6a4c', mustard: '#f1c04f',
+  chair: '#9cc4d6', strip: '#ec8d3e', stage: '#d9a77a', blue: '#7fa6c9', sage: '#a9c79a', red: '#C8463A' };
+</script>
+<script src="engine.js"></script>
+<script>
+// ---------------------------------------------------------------- timing from the narration
+const VO_OFF = 0.3;
+let ALIGN = [], LTXT = [], DUR = 90;
+const LA = i => ALIGN[i - 1].a + VO_OFF, LB = i => ALIGN[i - 1].b + VO_OFF;
+// time at which `needle` begins in line i: its character position, walked along the speech segments (pauses skipped)
+function WD(i, needle, frac = 0) {
+  const s = LTXT[i - 1], k = s.indexOf(needle); if (k < 0) throw new Error('needle ' + needle + ' not in line ' + i);
+  const p = (k + needle.length * frac) / s.length, segs = ALIGN[i - 1].segs, tot = segs.reduce((a, g) => a + g[1] - g[0], 0);
+  let left = p * tot; for (const g of segs) { const d = g[1] - g[0]; if (left <= d) return g[0] + left + VO_OFF; left -= d; }
+  return LB(i);
+}
+// captions: the narration as spoken, display spelling, digits; [text] or [first, second, needle where the second starts]
+const SAY = {
+  2: ['Menghitung 10 perkalian? Kelamaan.', 'Pakai 2 cek cepat.', 'Pakai'],
+  3: ['Cek 1: angka satuan. Kalikan satuannya saja.'],
+  4: ['A. 4 × 6, ujungnya 4. 8 × 6, ujungnya 8.', 'Beda, coret!', 'Beda'],
+  5: ['C. 2 × 8, 6. 8 × 3, 4. Coret!'],
+  6: ['D. 7 × 4, 8. 0 × 2, 0. Coret!'],
+  7: ['B dan E satuannya sama.', 'Tapi belum tentu hasilnya sama.', 'Tapi'],
+  8: ['Cek 2: faktor prima.', 'Ada faktor prima di satu sisi saja? Pasti beda.', 'Ada'],
+  9: ['B. 38 = 2 × 19.', 'Kanan tidak punya 19. Coret!', 'Kanan'],
+  10: ['E. 26 = 2 × 13. 39 = 3 × 13.', 'Sama-sama punya 13.', 'Sama-sama'],
+  11: ['Coret 13-nya. 2 × 36 = 72. 24 × 3 = 72.', 'Sama! Jawabannya E.', 'Sama!'],
+  12: ['Buktinya: ambil 2 petak, 72 bibit.', 'Bagikan ke 24 petak sisanya, tiap petak tambah 3. Jadi 24 × 39.', 'Bagikan'],
+  13: ['Ingat: satuan untuk menyaring, faktor prima untuk memastikan.'],
+  14: ['Giliranmu! Pasangan mana yang sama?', 'Tulis hurufnya di komentar.', 'Tulis'],
+  15: ['Mau dibahas soal apa lagi? Tulis di komentar, ya!'],
+};
+let CAPS = [];
+function buildCaps() {
+  CAPS = [];
+  for (let i = 2; i <= 15; i++) {
+    const s = SAY[i]; if (!s) continue;
+    const a = LA(i) - 0.1, next = i < 15 ? LA(i + 1) - 0.08 : DUR - 0.3, end = Math.min(next, LB(i) + 1.0);
+    if (s.length === 3) { const cut = WD(i, s[2]) - 0.05; CAPS.push([a, cut, s[0]], [cut, end, s[1]]); }
+    else CAPS.push([a, end, s[0]]);
+  }
+  window.SUBS = CAPS;
+}
+
+// ---------------------------------------------------------------- page helpers
+const mc = document.createElement('canvas').getContext('2d');
+const meas = (s, size, f = 'CB') => { mc.font = `${size}px ${f}`; return mc.measureText(s).width; };
+// a line of lettering in several pencils: parts [[text, layer]], written left to right in one go
+function LINE(parts, x, y, size, o, t0, d) {
+  const f = o.f || 'CB', ws = parts.map(p => meas(p[0], size, f) * (o.sp || 1)), tw = ws.reduce((a, b) => a + b, 0);
+  let cx = o.align === 'center' ? x - tw / 2 : o.align === 'right' ? x - tw : x; const x0 = cx;
+  const lens = parts.map(p => Math.max(1, p[0].replace(/ /g, '').length)), tl = lens.reduce((a, b) => a + b, 0);
+  let t = t0; const els = [];
+  parts.forEach((p, i) => { const dd = d * lens[i] / tl; if (p[0].trim()) els.push(TXT(p[0], cx, y, size, { f, k: o.k ?? 0.8, jit: o.jit ?? 0.45, rot: o.rot || 0, layer: p[1] || 'graph', sp: o.sp }, t, dd)); cx += ws[i]; t += dd; });
+  return { x0, x1: cx, y, size, els, end: t0 + d, at: k => x0 + ws.slice(0, k).reduce((a, b) => a + b, 0), w: i => ws[i] };
+}
+function rrect(x0, y0, x1, y1, r) {
+  const P = [], arc = (cx, cy, a0) => { for (let k = 0; k <= 6; k++) { const a = a0 + k / 6 * Math.PI / 2; P.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } };
+  arc(x1 - r, y0 + r, -Math.PI / 2); arc(x1 - r, y1 - r, 0); arc(x0 + r, y1 - r, Math.PI / 2); arc(x0 + r, y0 + r, Math.PI); return P;
+}
+const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+// a pill label drawn the sketch way: capsule outline, capital letters, an offset colour block under it
+function PILL(text, cx, cy, size, col, t0, o = {}) {
+  const w = meas(text, size) * (o.sp ?? 1.08) + size * 1.2, h = size * 1.35, P = rrect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, h / 2);
+  let t = PEN(P.concat([P[0], P[1]]), { w: 2.6, ta: 0.05, tb: 0.05 }, t0, 0.32);
+  const L = LINE([[text, 'graph']], cx, cy + size * 0.34, size, { align: 'center', sp: o.sp ?? 1.08 }, t, 0.45);
+  BLOB(P, col, { dx: 9, dy: 8, a: 0.88, amp: 2, sp: 12, ang: -0.2 }, L.end, 0.25);
+  return L.end + 0.25;
+}
+function strike(x0, x1, y, t0, d = 0.22, w = 5) { return PEN([[x0, y + 3], [(x0 + x1) / 2, y - 2], [x1, y + 2]], { layer: 'coral', w, ta: 0.05, tb: 0.1, wob: 1.0 }, t0, d); }
+function burst(cx, cy, r0, r1, n, t0, a0 = -2.6, a1 = -0.5) {
+  let t = t0; for (let k = 0; k < n; k++) { const a = a0 + (a1 - a0) * k / (n - 1); t = PEN([[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0], [cx + Math.cos(a) * r1, cy + Math.sin(a) * r1]], { layer: 'coral', w: 4.5, ta: 0.1, tb: 0.3, wob: 0.2 }, t, 0.05); } return t;
+}
+function scribble(x0, y0, x1, y1, n, t0, d) {
+  const P = []; for (let k = 0; k <= n; k++) { const u = k / n; P.push([lerp(x0, x1, u) + rnd(-6, 6), k % 2 ? y0 + rnd(-4, 4) : y1 + rnd(-4, 4)]); }
+  return PEN(P, { layer: 'coral', w: 3.4, ta: 0.04, tb: 0.06, wob: 0.6 }, t0, d);
+}
+function check(cx, cy, s, t0) { return PEN([[cx - s * 0.5, cy], [cx - s * 0.12, cy + s * 0.4], [cx + s * 0.6, cy - s * 0.55]], { layer: 'coral', w: 6, ta: 0.08, tb: 0.15, wob: 0.4 }, t0, 0.22); }
+
+// ---------------------------------------------------------------- the page
+// CPNS mode (TIU SKD): A soal card with an answer-sheet row (LJK) · B tips card (CEK 1 / CEK 2) · C proof grid
+// · F TANTANGAN · G KOMENTAR · title written last.
+const G = { x: 1300, y: 300, c: 18 };
+const gx = c => G.x + c * G.c, gy = r => G.y + r * G.c;
+const CUE = {}; let CAM = [], DYN = [], SFX = [], HOSTK = [], POSES = [];
+const SHOT = {
+  hook: [540, 960, 1.0, 0], tips: [540, 2980, 1.0, 1.2], opt: [540, 1484, 0.92, -0.8], hall: [1650, 880, 1.05, -1.4],
+  tant: [1640, 1887, 0.95, 0.9], kom: [1640, 2500, 0.95, -0.8],
+};
+function buildPage() {
+  R = mulberry(20261207);
+  const PRE = -3;   // already on the page at frame 1 (the soal card is the thumbnail)
+
+  // ================= A · soal card =================
+  PILL('TIU SKD · PASANGAN SAMA', 540, 235, 46, C.mustard, PRE);
+  LINE([['Pola tanam bibit:', 'graph']], 90, 385, 84, {}, PRE, 0.5);
+  LINE([['jumlah petak × bibit per petak', 'graph']], 90, 470, 62, { f: 'CM' }, PRE, 0.5);
+  LINE([['Pasangan mana yang', 'graph']], 90, 600, 80, {}, PRE, 0.5);
+  const q2 = LINE([['hasilnya ', 'graph'], ['SAMA?', 'coral']], 90, 695, 80, {}, PRE, 0.5);
+  BLOB(box(q2.at(1) - 4, 640, q2.x1 + 6, 708), C.mustard, { dx: 10, dy: 8, a: 0.8, amp: 2.2, sp: 12, ang: -0.1 }, PRE, 0.2);
+  const OPT = [['A.', 24, 36, 18, 46], ['B.', 25, 38, 20, 46], ['C.', 32, 28, 28, 33], ['D.', 27, 34, 30, 32], ['E.', 26, 36, 24, 39]];
+  const OY = k => 860 + k * 145;
+  const OL = OPT.map(([l, a, b, c, d], k) => LINE([[l + '  ', 'graph'], [String(a), 'graph'], [' × ', 'graph'], [String(b), 'graph'], ['  vs  ', 'light'], [String(c), 'graph'], [' × ', 'graph'], [String(d), 'graph']], 90, OY(k), 72, {}, PRE, 0.4));
+  const ctrL = L => (L.at(1) + L.at(3) + L.w(3)) / 2, ctrR = L => (L.at(5) + L.at(7) + L.w(7)) / 2, ctrN = (L, i) => L.at(i) + L.w(i) / 2;
+  // the answer-sheet row (LJK): bubbles filled with a 2B pencil at the end
+  const LJ = 1615, bub = k => 300 + k * 92;
+  LINE([['Jawab:', 'graph']], 90, LJ + 14, 50, { f: 'CM' }, PRE, 0.3);
+  'ABCDE'.split('').forEach((ch, k) => { circleStroke(bub(k), LJ, 30, { w: 2.2, ry: 30 }, PRE, 0.1); LINE([[ch, 'light']], bub(k), LJ + 13, 36, { align: 'center', f: 'CM' }, PRE, 0.1); });
+  const ljkOut = (k, t0) => PEN([[bub(k) - 26, LJ + 22], [bub(k) + 26, LJ - 22]], { layer: 'coral', w: 3.4, ta: 0.05, tb: 0.1 }, t0, 0.12);
+
+  // ================= v02 · ten products? too slow (tips card, top) =================
+  let t = LA(2) + 0.2;
+  const SW = [230, 2350];
+  circleStroke(SW[0], SW[1], 70, { w: 2.8, ry: 70 }, t, 0.35);
+  PEN([[SW[0] - 12, SW[1] - 74], [SW[0] - 12, SW[1] - 92], [SW[0] + 12, SW[1] - 92], [SW[0] + 12, SW[1] - 74]], { w: 2.6, smooth: false }, t + 0.35, 0.12);
+  BLOB(ell(SW[0], SW[1], 66, 66, 0, 0, TAU, 30), C.chair, { dx: 7, dy: 6, a: 0.6, sp: 10 }, t + 0.5, 0.2);
+  CUE.sw0 = t + 0.5; CUE.sw1 = LB(2) + 0.2;
+  DYN.push({ t0: CUE.sw0, t1: 1e9, draw(tt, cam) {   // the stopwatch hand: racing while "kelamaan", then still
+    const u = Math.min(tt, CUE.sw1) - CUE.sw0, a = -Math.PI / 2 + u * (tt < WD(2, 'Kelamaan') ? 5 : 12);
+    const [X, Y] = toScreen(cam, SW[0] + 7, SW[1] + 6), [X2, Y2] = toScreen(cam, SW[0] + 7 + Math.cos(a) * 52, SW[1] + 6 + Math.sin(a) * 52);
+    ctx.save(); ctx.strokeStyle = C.coral; ctx.lineCap = 'round'; ctx.lineWidth = 5 * cam.z; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X2, Y2); ctx.stroke();
+    ctx.fillStyle = C.graphite; ctx.beginPath(); ctx.arc(X, Y, 6 * cam.z, 0, TAU); ctx.fill(); ctx.restore(); } });
+  LINE([['10 perkalian?', 'graph']], 340, 2365, 76, {}, WD(2, 'Menghitung'), 0.6);
+  LINE([['kelamaan!', 'coral']], 360, 2445, 58, { f: 'CM', rot: -0.05 }, WD(2, 'Kelamaan'), 0.4);
+  PEN([[340, 2380], [560, 2350], [790, 2372]], { layer: 'coral', w: 3.2, ta: 0.05, tb: 0.1 }, WD(2, 'Kelamaan') + 0.4, 0.2);
+
+  // ================= v03 · CEK 1 =================
+  t = PILL('CEK 1', 210, 2580, 50, C.mustard, LA(3) - 0.1, { sp: 1.12 });
+  LINE([['angka satuan: kalikan satuannya saja', 'graph']], 90, 2690, 58, { f: 'CM' }, WD(3, 'Kalikan') - 0.1, 0.9);
+  // units notes above each product: "4×6=24" with the last digit ringed
+  function unitNote(L, k, side, txt, t0) {
+    const cx = side ? ctrR(L) : ctrL(L), y = OY(k) - 62, head = txt.slice(0, -1), last = txt.slice(-1);
+    const N = LINE([[head, 'coral'], [last, 'coral']], cx, y, 48, { f: 'CB', align: 'center' }, t0, 0.35);
+    circleStroke(N.at(1) + N.w(1) / 2, y - 15, 21, { layer: 'coral', w: 2.4, ry: 19 }, t0 + 0.38, 0.14);
+    return t0 + 0.52;
+  }
+  const row = (k, t0) => { strike(OL[k].x0 - 8, OL[k].x1 + 10, OY(k) - 24, t0, 0.24); ljkOut(k, t0 + 0.26); };
+  unitNote(OL[0], 0, 0, '4×6=24', WD(4, 'Empat kali')); unitNote(OL[0], 0, 1, '8×6=48', WD(4, 'Delapan kali'));
+  row(0, WD(4, 'Beda'));
+  unitNote(OL[2], 2, 0, '2×8=16', WD(5, 'Dua kali')); unitNote(OL[2], 2, 1, '8×3=24', WD(5, 'Delapan kali'));
+  row(2, WD(5, 'Coret'));
+  unitNote(OL[3], 3, 0, '7×4=28', WD(6, 'Tujuh')); unitNote(OL[3], 3, 1, '0×2=0', WD(6, 'Nol kali'));
+  row(3, WD(6, 'Coret'));
+  t = WD(7, 'B dan E');
+  unitNote(OL[1], 1, 0, '5×8=40', t); unitNote(OL[1], 1, 1, '0×6=0', t + 0.5);
+  unitNote(OL[4], 4, 0, '6×6=36', t + 1.0); unitNote(OL[4], 4, 1, '4×9=36', t + 1.5);
+  LINE([['belum tentu!', 'coral']], 700, OY(1) - 4, 46, { f: 'CM', rot: -0.06 }, WD(7, 'Tapi'), 0.5);
+
+  // ================= v08 · CEK 2 =================
+  PILL('CEK 2', 210, 2840, 50, C.sage, LA(8) - 0.1, { sp: 1.12 });
+  LINE([['faktor prima di satu sisi saja?', 'graph']], 90, 2950, 58, { f: 'CM' }, WD(8, 'Ada'), 0.9);
+  LINE([['pasti ', 'graph'], ['BEDA', 'coral']], 90, 3030, 64, {}, WD(8, 'Pasti'), 0.45);
+  // B: 38 = 2×19, nothing with 19 on the right
+  const fNote = (L, k, i, txt, t0, d = 0.35) => LINE([[txt, 'coral']], ctrN(L, i), OY(k) - 62, 42, { align: 'center' }, t0, d);
+  OCC(box(OL[1].x0, OY(1) - 100, OL[1].x1 + 10, OY(1) - 50), LA(9) - 0.2, ['coral'], false);     // make room: the units notes on B step aside
+  const n19 = fNote(OL[1], 1, 3, '2×19', WD(9, 'Tiga puluh delapan'));
+  circleStroke(n19.x1 - meas('19', 42) / 2, OY(1) - 75, 20, { layer: 'coral', w: 2.4, ry: 18 }, WD(9, 'sembilan belas'), 0.15);
+  LINE([['tanpa 19', 'coral']], ctrR(OL[1]), OY(1) - 62, 42, { align: 'center', f: 'CM' }, WD(9, 'Kanan'), 0.4);
+  row(1, WD(9, 'Coret'));
+  // E: 26 = 2×13, 39 = 3×13
+  OCC(box(OL[4].x0, OY(4) - 100, OL[4].x1 + 10, OY(4) - 50), LA(10) - 0.2, ['coral'], false);
+  const e1 = fNote(OL[4], 4, 1, '2×13', WD(10, 'Dua puluh enam')), e2 = fNote(OL[4], 4, 7, '3×13', WD(10, 'Tiga puluh sembilan'));
+  BLOB(box(OL[4].x0 + 70, OY(4) - 64, OL[4].x1 + 6, OY(4) + 8), C.mustard, { dx: 9, dy: 7, a: 0.7, amp: 2, sp: 12 }, WD(10, 'Sama-sama'), 0.3);
+  // v11: cancel the 13s, compare what is left
+  t = WD(11, 'Coret tiga');
+  const s13 = (N) => { const x = N.x1 - meas('13', 42) / 2; return PEN([[x - 18, OY(4) - 58], [x + 18, OY(4) - 94]], { layer: 'coral', w: 3.6, ta: 0.05, tb: 0.1 }, t, 0.12); };
+  s13(e1); t += 0.2; s13(e2);
+  LINE([['2 × 36 = ', 'graph'], ['72', 'coral']], 110, 1532, 56, {}, WD(11, 'Dua kali'), 0.6);
+  LINE([['24 × 3 = ', 'graph'], ['72', 'coral']], 470, 1532, 56, {}, WD(11, 'Dua puluh empat'), 0.6);
+  t = WD(11, 'Sama!'); CUE.ketemu = t;
+  circleStroke(ctrN(OL[4], 0) - 18, OY(4) - 26, 48, { layer: 'coral', w: 5, ry: 44 }, t, 0.25);
+  burst(ctrN(OL[4], 0) - 18, OY(4) - 26, 66, 100, 6, t + 0.2, -2.9, -0.3);
+  t = WD(11, 'Jawabannya');
+  BLOB(ell(bub(4), LJ, 27, 27, 0, 0, TAU, 28), C.graphite, { dx: 2, dy: 2, a: 0.88, sp: 5, amp: 1 }, t, 0.45);   // the 2B pencil fills E
+  check(bub(4) + 70, LJ - 6, 60, t + 0.5);
+
+  // ================= v12 · proof: 26 × 36 seedbed → 24 × 39 =================
+  t = LA(12) - 0.55;
+  PEN(rrect(1196, 160, 1226, 190, 6).concat([[1202, 160]]), { w: 1.8, ta: 0.1, tb: 0.1 }, t, 0.1);
+  BLOB(box(1196, 160, 1226, 190), C.sage, { dx: 6, dy: 5, a: 0.85, sp: 8 }, t + 0.1, 0.05);
+  LINE([['= 1 bibit', 'graph']], 1240, 188, 40, { f: 'CM' }, t + 0.15, 0.25);
+  const OUT = [[gx(0), gy(0)], [gx(36), gy(0)], [gx(36), gy(26)], [gx(0), gy(26)], [gx(0), gy(0)]];
+  t = PEN(OUT, { w: 2.6, smooth: false, ta: 0.02, tb: 0.02 }, t + 0.4, 0.45);
+  for (let c = 1; c < 36; c++) PEN(c % 2 ? [[gx(c), gy(0)], [gx(c), gy(26)]] : [[gx(c), gy(26)], [gx(c), gy(0)]], { layer: 'light', w: 1.15, p: 0.65 }, t + (c - 1) * 0.012, 0.012);
+  const th = t + 35 * 0.012;
+  for (let r = 1; r < 26; r++) PEN(r % 2 ? [[gx(0), gy(r)], [gx(36), gy(r)]] : [[gx(36), gy(r)], [gx(0), gy(r)]], { layer: 'light', w: 1.15, p: 0.65 }, th + (r - 1) * 0.014, 0.014);
+  t = th + 25 * 0.014;
+  const bodyP = box(gx(0), gy(2), gx(36), gy(26)), stripP = box(gx(0), gy(0), gx(36), gy(2));
+  BLOB(bodyP, C.sage, { dx: 7, dy: 6, a: 0.85, sp: 13, ang: -0.35 }, t, 0.35);
+  BLOB(stripP, C.sage, { dx: 7, dy: 6, a: 0.85, sp: 11, ang: -0.35 }, t + 0.35, 0.06);
+  LINE([['36', 'coral'], [' bibit', 'graph']], (gx(0) + gx(36)) / 2, 272, 52, { align: 'center' }, t + 0.1, 0.4);
+  LINE([['26', 'coral']], gx(0) - 20, (gy(0) + gy(26)) / 2 + 8, 64, { align: 'right' }, t + 0.5, 0.25);
+  LINE([['petak', 'graph']], gx(0) - 20, (gy(0) + gy(26)) / 2 + 58, 38, { align: 'right', f: 'CM' }, t + 0.75, 0.25);
+  t = Math.max(t + 1.0, WD(12, 'ambil'));
+  PEN([[gx(0) - 8, gy(2)], [gx(36) + 8, gy(2)]], { layer: 'coral', w: 3.4, ta: 0.05, tb: 0.05 }, t, 0.3);
+  BLOB(stripP, C.strip, { dx: 7, dy: 6, a: 0.9, sp: 8, ang: 0, replace: true }, t + 0.3, 0.4);
+  LINE([['2 × 36 = ', 'graph'], ['72', 'coral']], 1300, 850, 56, {}, t + 0.4, 0.6);
+  const tSh = WD(12, 'Bagikan'), stag = 0.011, fly = 0.55, tLand = tSh + 71 * stag + fly;
+  CUE.tSh = tSh; CUE.tLand = tLand;
+  OCC(box(gx(0) - 2, gy(0) - 2, gx(36) + 12, gy(2) + 7), tSh, [], true);
+  const chips = [];
+  for (let i = 0; i < 72; i++) {
+    const c = Math.floor(i / 2), r = i % 2, k = Math.floor(i / 24), j = i % 24;
+    chips.push({ a: [gx(c) + 16, gy(r) + 15], b: [gx(36 + k) + 16, gy(2 + j) + 15], t0: tSh + (71 - i) * stag, rot: rnd(-3, 3), h: rnd(120, 260) });
+  }
+  DYN.push({ t0: tSh, t1: tLand + 0.06, draw(tt, cam) {
+    ctx.save(); ctx.globalCompositeOperation = 'multiply';
+    for (const q of chips) {
+      const u = clamp((tt - q.t0) / fly), e = eio(u);
+      const x = lerp(q.a[0], q.b[0], e), y = lerp(q.a[1], q.b[1], e) - Math.sin(Math.PI * u) * q.h;
+      const [X, Y] = toScreen(cam, x, y), s = G.c * cam.z * (1 + 0.25 * Math.sin(Math.PI * u));
+      ctx.save(); ctx.translate(X, Y); ctx.rotate(cam.r + q.rot * Math.sin(Math.PI * u)); ctx.fillStyle = 'rgba(236,141,62,0.92)'; ctx.fillRect(-s / 2, -s / 2, s, s); ctx.restore();
+    }
+    ctx.restore(); } });
+  BLOB(box(gx(36), gy(2), gx(39), gy(26)), C.strip, { dx: 7, dy: 6, a: 0.9, sp: 8, ang: 0, ghost: true }, tLand, 0.04);
+  OCC(box(gx(0) - 4, gy(0) - 6, gx(36) + 4, gy(2) - 2), tLand + 0.05, ['light', 'graph', 'coral'], false);
+  t = PEN([[gx(0), gy(2)], [gx(39), gy(2)], [gx(39), gy(26)], [gx(36), gy(26)]], { w: 2.6, smooth: false, ta: 0.02, tb: 0.02 }, tLand + 0.1, 0.4);
+  for (let c = 37; c < 39; c++) PEN([[gx(c), gy(2)], [gx(c), gy(26)]], { layer: 'light', w: 1.15, p: 0.65 }, t + (c - 37) * 0.05, 0.05);
+  for (let r = 3; r < 26; r++) PEN([[gx(36), gy(r)], [gx(39), gy(r)]], { layer: 'light', w: 1.15, p: 0.65 }, t + 0.1 + (r - 3) * 0.012, 0.012);
+  LINE([['72 : 24 = ', 'graph'], ['3', 'coral']], 1680, 850, 56, {}, Math.max(t + 0.4, WD(12, 'tiap petak')), 0.6);
+  t = WD(12, 'Jadi');
+  OCC(box(gx(0) - 140, gy(0) + 160, gx(0) - 6, gy(26) - 140), t - 0.05, ['light', 'graph', 'coral'], false);
+  OCC(box(1480, 218, 1820, 292), t - 0.05, ['light', 'graph', 'coral'], false);
+  LINE([['24', 'coral']], gx(0) - 20, (gy(2) + gy(26)) / 2 + 8, 64, { align: 'right' }, t, 0.3);
+  LINE([['petak', 'graph']], gx(0) - 20, (gy(2) + gy(26)) / 2 + 58, 38, { align: 'right', f: 'CM' }, t + 0.3, 0.2);
+  LINE([['39', 'coral'], [' bibit', 'graph']], (gx(0) + gx(39)) / 2, gy(2) - 18, 52, { align: 'center' }, t + 0.5, 0.4);
+  const big = LINE([['24 × 39 = ', 'graph'], ['936', 'coral']], 1650, 960, 80, { align: 'center' }, t + 0.9, 0.7);
+  BLOB(box(big.at(1) - 4, 905, big.x1 + 6, 968), C.mustard, { dx: 10, dy: 8, a: 0.8, amp: 2, sp: 12 }, big.end, 0.25);
+  CUE.n936 = big.end;
+
+  // ================= v13 · recap on the tips card =================
+  LINE([['= saring cepat', 'coral']], 380, 2595, 56, { f: 'CM' }, WD(13, 'satuan'), 0.5);
+  LINE([['= memastikan', 'coral']], 380, 2855, 56, { f: 'CM' }, WD(13, 'faktor prima'), 0.5);
+
+  // ================= v14 · TANTANGAN =================
+  t = PILL('TANTANGAN', 1640, 1215, 54, '#e8907a', LA(14) - 0.15, { sp: 1.12 });
+  LINE([['Pasangan mana yang ', 'graph'], ['SAMA?', 'coral']], 1640, 1345, 70, { align: 'center' }, WD(14, 'Pasangan'), 0.6);
+  const TO = [['A.', 21, 16, 14, 25], ['B.', 22, 15, 33, 10], ['C.', 35, 12, 28, 16], ['D.', 26, 15, 25, 16]];
+  t = WD(14, 'Pasangan') + 0.65;
+  TO.forEach(([l, a, b, c, d], k) => LINE([[l + '  ', 'graph'], [`${a} × ${b}`, 'graph'], ['  vs  ', 'light'], [`${c} × ${d}`, 'graph']], 1250, 1470 + k * 108, 66, {}, t + k * 0.25, 0.26));
+  const tc = LINE([['tulis hurufnya di komentar', 'coral']], 1250, 1900, 52, { f: 'CM' }, WD(14, 'Tulis'), 0.7);
+  arrow([[tc.x1 + 30, 1852], [tc.x1 + 34, 1895], [tc.x1 + 30, 1930]], { head: 16, w: 4 }, tc.end, 0.25);
+
+  // ================= v15 · KOMENTAR =================
+  t = PILL('KOMENTAR', 1640, 2110, 54, C.blue, LA(15) - 0.25, { sp: 1.12 });
+  LINE([['Mau dibahas', 'graph']], 1640, 2250, 90, { align: 'center' }, WD(15, 'Mau'), 0.45);
+  LINE([['soal ', 'graph'], ['apa lagi?', 'coral']], 1640, 2350, 90, { align: 'center' }, WD(15, 'soal'), 0.5);
+  const kc = LINE([['tulis di komentar', 'graph']], 1640, 2440, 54, { align: 'center', f: 'CM' }, WD(15, 'Tulis'), 0.5);
+  arrow([[kc.x1 + 30, 2395], [kc.x1 + 34, 2440], [kc.x1 + 30, 2475]], { head: 16, w: 4 }, kc.end, 0.25);
+
+  // ================= the whole page, title written last =================
+  CUE.out = LB(15) + 0.5; CUE.whole = CUE.out + 1.3;
+  const ti = LINE([['Pasangan yang ', 'graph'], ['Sama', 'graph']], 90, 3230, 120, {}, CUE.whole + 0.1, 0.9);
+  BLOB(box(ti.at(1) - 6, 3155, ti.x1 + 8, 3242), C.mustard, { dx: 12, dy: 10, a: 0.85, amp: 2.6, sp: 14 }, ti.end, 0.25);
+  PEN([[96, 3272], [330, 3266], [600, 3274], [ti.x1, 3264]], { layer: 'coral', w: 6, ta: 0.06, tb: 0.25, wob: 1.1 }, ti.end + 0.3, 0.25);
+  CUE.done = ti.end + 0.6;
+  DUR = CUE.done + 2.4;
+
+  // ================= camera =================
+  const K = (t, s, k, dz = 1, dr = 0) => ({ t, x: SHOT[s][0], y: SHOT[s][1], z: SHOT[s][2] * dz, r: SHOT[s][3] + dr, k });
+  const go = (a, s, dz = 1) => { const P = CAM[CAM.length - 1]; CAM.push({ ...P, t: Math.max(P.t + 0.05, a - 0.45), k: 'd' }, K(a + 0.4, s, 'g', dz)); };
+  const hold = (t, s, dz = 1, dr = 0) => CAM.push(K(t, s, 'd', dz, dr));
+  CAM = [K(0, 'hook', 'd'), K(LB(1) - 0.2, 'hook', 'd', 1.015)];
+  go(LA(2) - 0.1, 'tips'); hold(LB(3), 'tips', 1.03, 0.3);
+  go(LA(4), 'opt'); hold(LB(7), 'opt', 1.02, 0.3);
+  go(LA(8) - 0.1, 'tips'); hold(LB(8), 'tips', 1.02);
+  go(LA(9), 'opt'); hold(CUE.ketemu - 0.05, 'opt', 1.03);
+  CAM.push({ ...K(CUE.ketemu + 0.12, 'opt', 'p', 1.12), y: SHOT.opt[1] - 20 });
+  CAM.push(K(CUE.ketemu + 0.9, 'opt', 'g', 1.03)); hold(LB(11), 'opt', 1.03);
+  go(LA(12) - 0.4, 'hall'); hold(CUE.tSh - 0.05, 'hall', 1.03, 0.5);
+  CAM.push(K(CUE.tLand, 'hall', 'g', 1.1, 1.2)); hold(WD(12, 'Jadi'), 'hall', 1.08, 0.8);
+  CAM.push(K(CUE.n936 + 0.3, 'hall', 'g', 0.98, 0));
+  go(LA(13), 'tips'); hold(LB(13), 'tips', 1.03);
+  go(LA(14) - 0.2, 'tant'); hold(LB(14), 'tant', 1.02, -0.3);
+  go(LA(15) - 0.3, 'kom'); hold(CUE.out, 'kom', 1.02);
+  const zW = 0.38, yW = 1700 + (960 - 770) / zW;
+  CAM.push({ t: CUE.whole, x: 1080, y: yW, z: zW, r: 0, k: 'g' }, { t: DUR, x: 1080, y: yW, z: zW * 1.005, r: 0, k: 'd' });
+  CAM.sort((a, b) => a.t - b.t);
+  CAM.forEach((b, i) => { if (i && (b.k === 'g' || b.k === 'p') && b.t > CAM[i - 1].t) SFX.push({ t: CAM[i - 1].t, type: b.k === 'p' ? 'punch' : 'gesture', d: b.t - CAM[i - 1].t, pan: 0 }); });
+  SFX.push({ t: CUE.ketemu, type: 'bell', d: 0, pan: -0.3 }, { t: tSh, type: 'shatter', d: tLand - tSh, pan: 0.3 }, { t: tLand, type: 'land', d: 0, pan: 0.5 },
+    { t: WD(9, 'Coret'), type: 'buzz', d: 0, pan: -0.2 }, { t: CUE.n936, type: 'bell2', d: 0, pan: 0.2 }, { t: CUE.whole, type: 'whole', d: 0, pan: 0 });
+
+  // ================= host =================
+  const BR = [890, 1290], BIG = [890, 1720];
+  HOSTK = [[0, ...BIG, 0.8], [LA(2) - 0.4, ...BR, 0.72], [CUE.out, ...BR, 0.72], [CUE.whole, 950, 1370, 0.52]];
+  POSES = [[0, 'palms'], [LA(2), 'confused'], [LA(3), 'idea'], [LA(4), 'pointer'], [LA(7), 'think'], [LA(8), 'idea'], [LA(9), 'pointer'],
+    [WD(9, 'Coret') - 0.1, 'wrong'], [LA(10), 'think'], [CUE.ketemu - 0.05, 'cheer'], [LA(12), 'write'], [tSh, 'cheeks'], [CUE.n936 - 0.4, 'thumbs'],
+    [LA(13), 'pointer'], [LA(14), 'pointyou'], [LA(15), 'present'], [CUE.out + 0.4, 'wave']];
+}
+
+// ---------------------------------------------------------------- host (sticker sprites from the channel's set)
+const SPR = {}, BODY_H = 380, SHEET_BODY = { a: 361, b: 510 };
+const POSE = { neutral: ['a', 0], palms: ['a', 1], cheer: ['a', 2], cheeks: ['a', 3], armsup: ['a', 4], present: ['a', 5],
+  think: ['b', 1], idea: ['b', 2], pointyou: ['b', 3], confused: ['b', 4], wrong: ['b', 5], thumbs: ['b', 6], write: ['b', 7], wave: ['b', 14],
+  shrug: ['b', 17], clap: ['b', 18], pointer: ['b', 21], crossed: ['b', 24] };
+function poseAt(t) { let p = POSES[0], t0 = 0; for (const [a, n] of POSES) if (t >= a) { p = [a, n]; } return p; }
+function hostAt(t) {
+  let i = 0; while (i < HOSTK.length - 1 && t >= HOSTK[i + 1][0]) i++;
+  const a = HOSTK[i], b = HOSTK[i + 1];
+  if (b && t > b[0] - 0.55) { const u = eio(clamp((t - b[0] + 0.55) / 0.55)); return [lerp(a[1], b[1], u), lerp(a[2], b[2], u) - Math.sin(Math.PI * u) * 180, lerp(a[3], b[3], u)]; }
+  return [a[1], a[2], a[3]];
+}
+function drawHost(t) {
+  const [x, y, sc] = hostAt(t), [p0, name] = poseAt(t), [sh, i] = POSE[name], im = SPR[sh + i]; if (!im) return;
+  const pop = 1 + 0.12 * Math.exp(-(t - p0) * 9) * Math.cos((t - p0) * 26);
+  const k = BODY_H / SHEET_BODY[sh] * sc, w = im.width * k, h = im.height * k, br = 1 + 0.012 * Math.sin(t * 3.1);
+  ctx.save(); ctx.translate(x, y); ctx.scale(pop, pop * br);
+  ctx.shadowColor = 'rgba(80,60,40,.28)'; ctx.shadowBlur = 10; ctx.shadowOffsetX = 9; ctx.shadowOffsetY = 8;   // a sticker on the glass
+  ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore();
+}
+
+// ---------------------------------------------------------------- bottom block: caption chip (ends at y 1480) + watermark (y 1530)
+const CAP_BOTTOM = 1480, WM_Y = 1530;
+let SHOWN = [];
+function capLines(tx, size) {
+  if (meas(tx, size) <= 880) return [tx];
+  const ws = tx.split(' '); let best = null;
+  for (let k = 1; k < ws.length; k++) { const A = ws.slice(0, k).join(' '), B = ws.slice(k).join(' '), m = Math.max(meas(A, size), meas(B, size)); if (!best || m < best.m) best = { m, L: [A, B] }; }
+  return best.L;
+}
+function drawCaption(t) {
+  const i = CAPS.findIndex(([a, b]) => t >= a && t < b); if (i < 0) return;
+  const [a, b, tx] = CAPS[i], size = 62, lines = capLines(tx, size), lh = 70;
+  const w = Math.max(...lines.map(l => meas(l, size))) + 70, h = lines.length * lh + 40, x = W / 2 - w / 2, y = CAP_BOTTOM - h;
+  const fin = clamp((t - a) / 0.2), fout = clamp((b - t) / 0.15);
+  ctx.save(); ctx.globalAlpha = fout;
+  ctx.beginPath(); ctx.rect(x - 20, y - 20, (w + 50) * eo(fin), h + 50); ctx.clip();
+  ctx.fillStyle = '#e4d6bd'; ctx.globalAlpha = fout * 0.85; ctx.beginPath(); ctx.roundRect(x + 10, y + 9, w, h, 12); ctx.fill();
+  ctx.fillStyle = '#fbf7ee'; ctx.globalAlpha = fout; ctx.beginPath(); ctx.roundRect(x, y, w, h, 12); ctx.fill();
+  ctx.strokeStyle = 'rgba(67,54,46,.55)'; ctx.lineWidth = 2.2; ctx.stroke();
+  ctx.globalAlpha = fout * clamp((t - a - 0.06) / 0.16); ctx.fillStyle = C.graphite; ctx.font = `${size}px CB`; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
+  lines.forEach((l, k) => ctx.fillText(l, W / 2, y + 20 + lh * (k + 0.78)));
+  ctx.restore();
+  SHOWN.push({ id: 'cap' + i, text: tx, x0: x + 20, y0: y + 10, x1: x + w - 20, y1: y + h - 10 });
+}
+function drawWatermark(t) {
+  const a = clamp((t - (LB(1) - 0.2)) / 0.6); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = 0.4 * a; ctx.font = '40px Lilita'; ctx.letterSpacing = '10px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = '#FBF3DF'; ctx.strokeText('HAWREIREI', W / 2 + 5, WM_Y); ctx.fillStyle = '#2B2219'; ctx.fillText('HAWREIREI', W / 2 + 5, WM_Y);
+  ctx.letterSpacing = '0px'; ctx.restore();
+  SHOWN.push({ id: 'wm', text: 'HAWREIREI', x0: W / 2 - 180, y0: WM_Y - 24, x1: W / 2 + 190, y1: WM_Y + 24, pass: true });
+}
+
+// ---------------------------------------------------------------- render
+function renderFull(t) {
+  SHOWN = [];
+  const c = cam(t);
+  renderMarks(t);
+  const [x0, y0, w, h] = composite(c);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, W / 2, H / 2); ctx.rotate(c.r); ctx.scale(c.z / S, c.z / S); ctx.translate(-(c.x - X0) * S, -(c.y - Y0) * S);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(WC, x0, y0, w, h, x0, y0, w, h);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (const d of DYN) if (t >= d.t0 && t < d.t1) d.draw(t, c);
+  const gr = ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 0.85);
+  gr.addColorStop(0, 'rgba(120,100,80,0)'); gr.addColorStop(1, 'rgba(120,100,80,0.10)');
+  ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+  if (CLEAN) return;
+  drawStylus(t);
+  drawHost(t);
+  drawWatermark(t);
+  drawCaption(t);
+}
+window.render = t => renderFull(t);
+window.CAMAT = cam;
+window.TEXTS = t => {
+  renderFull(t); const c = cam(t), out = [];
+  EL.forEach((e, i) => { if (e.kind !== 'write' || t < e.t0) return; const [a, b, cc, d] = e.T.box;
+    const cs = [[a, b], [cc, b], [a, d], [cc, d]].map(([x, y]) => toScreen(c, x, y)), bb = bbox(cs);
+    if (bb[2] < 0 || bb[0] > W || bb[3] < 0 || bb[1] > H) return;
+    out.push({ id: 'txt' + i, text: e.T.s, x0: bb[0], y0: bb[1], x1: bb[2], y1: bb[3] }); });
+  return out.concat(SHOWN);
+};
+
+async function boot() {
+  GLY = await (await fetch('glyphs.json')).json();
+  ALIGN = await (await fetch('vo/el/align.json')).json();
+  LTXT = (await (await fetch('vo/el/lines.txt')).text()).split('\n').map(s => s.trim()).filter(Boolean);
+  await Promise.all([['CB', 'Ag'], ['CM', 'Ag'], ['Lilita', 'HAWREIREI']].map(([f, s]) => document.fonts.load(`40px ${f}`, s)));
+  const load = async (key, src) => { const im = new Image(); im.src = src; await im.decode(); SPR[key] = im; };
+  await Promise.all([...[0, 1, 2, 3, 4, 5].map(i => load('a' + i, `sprites/hw_${i}.png`)), ...Array.from({ length: 30 }, (_, i) => load('b' + (i + 1), `sprites30/p${String(i + 1).padStart(2, '0')}.png`))]);
+  buildGrain();
+  CACHE = mkTarget(); WORK = mkTarget(); TG = CACHE;
+  buildPage();
+  EL.sort((a, b) => a.t0 - b.t0);
+  window.DUR = DUR;
+  buildCaps();
+  NIBS = EL.filter(e => e.nib && e.t0 >= 0);
+  const ev = [];
+  for (const e of EL) { if (e.kind === 'occ' || e.kind === 'none' || e.t0 < 0) continue; const tm = e.t0 + e.d / 2, c = cam(tm), p = e.nib ? e.nib(0.5) : e.wx;
+    ev.push({ t: e.t0, type: e.kind, d: e.d, pan: clamp(toScreen(c, p[0], p[1])[0] / W * 2 - 1, -1, 1) }); }
+  NIBS.forEach((e, i) => { const prev = NIBS.slice(0, i).reduce((m, q) => Math.max(m, q.t0 + q.d), -1); if (e.t0 - prev > 0.1) { const c = cam(e.t0), p = e.nib(0); ev.push({ t: e.t0, type: 'tap', d: 0, pan: clamp(toScreen(c, p[0], p[1])[0] / W * 2 - 1, -1, 1) }); } });
+  ev.push(...SFX, { t: CUE.done, type: 'done', d: 0, pan: 0 });
+  for (let i = 1; i <= ALIGN.length; i++) ev.push({ t: LA(i), type: 'line', d: LB(i) - LA(i), pan: 0, id: 'v' + String(i).padStart(2, '0') });
+  window.EV = ev.filter(e => e.t >= 0 && e.t < DUR).map(e => ({ ...e, t: +e.t.toFixed(4), d: +e.d.toFixed(4), pan: +e.pan.toFixed(3) }));
+  window.CUE = CUE;
+  window.READY = true;
+}
+boot();
+</script>
+</body></html>

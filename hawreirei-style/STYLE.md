@@ -143,3 +143,7 @@ $F/review.sh 0.5 8 22 40 58      # contact sheet → review/sheet.jpg
 - `rich()` harus memaksa `textAlign = 'left'`; kalau tidak, teks ikut rata tengah dari pemanggilan sebelumnya dan bergeser.
 - Baris kartu yang bertetangga diberi jarak ≥ 1.450 px supaya tidak mengintip di atas/bawah layar.
 - Sheet stiker yang posenya terpotong di tepi gambar (close-up) tidak bisa dipakai. Minta sheet ulang dengan margin.
+
+## 10. Mode
+
+- **Mode CPNS (Tablet Sketch Explainer)**: untuk soal CPNS/TIU SKD. Spesifikasi dan template ada di `modes/cpns-sketch/MODE.md`. Aturan rumah di atas tetap berlaku, kecuali dunianya: kanvas tablet krem, bukan kertas berpetak.

@@ -1,0 +1,42 @@
+# Mode CPNS — Hawreirei × Tablet Sketch Explainer
+
+Mode gaya untuk soal CPNS (TIU SKD: numerik, perbandingan, silogisme, dan sebagainya). Mode ini memakai dunia **Tablet Sketch Explainer** dari Lemo-Opuscar (`styles/ipad-sketch`) dengan semua aturan rumah Hawreirei. Film pertama: `films/pasangan-sama-cpns` (TIU model 1 "pasangan yang sama", soal No. 35).
+
+## Apa yang berbeda dari gaya rumah biasa
+| | Gaya rumah (kertas berpetak) | Mode CPNS (tablet sketch) |
+|---|---|---|
+| Dunia | lembar kertas berpetak di meja | satu kanvas krem tablet dengan butiran kertas, tanpa meja dan tanpa bezel |
+| Muncul | kartu/stiker ditempel | garis pensil ditulis langsung (stroke demi stroke), blok warna bergeser dari garis dan sengaja tidak rapi |
+| Kamera | geser, push, whip | gestur dua jari: geser, cubit, putar 1–4°, punch-in 0,15 dtk saat jawaban |
+| Penanda | cap merah | coretan coral, lingkaran, burst ticks, blok mustard di bawah kata kunci |
+| Huruf | Lilita / IM Fell | Caveat Bold (judul, soal) dan Medium (catatan); watermark tetap Lilita |
+| Caption | kotak krem bergaris tinta | chip kertas (strip krem di atas blok gelap yang bergeser), wipe kiri→kanan, Caveat 62 px, maks. 2 baris, sisi bawah y 1480 |
+
+Tetap sama: kartu soal utuh di frame 1 (y 240–1680), host stiker (sprites/, sprites30/) dengan peta pose, watermark HAWREIREI 40% di y 1530, kosong di bawah y 1560, kartu TANTANGAN lalu KOMENTAR, dan pull-back ke seluruh halaman. Satu ide per video, tanpa teaser video lain.
+
+## Ciri khas CPNS
+- **Pill label**: `TIU SKD · <MODEL>` dengan blok mustard.
+- **Baris LJK** di bawah pilihan ("Jawab:" + gelembung A–E). Pilihan yang gugur dicoret di soal dan gelembungnya ikut digaris coral. Jawaban akhir diisi blok grafit seperti pensil 2B.
+- **Stopwatch** dengan jarum coral yang berputar (DYN) untuk ketegangan waktu ("kelamaan!").
+- **Kartu cek/trik** (`CEK 1`, `CEK 2`, …) di satu area halaman. Kamera bolak-balik antara kartu cek dan soal, lalu kembali ke kartu cek untuk rekap ("= saring cepat", "= memastikan").
+- **Catatan kecil di atas angka** (Caveat 48, coral), mis. `4×6=24` dengan digit terakhir dilingkari atau `2×19` dengan faktor dilingkari. Catatan lama dihapus (OCC lapisan coral) sebelum catatan baru di tempat yang sama.
+- **Bukti visual** (opsional, gerak paling hidup): blok warna pecah menjadi keping yang dihitung kode lalu mendarat di tempat baru.
+
+## Tata letak halaman (koordinat kanvas)
+- A kartu soal: x 0–1080, y 0–1700. Pilihan di y 860 + 145k, ukuran 72. LJK di y 1615.
+- Kartu cek: x 0–1080, mulai y ±2280. Harus cukup jauh di bawah LJK supaya shot pilihan tidak memperlihatkannya di atas caption.
+- Area bukti: x 1160–2160, y 120–1000.
+- TANTANGAN: x 1120–2160, y 1150–1950. KOMENTAR: y 2050–2480. Judul ditulis terakhir di kolom kiri bawah.
+- Setiap shot: konten di layar y 200–950, host di pojok kanan bawah (feet y 1290, skala .72), caption 1290–1480.
+
+## Alur kerja
+1. `cp -r hawreirei-style/modes/cpns-sketch/template /home/claude/<film>` lalu salin `sprites/` dan `sprites30/` dari `hawreirei-style/template/`.
+2. Tulis `vo/el/lines.txt` (angka ditulis huruf, satu baris per blok VO), lalu jalankan `python3 tools_draft_align.py`. Hasilnya `align.json` sementara (±15 karakter/dtk) untuk draf bisu.
+3. Di `index.html`, tulis ulang `SAY` (caption) dan `buildPage()`. Semua waktu memakai `WD(baris, 'kata')` (saat kata itu diucapkan), `LA`/`LB` (awal/akhir baris), jadi suara asli tinggal disejajarkan.
+4. `./review.sh <detik…>` untuk contact sheet, lalu events → `mix.py` → video → mux (lihat STYLE.md §8). Pakai ffmpeg ≥ 7.
+5. Setelah kreator mengirim mp3: `tools/voice_prep.py` → `vo/el/align.py` → render ulang. Tidak ada keyframe yang perlu diedit tangan karena semua waktu ikut `WD`.
+
+## Jebakan
+- Bagian yang berwarna di dalam `LINE` dengan `sp` (letter-spacing) harus memakai lebar × sp. Sudah ditangani di `LINE`.
+- Caveat tidak punya ≠, →, ÷. Gambar ≠ sebagai "=" ditambah garis miring coral, tulis : untuk bagi, dan pakai `arrow()` untuk panah.
+- Memori: buffer kanvas = (DW·S)×(DH·S) piksel × 8 lapis float. Pakai S 1,12 dan halaman ≤ 2560 × 4300.
