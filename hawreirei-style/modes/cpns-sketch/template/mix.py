@@ -68,7 +68,9 @@ for e in EV:
     k = e['type']
     if k == 'tap': add(fol, hp(click(pitch=0.7 + rng.random() * 0.25, v=1.0), 1800) * 0.035, t, 1.0, p * 0.5)
     elif k in ('gesture', 'punch'):
-        n = int(d * SR); x = lp(hp(rng.standard_normal(n), 150), 1300, 2); u = np.linspace(0, 1, n); env = np.sin(np.pi * u) ** 1.5
+        n = int(d * SR)
+        if n < 64: continue
+        x = lp(hp(rng.standard_normal(n), 150), 1300, 2); u = np.linspace(0, 1, n); env = np.sin(np.pi * u) ** 1.5
         g = np.stack([x * env, np.roll(x, 211) * env], 1) * (0.05 if k == 'gesture' else 0.08)
         i0 = int(t * SR); i1 = min(N, i0 + n); fol[i0:i1] += g[:i1 - i0]
     elif k == 'shatter':   # the colour cracking off the page, then 72 little paper ticks in flight

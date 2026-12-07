@@ -1,0 +1,513 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Nilai Paling Mendekati</title>
+<style>
+@font-face{font-family:CB;src:url(fonts/Caveat-Bold.ttf);font-display:block}
+@font-face{font-family:CM;src:url(fonts/Caveat-Medium.ttf);font-display:block}
+@font-face{font-family:Lilita;src:url(fonts/Lilita.woff2);font-display:block}
+html,body{margin:0;background:#f3eadb;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// HAWREIREI × Tablet Sketch Explainer, CPNS mode — "Nilai Paling Mendekati" (TIU SKD, model 2), 9:16.
+// One cream tablet canvas: pencil lines go down first, offset colour blocks after; the canvas is panned, pinched and turned
+// between ideas. House rules kept: hook card whole on frame 1, the creator's sticker host, caption box ending at y 1480,
+// HAWREIREI watermark at y 1530 (40 %), TANTANGAN + KOMENTAR cards, pull-back at the end. Timing comes from vo/el/align.json
+// (draft estimate until the creator's own recording is aligned), +VO_OFF.
+const W = 1080, H = 1920, FPS = 24;
+const QS = new URLSearchParams(location.search), CLEAN = QS.get('clean') === '1';
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const X0 = -200, Y0 = -260, DW = 2560, DH = 4300, S = 1.12;
+const BW = Math.round(DW * S), BH = Math.round(DH * S);
+const PX = x => (x - X0) * S, PY = y => (y - Y0) * S;
+const C = { paper: '#f3eadb', graphite: '#43362e', light: '#a8998a', coral: '#dc6a4c', mustard: '#f1c04f',
+  chair: '#9cc4d6', strip: '#ec8d3e', stage: '#d9a77a', blue: '#7fa6c9', sage: '#a9c79a', red: '#C8463A' };
+</script>
+<script src="engine.js"></script>
+<script>
+// ---------------------------------------------------------------- timing from the narration
+const VO_OFF = 0.3;
+let ALIGN = [], LTXT = [], DUR = 90;
+const LA = i => ALIGN[i - 1].a + VO_OFF, LB = i => ALIGN[i - 1].b + VO_OFF;
+// time at which `needle` begins in line i: its character position, walked along the speech segments (pauses skipped)
+function WD(i, needle, frac = 0) {
+  const s = LTXT[i - 1], k = s.indexOf(needle); if (k < 0) throw new Error('needle ' + needle + ' not in line ' + i);
+  const p = (k + needle.length * frac) / s.length, segs = ALIGN[i - 1].segs, tot = segs.reduce((a, g) => a + g[1] - g[0], 0);
+  let left = p * tot; for (const g of segs) { const d = g[1] - g[0]; if (left <= d) return g[0] + left + VO_OFF; left -= d; }
+  return LB(i);
+}
+// captions: the narration as spoken, display spelling, digits; [text] or [first, second, needle where the second starts]
+const SAY = {
+  2: ['Kalikan dulu, 22.944, lalu bagi 38? Kelamaan.'],
+  3: ['Triknya: bulatkan ke angka yang gampang dibagi.'],
+  4: ['38, bulatkan jadi 40. 717, bulatkan jadi 720.'],
+  5: ['720 : 40 = 18. 18 × 32 = 576.'],
+  6: ['576. Pilih 550, atau 600?'],
+  7: ['Cek arah pembulatannya. Pembaginya kita besarkan, dari 38 jadi 40.', 'Pembagi makin besar, hasilnya makin kecil.', 'Pembagi makin'],
+  8: ['Jadi hasil aslinya sedikit di atas 576. Jawabannya C, 600!'],
+  9: ['Hasil tepatnya 603,8. Benar, paling dekat ke 600.'],
+  10: ['Ingat: bulatkan ke angka yang habis dibagi, lalu cek arah pembulatannya.'],
+  11: ['Giliranmu! 412 × 27 : 21.', 'Tulis hurufnya di komentar.', 'Tulis'],
+  12: ['Mau dibahas soal apa lagi? Tulis di komentar, ya!'],
+  13: ['Sekarang coba lagi, 10 detik saja.'],
+};
+let CAPS = [];
+function buildCaps() {
+  CAPS = [];
+  const NL = ALIGN.length;
+  for (let i = 2; i <= NL; i++) {
+    const s = SAY[i]; if (!s) continue;
+    const a = LA(i) - 0.1, next = i < NL ? LA(i + 1) - 0.08 : DUR - 0.35, end = Math.min(next, LB(i) + 1.0);
+    const both = s.length === 3 ? s[0] + ' ' + s[1] : null;
+    if (both && both.length <= 70) CAPS.push([a, end, both]);   // one caption per line (two rows) whenever it fits: longer on screen
+    else if (s.length === 3) { const cut = WD(i, s[2]) - 0.05; CAPS.push([a, cut, s[0]], [cut, end, s[1]]); }
+    else CAPS.push([a, end, s[0]]);
+  }
+  window.SUBS = CAPS;
+}
+
+// ---------------------------------------------------------------- page helpers
+const mc = document.createElement('canvas').getContext('2d');
+const meas = (s, size, f = 'CB') => { mc.font = `${size}px ${f}`; return mc.measureText(s).width; };
+// a line of lettering in several pencils: parts [[text, layer]], written left to right in one go
+function LINE(parts, x, y, size, o, t0, d) {
+  const f = o.f || 'CB', ws = parts.map(p => meas(p[0], size, f) * (o.sp || 1)), tw = ws.reduce((a, b) => a + b, 0);
+  let cx = o.align === 'center' ? x - tw / 2 : o.align === 'right' ? x - tw : x; const x0 = cx;
+  const lens = parts.map(p => Math.max(1, p[0].replace(/ /g, '').length)), tl = lens.reduce((a, b) => a + b, 0);
+  let t = t0; const els = [];
+  parts.forEach((p, i) => { const dd = d * lens[i] / tl; if (p[0].trim()) els.push(TXT(p[0], cx, y, size, { f, k: o.k ?? 0.8, jit: o.jit ?? 0.45, rot: o.rot || 0, layer: p[1] || 'graph', sp: o.sp, ghost: o.ghost }, t, dd)); cx += ws[i]; t += dd; });
+  return { x0, x1: cx, y, size, els, end: t0 + d, at: k => x0 + ws.slice(0, k).reduce((a, b) => a + b, 0), w: i => ws[i] };
+}
+function rrect(x0, y0, x1, y1, r) {
+  const P = [], arc = (cx, cy, a0) => { for (let k = 0; k <= 6; k++) { const a = a0 + k / 6 * Math.PI / 2; P.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } };
+  arc(x1 - r, y0 + r, -Math.PI / 2); arc(x1 - r, y1 - r, 0); arc(x0 + r, y1 - r, Math.PI / 2); arc(x0 + r, y0 + r, Math.PI); return P;
+}
+const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+// a pill label drawn the sketch way: capsule outline, capital letters, an offset colour block under it
+function PILL(text, cx, cy, size, col, t0, o = {}) {
+  const w = meas(text, size) * (o.sp ?? 1.08) + size * 1.2, h = size * 1.35, P = rrect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, h / 2);
+  const g = o.ghost, D = x => g ? 0.001 : x;
+  let t = PEN(P.concat([P[0], P[1]]), { w: 2.6, ta: 0.05, tb: 0.05, ghost: g }, t0, D(0.32));
+  const L = LINE([[text, 'graph']], cx, cy + size * 0.34, size, { align: 'center', sp: o.sp ?? 1.08, ghost: g }, t, D(0.45));
+  BLOB(P, col, { dx: 9, dy: 8, a: 0.88, amp: 2, sp: 12, ang: -0.2, ghost: g }, L.end, D(0.25));
+  return L.end + D(0.25);
+}
+function strike(x0, x1, y, t0, d = 0.22, w = 5) { return PEN([[x0, y + 3], [(x0 + x1) / 2, y - 2], [x1, y + 2]], { layer: 'coral', w, ta: 0.05, tb: 0.1, wob: 1.0 }, t0, d); }
+function burst(cx, cy, r0, r1, n, t0, a0 = -2.6, a1 = -0.5) {
+  let t = t0; for (let k = 0; k < n; k++) { const a = a0 + (a1 - a0) * k / (n - 1); t = PEN([[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0], [cx + Math.cos(a) * r1, cy + Math.sin(a) * r1]], { layer: 'coral', w: 4.5, ta: 0.1, tb: 0.3, wob: 0.2 }, t, 0.05); } return t;
+}
+function scribble(x0, y0, x1, y1, n, t0, d) {
+  const P = []; for (let k = 0; k <= n; k++) { const u = k / n; P.push([lerp(x0, x1, u) + rnd(-6, 6), k % 2 ? y0 + rnd(-4, 4) : y1 + rnd(-4, 4)]); }
+  return PEN(P, { layer: 'coral', w: 3.4, ta: 0.04, tb: 0.06, wob: 0.6 }, t0, d);
+}
+function check(cx, cy, s, t0) { return PEN([[cx - s * 0.5, cy], [cx - s * 0.12, cy + s * 0.4], [cx + s * 0.6, cy - s * 0.55]], { layer: 'coral', w: 6, ta: 0.08, tb: 0.15, wob: 0.4 }, t0, 0.22); }
+
+// ---------------------------------------------------------------- the page
+// CPNS mode (TIU SKD) — "nilai paling mendekati": A soal card + LJK · rounding worked on the card · N number line (500–700)
+// · B tips card (TRIK / CEK ARAH) · F TANTANGAN · G KOMENTAR · title written last, then the loop back to frame 1.
+const CUE = {}; let CAM = [], DYN = [], SFX = [], HOSTK = [], POSES = [], FOCUS = [];
+const SHEETS = [[40, 150, 1050, 1560, -9], [1165, 1040, 2115, 1740, 0]];   // x0 y0 x1 y1, appears at (time key, set in buildPage)
+const SHOT = {
+  hook: [540, 960, 1.0, 0], tips: [540, 2980, 1.0, 1.2], expr: [540, 905, 1.3, -0.8], num: [1660, 1040, 1.05, 0.9],
+  opt: [540, 1525, 1.2, -0.6], tant: [1640, 1787, 0.95, 0.9], kom: [1640, 2410, 0.95, -0.8],
+};
+const NX = v => 1240 + (v - 500) * 4.2, NY = 600;
+function buildPage() {
+  R = mulberry(20261207);
+  const PRE = -3;
+
+  // ================= A · soal card (frame 1), built band by band so the loop can rub it out and redraw it identically
+  const OPTS = [['A.', 500, 170, 1090], ['B.', 550, 170, 1200], ['C.', 600, 170, 1310], ['D.', 650, 620, 1090], ['E.', 700, 620, 1200]];
+  const LJ = 1460, bub = k => 300 + k * 92;
+  const BANDS = [150, 320, 520, 760, 1000, 1370, 1560];
+  let EX = null; const OL = [];
+  function cardBand(i, t0, gh) {
+    R = mulberry(9300 + i); const o = { ghost: gh }, D = x => gh ? 0.001 : x;
+    if (i === 0) PILL('TIU SKD · NILAI PALING MENDEKATI', 540, 235, 42, C.mustard, t0, o);
+    if (i === 1) { const q = LINE([['Nilai yang paling ', 'graph'], ['mendekati?', 'coral']], 540, 420, 80, { align: 'center', ...o }, t0, D(0.5));
+      BLOB(box(q.at(1) - 4, 368, q.x1 + 6, 432), C.mustard, { dx: 10, dy: 8, a: 0.8, amp: 2.2, sp: 12, ang: -0.1, ghost: gh }, t0, D(0.2)); }
+    if (i === 2) return LINE([['717', 'graph'], [' × ', 'graph'], ['32', 'graph'], [' : ', 'graph'], ['38', 'graph'], [' = ', 'graph'], ['?', 'coral']], 540, 690, 108, { align: 'center', ...o }, t0, D(0.6));
+    if (i === 4) return OPTS.map(([l, v, x, y]) => LINE([[l + '  ', 'graph'], [String(v), 'graph']], x, y, 84, o, t0, D(0.3)));
+    if (i === 5) { LINE([['Jawab:', 'graph']], 90, LJ + 14, 50, { f: 'CM', ...o }, t0, D(0.3));
+      'ABCDE'.split('').forEach((ch, k) => { circleStroke(bub(k), LJ, 30, { w: 2.2, ry: 30, ghost: gh }, t0, D(0.1)); LINE([[ch, 'light']], bub(k), LJ + 13, 36, { align: 'center', f: 'CM', ...o }, t0, D(0.1)); }); }
+  }
+  for (let i = 0; i < BANDS.length - 1; i++) { const r = cardBand(i, PRE, false); if (i === 2) EX = r; if (i === 4) OL.push(...r); }
+  R = mulberry(20261208);
+  const ctrN = (L, i) => L.at(i) + L.w(i) / 2;
+
+  // ================= v02 · multiply first? too slow (tips card) =================
+  let t = LA(2) + 0.1;
+  const SW = [230, 2350];
+  circleStroke(SW[0], SW[1], 70, { w: 2.8, ry: 70 }, t, 0.35);
+  PEN([[SW[0] - 12, SW[1] - 74], [SW[0] - 12, SW[1] - 92], [SW[0] + 12, SW[1] - 92], [SW[0] + 12, SW[1] - 74]], { w: 2.6, smooth: false }, t + 0.35, 0.12);
+  BLOB(ell(SW[0], SW[1], 66, 66, 0, 0, TAU, 30), C.chair, { dx: 7, dy: 6, a: 0.6, sp: 10 }, t + 0.5, 0.2);
+  CUE.sw0 = t + 0.5; CUE.sw1 = LB(2) + 0.2;
+  DYN.push({ t0: CUE.sw0, t1: 1e9, draw(tt, cam) {
+    const u = Math.min(tt, CUE.sw1) - CUE.sw0, a = -Math.PI / 2 + u * (tt < WD(2, 'Kelamaan') ? 5 : 12);
+    const [X, Y] = toScreen(cam, SW[0] + 7, SW[1] + 6), [X2, Y2] = toScreen(cam, SW[0] + 7 + Math.cos(a) * 52, SW[1] + 6 + Math.sin(a) * 52);
+    ctx.save(); ctx.strokeStyle = C.coral; ctx.lineCap = 'round'; ctx.lineWidth = 5 * cam.z; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X2, Y2); ctx.stroke();
+    ctx.fillStyle = C.graphite; ctx.beginPath(); ctx.arc(X, Y, 6 * cam.z, 0, TAU); ctx.fill(); ctx.restore(); } });
+  LINE([['717 × 32 = 22.944', 'graph']], 340, 2345, 64, {}, WD(2, 'dua puluh dua ribu') - 0.2, 0.8);
+  LINE([['22.944 : 38 = ???', 'light']], 340, 2425, 58, { f: 'CM' }, WD(2, 'lalu bagi'), 0.6);
+  LINE([['kelamaan!', 'coral']], 760, 2425, 58, { f: 'CM', rot: -0.05 }, WD(2, 'Kelamaan'), 0.4);
+
+  // ================= v03 · TRIK =================
+  PILL('TRIK', 180, 2580, 52, C.mustard, LA(3) - 0.1, { sp: 1.12 });
+  LINE([['bulatkan ke angka yang ', 'graph'], ['habis dibagi', 'coral']], 90, 2690, 60, { f: 'CM' }, WD(3, 'bulatkan') - 0.1, 0.9);
+
+  // ================= v04–v05 · round on the card, then the easy sums =================
+  const upNote = (i, txt, t0) => {   // a rounded value written above a number, with a little arrow up
+    const x = ctrN(EX, i);
+    arrow([[x, 612], [x + 3, 590], [x, 568]], { head: 12, w: 3.2 }, t0, 0.2);
+    return LINE([[txt, 'coral']], x, 548, 60, { align: 'center' }, t0 + 0.2, 0.35);
+  };
+  circleStroke(ctrN(EX, 4), 655, 56, { layer: 'coral', w: 3, ry: 46 }, WD(4, 'Tiga puluh delapan'), 0.25);
+  upNote(4, '40', WD(4, 'empat puluh') - 0.1);
+  circleStroke(ctrN(EX, 0), 655, 86, { layer: 'coral', w: 3, ry: 48 }, WD(4, 'Tujuh ratus tujuh belas'), 0.25);
+  upNote(0, '720', WD(4, 'tujuh ratus dua puluh') - 0.1);
+  LINE([['720 : 40 = ', 'graph'], ['18', 'coral']], 540, 840, 84, { align: 'center' }, WD(5, 'Tujuh ratus dua puluh dibagi'), 0.8);
+  const w576 = LINE([['18 × 32 = ', 'graph'], ['576', 'coral']], 540, 945, 84, { align: 'center' }, WD(5, 'Delapan belas kali'), 0.8);
+  BLOB(box(w576.at(1) - 4, 888, w576.x1 + 6, 955), C.mustard, { dx: 9, dy: 7, a: 0.8, amp: 2, sp: 12 }, WD(5, 'lima ratus') + 0.3, 0.25);
+
+  // ================= v06–v09 · the number line 500–700 =================
+  t = LA(6) - 0.3;
+  t = PEN([[NX(500) - 40, NY], [NX(700) + 40, NY]], { w: 3, ta: 0.03, tb: 0.03 }, t, 0.35);
+  [500, 550, 600, 650, 700].forEach((v, k) => {
+    PEN([[NX(v), NY - 22], [NX(v), NY + 22]], { w: 2.8, ta: 0.05, tb: 0.05 }, t + k * 0.07, 0.06);
+    LINE([[String(v), 'graph']], NX(v), NY + 80, 52, { align: 'center' }, t + 0.1 + k * 0.07, 0.15);
+    LINE([['ABCDE'[k], 'light']], NX(v), NY - 48, 44, { align: 'center', f: 'CM' }, t + 0.1 + k * 0.07, 0.1);
+  });
+  t = WD(6, 'Lima ratus tujuh') + 0.1;
+  const x576 = NX(576);
+  BLOB(ell(x576, NY, 13, 13, 0, 0, TAU, 20), C.coral, { dx: 2, dy: 2, a: 0.95, sp: 4, amp: 0.6 }, t, 0.15);
+  arrow([[x576, NY - 190], [x576 + 3, NY - 120], [x576, NY - 30]], { head: 14, w: 3.4 }, t + 0.1, 0.25);
+  LINE([['576', 'coral']], x576, NY - 210, 64, { align: 'center' }, t + 0.1, 0.3);
+  LINE([['?', 'coral']], NX(550), NY - 110, 64, { align: 'center' }, WD(6, 'Pilih') + 0.1, 0.1);
+  LINE([['?', 'coral']], NX(600), NY - 110, 64, { align: 'center' }, WD(6, 'enam ratus'), 0.1);
+  for (const v of [550, 600]) OCC(box(NX(v) - 30, NY - 170, NX(v) + 30, NY - 92), WD(8, 'sedikit di atas') - 0.1, ['coral'], false);   // the question marks have done their job
+  // v07: which way did we round?
+  t = WD(7, 'Pembaginya');
+  LINE([['pembagi: 38 jadi ', 'graph'], ['40', 'coral']], 1250, 820, 56, { f: 'CM' }, t, 0.7);
+  arrow([[1840, 840], [1843, 812], [1840, 778]], { head: 13, w: 3.4 }, t + 0.7, 0.2);
+  LINE([['hasil jadi lebih kecil', 'graph']], 1250, 900, 56, { f: 'CM' }, WD(7, 'hasilnya makin'), 0.6);
+  arrow([[1840, 862], [1843, 892], [1840, 924]], { head: 13, w: 3.4 }, WD(7, 'hasilnya makin') + 0.6, 0.2);
+  // v08: the real value sits a bit above 576 → C, 600
+  t = WD(8, 'sedikit di atas');
+  arrow([[x576 + 14, NY - 22], [(x576 + NX(600)) / 2, NY - 78], [NX(600) - 6, NY - 24]], { head: 15, w: 4 }, t, 0.45);
+  circleStroke(NX(600), NY + 60, 58, { layer: 'coral', w: 4.4, ry: 40 }, t + 0.5, 0.25);
+  // answer on the card: circle C, fill the LJK bubble
+  t = WD(8, 'Jawabannya'); CUE.ketemu = t;
+  const LC = OL[2];
+  circleStroke(LC.at(0) + 22, 1310 - 28, 44, { layer: 'coral', w: 5, ry: 40 }, t, 0.25);
+  burst(LC.at(0) + 22, 1310 - 28, 62, 96, 6, t + 0.2, -2.9, -0.3);
+  BLOB(box(LC.at(1) - 4, 1250, LC.x1 + 8, 1322), C.mustard, { dx: 9, dy: 7, a: 0.8, amp: 2, sp: 12 }, t + 0.25, 0.25);
+  BLOB(ell(bub(2), LJ, 27, 27, 0, 0, TAU, 28), C.graphite, { dx: 2, dy: 2, a: 0.88, sp: 5, amp: 1 }, t + 0.5, 0.4);
+  check(bub(2) + 2, LJ - 70, 50, t + 0.9);
+  // v09: the exact value on the number line
+  t = WD(9, 'enam ratus tiga');
+  const xEx = NX(603.8);
+  BLOB(ell(xEx, NY, 11, 11, 0, 0, TAU, 20), C.graphite, { dx: 2, dy: 2, a: 0.9, sp: 4, amp: 0.6 }, t, 0.15);
+  LINE([['603,8', 'graph']], xEx + 20, NY - 140, 54, {}, t + 0.1, 0.4);
+  PEN([[xEx + 14, NY - 120], [xEx + 4, NY - 22]], { w: 2.4, ta: 0.05, tb: 0.1 }, t + 0.5, 0.12);
+  check(xEx + 190, NY - 160, 46, WD(9, 'Benar'));
+
+  // ================= v10 · recap on the tips card =================
+  PILL('CEK ARAH', 230, 2840, 50, C.sage, WD(10, 'cek arah') - 0.4, { sp: 1.12 });
+  LINE([['pembagi naik, hasil turun', 'graph']], 90, 2950, 60, { f: 'CM' }, WD(10, 'cek arah') + 0.3, 0.8);
+  PEN([[90, 2710], [440, 2704], [780, 2712]], { layer: 'coral', w: 3.4, ta: 0.05, tb: 0.15 }, WD(10, 'bulatkan'), 0.35);
+
+  // ================= v11 · TANTANGAN =================
+  SHEETS[1][4] = LA(11) - 0.7;   // the challenge sheet slides in only when its turn comes
+  t = PILL('TANTANGAN', 1640, 1110, 54, '#e8907a', LA(11) - 0.15, { sp: 1.12 });
+  LINE([['412 × 27 : 21 = ', 'graph'], ['?', 'coral']], 1640, 1260, 96, { align: 'center' }, WD(11, 'Empat ratus') - 0.1, 0.9);
+  const TO = [['A.', 450, 1300, 1390], ['B.', 500, 1300, 1490], ['C.', 530, 1300, 1590], ['D.', 560, 1760, 1390], ['E.', 600, 1760, 1490]];
+  t = WD(11, 'Empat ratus') + 0.9;
+  TO.forEach(([l, v, x, y], k) => LINE([[l + '  ', 'graph'], [String(v), 'graph']], x, y, 72, {}, t + k * 0.2, 0.22));
+  const tc = LINE([['tulis hurufnya di komentar', 'coral']], 1300, 1690, 52, { f: 'CM' }, WD(11, 'Tulis'), 0.7);
+  arrow([[tc.x1 + 30, 1642], [tc.x1 + 34, 1685], [tc.x1 + 30, 1720]], { head: 16, w: 4 }, tc.end, 0.25);
+
+  // ================= v12 · KOMENTAR =================
+  PILL('KOMENTAR', 1640, 1880, 54, C.blue, LA(12) - 0.25, { sp: 1.12 });
+  LINE([['Mau dibahas', 'graph']], 1640, 2020, 90, { align: 'center' }, WD(12, 'Mau'), 0.45);
+  LINE([['soal ', 'graph'], ['apa lagi?', 'coral']], 1640, 2120, 90, { align: 'center' }, WD(12, 'soal'), 0.5);
+  const kc = LINE([['tulis di komentar', 'graph']], 1640, 2210, 54, { align: 'center', f: 'CM' }, WD(12, 'Tulis'), 0.5);
+  arrow([[kc.x1 + 30, 2165], [kc.x1 + 34, 2210], [kc.x1 + 30, 2245]], { head: 16, w: 4 }, kc.end, 0.25);
+
+  // ================= the loop: whole page, title, back into the soal card, rub-out → frame 1 =================
+  const NL = ALIGN.length;
+  CUE.out = LB(NL - 1) + 0.05; CUE.whole = CUE.out + 0.7;
+  const ti = LINE([['Nilai Paling ', 'graph'], ['Mendekati', 'graph']], 90, 3230, 110, {}, CUE.whole - 0.2, 0.6);
+  BLOB(box(ti.at(1) - 6, 3160, ti.x1 + 8, 3242), C.mustard, { dx: 12, dy: 10, a: 0.85, amp: 2.6, sp: 14 }, ti.end, 0.2);
+  PEN([[96, 3272], [330, 3266], [600, 3274], [ti.x1, 3264]], { layer: 'coral', w: 6, ta: 0.06, tb: 0.25, wob: 1.1 }, ti.end + 0.2, 0.2);
+  CUE.back0 = Math.max(ti.end + 0.2, LA(NL) + 0.3); CUE.back1 = CUE.back0 + 0.8;
+  CUE.e0 = CUE.back1 - 0.1; const eStep = 0.09, NB = BANDS.length - 1;
+  for (let i = 0; i < NB; i++) { const te = CUE.e0 + i * eStep;
+    OCC(box(-40, BANDS[i], 1120, BANDS[i + 1]), te, ['light', 'graph', 'coral'], true); cardBand(i, te + 0.001, true); }
+  R = mulberry(20261209);
+  CUE.e1 = CUE.e0 + NB * eStep;
+  DYN.push({ t0: CUE.e0 - 0.15, t1: CUE.e1 + 0.25, draw(tt, cam) {
+    const u = clamp((tt - CUE.e0) / (CUE.e1 - CUE.e0)), band = Math.min(NB - 1, Math.floor(u * NB)), fu = u * NB - band;
+    const wy = lerp(BANDS[band], BANDS[band + 1], 0.5), wx = band % 2 ? lerp(1000, 80, fu) : lerp(80, 1000, fu);
+    const away = clamp((tt - CUE.e1) / 0.25) + clamp((CUE.e0 - tt) / 0.15);
+    const [X, Y] = toScreen(cam, wx, wy); ctx.save(); ctx.translate(X + away * 300, Y + away * 500); ctx.rotate(0.5);
+    ctx.fillStyle = 'rgba(120,98,76,.18)'; ctx.beginPath(); ctx.roundRect(-22 + 10, -36 + 8, 44, 600, 10); ctx.fill();
+    ctx.fillStyle = '#e99a9a'; ctx.beginPath(); ctx.roundRect(-22, -36, 44, 60, 12); ctx.fill();
+    ctx.fillStyle = '#c9c2b6'; ctx.fillRect(-22, 18, 44, 16); ctx.fillStyle = '#fbf8f2'; ctx.fillRect(-22, 34, 44, 560);
+    ctx.strokeStyle = '#c9bdab'; ctx.lineWidth = 1.3; ctx.strokeRect(-22, 34, 44, 560); ctx.restore(); } });
+  SFX.push({ t: CUE.e0, type: 'erase', d: CUE.e1 - CUE.e0, pan: 0 });
+  CUE.done = CUE.e1;
+  DUR = Math.max(CUE.e1 + 0.35, LB(NL) + 0.3);
+
+  // ================= camera =================
+  const K = (t, s, k, dz = 1, dr = 0) => ({ t, x: SHOT[s][0], y: SHOT[s][1], z: SHOT[s][2] * dz, r: SHOT[s][3] + dr, k });
+  const go = (a, s, dz = 1) => { const P = CAM[CAM.length - 1]; CAM.push({ ...P, t: Math.max(P.t + 0.05, a - 0.45), k: 'd' }, K(a + 0.4, s, 'g', dz)); };
+  const hold = (t, s, dz = 1, dr = 0) => CAM.push(K(t, s, 'd', dz, dr));
+  CAM = [K(0, 'hook', 'd'), K(LB(1) - 0.2, 'hook', 'd', 1.015)];
+  go(LA(2) - 0.1, 'tips'); hold(LB(3), 'tips', 1.03, 0.3);
+  go(LA(4) - 0.15, 'expr'); hold(LB(5), 'expr', 1.04, 0.5);
+  go(LA(6) - 0.2, 'num'); hold(WD(7, 'hasilnya makin'), 'num', 1.03, 0.3);
+  CAM.push(K(WD(8, 'Jadi') + 0.3, 'num', 'g', 1.0, 0));
+  go(WD(8, 'Jawabannya') - 0.2, 'opt'); hold(CUE.ketemu + 0.05, 'opt', 1.0);
+  CAM.push(K(CUE.ketemu + 0.2, 'opt', 'p', 1.1)); CAM.push(K(CUE.ketemu + 0.9, 'opt', 'g', 1.0)); hold(LB(8), 'opt', 1.01);
+  go(LA(9) - 0.1, 'num'); hold(LB(9), 'num', 1.04, 0.4);
+  go(LA(10), 'tips'); hold(LB(10), 'tips', 1.03);
+  go(LA(11) - 0.2, 'tant'); hold(LB(11), 'tant', 1.02, -0.3);
+  go(LA(12) - 0.3, 'kom'); hold(CUE.out, 'kom', 1.02);
+  const zW = 0.38, yW = 1650 + (960 - 770) / zW;
+  CAM.push({ t: CUE.whole, x: 1080, y: yW, z: zW, r: 0, k: 'g' }, { t: CUE.back0, x: 1080, y: yW, z: zW * 1.01, r: 0, k: 'd' });
+  CAM.push(K(CUE.back1, 'hook', 'g'), K(DUR, 'hook', 'd'));
+  CAM.sort((a, b) => a.t - b.t);
+  CAM.forEach((b, i) => { if (i && (b.k === 'g' || b.k === 'p') && b.t > CAM[i - 1].t) SFX.push({ t: CAM[i - 1].t, type: b.k === 'p' ? 'punch' : 'gesture', d: b.t - CAM[i - 1].t, pan: 0 }); });
+  SFX.push({ t: CUE.ketemu, type: 'bell', d: 0, pan: -0.3 }, { t: CUE.whole, type: 'whole', d: 0, pan: 0 });
+
+  // ================= host =================
+  const BR = [890, 1290], BIG = [890, 1720], SM = [945, 1290, 0.55];
+  HOSTK = [[0, ...BIG, 0.8], [LA(2) - 0.4, ...BR, 0.72], [LA(4) - 0.4, ...SM], [LA(10) - 0.4, ...BR, 0.72], [CUE.out, ...BR, 0.72], [CUE.whole, 950, 1370, 0.52], [CUE.back1 - 0.1, ...BIG, 0.8]];
+  POSES = [[0, 'palms'], [LA(2), 'confused'], [LA(3), 'idea'], [LA(4), 'write'], [LA(6), 'think'], [LA(7), 'pointer'], [WD(7, 'hasilnya makin'), 'idea'],
+    [CUE.ketemu - 0.05, 'cheer'], [LA(9), 'thumbs'], [LA(10), 'pointer'], [LA(11), 'pointyou'], [LA(12), 'present'], [CUE.out + 0.4, 'wave'], [CUE.back1 - 0.1, 'palms']];
+}
+
+// ---------------------------------------------------------------- host (sticker sprites from the channel's set)
+const SPR = {}, BODY_H = 380, SHEET_BODY = { a: 361, b: 510 };
+const POSE = { neutral: ['a', 0], palms: ['a', 1], cheer: ['a', 2], cheeks: ['a', 3], armsup: ['a', 4], present: ['a', 5],
+  think: ['b', 1], idea: ['b', 2], pointyou: ['b', 3], confused: ['b', 4], wrong: ['b', 5], thumbs: ['b', 6], write: ['b', 7], wave: ['b', 14],
+  shrug: ['b', 17], clap: ['b', 18], pointer: ['b', 21], crossed: ['b', 24] };
+function poseAt(t) { let p = POSES[0], t0 = 0; for (const [a, n] of POSES) if (t >= a) { p = [a, n]; } return p; }
+function hostAt(t) {
+  let i = 0; while (i < HOSTK.length - 1 && t >= HOSTK[i + 1][0]) i++;
+  const a = HOSTK[i], b = HOSTK[i + 1];
+  if (b && t > b[0] - 0.55) { const u = eio(clamp((t - b[0] + 0.55) / 0.55)); return [lerp(a[1], b[1], u), lerp(a[2], b[2], u) - Math.sin(Math.PI * u) * 180, lerp(a[3], b[3], u)]; }
+  return [a[1], a[2], a[3]];
+}
+function drawHost(t) {
+  const [x, y, sc] = hostAt(t), [p0, name] = poseAt(t), [sh, i] = POSE[name], im = SPR[sh + i]; if (!im) return;
+  const pop = 1 + 0.12 * Math.exp(-(t - p0) * 9) * Math.cos((t - p0) * 26);
+  const k = BODY_H / SHEET_BODY[sh] * sc, w = im.width * k, h = im.height * k, br = 1 + 0.012 * Math.sin(t * 3.1);
+  ctx.save(); ctx.translate(x, y); ctx.scale(pop, pop * br);
+  ctx.shadowColor = 'rgba(80,60,40,.28)'; ctx.shadowBlur = 10; ctx.shadowOffsetX = 9; ctx.shadowOffsetY = 8;   // a sticker on the glass
+  ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore();
+}
+
+// ---------------------------------------------------------------- bottom block: caption chip (ends at y 1480) + watermark (y 1530)
+const CAP_BOTTOM = 1480, WM_Y = 1530;
+let SHOWN = [];
+function capLines(tx, size) {
+  if (meas(tx, size) <= 880) return [tx];
+  const ws = tx.split(' '); let best = null;
+  for (let k = 1; k < ws.length; k++) {   // break at a sentence end when it fits; never next to × or =
+    const A = ws.slice(0, k).join(' '), B = ws.slice(k).join(' '), wA = meas(A, size), wB = meas(B, size);
+    let m = Math.max(wA, wB) + (/[.?!:,]$/.test(ws[k - 1]) ? 0 : 160) + (/^[×=]$/.test(ws[k]) || /^[×=]$/.test(ws[k - 1]) ? 2000 : 0) + (Math.max(wA, wB) > 880 ? 5000 : 0);
+    if (!best || m < best.m) best = { m, L: [A, B] }; }
+  return best.L;
+}
+function drawCaption(t) {
+  const i = CAPS.findIndex(([a, b]) => t >= a && t < b); if (i < 0) return;
+  const [a, b, tx] = CAPS[i], size = 62, lines = capLines(tx, size), lh = 70;
+  const w = Math.max(...lines.map(l => meas(l, size))) + 70, h = lines.length * lh + 40, x = W / 2 - w / 2, y = CAP_BOTTOM - h;
+  const fin = clamp((t - a) / 0.2), fout = clamp((b - t) / 0.15);
+  ctx.save(); ctx.globalAlpha = fout;
+  ctx.beginPath(); ctx.rect(x - 20, y - 20, (w + 50) * eo(fin), h + 50); ctx.clip();
+  ctx.fillStyle = '#e4d6bd'; ctx.globalAlpha = fout * 0.85; ctx.beginPath(); ctx.roundRect(x + 10, y + 9, w, h, 12); ctx.fill();
+  ctx.fillStyle = '#fbf7ee'; ctx.globalAlpha = fout; ctx.beginPath(); ctx.roundRect(x, y, w, h, 12); ctx.fill();
+  ctx.strokeStyle = 'rgba(67,54,46,.55)'; ctx.lineWidth = 2.2; ctx.stroke();
+  ctx.globalAlpha = fout * clamp((t - a - 0.06) / 0.16); ctx.fillStyle = C.graphite; ctx.font = `${size}px CB`; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
+  lines.forEach((l, k) => ctx.fillText(l, W / 2, y + 20 + lh * (k + 0.78)));
+  ctx.restore();
+  SHOWN.push({ id: 'cap' + i, text: tx, x0: x + 20, y0: y + 10, x1: x + w - 20, y1: y + h - 10 });
+}
+function drawWatermark(t) {
+  const a = Math.min(clamp((t - (LB(1) - 0.2)) / 0.6), clamp((CUE.back1 - t) / 0.5)); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = 0.4 * a; ctx.font = '40px Lilita'; ctx.letterSpacing = '10px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = '#FBF3DF'; ctx.strokeText('HAWREIREI', W / 2 + 5, WM_Y); ctx.fillStyle = '#2B2219'; ctx.fillText('HAWREIREI', W / 2 + 5, WM_Y);
+  ctx.letterSpacing = '0px'; ctx.restore();
+  SHOWN.push({ id: 'wm', text: 'HAWREIREI', x0: W / 2 - 180, y0: WM_Y - 24, x1: W / 2 + 190, y1: WM_Y + 24, pass: true });
+}
+
+
+// ---------------------------------------------------------------- depth & decoration (preview: ?deco=a | ?deco=b)
+// a: far layer (pale watercolour per area + faint seed-tray grid, moves at 0.85× the camera), cards lifted as sheets
+//    with a soft shadow, near layer (big blurred leaves in the corners that swing against camera moves)
+// b: a + sprouts that grow when an option passes and open at the answer, paper-cut leaves at the page edges
+const DECO = QS.get('deco') ?? 'p';   // default: question cards as paper sheets
+const DK = { zones: [], sheets: [], sprouts: [], cuts: [] };
+function decoSetup(OL, OY, CUEx) {
+  const rr = mulberry(777), rn = (a, b) => a + (b - a) * rr();
+  const Z = [[0, 120, 1080, 1720, C.mustard], [0, 2230, 1080, 3120, C.sage], [1120, 140, 2160, 1020, '#e8907a'], [1120, 1060, 2160, 1580, C.blue]];
+  for (const [x0, y0, x1, y1, col] of Z) for (let k = 0; k < 7; k++) DK.zones.push({ x: rn(x0 + 80, x1 - 80), y: rn(y0 + 80, y1 - 80), r: rn(260, 480), col, a: rn(0.10, 0.18) });
+  DK.sheets = [[40, 150, 1050, 1705], [40, 2240, 1050, 3090], [1165, 160, 2115, 1005], [1165, 1075, 2115, 1560]];
+  const mid = L => L.at(4) + L.w(4) / 2;
+  DK.sprouts = [{ x: mid(OL[1]), y: OY(1) - 52, t0: WD(5, 'Sama'), t1: WD(11, 'Coret') + 0.3, bloom: 1e9 },
+                { x: mid(OL[4]), y: OY(4) - 52, t0: WD(8, 'Lolos'), t1: 1e9, bloom: CUEx.ketemu }];
+  DK.cuts = [[70, 1765, -0.5, 1.0], [205, 1790, 0.35, 0.8], [1040, 120, 2.6, 0.9], [2120, 1600, -2.3, 1.0], [2060, 1650, -1.6, 0.75], [1030, 3150, 2.9, 0.9]];
+}
+const farXY = (c, x, y, f) => { const dx = (x - c.x) * c.z * f, dy = (y - c.y) * c.z * f, cs = Math.cos(c.r), sn = Math.sin(c.r); return [W / 2 + dx * cs - dy * sn, H / 2 + dx * sn + dy * cs]; };
+function leafPath(g, L) { g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(L * 0.35, -L * 0.42, L * 0.8, -L * 0.3, L, 0); g.bezierCurveTo(L * 0.8, L * 0.3, L * 0.35, L * 0.42, 0, 0); g.closePath(); }
+function drawPaperSheets(c, rects) {   // the question cards as paper sheets on the canvas: the canvas around them a shade darker, a soft shadow below
+  const Q = rects.map(([a, b2, cc, d]) => [[a, b2], [cc, b2], [cc, d], [a, d]].map(([x, y]) => toScreen(c, x, y)));
+  const hole = (P) => { ctx.moveTo(...P[3]); for (const q of [P[2], P[1], P[0]]) ctx.lineTo(...q); ctx.closePath(); };
+  ctx.save(); ctx.globalCompositeOperation = 'multiply';
+  ctx.beginPath(); ctx.rect(0, 0, W, H); Q.forEach(hole); ctx.fillStyle = 'rgba(214,200,178,0.55)'; ctx.fill('evenodd');
+  ctx.beginPath(); ctx.rect(0, 0, W, H); Q.forEach(hole); ctx.clip('evenodd');
+  for (const P of Q) { ctx.save(); ctx.filter = `blur(${Math.max(5, 18 * c.z)}px)`; ctx.fillStyle = 'rgba(105,80,55,0.42)';
+    ctx.beginPath(); ctx.moveTo(P[0][0] + 6 * c.z, P[0][1] + 24 * c.z); for (const q of P.slice(1)) ctx.lineTo(q[0] + 6 * c.z, q[1] + 24 * c.z); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  ctx.restore();
+  ctx.save(); ctx.strokeStyle = 'rgba(140,120,98,0.45)'; ctx.lineWidth = 1.3;
+  for (const P of Q) { ctx.beginPath(); ctx.moveTo(...P[0]); for (const q of P.slice(1)) ctx.lineTo(...q); ctx.closePath(); ctx.stroke(); }
+  ctx.restore();
+}
+function drawDecoBack(t, c) {
+  if (DECO === 'p') return drawPaperSheets(c, SHEETS.filter(r => t >= r[4]).map(r => r.slice(0, 4)));
+  if (!DECO) return;
+  const f = 0.85, k = c.z * f;
+  ctx.save(); ctx.globalCompositeOperation = 'multiply';
+  for (const b of DK.zones) { const [X, Y] = farXY(c, b.x, b.y, f), R = b.r * k; if (X < -R || X > W + R || Y < -R || Y > H + R) continue;
+    const gr = ctx.createRadialGradient(X, Y, 0, X, Y, R); const h = b.col;
+    gr.addColorStop(0, h + Math.round(b.a * 255).toString(16).padStart(2, '0')); gr.addColorStop(0.7, h + Math.round(b.a * 120).toString(16).padStart(2, '0')); gr.addColorStop(1, h + '00');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(X, Y, R, R * 0.8, 0.4, 0, TAU); ctx.fill(); }
+  // faint seed-tray cells in light pencil
+  const cell = 170, x0 = c.x - W / 2 / k - cell, x1 = c.x + W / 2 / k + cell, y0 = c.y - H / 2 / k - cell, y1 = c.y + H / 2 / k + cell;
+  ctx.strokeStyle = 'rgba(150,135,118,0.22)'; ctx.lineWidth = Math.max(1, 1.6 * k);
+  for (let gx0 = Math.floor(x0 / cell) * cell; gx0 < x1; gx0 += cell) for (let gy0 = Math.floor(y0 / cell) * cell; gy0 < y1; gy0 += cell) {
+    const j = Math.sin(gx0 * 12.9898 + gy0 * 78.233) * 43758.5453, w = (j - Math.floor(j)) * 6;
+    const [X, Y] = farXY(c, gx0 + 14 + w, gy0 + 14, f), S = (cell - 28) * k;
+    ctx.save(); ctx.translate(X, Y); ctx.rotate(c.r); ctx.beginPath(); ctx.roundRect(0, 0, S, S, 22 * k); ctx.stroke(); ctx.restore(); }
+  // cards lifted off the canvas: a soft shadow round each sheet (outside it only)
+  for (const [a, b2, cc, d] of DK.sheets) {
+    const P = [[a, b2], [cc, b2], [cc, d], [a, d]].map(([x, y]) => toScreen(c, x, y));
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.moveTo(...P[3]); for (const q of [P[2], P[1], P[0]]) ctx.lineTo(...q); ctx.closePath(); ctx.clip('evenodd');
+    ctx.filter = `blur(${Math.max(4, 22 * c.z)}px)`; ctx.fillStyle = 'rgba(115,90,62,0.30)';
+    ctx.beginPath(); ctx.moveTo(P[0][0] + 10 * c.z, P[0][1] + 16 * c.z); for (const q of P.slice(1)) ctx.lineTo(q[0] + 10 * c.z, q[1] + 16 * c.z); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = 'rgba(150,130,108,0.35)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(...P[0]); for (const q of P.slice(1)) ctx.lineTo(...q); ctx.closePath(); ctx.stroke(); }
+  ctx.restore();
+}
+function sprout(X, Y, s, grow, bloom, a) {   // pencil stem + two sage leaves; bloom opens a third leaf and a coral bud
+  ctx.save(); ctx.translate(X, Y); ctx.scale(s, s); ctx.globalAlpha = a;
+  const h = 70 * eo(grow);
+  ctx.strokeStyle = C.graphite; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(6, -h * 0.5, 0, -h); ctx.stroke();
+  for (const [ang, L, at] of [[-2.5, 34, 0.55], [-0.65, 38, 0.75]]) { const u = clamp((grow - at + 0.4) / 0.4); if (u <= 0) continue;
+    ctx.save(); ctx.translate(0, -h * at); ctx.rotate(ang); ctx.scale(u, u); leafPath(ctx, L);
+    ctx.fillStyle = C.sage; ctx.globalCompositeOperation = 'multiply'; ctx.fill(); ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = C.graphite; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore(); }
+  if (bloom > 0) { const u = 1 + 2.7 * Math.pow(bloom - 1, 3) + 1.7 * Math.pow(bloom - 1, 2); ctx.save(); ctx.translate(0, -h); ctx.scale(u, u);
+    for (const ang of [-1.2, -1.95]) { ctx.save(); ctx.rotate(ang); leafPath(ctx, 30); ctx.fillStyle = '#8fb57c'; ctx.fill(); ctx.strokeStyle = C.graphite; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); }
+    ctx.fillStyle = C.coral; ctx.beginPath(); ctx.arc(0, -4, 9, 0, TAU); ctx.fill(); ctx.restore(); }
+  ctx.restore();
+}
+function drawDecoMid(t, c) {
+  if (DECO !== 'b') return;
+  for (const [x, y, rot, sc] of DK.cuts) {   // paper-cut leaves, three layers, each with its own little shadow
+    const [X, Y] = toScreen(c, x, y); if (X < -300 || X > W + 300 || Y < -300 || Y > H + 300) continue;
+    const layers = [['#7f9f6a', 150, 0], ['#a9c79a', 120, 0.35], ['#cfe0b8', 92, -0.3]];
+    layers.forEach(([col, L, dr], i) => { ctx.save(); ctx.translate(X, Y); ctx.rotate(rot + dr + c.r); ctx.scale(c.z * sc, c.z * sc);
+      ctx.shadowColor = 'rgba(70,55,40,.32)'; ctx.shadowBlur = 10; ctx.shadowOffsetX = 5; ctx.shadowOffsetY = 7;
+      leafPath(ctx, L); ctx.fillStyle = col; ctx.fill(); ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = 'rgba(67,54,46,.45)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(L * 0.85, 0); ctx.stroke(); ctx.restore(); });
+  }
+  for (const sp of DK.sprouts) { if (t < sp.t0) continue;
+    const g = clamp((t - sp.t0) / 0.8), a = clamp((sp.t1 - t) / 0.5), bl = clamp((t - sp.bloom) / 0.5); if (a <= 0) continue;
+    const [X, Y] = toScreen(c, sp.x, sp.y); sprout(X, Y, c.z * 1.0, g, bl, a); }
+}
+let NEAR_PREV = null;
+function drawDecoNear(t, c) {
+  if (DECO !== 'a' && DECO !== 'b') return;
+  const p = cam(Math.max(0, t - 0.3)), lagX = (c.x - p.x) * c.z, lagY = (c.y - p.y) * c.z, zz = Math.sqrt(c.z);
+  const L = [[-110, 20, 0.35, 290, '#5f7f4d'], [1190, -10, 2.75, 330, '#6f8f5a'], [-130, 1235, -0.15, 250, '#7f9f6a'], [1210, 1480, 3.3, 230, '#5f7f4d']];   // corners only: never over text
+  ctx.save(); ctx.filter = 'blur(9px)';
+  for (const [x, y, rot, len, col] of L) {
+    const X = x - lagX * 0.6, Y = y - lagY * 0.6;
+    ctx.save(); ctx.translate(X, Y); ctx.rotate(rot + Math.sin(t * 0.9 + x) * 0.04); ctx.scale(zz, zz); ctx.globalAlpha = 0.55;
+    leafPath(ctx, len); ctx.fillStyle = col; ctx.fill(); ctx.rotate(0.5); leafPath(ctx, len * 0.75); ctx.globalAlpha = 0.4; ctx.fill(); ctx.restore(); }
+  ctx.restore();
+}
+// one option at a time: the rest of the page fades back under a veil of paper
+function drawFocus(t, c) {
+  for (const [t0, t1, rects] of FOCUS) {
+    const a = Math.min(clamp((t - t0) / 0.3), clamp((t1 - t) / 0.3)); if (a <= 0) continue;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H);
+    for (const [x0, y0, x1, y1] of rects) { const P = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => toScreen(c, x, y)).reverse();
+      ctx.moveTo(P[0][0], P[0][1]); for (const q of P.slice(1)) ctx.lineTo(q[0], q[1]); ctx.closePath(); }
+    ctx.fillStyle = `rgba(243,234,219,${0.62 * a})`; ctx.filter = 'blur(6px)'; ctx.fill('evenodd'); ctx.restore();
+  }
+}
+// ---------------------------------------------------------------- render
+function renderFull(t) {
+  SHOWN = [];
+  const c = cam(t);
+  renderMarks(t);
+  const [x0, y0, w, h] = composite(c);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, W / 2, H / 2); ctx.rotate(c.r); ctx.scale(c.z / S, c.z / S); ctx.translate(-(c.x - X0) * S, -(c.y - Y0) * S);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(WC, x0, y0, w, h, x0, y0, w, h);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  drawDecoBack(t, c);
+  for (const d of DYN) if (t >= d.t0 && t < d.t1) d.draw(t, c);
+  drawDecoMid(t, c);
+  const gr = ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 0.85);
+  gr.addColorStop(0, 'rgba(120,100,80,0)'); gr.addColorStop(1, 'rgba(120,100,80,0.10)');
+  ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+  drawFocus(t, c);
+  drawDecoNear(t, c);
+  if (CLEAN) return;
+  drawStylus(t);
+  drawHost(t);
+  drawWatermark(t);
+  drawCaption(t);
+}
+window.render = t => renderFull(t);
+window.CAMAT = cam;
+window.TEXTS = t => {
+  renderFull(t); const c = cam(t), out = [];
+  EL.forEach((e, i) => { if (e.kind !== 'write' || t < e.t0) return; const [a, b, cc, d] = e.T.box;
+    const cs = [[a, b], [cc, b], [a, d], [cc, d]].map(([x, y]) => toScreen(c, x, y)), bb = bbox(cs);
+    if (bb[2] < 0 || bb[0] > W || bb[3] < 0 || bb[1] > H) return;
+    out.push({ id: 'txt' + i, text: e.T.s, x0: bb[0], y0: bb[1], x1: bb[2], y1: bb[3] }); });
+  return out.concat(SHOWN);
+};
+
+async function boot() {
+  GLY = await (await fetch('glyphs.json')).json();
+  ALIGN = await (await fetch('vo/el/align.json')).json();
+  LTXT = (await (await fetch('vo/el/lines.txt')).text()).split('\n').map(s => s.trim()).filter(Boolean);
+  await Promise.all([['CB', 'Ag'], ['CM', 'Ag'], ['Lilita', 'HAWREIREI']].map(([f, s]) => document.fonts.load(`40px ${f}`, s)));
+  const load = async (key, src) => { const im = new Image(); im.src = src; await im.decode(); SPR[key] = im; };
+  await Promise.all([...[0, 1, 2, 3, 4, 5].map(i => load('a' + i, `sprites/hw_${i}.png`)), ...Array.from({ length: 30 }, (_, i) => load('b' + (i + 1), `sprites30/p${String(i + 1).padStart(2, '0')}.png`))]);
+  buildGrain();
+  CACHE = mkTarget(); WORK = mkTarget(); TG = CACHE;
+  buildPage();
+  EL.sort((a, b) => a.t0 - b.t0);
+  window.DUR = DUR;
+  buildCaps();
+  NIBS = EL.filter(e => e.nib && e.t0 >= 0);
+  const ev = [];
+  for (const e of EL) { if (e.kind === 'occ' || e.kind === 'none' || e.t0 < 0) continue; const tm = e.t0 + e.d / 2, c = cam(tm), p = e.nib ? e.nib(0.5) : e.wx;
+    ev.push({ t: e.t0, type: e.kind, d: e.d, pan: clamp(toScreen(c, p[0], p[1])[0] / W * 2 - 1, -1, 1) }); }
+  NIBS.forEach((e, i) => { const prev = NIBS.slice(0, i).reduce((m, q) => Math.max(m, q.t0 + q.d), -1); if (e.t0 - prev > 0.1) { const c = cam(e.t0), p = e.nib(0); ev.push({ t: e.t0, type: 'tap', d: 0, pan: clamp(toScreen(c, p[0], p[1])[0] / W * 2 - 1, -1, 1) }); } });
+  ev.push(...SFX, { t: CUE.done, type: 'done', d: 0, pan: 0 });
+  for (let i = 1; i <= ALIGN.length; i++) ev.push({ t: LA(i), type: 'line', d: LB(i) - LA(i), pan: 0, id: 'v' + String(i).padStart(2, '0') });
+  window.EV = ev.filter(e => e.t >= 0 && e.t < DUR).map(e => ({ ...e, t: +e.t.toFixed(4), d: +e.d.toFixed(4), pan: +e.pan.toFixed(3) }));
+  window.CUE = CUE;
+  window.READY = true;
+}
+boot();
+</script>
+</body></html>
