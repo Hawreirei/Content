@@ -93,7 +93,7 @@ CH = {'C': ([48, 55, 59, 64], 36, 43), 'Am': ([45, 52, 55, 60], 33, 40), 'Dm': (
       'F': ([53, 57, 60, 64], 41, 48), 'Em': ([52, 55, 59, 62], 40, 47), 'G7': ([43, 50, 53, 59], 31, 38)}
 CHART = ['C', 'Am', 'Dm', 'G', 'C', 'Am', 'F', 'G7', 'Em', 'Am', 'Dm', 'G']
 END = (T_DONE or DUR - 2) + 0.4
-QUIET = [(T_KET - 0.55, T_KET), (T_SH - 0.5, T_SH)] if T_KET and T_SH else []
+QUIET = [(a - 0.55, a) for a in (T_KET, T_SH) if a]
 quiet = lambda t: any(a <= t < b for a, b in QUIET)
 ev = []
 gpat = [[1, 3, 4, 6], [1, 3, 5, 6]]
@@ -119,7 +119,8 @@ for T, chord in [(T_KET, 'C'), (T_LAND, 'F'), (T_936, 'C'), (T_WHOLE, 'F'), (T_D
     vo, root, _ = CH[chord]
     for j, pch in enumerate(vo + [vo[1] + 12]): ev.append((T + j * 0.03, 'guitar_nylon', pch + 12, 1.8, 0.45, -0.25 + j * 0.1, 0.7))
     ev.append((T, 'contrabass_pizz', root, 1.4, 0.7, 0, 1.0))
-for T, pch in [(T_KET + 0.05, 72), (T_936 + 0.05, 76), (T_DONE, 72)]:
+for T, pch in [(T_KET + 0.05, 72), (T_936 + 0.05 if T_936 else None, 76), (T_DONE, 72)]:
+    if T is None: continue
     ev.append((T, 'tubular_bells', pch, 2.5, 0.32, 0.1, 0.6))
 vib = [64, 67, 69, 72, 71, 67, 74, 72, 69, 76, 74, 72, 67, 71, 72]
 for i, e in enumerate(LINES[1:], 1):

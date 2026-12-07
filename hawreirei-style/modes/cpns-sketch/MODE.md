@@ -24,7 +24,7 @@ Tetap sama: kartu soal utuh di frame 1 (y 240–1680), host stiker (sprites/, sp
 - **Semua pilihan dibahas satu per satu** untuk tiap cek, termasuk yang lolos. Pilihan yang lolos diberi blok sage ("lolos"). Jawaban akhir diberi blok mustard dengan `replace: true` supaya sage tidak bercampur jadi zaitun.
 - **Zoom satu per satu**: saat pilihan dicek, kamera mendekat ke baris itu (z 1,5, baseline di layar y 700, `rowShot`) dan baris lain memudar di bawah tabir kertas 62% (`FOCUS` → `drawFocus`). Untuk membandingkan dua pilihan, buka dua lubang. Host mengecil ke pojok (skala .55) selama zoom.
 - **Catatan kecil di atas angka** (Caveat 48, coral), mis. `4×6=24` dengan digit terakhir dilingkari atau `2×19` dengan faktor dilingkari. Catatan lama dihapus (OCC lapisan coral) sebelum catatan baru di tempat yang sama.
-- **Bukti visual** (opsional, gerak paling hidup): blok warna pecah menjadi keping yang dihitung kode lalu mendarat di tempat baru.
+- **Bukti visual** (opsional; default-nya tidak dipakai karena video jadi terlalu panjang): blok warna pecah menjadi keping yang dihitung kode lalu mendarat di tempat baru. Kodenya ada di riwayat git `films/pasangan-sama-cpns` (commit 2ac13ef).
 
 ## Tata letak halaman (koordinat kanvas)
 - A kartu soal: x 0–1080, y 0–1700. Pilihan di y 860 + 145k, ukuran 72. LJK di y 1615.
