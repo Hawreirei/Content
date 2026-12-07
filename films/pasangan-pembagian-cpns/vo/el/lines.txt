@@ -2,8 +2,8 @@ Buku disusun ke rak. Pasangan pembagian mana yang isi tiap raknya sama?
 Membagi sepuluh angka ribuan? Kelamaan. Pakai dua cek cepat.
 Cek satu: digital root. Jumlahkan digitnya sampai tinggal satu angka. Seribu seratus tujuh puluh enam, jumlahnya lima belas, jadi enam.
 Lalu kalikan: jauh kali jauh, dekat kali dekat. Hasilnya harus sama.
-A. Jauh: enam kali lima, jadi tiga. Dekat: satu kali tiga, tiga. Sama, lolos.
-B. Jauh: enam kali delapan, jadi tiga. Dekat: tiga kali sembilan, jadi sembilan. Beda, coret!
+A. Jauh: enam kali lima, tiga puluh. Tiga tambah nol, tiga. Dekat: satu kali tiga, tiga. Sama, lolos.
+B. Jauh: enam kali delapan, empat puluh delapan. Empat tambah delapan, dua belas. Satu tambah dua, tiga. Dekat: tiga kali sembilan, dua puluh tujuh. Dua tambah tujuh, sembilan. Beda, coret!
 C. Jauh: sembilan kali tiga, jadi sembilan. Dekat: satu kali sembilan, sembilan. Lolos.
 D. Jauh: satu kali dua, dua. Dekat: delapan kali tiga, jadi enam. Coret!
 E. Jauh: enam kali enam, jadi sembilan. Dekat: empat kali enam, jadi enam. Coret!
