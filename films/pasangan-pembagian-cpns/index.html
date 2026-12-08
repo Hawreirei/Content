@@ -53,7 +53,8 @@ const SAY = {
   14: ['Ingat: digital root untuk menyaring, selisih untuk memastikan.'],
   15: ['Giliranmu! Pasangan mana yang sama? Tulis hurufnya di komentar.'],
   16: ['Follow, kalau mau trik cepat soal CPNS lainnya!'],
-  17: ['Sekarang coba lagi, 10 detik saja.'],
+  17: ['Kalau mau belajar untuk persiapan CPNS, pakai SKORIN.', 'Buka skorin.pages.dev'],
+  18: ['Sekarang coba lagi, 10 detik saja.'],
 };
 let CAPS = [];
 function buildCaps() {
@@ -110,10 +111,10 @@ function check(cx, cy, s, t0) { return PEN([[cx - s * 0.5, cy], [cx - s * 0.12, 
 // CPNS mode (TIU SKD) — "pasangan pembagian yang sama": A soal card (5 pair rows) + LJK · B tips card (CEK 1 digital root
 // with the jauh/dekat diagram, CEK 2 selisih) · W working card for CEK 2 · F TANTANGAN · G KOMENTAR · title, then the loop.
 const CUE = {}; let CAM = [], DYN = [], SFX = [], HOSTK = [], POSES = [], FOCUS = [], SLIPS = [];
-const SHEETS = [[40, 150, 1050, 1705, -9], [1165, 1090, 2115, 1880, 0]];
+const SHEETS = [[40, 150, 1050, 1705, -9], [1165, 1090, 2115, 1880, 0], [1320, 2410, 1960, 2850, 0]];
 const SHOT = {
   hook: [540, 960, 1.0, 0], tips: [540, 2980, 1.0, 1.2], ac: [520, 1270, 0.95, 0.4], work: [1650, 960, 1.0, -0.9],
-  opt: [540, 1300, 0.95, -0.6], tant: [1640, 1830, 0.95, 0.9], kom: [1640, 2560, 0.95, -0.8],
+  opt: [540, 1300, 0.95, -0.6], tant: [1640, 1830, 0.95, 0.9], kom: [1640, 2560, 0.95, -0.8], ad: [1640, 2650, 0.95, 0.6],
 };
 function buildPage() {
   R = mulberry(20261208);
@@ -263,12 +264,22 @@ function buildPage() {
   LINE([['kalau mau trik cepat', 'graph']], 1640, 2255, 72, { align: 'center' }, WD(16, 'kalau'), 0.45);
   LINE([['soal ', 'graph'], ['CPNS', 'coral'], [' lainnya', 'graph']], 1640, 2345, 72, { align: 'center' }, WD(16, 'soal'), 0.5);
 
+  // ================= v17 · SKORIN (iklan) =================
+  SHEETS[2][4] = LA(17) - 0.6;
+  PILL('PERSIAPAN CPNS', 1640, 2480, 42, C.sage, LA(17) - 0.3, { sp: 1.12 });
+  const sk = LINE([['SKORIN', 'graph']], 1640, 2640, 124, { align: 'center', sp: 1.1 }, WD(17, 'SKORIN') - 0.1, 0.55);
+  BLOB(box(sk.x0 - 18, 2552, sk.x1 + 18, 2662), C.blue, { dx: 12, dy: 10, a: 0.85, amp: 2.4, sp: 14 }, sk.end, 0.3);
+  LINE([['satu web, semua latihan', 'light']], 1640, 2715, 46, { align: 'center' }, sk.end + 0.35, 0.5);
+  const url = LINE([['skorin.pages.dev', 'coral']], 1640, 2800, 64, { align: 'center' }, WD(17, 'Buka'), 0.6);
+  PEN([[url.x0, 2822], [(url.x0 + url.x1) / 2, 2818], [url.x1, 2823]], { layer: 'coral', w: 5, ta: 0.06, tb: 0.2, wob: 1.0 }, url.end + 0.05, 0.25);
+  arrow([[url.x0 - 80, 2760], [url.x0 - 50, 2772], [url.x0 - 20, 2786]], { head: 14, w: 3.4 }, url.end + 0.3, 0.2);
+
   // ================= the loop =================
   const NLn = ALIGN.length;
   CUE.out = LB(NLn - 1) + 0.05; CUE.whole = CUE.out + 0.7;
-  const ti = LINE([['Pasangan ', 'graph'], ['Pembagian', 'graph']], 1200, 2560, 100, {}, CUE.whole - 0.2, 0.6);
-  BLOB(box(ti.at(1) - 6, 2495, ti.x1 + 8, 2572), C.mustard, { dx: 12, dy: 10, a: 0.85, amp: 2.6, sp: 14 }, ti.end, 0.2);
-  PEN([[1206, 2600], [1500, 2594], [1800, 2602], [ti.x1, 2592]], { layer: 'coral', w: 6, ta: 0.06, tb: 0.25, wob: 1.1 }, ti.end + 0.2, 0.2);
+  const ti = LINE([['Pasangan ', 'graph'], ['Pembagian', 'graph']], 1200, 3010, 100, {}, CUE.whole - 0.2, 0.6);
+  BLOB(box(ti.at(1) - 6, 2945, ti.x1 + 8, 3022), C.mustard, { dx: 12, dy: 10, a: 0.85, amp: 2.6, sp: 14 }, ti.end, 0.2);
+  PEN([[1206, 3050], [1500, 3044], [1800, 3052], [ti.x1, 3042]], { layer: 'coral', w: 6, ta: 0.06, tb: 0.25, wob: 1.1 }, ti.end + 0.2, 0.2);
   CUE.back0 = Math.max(ti.end + 0.2, LA(NLn) + 0.3); CUE.back1 = CUE.back0 + 0.8;
   CUE.e0 = CUE.back1 - 0.1; const eStep = 0.065, NB = BANDS.length - 1;
   for (let i = 0; i < NB; i++) { const te = CUE.e0 + i * eStep;
@@ -305,7 +316,8 @@ function buildPage() {
   CAM.push(K(CUE.ketemu + 0.2, 'opt', 'p', 1.1)); CAM.push(K(CUE.ketemu + 0.9, 'opt', 'g', 1.0)); hold(LB(13) + 0.2, 'opt', 1.01);
   go(LA(14), 'tips'); CAM.push(K(LB(14), 'tips2', 'g', 1.0));
   go(LA(15) - 0.2, 'tant'); hold(LB(15), 'tant', 1.02, -0.3);
-  go(LA(16) - 0.3, 'kom'); hold(CUE.out, 'kom', 1.02);
+  go(LA(16) - 0.3, 'kom'); hold(LB(16), 'kom', 1.02);
+  go(LA(17) - 0.2, 'ad'); hold(CUE.out, 'ad', 1.02);
   const zW = 0.34, yW = 1800 + (960 - 770) / zW;
   CAM.push({ t: CUE.whole, x: 1080, y: yW, z: zW, r: 0, k: 'g' }, { t: CUE.back0, x: 1080, y: yW, z: zW * 1.01, r: 0, k: 'd' });
   CAM.push(K(CUE.back1, 'hook', 'g'), K(DUR, 'hook', 'd'));
@@ -320,7 +332,7 @@ function buildPage() {
   HOSTK = [[0, ...BIG, 0.8], [LA(2) - 0.4, ...BR, 0.72], [LA(5) - 0.4, ...SM], [LA(11) - 0.4, ...BR, 0.72], [LA(12) - 0.4, ...SM], [LA(14) - 0.4, ...BR, 0.72], [CUE.out, ...BR, 0.72], [CUE.whole, 950, 1370, 0.52], [CUE.back1 - 0.1, ...BIG, 0.8]];
   POSES = [[0, 'palms'], [LA(2), 'confused'], [LA(3), 'idea'], [LA(4), 'pointer'], [LA(5), 'write'], [WD(5, 'Sama, lolos'), 'thumbs'], [LA(6), 'pointer'], [WD(6, 'Beda'), 'wrong'],
     [LA(7), 'pointer'], [LA(8), 'write'], [LA(10), 'think'], [LA(11), 'idea'], [LA(12), 'write'], [WD(12, 'Coret'), 'wrong'], [LA(13), 'write'],
-    [CUE.ketemu - 0.05, 'cheer'], [LA(14), 'pointer'], [LA(15), 'pointyou'], [LA(16), 'present'], [WD(16, 'Follow'), 'thumbs'], [CUE.out + 0.4, 'wave'], [CUE.back1 - 0.1, 'palms']];
+    [CUE.ketemu - 0.05, 'cheer'], [LA(14), 'pointer'], [LA(15), 'pointyou'], [LA(16), 'present'], [WD(16, 'Follow'), 'thumbs'], [LA(17), 'present'], [WD(17, 'Buka'), 'pointer'], [CUE.out + 0.4, 'wave'], [CUE.back1 - 0.1, 'palms']];
 }
 
 // ---------------------------------------------------------------- host (sticker sprites from the channel's set)
