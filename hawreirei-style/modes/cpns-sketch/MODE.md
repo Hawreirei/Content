@@ -18,7 +18,7 @@ Tetap sama: kartu soal utuh di frame 1 (y 240–1680), host stiker (sprites/, sp
 
 ## Ciri khas CPNS
 - **CTA akhir = FOLLOW** (sejak Des 2026), menggantikan kartu KOMENTAR: pill biru FOLLOW, lalu "follow @hawreirei" (blok mustard + tanda plus coral) di atas, lalu "kalau mau trik cepat / soal CPNS lainnya". Ajakan follow selalu di depan. Baris VO: "Follow, kalau mau trik cepat soal CPNS lainnya!"
-- **Iklan SKORIN menutup setiap film CPNS** (sejak Des 2026), tepat setelah kartu FOLLOW dan sebelum baris loop. Kartu kertas kecil di bawah FOLLOW: pill sage PERSIAPAN CPNS, "SKORIN" besar di atas blok biru, tagline tipis "satu web, semua latihan", lalu "skorin.pages.dev" coral bergaris bawah dengan panah. Baris VO: "Kalau mau belajar untuk persiapan CPNS, pakai SKORIN. Buka skorin titik pages titik dev." Caption menulis URL-nya: "Buka skorin.pages.dev". Judul penutup di tampilan lebar digeser ke bawah kartu iklan. Ajakan menulis jawaban tantangan di komentar tetap ada di kartu TANTANGAN.
+- **Iklan SKORIN menutup setiap film CPNS** (sejak Des 2026), tepat setelah kartu FOLLOW dan sebelum baris loop. Kartu kertas kecil di bawah FOLLOW: pill sage PERSIAPAN CPNS, "SKORIN" besar di atas blok biru, tagline tipis "satu web, semua latihan", lalu "skorin.pages.dev" coral bergaris bawah dengan panah. Baris VO: "Kalau mau belajar persiapan CPNS, pakai SKORIN." URL tidak diucapkan, cukup tampil di kartu; kamera menahan kartu ±0,8 dtk setelah baris selesai supaya URL terbaca. Judul penutup di tampilan lebar digeser ke bawah kartu iklan. Ajakan menulis jawaban tantangan di komentar tetap ada di kartu TANTANGAN.
 - **Kertas soal**: kartu soal dan kartu TANTANGAN menjadi lembar kertas di atas kanvas. Kanvas di sekitarnya diberi multiply sedikit lebih gelap, lalu bayangan lembut ke bawah dan garis tepi tipis (`drawPaperSheets`, default `DECO = 'p'`). Dekorasi lain sudah diuji dan ditolak karena terlalu ramai: cat air per area, grid tray, daun blur di depan, kecambah, daun potongan kertas. Kodenya masih tersedia lewat `?deco=a` atau `?deco=b`.
 - **Pill label**: `TIU SKD · <MODEL>` dengan blok mustard.
 - **Baris LJK** di bawah pilihan ("Jawab:" + gelembung A–E). Pilihan yang gugur dicoret di soal dan gelembungnya ikut digaris coral. Jawaban akhir diisi blok grafit seperti pensil 2B.
@@ -47,3 +47,7 @@ Tetap sama: kartu soal utuh di frame 1 (y 240–1680), host stiker (sprites/, sp
 - Bagian yang berwarna di dalam `LINE` dengan `sp` (letter-spacing) harus memakai lebar × sp. Sudah ditangani di `LINE`.
 - Caveat tidak punya ≠, →, ÷. Gambar ≠ sebagai "=" ditambah garis miring coral, tulis : untuk bagi, dan pakai `arrow()` untuk panah.
 - Memori: buffer kanvas = (DW·S)×(DH·S) piksel × 8 lapis float. Pakai S 1,12 dan halaman ≤ 2560 × 4300.
+
+## Target durasi
+- Film CPNS maksimal ±1:30. Cara memangkas yang sudah disetujui (Pasangan Pembagian, Des 2026): opsi yang tersaring cepat cukup diucapkan hasil akhirnya ("C. Jauh sembilan, dekat sembilan. Lolos."), sementara perkaliannya tetap tampil di layar; langkah lengkap cukup dibacakan untuk contoh pertama, langkah berikutnya ditulis di slip; cek kedua hanya untuk kandidat jawaban (kalau pas, jawaban pasti benar, opsi lain tidak perlu dibuktikan salah).
+- Draf memakai tempo suara kreator yang terukur: ±16,8 karakter/dtk (film 1).

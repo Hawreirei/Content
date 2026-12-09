@@ -1,18 +1,17 @@
 Buku disusun ke rak. Pasangan pembagian mana yang isi tiap raknya sama?
-Membagi sepuluh angka ribuan? Kelamaan. Pakai dua cek cepat.
-Cek satu: digital root. Jumlahkan digitnya sampai tinggal satu angka. Seribu seratus tujuh puluh enam, jumlahnya lima belas, jadi enam.
+Membagi sepuluh angka ribuan? Kelamaan. Pakai dua cek.
+Cek satu: digital root. Jumlahkan digitnya sampai satu angka. Seribu seratus tujuh puluh enam, lima belas, jadi enam.
 Lalu kalikan: jauh kali jauh, dekat kali dekat. Hasilnya harus sama.
 A. Jauh: enam kali lima, tiga puluh. Tiga tambah nol, tiga. Dekat: satu kali tiga, tiga. Sama, lolos.
-B. Jauh: enam kali delapan, empat puluh delapan. Empat tambah delapan, dua belas. Satu tambah dua, tiga. Dekat: tiga kali sembilan, dua puluh tujuh. Dua tambah tujuh, sembilan. Beda, coret!
-C. Jauh: sembilan kali tiga, jadi sembilan. Dekat: satu kali sembilan, sembilan. Lolos.
-D. Jauh: satu kali dua, dua. Dekat: delapan kali tiga, jadi enam. Coret!
-E. Jauh: enam kali enam, jadi sembilan. Dekat: empat kali enam, jadi enam. Coret!
-Tinggal A dan C. Tapi awas, sembilan kali apa pun hasilnya sembilan. Jadi belum pasti.
-Cek dua: selisih. Selisih atas dibagi selisih bawah, lalu kalikan dengan pembagi kiri.
-C. Seratus delapan puluh dibagi dua, sembilan puluh. Dua puluh delapan kali sembilan puluh, dua ribu lima ratus dua puluh. Coret!
-A. Seratus enam puluh delapan dibagi empat, empat puluh dua. Dua puluh delapan kali empat puluh dua, seribu seratus tujuh puluh enam. Pas! Jawabannya A.
+B. Jauh: enam kali delapan, empat puluh delapan, jadi tiga. Dekat: tiga kali sembilan, dua puluh tujuh, jadi sembilan. Beda, coret!
+C. Jauh sembilan, dekat sembilan. Lolos.
+D. Jauh dua, dekat enam. Coret!
+E. Jauh sembilan, dekat enam. Coret!
+Tinggal A dan C. Tapi sembilan kali apa pun jadi sembilan, belum pasti.
+Cek dua: selisih. Selisih atas dibagi selisih bawah, lalu kalikan pembagi kiri.
+A. Seratus enam puluh delapan bagi empat, empat puluh dua. Kali dua puluh delapan, seribu seratus tujuh puluh enam. Pas! Jawabannya A.
 Ingat: digital root untuk menyaring, selisih untuk memastikan.
 Giliranmu! Pasangan mana yang sama? Tulis hurufnya di komentar.
 Follow, kalau mau trik cepat soal CPNS lainnya!
-Kalau mau belajar untuk persiapan CPNS, pakai SKORIN. Buka skorin titik pages titik dev.
+Kalau mau belajar persiapan CPNS, pakai SKORIN.
 Sekarang coba lagi, sepuluh detik saja.
