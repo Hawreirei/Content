@@ -270,7 +270,7 @@ function buildPage() {
 
   // ================= the loop =================
   const NLn = ALIGN.length;
-  CUE.out = LB(NLn - 1) + 0.8;   // let the URL sit on screen CUE.whole = CUE.out + 0.7;
+  CUE.out = LB(NLn - 1) + 0.8; CUE.whole = CUE.out + 0.7;   // hold so the URL can be read
   const ti = LINE([['Pasangan ', 'graph'], ['Pembagian', 'graph']], 1200, 3010, 100, {}, CUE.whole - 0.2, 0.6);
   BLOB(box(ti.at(1) - 6, 2945, ti.x1 + 8, 3022), C.mustard, { dx: 12, dy: 10, a: 0.85, amp: 2.6, sp: 14 }, ti.end, 0.2);
   PEN([[1206, 3050], [1500, 3044], [1800, 3052], [ti.x1, 3042]], { layer: 'coral', w: 6, ta: 0.06, tb: 0.25, wob: 1.1 }, ti.end + 0.2, 0.2);
