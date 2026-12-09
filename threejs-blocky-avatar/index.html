@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocky Avatar Animation</title>
+<meta name="claude:search" content="A 3D blocky avatar animated with Three.js on a sunny grass field with cube trees and drifting cube clouds. Walk and run with WASD or by tapping the ground, jump with Space, and play emotes such as wave, dance, cheer and sit. Looks like a playful block-building game character showcase, a procedural character animation demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful toy-box game, bright and friendly
+   IDEA: a character select / emote screen from a block-building game
+   PICTURE: the full-screen 3D field with the animated blocky avatar in the middle
+   COLOUR and TYPE: sky blue, grass green, coral accent; Fredoka titles + Nunito
+   LAYOUT: scene fills the screen, title card top-left, emote bar along the bottom */
+:root{color-scheme:light dark;--card:light-dark(#ffffffe6,#14213dd9);--ink:light-dark(#18223a,#eef3ff);--sub:light-dark(#4a5672,#b9c4de);--acc:#ff6b4a;--btn:light-dark(#ffffff,#1f2d4f);--line:light-dark(#18223a1f,#ffffff26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:light-dark(#8fd3ff,#0f1a33);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+.card{position:fixed;left:16px;top:16px;max-width:min(360px,calc(100vw - 32px));background:var(--card);backdrop-filter:blur(8px);border-radius:18px;padding:14px 18px;box-shadow:0 8px 24px #0002;border:1px solid var(--line)}
+h1{font:600 clamp(24px,4vw,32px)/1.05 Fredoka,Nunito,sans-serif;margin:0 0 6px}
+.card p{margin:0;color:var(--sub);font-size:14px}
+.state{display:inline-block;margin-top:8px;font:600 14px Fredoka,sans-serif;background:var(--acc);color:#fff;border-radius:99px;padding:3px 12px}
+.bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);background:var(--card);backdrop-filter:blur(8px);border-radius:22px;padding:10px;box-shadow:0 8px 24px #0002;border:1px solid var(--line)}
+.bar button{font:600 16px Fredoka,sans-serif;min-height:44px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer;transition:transform .12s}
+.bar button:hover{transform:translateY(-2px)}
+.bar button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.spd{display:flex;align-items:center;gap:8px;font:600 14px Fredoka,sans-serif;padding:0 8px;white-space:nowrap}
+.spd input{width:96px;accent-color:var(--acc)}
+#msg{position:fixed;inset:0;display:grid;place-items:center;font:600 20px Fredoka,sans-serif;pointer-events:none}
+@media(max-width:600px){.card{padding:10px 14px}.card p{display:none}.bar button{padding:0 12px;font-size:15px}.spd input{width:72px}}
+@media(prefers-reduced-motion:reduce){.bar button{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="3D scene with an animated blocky avatar"></div>
+<div id="msg">Loading 3D scene…</div>
+<div class="card">
+  <h1>Blocky avatar</h1>
+  <p>WASD or arrows to walk · Shift to run · Space to jump · tap the ground to walk there · drag to orbit, scroll to zoom.</p>
+  <span class="state" id="state">Waving</span>
+</div>
+<div class="bar" role="toolbar" aria-label="Emotes">
+  <button id="b-wave" data-emote="wave">Wave</button>
+  <button id="b-dance" data-emote="dance">Dance</button>
+  <button id="b-cheer" data-emote="cheer">Cheer</button>
+  <button id="b-sit" data-emote="sit">Sit</button>
+  <button id="b-jump" data-act="jump">Jump</button>
+  <button id="b-stroll" data-act="stroll">Stroll</button>
+  <label class="spd">Speed <input id="spd" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const msg = document.getElementById('msg');
+if (!window.THREE || !THREE.OrbitControls) { msg.textContent = 'Could not load Three.js.'; throw new Error('three missing'); }
+msg.remove();
+THREE.ColorManagement.legacyMode = false;
+
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+camera.position.set(9, 8, 16);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false;
+controls.minDistance = 7; controls.maxDistance = 45;
+controls.maxPolarAngle = Math.PI * 0.48;
+controls.target.set(0, 3, 0);
+
+// ---------- lights & sky (day / dusk follow the viewer's theme) ----------
+const hemi = new THREE.HemisphereLight(0xffffff, 0x5a8f3c, 0.9);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 1.1);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -25, right: 25, top: 25, bottom: -25, near: 1, far: 120});
+scene.add(sun, sun.target);
+scene.fog = new THREE.Fog(0x8fd3ff, 60, 170);
+function applyTheme() {
+  const t = document.documentElement.dataset.theme;
+  const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const sky = dark ? 0x1d2b55 : 0x8fd3ff;
+  scene.background = new THREE.Color(sky); scene.fog.color.set(sky);
+  hemi.intensity = dark ? 0.5 : 0.9;
+  sun.color.set(dark ? 0xffc89a : 0xffffff); sun.intensity = dark ? 0.8 : 1.1;
+}
+applyTheme();
+new MutationObserver(applyTheme).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+// ---------- ground ----------
+function checker() {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d');
+  g.fillStyle = '#4fa83a'; g.fillRect(0, 0, 64, 64);
+  g.fillStyle = '#479e33'; g.fillRect(0, 0, 32, 32); g.fillRect(32, 32, 32, 32);
+  const tx = new THREE.CanvasTexture(c);
+  tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(50, 50);
+  tx.magFilter = THREE.NearestFilter; tx.encoding = THREE.sRGBEncoding;
+  return tx;
+}
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshLambertMaterial({map: checker()}));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+scene.add(ground);
+
+const box = (w, h, d, color) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({color}));
+  m.castShadow = m.receiveShadow = true; return m;
+};
+
+// ---------- props: cube trees, crates, clouds ----------
+const obstacles = [];
+const rand = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+for (let i = 0; i < 28; i++) {
+  const a = rand() * Math.PI * 2, r = 16 + rand() * 60;
+  const x = Math.cos(a) * r, z = Math.sin(a) * r, h = 3 + rand() * 3;
+  const tree = new THREE.Group();
+  const trunk = box(1.2, h, 1.2, 0x8a5a33); trunk.position.y = h / 2; tree.add(trunk);
+  const leafCol = [0x3f9e3a, 0x4fb548, 0x2f8a35][i % 3];
+  [[0, h + 1.2, 0, 4], [0, h + 3.2, 0, 2.6]].forEach(([lx, ly, lz, s]) => {
+    const l = box(s, s * 0.8, s, leafCol); l.position.set(lx, ly, lz); tree.add(l);
+  });
+  tree.position.set(x, 0, z); scene.add(tree);
+  obstacles.push({x, z, r: 1.4});
+}
+const crateCols = [0xffb84d, 0x4da6ff, 0xff6b9a, 0x9b7bff];
+for (let i = 0; i < 12; i++) {
+  const a = rand() * Math.PI * 2, r = 16 + rand() * 40, s = 1.5 + rand() * 1.5;
+  const c = box(s, s, s, crateCols[i % 4]);
+  c.position.set(Math.cos(a) * r, s / 2, Math.sin(a) * r); c.rotation.y = rand() * 3;
+  scene.add(c); obstacles.push({x: c.position.x, z: c.position.z, r: s * 0.75});
+}
+const clouds = [];
+for (let i = 0; i < 10; i++) {
+  const cl = new THREE.Group();
+  for (let k = 0; k < 4; k++) {
+    const p = new THREE.Mesh(new THREE.BoxGeometry(4 + rand() * 4, 2 + rand() * 1.5, 4 + rand() * 3), new THREE.MeshLambertMaterial({color: 0xffffff}));
+    p.position.set(k * 3 - 4, rand(), rand() * 2); cl.add(p);
+  }
+  cl.position.set(rand() * 160 - 80, 26 + rand() * 12, rand() * 160 - 80);
+  scene.add(cl); clouds.push(cl);
+}
+
+// ---------- the avatar ----------
+function faceTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f2c79a'; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = '#1b1b2b';
+  g.beginPath(); g.ellipse(42, 54, 7, 12, 0, 0, 7); g.fill();
+  g.beginPath(); g.ellipse(86, 54, 7, 12, 0, 0, 7); g.fill();
+  g.fillStyle = '#ffffff';
+  g.beginPath(); g.arc(44, 49, 3, 0, 7); g.arc(88, 49, 3, 0, 7); g.fill();
+  g.fillStyle = '#ff8f8f88';
+  g.beginPath(); g.ellipse(28, 78, 9, 5, 0, 0, 7); g.ellipse(100, 78, 9, 5, 0, 0, 7); g.fill();
+  g.strokeStyle = '#1b1b2b'; g.lineWidth = 6; g.lineCap = 'round';
+  g.beginPath(); g.arc(64, 74, 18, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+const SKIN = 0xf2c79a, SHIRT = 0xff6b4a, PANTS = 0x2b3a67, SHOE = 0x1b1f2e, CAP = 0x2e9df7;
+const root = new THREE.Group(); scene.add(root);
+const body = new THREE.Group(); root.add(body);
+const torso = box(2, 2, 1, SHIRT); torso.position.y = 3; body.add(torso);
+const belt = box(2.02, 0.3, 1.02, 0x1f2a4a); belt.position.y = 2.15; body.add(belt);
+
+const neck = new THREE.Group(); neck.position.y = 4; body.add(neck);
+const skinMat = new THREE.MeshLambertMaterial({color: SKIN});
+const head = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.25, 1.25),
+  [skinMat, skinMat, skinMat, skinMat, new THREE.MeshLambertMaterial({map: faceTexture()}), skinMat]);
+head.castShadow = true; head.position.y = 0.65; neck.add(head);
+const cap = box(1.35, 0.4, 1.35, CAP); cap.position.y = 1.35; neck.add(cap);
+const brim = box(1.35, 0.15, 0.7, CAP); brim.position.set(0, 1.2, 0.95); neck.add(brim);
+
+function limb(x, y, color, endColor) {
+  const pivot = new THREE.Group(); pivot.position.set(x, y, 0);
+  const m = box(1, 1.7, 1, color); m.position.y = -0.85; pivot.add(m);
+  const e = box(1.02, 0.3, 1.02, endColor); e.position.y = -1.85; pivot.add(e);
+  body.add(pivot); return pivot;
+}
+const lArm = limb(-1.5, 4, SHIRT, SKIN), rArm = limb(1.5, 4, SHIRT, SKIN);
+// sleeves end above the hand: shorten shirt, add skin forearm look
+[lArm, rArm].forEach(a => { a.children[0].scale.y = 0.6; a.children[0].position.y = -0.5; const f = box(0.96, 0.9, 0.96, SKIN); f.position.y = -1.35; a.add(f); a.children[1].visible = false; });
+const lLeg = limb(-0.5, 2, PANTS, SHOE), rLeg = limb(0.5, 2, PANTS, SHOE);
+
+// ---------- poses (procedural keyframes) ----------
+const KEYS = ['by', 'bx', 'byaw', 'bz', 'hx', 'hy', 'hz', 'lax', 'laz', 'rax', 'raz', 'llx', 'rlx', 'llz', 'rlz'];
+const zero = () => Object.fromEntries(KEYS.map(k => [k, 0]));
+const S = Math.sin, C = Math.cos;
+const poses = {
+  idle: t => ({...zero(), by: S(t * 2) * 0.04, laz: -0.06 - S(t * 2) * 0.03, raz: 0.06 + S(t * 2) * 0.03, hy: S(t * 0.6) * 0.25, hx: S(t * 0.9) * 0.05}),
+  walk: t => { const p = t * 9, s = S(p); return {...zero(), by: Math.abs(C(p)) * 0.12, lax: s * 0.7, rax: -s * 0.7, llx: -s * 0.7, rlx: s * 0.7, laz: -0.06, raz: 0.06, byaw: s * 0.05}; },
+  run: t => { const p = t * 14, s = S(p); return {...zero(), by: Math.abs(C(p)) * 0.3, bx: 0.18, lax: s * 1.2, rax: -s * 1.2, llx: -s * 1.1, rlx: s * 1.1, laz: -0.15, raz: 0.15, hx: -0.12}; },
+  air: t => ({...zero(), bx: -0.05, lax: -0.4, rax: -0.4, laz: -1.1, raz: 1.1, llx: -0.6, rlx: 0.3, hx: -0.15}),
+  wave: t => ({...zero(), by: S(t * 2) * 0.04, raz: 2.7 + S(t * 9) * 0.35, rax: -0.2, laz: -0.08, hz: -0.12, hy: 0.15, bz: 0.04}),
+  dance: t => { const b = t * 6.5; return {...zero(), by: Math.abs(S(b)) * 0.35, bz: S(b) * 0.12, byaw: S(t * 1.6) * 0.6,
+    laz: -1.4 - S(b) * 1.0, raz: 1.4 - S(b) * 1.0, lax: C(b) * 0.4, rax: -C(b) * 0.4,
+    llx: Math.min(0, S(b)) * 0.9, rlx: Math.min(0, -S(b)) * 0.9, llz: -0.1, rlz: 0.1, hz: S(b) * 0.2, hx: Math.abs(C(b)) * 0.1}; },
+  cheer: t => { const b = t * 7; const j = Math.abs(S(b)); return {...zero(), by: j * 0.9, laz: -2.6 - S(b * 2) * 0.2, raz: 2.6 + S(b * 2) * 0.2,
+    llz: -0.25 * j, rlz: 0.25 * j, hx: -0.25}; },
+  sit: t => ({...zero(), by: -1.5 + S(t * 2) * 0.02, bx: -0.05, llx: -1.57, rlx: -1.57, llz: -0.12, rlz: 0.12, lax: -0.75, rax: -0.75, laz: -0.12, raz: 0.12, hy: S(t * 0.7) * 0.35})
+};
+const cur = zero();
+function applyPose(p, k) {
+  for (const key of KEYS) cur[key] += (p[key] - cur[key]) * k;
+  body.position.y = cur.by; body.rotation.set(cur.bx, cur.byaw, cur.bz);
+  neck.rotation.set(cur.hx, cur.hy, cur.hz);
+  lArm.rotation.set(cur.lax, 0, cur.laz); rArm.rotation.set(cur.rax, 0, cur.raz);
+  lLeg.rotation.set(cur.llx, 0, cur.llz); rLeg.rotation.set(cur.rlx, 0, cur.rlz);
+}
+
+// ---------- state & input ----------
+const LABEL = {idle: 'Idle', walk: 'Walking', run: 'Running', air: 'Jumping', wave: 'Waving', dance: 'Dancing', cheer: 'Cheering', sit: 'Sitting', stroll: 'Strolling'};
+const stateEl = document.getElementById('state');
+let emote = 'wave', emoteTimer = 3, stroll = false, strollA = 0;
+let vy = 0, py = 0, grounded = true, goal = null, speedMul = 1;
+const keys = {};
+const btns = [...document.querySelectorAll('.bar button')];
+function syncButtons() {
+  btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.emote ? b.dataset.emote === emote : b.dataset.act === 'stroll' && stroll)));
+}
+function setEmote(e) { emote = emote === e ? null : e; emoteTimer = Infinity; stroll = false; goal = null; syncButtons(); }
+function jump() { if (grounded) { vy = 16; grounded = false; if (emote === 'sit') emote = null; syncButtons(); } }
+btns.forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.emote) setEmote(b.dataset.emote);
+  else if (b.dataset.act === 'jump') jump();
+  else { stroll = !stroll; emote = null; goal = null; strollA = Math.atan2(root.position.z, root.position.x); syncButtons(); }
+}));
+document.getElementById('spd').addEventListener('input', e => { speedMul = +e.target.value; });
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  keys[e.code] = true;
+  if (e.code === 'Space') { e.preventDefault(); jump(); }
+});
+addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+
+// tap / click the ground to walk there (ignore drags used for orbiting)
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = {x: e.clientX, y: e.clientY}; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObject(ground)[0];
+  if (hit) { goal = hit.point.clone(); goal.y = 0; emote = null; stroll = false; syncButtons(); }
+});
+
+// ---------- loop ----------
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = new THREE.Clock();
+let t = 0, facing = 0, lastLabel = '';
+const camDir = new THREE.Vector3(), mv = new THREE.Vector3(), prev = new THREE.Vector3();
+syncButtons();
+
+function tick() {
+  const rawDt = Math.min(clock.getDelta(), 0.05), dt = rawDt * speedMul;
+  t += dt;
+  prev.copy(root.position);
+
+  // movement intent
+  camera.getWorldDirection(camDir); camDir.y = 0; camDir.normalize();
+  const right = new THREE.Vector3(-camDir.z, 0, camDir.x);
+  mv.set(0, 0, 0);
+  if (keys.KeyW || keys.ArrowUp) mv.add(camDir);
+  if (keys.KeyS || keys.ArrowDown) mv.sub(camDir);
+  if (keys.KeyD || keys.ArrowRight) mv.add(right);
+  if (keys.KeyA || keys.ArrowLeft) mv.sub(right);
+  let running = keys.ShiftLeft || keys.ShiftRight;
+  if (mv.lengthSq() > 0) { goal = null; stroll = false; if (emote) { emote = null; syncButtons(); } mv.normalize(); }
+  else if (goal) {
+    mv.subVectors(goal, root.position); mv.y = 0;
+    const d = mv.length();
+    if (d < 0.3) goal = null; else { running = d > 14; mv.normalize(); }
+  } else if (stroll) {
+    strollA += dt * 0.35;
+    const target = new THREE.Vector3(Math.cos(strollA) * 12, 0, Math.sin(strollA) * 12);
+    mv.subVectors(target, root.position); mv.y = 0;
+    if (mv.length() > 0.2) mv.normalize(); else mv.set(0, 0, 0);
+  }
+  const moving = mv.lengthSq() > 0;
+  if (moving) {
+    root.position.addScaledVector(mv, (running ? 16 : 7) * dt);
+    const want = Math.atan2(mv.x, mv.z);
+    let diff = want - facing; diff = Math.atan2(S(diff), C(diff));
+    facing += diff * (1 - Math.exp(-dt * 12));
+    root.rotation.y = facing;
+  }
+  for (const o of obstacles) {
+    const dx = root.position.x - o.x, dz = root.position.z - o.z, d = Math.hypot(dx, dz), min = o.r + 0.9;
+    if (d < min && d > 1e-4) { root.position.x = o.x + dx / d * min; root.position.z = o.z + dz / d * min; }
+  }
+  root.position.x = Math.max(-95, Math.min(95, root.position.x));
+  root.position.z = Math.max(-95, Math.min(95, root.position.z));
+
+  // jump physics
+  if (!grounded) { vy -= 40 * dt; py += vy * dt; if (py <= 0) { py = 0; vy = 0; grounded = true; } }
+  root.position.y = py;
+
+  // choose a pose
+  if (emoteTimer !== Infinity) { emoteTimer -= rawDt; if (emoteTimer <= 0) { emote = null; emoteTimer = Infinity; syncButtons(); } }
+  let state = !grounded ? 'air' : moving ? (running ? 'run' : 'walk') : (emote || 'idle');
+  applyPose(poses[state](t), 1 - Math.exp(-rawDt * (state === 'air' ? 8 : 12)));
+  const label = stroll && moving ? LABEL.stroll : LABEL[state];
+  if (label !== lastLabel) { stateEl.textContent = label; lastLabel = label; }
+
+  // camera follows
+  const delta = root.position.clone().sub(prev); delta.y = 0;
+  camera.position.add(delta); controls.target.add(delta);
+  controls.target.y += (3 + py * 0.4 - controls.target.y) * 0.1;
+  controls.update();
+  sun.position.set(root.position.x + 20, 40, root.position.z + 15);
+  sun.target.position.copy(root.position);
+
+  if (!reduce) clouds.forEach((c, i) => { c.position.x += rawDt * (1 + i % 3); if (c.position.x > 100) c.position.x = -100; });
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+}
+</script>
+</body>
+</html>
