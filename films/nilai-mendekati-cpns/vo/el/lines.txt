@@ -1,13 +1,18 @@
 Tujuh ratus tujuh belas kali tiga puluh dua, dibagi tiga puluh delapan. Nilai yang paling mendekati yang mana?
-Kalikan dulu, dua puluh dua ribu sembilan ratus empat puluh empat, lalu bagi tiga puluh delapan? Kelamaan.
-Triknya: bulatkan ke angka yang gampang dibagi.
-Tiga puluh delapan, bulatkan jadi empat puluh. Tujuh ratus tujuh belas, bulatkan jadi tujuh ratus dua puluh.
-Tujuh ratus dua puluh dibagi empat puluh, delapan belas. Delapan belas kali tiga puluh dua, lima ratus tujuh puluh enam.
-Lima ratus tujuh puluh enam. Pilih lima ratus lima puluh, atau enam ratus?
-Cek arah pembulatannya. Pembaginya kita besarkan, dari tiga puluh delapan jadi empat puluh. Pembagi makin besar, hasilnya makin kecil.
-Jadi hasil aslinya sedikit di atas lima ratus tujuh puluh enam. Jawabannya C, enam ratus!
-Hasil tepatnya enam ratus tiga koma delapan. Benar, paling dekat ke enam ratus.
+Kalikan dulu, lalu bagi tiga puluh delapan? Kelamaan. Pakai dua langkah.
+Langkah satu: bulatkan ke angka yang habis dibagi.
+Tiga puluh delapan jadi empat puluh. Tujuh ratus tujuh belas jadi tujuh ratus dua puluh.
+Tujuh ratus dua puluh bagi empat puluh, delapan belas. Kali tiga puluh dua, lima ratus tujuh puluh enam.
+Langkah dua: cek arah. Pembaginya dibesarkan sedikit, jadi hasilnya sedikit kekecilan.
+Berarti hasil aslinya sedikit di atas lima ratus tujuh puluh enam.
+A. Lima ratus, jauh di bawah. Coret!
+B. Lima ratus lima puluh, masih di bawah. Coret!
+C. Enam ratus, sedikit di atas. Cocok!
+D. Enam ratus lima puluh, terlalu jauh. Coret!
+E. Tujuh ratus, makin jauh. Coret!
+Jawabannya C. Hasil tepatnya enam ratus tiga koma delapan.
 Ingat: bulatkan ke angka yang habis dibagi, lalu cek arah pembulatannya.
 Giliranmu! Empat ratus dua belas kali dua puluh tujuh, dibagi dua puluh satu. Tulis hurufnya di komentar.
-Mau dibahas soal apa lagi? Tulis di komentar, ya!
+Follow, kalau mau trik cepat soal CPNS lainnya!
+Kalau mau belajar persiapan CPNS, pakai SKORIN.
 Sekarang coba lagi, sepuluh detik saja.

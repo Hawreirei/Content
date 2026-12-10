@@ -6,7 +6,7 @@ for i, s in enumerate(L):
     parts = [p for p in re.split(r'(?<=[.?!:])\s+', s) if p]
     segs = []
     for p in parts:
-        d = len(p) / 15.0 + 0.1
+        d = len(p) / 16.8 + 0.1   # measured pace of the creator's voice (film 1)
         segs.append([round(t, 2), round(t + d, 2)]); t += d + 0.25
     t -= 0.25
     out.append({'id': 'v%02d' % (i + 1), 'a': segs[0][0], 'b': segs[-1][1], 'segs': segs})
