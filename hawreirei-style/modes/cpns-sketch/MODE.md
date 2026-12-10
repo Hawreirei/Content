@@ -51,3 +51,6 @@ Tetap sama: kartu soal utuh di frame 1 (y 240–1680), host stiker (sprites/, sp
 ## Target durasi
 - Film CPNS maksimal ±1:30. Cara memangkas yang sudah disetujui (Pasangan Pembagian, Des 2026): opsi yang tersaring cepat cukup diucapkan hasil akhirnya ("C. Jauh sembilan, dekat sembilan. Lolos."), sementara perkaliannya tetap tampil di layar; langkah lengkap cukup dibacakan untuk contoh pertama, langkah berikutnya ditulis di slip; cek kedua hanya untuk kandidat jawaban (kalau pas, jawaban pasti benar, opsi lain tidak perlu dibuktikan salah).
 - Draf memakai tempo suara kreator yang terukur: ±16,8 karakter/dtk (film 1).
+
+## Penulisan pembagian
+- Pembagian di layar (soal, langkah kerja, tantangan) ditulis sebagai **pecahan bertumpuk**: pembilang, garis, penyebut (helper `FRAC` di films/nilai-mendekati-cpns/index.html), bukan "a : b". Caption tetap memakai ":" karena caption satu baris.
