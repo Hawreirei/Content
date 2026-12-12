@@ -2,6 +2,10 @@
 
 Aset dan mesin video matematika 9:16 channel **Hawreirei**.
 
+## `hawreirei-style-v2/` — Hawreirei v2: Dunia 3D
+
+Host dan adegan 3D (Blender + Three.js). Lihat `hawreirei-style-v2/STYLE.md`.
+
 ## `hawreirei-style/` — gaya rumah (terkunci)
 
 | Path | Isi |

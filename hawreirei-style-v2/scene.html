@@ -1,0 +1,74 @@
+<meta charset="utf-8"><body style="margin:0"><canvas id=out width=720 height=1280></canvas>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import {THREE,hero,lights,toon,outline} from './lib.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(720,1280);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xf3dfc0);
+const key=lights(sc);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-14,right:14,top:16,bottom:-8,far:45});key.shadow.bias=-.0004;key.shadow.normalBias=.04;
+function mesh(g,c,x,y,z,o={},p=sc){const m=new THREE.Mesh(g,typeof c==='object'&&c.isMaterial?c:toon({color:c}));m.position.set(x,y,z);m.castShadow=o.cast??true;m.receiveShadow=true;p.add(m);if(o.line)outline(m,o.line);return m}
+const box=(w,h,d,c,x,y,z,o,p)=>mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z,o,p);
+const cyl=(a,b,h,c,x,y,z,o,p,s=48)=>mesh(new THREE.CylinderGeometry(a,b,h,s),c,x,y,z,o,p);
+// room
+for(let i=-10;i<10;i++)for(let j=-6;j<12;j++)box(1.98,.2,1.98,(i+j)&1?0xc9764f:0xe9c79a,i*2+1,-.1,j*2,{cast:false});
+box(40,30,.4,0xf1d9a8,0,15,-5.4,{cast:false});
+box(40,4.2,.5,0x6f9e8b,0,2.1,-5.2,{cast:false});box(40,.28,.7,0x4f7a6a,0,4.3,-5.15);
+// window + awning
+box(5.6,4.6,.2,0x8a5a3a,-4.4,9.4,-5.1);box(5,4,.25,0xa8d8ea,-4.4,9.4,-5.05,{cast:false});box(.18,4,.3,0x8a5a3a,-4.4,9.4,-5);box(5,.18,.3,0x8a5a3a,-4.4,9.4,-5);
+for(const [x,y,s] of [[-5.6,10.3,.6],[-3.2,8.7,.45]]){for(const [a,b,k] of [[0,0,1],[.6,.1,.75],[-.6,-.05,.7]]){const m=mesh(new THREE.SphereGeometry(s*k,24,16),0xffffff,x+a*s,y+b*s,-4.95,{cast:false});m.scale.z=.1}}
+for(let i=0;i<14;i++)cyl(.34,.34,1.4,i&1?0xfaf1e2:0xd8493a,-10+i*.68*2.2,13.4,-4.6,{},sc,24).rotation.x=Math.PI/2.6;
+// shelves with jars
+for(const y of [7.6,10.2]){box(6,.22,1,0x8a5a3a,4.6,y,-4.8,{line:.02});[0xd8493a,0xf2b33d,0x5b8f5a,0xe8773d,0x4a7fb5].forEach((c,i)=>{const x=2.4+i*1.1,h=.9+.35*((i*7+y|0)%3);cyl(.38,.38,h,c,x,y+h/2+.11,-4.8,{line:.02});cyl(.28,.28,.18,0xf6ead2,x,y+h+.2,-4.8)})}
+// plant
+cyl(.7,.5,1.3,0xb5613c,-6.3,.65,-2.5,{line:.025});for(let i=0;i<14;i++){const a=i*2.4;const l=mesh(new THREE.SphereGeometry(.55,16,12),i%2?0x4f8a4b:0x67a35a,-6.3+Math.cos(a)*.65,1.8+(i%5)*.38,-2.5+Math.sin(a)*.5,{line:.02});l.scale.set(1,.5,.7);l.rotation.z=Math.cos(a)*.7}
+// table
+const TY=2.75;box(9.4,.3,4.6,0xa96b3f,0,TY,2.2,{line:.025});for(let i=1;i<6;i++)box(9.4,.012,.025,0x8a5330,0,TY+.155,-.1+i*.77,{cast:false});
+for(const x of [-4.3,4.3])for(const z of [.3,4.1])box(.34,TY,.34,0x7d4a2a,x,TY/2,z,{line:.02});
+function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+function pizza(R,x,z,seed){const g=new THREE.Group(),R_=rnd(seed);g.position.set(x,TY+.15,z);sc.add(g);
+ cyl(R+.18,R+.18,.08,0xf7f3ea,0,.04,0,{line:.018},g,64);cyl(R,R,.18,0xe0a04c,0,.16,0,{line:.018},g,64);
+ mesh(new THREE.TorusGeometry(R-.11,.14,16,72),0xd98e3e,0,.27,0,{},g).rotation.x=Math.PI/2;
+ cyl(R-.2,R-.2,.04,0xc8442e,0,.26,0,{},g);cyl(R-.27,R-.27,.04,0xf8d46a,0,.28,0,{},g);
+ const n=Math.round(R*R*5);for(let i=0;i<n;i++){const a=i*2.399,d=(R-.5)*Math.sqrt((i+.5)/n);const px=Math.cos(a)*d,pz=Math.sin(a)*d;
+  cyl(.19,.19,.05,0xb83a2b,px,.32,pz,{line:.01},g,20);
+  const b=mesh(new THREE.SphereGeometry(.07,10,8),i%2?0x4f8a3f:0x4a3428,px+(R_()-.5)*.45,.33,pz+(R_()-.5)*.45,{},g);b.scale.y=.5}
+ return g}
+const s1=pizza(1.2,-2.85,3.0,11),s2=pizza(1.2,-1.5,.85,23),big=pizza(1.8,2.2,2.4,5);
+function card(lines,bg,w,h){const c=document.createElement('canvas');c.width=w*200;c.height=h*200;const q=c.getContext('2d');
+ q.fillStyle=bg;q.strokeStyle='#3a2318';q.lineWidth=12;q.beginPath();q.roundRect(8,8,c.width-16,c.height-16,40);q.fill();q.stroke();
+ q.fillStyle='#fff';q.textAlign='center';q.textBaseline='middle';lines.forEach(([t,s],i)=>{q.font=`900 ${s}px Montserrat, "DejaVu Sans"`;q.fillText(t,c.width/2,c.height*(i+.5)/lines.length+4)});
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));s.userData=[w,h];s.renderOrder=9;sc.add(s);return s}
+const l20=card([['2 × 20 cm',84]],'#2f8f6b',2.8,.8),l30=card([['1 × 30 cm',84]],'#d8653a',2.8,.8),
+ a20=card([['628 cm²',100],['2 × 314',80]],'#2f8f6b',2.8,1.5),a30=card([['707 cm²',100],['lebih luas!',80]],'#d8653a',2.8,1.5);
+const h=await hero();sc.add(h.root);h.root.position.set(0,0,-1.1);
+h.root.traverse(o=>{if(o.isMesh&&o.material.side!==THREE.BackSide){o.castShadow=true;o.receiveShadow=!/^(white|iris|pupil|hl|rim)/.test(o.name)}});
+h.get('head').traverse(o=>{if(o.isMesh)o.receiveShadow=false});
+const head=h.get('head'),armR=h.get('armR'),armL=h.get('armL'),handR=h.get('handR'),body=h.get('body');
+const mo=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),new THREE.MeshBasicMaterial({color:0x6b241c}));mo.position.set(0,6.02,-1.1+1.14);sc.add(mo);head.attach(mo);
+const cam=new THREE.PerspectiveCamera(30,720/1280,.1,200);
+const E=t=>t<0?0:t>1?1:t*t*(3-2*t), R=(t,a,b)=>E((t-a)/(b-a)), pop=(t,a)=>{const x=Math.min(1,Math.max(0,(t-a)/.45));return x<=0?0:1+2.7*(x-1)**3+1.7*(x-1)**2};
+const CAM=[[0,[0,11,29],[0,4.7,.6]],[2.8,[0,10.4,27],[0,4.9,.6]],[4.0,[-4.5,12,19],[-1.3,3.6,1.2]],[5.8,[-3.8,12,19],[-1.1,3.6,1.2]],[6.8,[5,11,19],[1.2,3.8,1.2]],[8.3,[4.3,11,19],[1.1,3.8,1.2]],[9.4,[0,14.5,32.5],[0,4.6,.8]],[12,[0,14,31],[0,4.7,.8]]];
+const SUB=[[0.15,3.0,['Dua pizza kecil,','atau satu pizza besar?']],[3.2,6.0,['Dua loyang','ukuran 20 cm...']],[6.2,8.7,['...atau satu loyang','ukuran 30 cm?']],[8.9,12,['Ternyata yang besar','lebih banyak!']]];
+const out=document.getElementById('out').getContext('2d');
+window.frame=t=>{
+ let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const [ta,pa,la]=CAM[i],[tb,pb,lb]=CAM[i+1],k=R(t,ta,tb);
+ cam.position.fromArray(pa).lerp(new THREE.Vector3(...pb),k);cam.lookAt(new THREE.Vector3(...la).lerp(new THREE.Vector3(...lb),k));
+ // host
+ const wave=R(t,.1,.6)*(1-R(t,2.4,2.9)), ptR=R(t,3.1,3.7)*(1-R(t,5.8,6.3)), ptL=R(t,6.2,6.8)*(1-R(t,8.5,9)), yay=R(t,9.3,9.8);
+ armR.rotation.set(-.75*ptR, 0, -(1.75*wave+.25*ptR+1.9*yay)-.02*Math.sin(t*2));
+ armL.rotation.set(-.75*ptL, 0, .25*ptL+1.9*yay+.02*Math.sin(t*2));
+ handR.rotation.z=wave*(-.5+.35*Math.sin(t*11));
+ head.rotation.set(.04*Math.sin(t*2.6)+.12*(ptR+ptL),-.28*ptR+.28*ptL+.05*Math.sin(t*1.3),.06*wave-.04*yay+.015*Math.sin(t*1.7));
+ h.root.position.y=yay*.28*Math.abs(Math.sin((t-9.3)*6))*(1-R(t,10.6,11.2));
+ body.scale.y=1+.006*Math.sin(t*3.2);
+ const talk=SUB.some(([a,b])=>t>a&&t<b-.45);const o=talk?Math.abs(Math.sin(t*13)*Math.sin(t*4.3+1)):0;mo.visible=o>.12;mo.scale.set(.2,.12*o+.02,.05);
+ const blink=[1.5,4.7,7.6,11.2].some(b=>t>b&&t<b+.13);for(const s of ['R','L']){h.get('eye'+s).visible=!blink;h.get('lid'+s).visible=blink}
+ [[s1,3.2],[s2,3.45],[big,6.25]].forEach(([p,a])=>{const d=Math.max(0,t-a);p.position.y=TY+.15+(t>a&&d<.7?.7*Math.abs(Math.sin(d*9))*Math.exp(-d*4):0)});
+ const show=(s,a,b,x,y,z)=>{const k=pop(t,a)*(1-R(t,b,b+.25));s.visible=k>.01;s.position.set(x,y,z);s.scale.set(s.userData[0]*k,s.userData[1]*k,1)};
+ show(l20,3.6,8.7,-2.4,5.2,1.6);show(l30,6.6,8.7,2.3,5.0,2.2);show(a20,9.5,99,-2.75,9.1,.3);show(a30,10.1,99,2.75,9.1,.3);
+ r.render(sc,cam);out.drawImage(r.domElement,0,0);
+ const s=SUB.find(([a,b])=>t>=a&&t<b);out.textAlign='center';out.lineJoin='round';
+ if(s){out.font='900 46px Montserrat, "DejaVu Sans"';s[2].forEach((l,j)=>{const y=968+j*60;out.lineWidth=11;out.strokeStyle='#2a1a12';out.strokeText(l,360,y);out.fillStyle='#fff';out.fillText(l,360,y)})}
+ out.globalAlpha=.4;out.font='800 30px Montserrat, "DejaVu Sans"';out.fillStyle='#2a1a12';out.fillText('Hawreirei',360,1110);out.globalAlpha=1;
+};
+window.done=1;
+</script>

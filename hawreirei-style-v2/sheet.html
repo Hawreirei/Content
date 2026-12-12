@@ -1,0 +1,13 @@
+<body style="margin:0;background:#fff"><canvas id=c></canvas>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import {THREE,hero,lights} from './lib.js';
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(1672,941);r.setClearColor(0xffffff);
+const sc=new THREE.Scene();const key=lights(sc);const h=await hero();sc.add(h.root);
+// ortho framing in reference pixels
+const cx=[249,663,1062,1500], ang=[0,-Math.PI/2,Math.PI,Math.PI/2];
+r.setScissorTest(false);r.autoClear=false;r.clear();
+cx.forEach((x,i)=>{h.root.rotation.y=ang[i];h.root.position.x=(x-836)/100;
+ const cam=new THREE.OrthographicCamera(-8.36,8.36,(885)/100,(885-941)/100,.1,100);cam.position.set(0,0,30);r.render(sc,cam);});
+window.done=1;
+</script>
