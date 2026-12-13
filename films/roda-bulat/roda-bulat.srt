@@ -1,0 +1,109 @@
+1
+00:00:00,300 --> 00:00:02,000
+Kenapa roda
+harus bulat?
+
+2
+00:00:02,000 --> 00:00:03,800
+Kotak kan lebih
+gampang dibuat?
+
+3
+00:00:03,800 --> 00:00:05,200
+Oke, kita adu.
+
+4
+00:00:05,200 --> 00:00:06,900
+Segitiga:
+gedubrak!
+
+5
+00:00:06,900 --> 00:00:08,600
+Kotak:
+dugdug-dugdug.
+
+6
+00:00:08,600 --> 00:00:10,200
+Lingkaran:
+wuuus.
+
+7
+00:00:10,200 --> 00:00:12,000
+Lihat jejak
+titik tengahnya.
+
+8
+00:00:12,000 --> 00:00:13,800
+Segitiga dan kotak
+naik-turun.
+
+9
+00:00:13,800 --> 00:00:15,400
+Lingkaran?
+Lurus rata.
+
+10
+00:00:15,400 --> 00:00:17,400
+Di kotak, pojoknya
+lebih jauh
+
+11
+00:00:17,400 --> 00:00:19,000
+dari titik tengah.
+
+12
+00:00:19,000 --> 00:00:21,000
+Di lingkaran,
+semua jaraknya sama:
+
+13
+00:00:21,000 --> 00:00:22,600
+jari-jari.
+
+14
+00:00:22,600 --> 00:00:24,400
+Porosnya rata,
+jalannya mulus.
+
+15
+00:00:24,400 --> 00:00:26,400
+Roda kayu tertua:
+5.000 tahun lebih.
+
+16
+00:00:26,400 --> 00:00:28,200
+Awalnya malah
+buat bikin gerabah.
+
+17
+00:00:28,200 --> 00:00:29,600
+Tapi tunggu…
+
+18
+00:00:29,600 --> 00:00:31,600
+Roda kotak
+bisa mulus,
+
+19
+00:00:31,600 --> 00:00:33,600
+asal jalannya
+bergelombang pas.
+
+20
+00:00:33,600 --> 00:00:35,400
+Kuncinya
+bukan bulat,
+
+21
+00:00:35,400 --> 00:00:37,400
+tapi poros
+yang tetap rata.
+
+22
+00:00:37,400 --> 00:00:39,600
+Roda segitiga,
+bisa mulus juga?
+
+23
+00:00:39,600 --> 00:00:41,800
+Tulis di komentar!
