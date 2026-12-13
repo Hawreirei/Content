@@ -63,7 +63,18 @@ Tetap `STYLE.md` §2 (hook → cerita → payoff → cara → jebakan → tantan
 | `lib/` | three.js r187 (MIT) |
 | `fonts/` | Montserrat ExtraBold (OFL), Lilita One (OFL) |
 
-Hasil render demo: `demo/sheet.jpg` (still dari kedua set). File `demo/lupa-7x8-draft.mp4` tidak masuk git (`*.mp4` di `.gitignore`); buat ulang dengan `node template/render.mjs template`.
+Hasil render demo: `demo/sheet.jpg` (still dari kedua set).
+
+Ukuran demo dibanding referensi (frame 2 fps, area di atas caption, skrip yang sama):
+
+| | luma | gelap < 0,2 | saturasi | hangat R−B | gerak/0,5 dtk | blok datar |
+|---|---|---|---|---|---|---|
+| referensi A | 0,30 | 38 % | 0,46 | 0,08 | 0,124 | 25 % |
+| referensi B | 0,44 | 15 % | 0,40 | 0,11 | 0,112 | 34 % |
+| toon3d v1 | 0,79 | 5 % | 0,32 | 0,27 | 0,051 | 42 % |
+| toon3d v2 | 0,32 | 28 % | 0,45 | 0,15 | lihat video | 21 % |
+
+File `demo/lupa-7x8-draft.mp4` tidak masuk git (`*.mp4` di `.gitignore`); buat ulang dengan `node template/render.mjs template`.
 
 ```
 sh hawreirei-style/tools/new_film.sh /home/claude/<judul> toon3d
@@ -86,4 +97,5 @@ sh $LIB/core/render/mux.sh out/video.mp4 out/mix.wav <judul>.mp4 24 1   # STYLE.
 - Lampu kuning hangat + saturasi tinggi membuat semuanya oranye (kulit, bata, peti sewarna). Turunkan saturasi grade, gelapkan bata, buat peti lebih pucat, dan beri fill biru dari sisi lain.
 - Lantai kosong di separuh bawah: naikkan titik bidik ke ±1,2 untuk shot meja dan beri satu benda latar depan (kursi).
 - Benda yang dipegang tangan host (papan 56) diletakkan di ruang dunia tiap frame dari `hand.getWorldPosition` setelah `scene.updateMatrixWorld()`, bukan ditempel ke tangan (rotasi lengan akan memutarnya).
-- Render memakai SwiftShader (CPU), tiga pass per frame. Bayangan 2048 px cukup; jangan naikkan tanpa alasan.
+- Grade pertama (exposure 0,92, saturasi 1,15) kebablasan: luma 0,20, area gelap 58 %, saturasi 0,75. Exposure ±1,55–1,6 dengan saturasi 0,8 masuk rentang referensi. Ukur dulu sebelum render penuh.
+- Render memakai SwiftShader (CPU), tiga pass per frame: ±0,9 dtk/frame (13 dtk video ≈ 5 menit). Bayangan 2048 px cukup; jangan naikkan tanpa alasan.

@@ -22,10 +22,10 @@ export const PAL = {
 export const MOODS = {
   paper: { bg: '#CDBF9F', fog: ['#CDBF9F', 12, 34], hemi: ['#FFF1D6', '#6E5C48', 0.55], key: ['#FFE2B8', 2.6, [5, 9, 6]], fill: ['#8FB0D6', 0.55, [-6, 4, -3]],
     grade: { exposure: 0.95, contrast: 1.1, sat: 1.12, shadow: [0.9, 0.96, 1.08], high: [1.05, 1.0, 0.93] } },
-  study: { bg: '#2E2620', fog: ['#2E2620', 9, 22], hemi: ['#FFE9C8', '#3E3226', 0.45], key: ['#FFD39C', 3.0, [4, 6, 5]], fill: ['#7FA6D6', 0.7, [-5, 3, -2]],
-    grade: { exposure: 0.92, contrast: 1.14, sat: 1.15, shadow: [0.86, 0.95, 1.1], high: [1.06, 1.0, 0.9] } },
-  storehouse: { bg: '#1E1715', fog: ['#221A17', 8, 20], hemi: ['#FFE0C0', '#2E2420', 0.34], key: ['#FFD6A8', 2.5, [3, 7, 5]], fill: ['#6F8FC4', 1.1, [-5, 3, -1]],
-    grade: { exposure: 0.92, contrast: 1.16, sat: 1.02, shadow: [0.84, 0.95, 1.14], high: [1.04, 1.0, 0.93] } },
+  study: { bg: '#2E2620', fog: ['#2E2620', 9, 22], hemi: ['#FFE9C8', '#3E3226', 0.7], key: ['#FFE2C0', 3.0, [4, 6, 5]], fill: ['#7FA6D6', 0.7, [-5, 3, -2]],
+    grade: { exposure: 1.6, contrast: 1.08, sat: 0.82, shadow: [0.88, 0.97, 1.1], high: [1.02, 1.0, 0.97] } },
+  storehouse: { bg: '#1E1715', fog: ['#221A17', 8, 20], hemi: ['#FFE0C0', '#2E2420', 0.6], key: ['#FFE0BE', 2.5, [3, 7, 5]], fill: ['#6F8FC4', 1.1, [-5, 3, -1]],
+    grade: { exposure: 1.55, contrast: 1.1, sat: 0.78, shadow: [0.86, 0.96, 1.14], high: [1.02, 1.0, 0.97] } },
 };
 
 // ---------- math ----------
