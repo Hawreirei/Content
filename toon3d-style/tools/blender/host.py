@@ -138,6 +138,7 @@ def smooth(a, b, x):
     u = max(0.0, min(1.0, (x - a) / (b - a))); return u * u * (3 - 2 * u)
 
 # ---------- proportions ----------
+HAND = 1.2                             # hand size: caricature hands read bigger than real ones
 H_NECK = 1.36
 HEAD_C = Vector((0, 0, 0.212))          # head centre, relative to the neck pivot
 HR = (0.2, 0.18, 0.19)                # head radii (x, y, z)
@@ -260,8 +261,9 @@ for side, sx in (('L', 1), ('R', -1)):
     obj('cuffline_' + side, tube(arc((0, 0, -0.235), 0.0605, 0.0605, 0, 2 * math.pi, 20), 0.004, seg=6, closed=True), 'gold', E, subsurf=0)
     for k, z in enumerate((-0.215, -0.185)):
         obj(f'cuffbtn_{side}{k}', ellipsoid((0.009, 0.006, 0.009), (sx * 0.0, -0.06, z), seg=10, rings=6), 'gold', E, subsurf=0)
-    obj('wrist_' + side, lathe([(0.034, -0.3), (0.037, -0.255)], seg=14), 'skin', E, subsurf=1)
+    obj('wrist_' + side, lathe([(0.037, -0.3), (0.039, -0.255)], seg=14), 'skin', E, subsurf=1)
     Hn = empty('hand_' + side, E, (0, 0, -0.3))
+    Hn.scale = (HAND,) * 3                         # whole hand scaled from the wrist
     inward = -sx
     obj('palm_' + side, rbox((0.047, 0.096, 0.1), (inward * 0.005, 0, -0.046)), 'skin', Hn, subsurf=2, bevel=0.012)
     for k, (y, ln) in enumerate(((-0.034, 0.06), (-0.0115, 0.07), (0.0115, 0.068), (0.034, 0.056))):
