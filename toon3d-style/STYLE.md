@@ -1,14 +1,18 @@
-# Mode Toon 3D — Hawreirei × diorama 3D kartun
+# Gaya Toon 3D — spesifikasi terkunci (v2)
 
-Gaya visual baru: diorama 3D kartun yang tampak **dilukis**: ruang gelap berlampu hangat, garis tinta tangan, bayangan sudut, butir film, dan debu di udara. Kamera rendah dan dekat menjelajahinya, bersama host Hawreirei versi 3D. Mode ini mengambil **tata bahasa visual** dua Shorts referensi di `notes/referensi-paskoboy.md`: diorama padat dari bentuk sederhana, label berkode warna, kamera yang terus bergerak, dan caption tanpa kotak.
+Gaya ketiga channel, berdiri sendiri di samping **gaya rumah Hawreirei** (kertas berpetak 2D, `hawreirei-style/`) dan **gaya CPNS** (tablet sketsa, `hawreirei-style/modes/cpns-sketch/`).
 
-Yang **tidak** diambil: tokoh, avatar, desain kartu akhir, mikrofon bernama, nama atau gaya kredit kreator itu. Host, dunia kertas berpetak, palet, font kartu (Lilita One), dan watermark tetap milik Hawreirei.
+Wujudnya diorama 3D kartun yang tampak **dilukis**: ruang gelap berlampu hangat, garis tinta tangan, bayangan sudut, butir film, dan debu di udara. Kamera rendah dan dekat menjelajahi set-set kecil yang padat, bersama host versi 3D.
 
-Aturan rumah di `STYLE.md` tetap berlaku (struktur cerita, VO, sinkron +0,3 dtk, −14 LUFS, TANTANGAN/KOMENTAR, zona aman), kecuali yang diganti tabel di bawah.
+Gaya ini mengambil **tata bahasa visual** dua Shorts referensi di `notes/referensi.md`: diorama padat dari bentuk sederhana, label berkode warna, kamera yang terus bergerak, dan caption tanpa kotak. Yang **tidak** diambil: tokoh, avatar, desain kartu akhir, mikrofon bernama, nama, atau gaya kredit kreator itu.
 
-## Apa yang berbeda
+Identitas channel tetap dipakai: host (versi 3D), palet angka, font kartu Lilita One, dan watermark HAWREIREI.
 
-| | Gaya rumah (kertas berpetak 2D) | Mode Toon 3D |
+Versi yang dikunci adalah **v2** (commit "Toon3D v2…"). Perubahan gaya berikutnya dicatat sebagai versi baru di bagian *Riwayat versi*; jangan mengubah tampilan v2 diam-diam di film yang sedang berjalan.
+
+## Ringkas: apa bedanya dengan gaya rumah
+
+| | Gaya rumah (kertas berpetak 2D) | Gaya Toon 3D |
 |---|---|---|
 | Mesin | Canvas 2D (Lemo-Opuscar) | three.js (WebGL), `template/engine.js`; semua dari `t`, tanpa jam/rAF/acak tanpa seed |
 | Tampilan | datar, kertas | **pasca-proses sendiri** (`world.render(t)`): pass normal → pass warna + depth → satu shader komposit: garis tinta dari tepi depth & normal (tebal tak rata, "mendidih" 8×/dtk), bayangan sudut/kontak, grade per suasana, vinyet, butir film |
@@ -36,18 +40,29 @@ Aturan rumah di `STYLE.md` tetap berlaku (struktur cerita, VO, sinkron +0,3 dtk,
 ## Tata letak layar (1080×1920)
 
 - `SHIFT = 0,1`: titik bidik kamera jatuh di y ±770 sehingga isi cerita ada di atas caption.
-- Konten penting di y 160–1380 dan x 60–940; kanan (x > 900) kosong pada y 900–1500 (tombol TikTok). Caption sisi bawah y 1480 (`CAP_BOTTOM`), watermark y 1530, kosong di bawah y 1560 (sama dengan `STYLE.md` §3).
+- Konten penting di y 160–1380 dan x 60–940; kanan (x > 900) kosong pada y 900–1500 (tombol TikTok). Caption sisi bawah y 1480 (`CAP_BOTTOM`), watermark y 1530, kosong di bawah y 1560 (sama dengan gaya rumah, `hawreirei-style/STYLE.md` §3).
 - Satuan dunia: host ±1,9 unit tinggi; meja 0,78; kartu angka 0,24 × 0,3; peti 0,2.
 - FOV 42–44. Kamera setinggi 1,3–1,7 (mata host). Shot medium host + papan: jarak ±4–4,5. Shot meja: ±4,3. Shot tumpukan: ±6. Lebar layar 9:16 sempit: pada jarak 4,5 hanya ±1,9 unit yang masuk, jadi hitung lebar susunan dulu.
 
 ## Struktur cerita
 
-Tetap `STYLE.md` §2 (hook → cerita → payoff → cara → jebakan → tantangan → komentar → penutup). Tambahan dari referensi:
+Urutannya sama dengan gaya rumah (`hawreirei-style/STYLE.md` §2): hook → cerita → payoff → cara → jebakan → tantangan → komentar → penutup. Tiap bagian sebaiknya punya set sendiri (pindah ide = potong ke set lain). Tambahan dari referensi:
 
 - Hook = **fakta atau pertanyaan yang menantang anggapan** di kalimat pertama, tanpa salam.
 - Daftar ritmis 1 butir/dtk (satu papan per butir) untuk pola.
 - Penutup **kembali ke penonton** ("Jadi saat kamu…") dan, bila bisa, ke komposisi frame 0 supaya video berputar.
 - Konten fakta/sejarah: kartu **SUMBER + CATATAN** sebelum penutup (desain krem-tinta Hawreirei sendiri).
+
+## Tipografi dan warna
+
+- Caption: Montserrat ExtraBold 64 px putih, tanpa kotak, bayangan lembut; narasi persis seperti diucapkan, angka berupa digit, maks. 2 baris, sisi bawah y 1480.
+- Kartu, papan, dan label: Lilita One. Angka kuning `#F2B632` bertepi tinta, bagian yang ditanyakan merah `#C8463A`, aturan biru `#2D5F8A`, label biasa tinta `#2B2219`.
+- Tulisan kapur: putih kapur `#F4F1E6`, angka hasil kuning kapur `#F6D262`, tanda tanya merah kapur `#F08A7A`.
+- Watermark HAWREIREI: Lilita 40 px, letterSpacing 10, tinta + tepi krem, opasitas 40 %, y 1530.
+
+## Audio dan narasi
+
+Sama dengan gaya rumah (`hawreirei-style/STYLE.md` §6–7): naskah bertag ElevenLabs, `voice_prep.py`, VO bergeser +0,3 dtk, musik turun di bawah suara, master −14 LUFS / true peak ≤ −1 dBTP. Alat-alatnya dipakai dari `hawreirei-style/tools/`.
 
 ## Template
 
@@ -74,15 +89,17 @@ Ukuran demo dibanding referensi (frame 2 fps, area di atas caption, skrip yang s
 | toon3d v1 | 0,79 | 5 % | 0,32 | 0,27 | 0,051 | 42 % |
 | toon3d v2 | 0,32 | 29 % | 0,46 | 0,14 | 0,106 | 22 % |
 
-File `demo/lupa-7x8-draft.mp4` tidak masuk git (`*.mp4` di `.gitignore`); buat ulang dengan `node template/render.mjs template`.
+File `demo/lupa-7x8-draft.mp4` tidak masuk git (`*.mp4` di `.gitignore`); buat ulang dengan `node toon3d-style/template/render.mjs toon3d-style/template` (hasil di `template/out/`).
 
 ```
-sh hawreirei-style/tools/new_film.sh /home/claude/<judul> toon3d
+sh toon3d-style/tools/new_film.sh /home/claude/<judul>
 cd /home/claude/<judul>
 node render.mjs . --at 0,2,5,8        # cek komposisi
 node render.mjs .                     # video bisu → out/video.mp4 (lihat kecepatan di bawah)
-sh $LIB/core/render/mux.sh out/video.mp4 out/mix.wav <judul>.mp4 24 1   # STYLE.md §8
+sh $LIB/core/render/mux.sh out/video.mp4 out/mix.wav <judul>.mp4 24 1   # gaya rumah §8
 ```
+
+Sebelum render penuh, ukur still dengan target di *Prinsip visual* no. 1 (luma, area gelap).
 
 ## Jebakan yang sudah ditemukan
 
@@ -99,3 +116,8 @@ sh $LIB/core/render/mux.sh out/video.mp4 out/mix.wav <judul>.mp4 24 1   # STYLE.
 - Benda yang dipegang tangan host (papan 56) diletakkan di ruang dunia tiap frame dari `hand.getWorldPosition` setelah `scene.updateMatrixWorld()`, bukan ditempel ke tangan (rotasi lengan akan memutarnya).
 - Grade pertama (exposure 0,92, saturasi 1,15) kebablasan: luma 0,20, area gelap 58 %, saturasi 0,75. Exposure ±1,55–1,6 dengan saturasi 0,8 masuk rentang referensi. Ukur dulu sebelum render penuh.
 - Render memakai SwiftShader (CPU), tiga pass per frame: ±0,9 dtk/frame (13 dtk video ≈ 5 menit). Bayangan 2048 px cukup; jangan naikkan tanpa alasan.
+
+## Riwayat versi
+
+- **v1** (13 Des 2026): lantai kertas berpetak, toon 4 pita + garis tepi inverted hull, kamera tinggi. Terlalu terang dan datar dibanding referensi (lihat tabel ukur).
+- **v2** (13 Des 2026, terkunci): pasca-proses garis tinta + bayangan sudut + grade + butir film, set ruangan padat (`props.js`), suasana per set, kamera rendah, host berjalan dan memegang benda.

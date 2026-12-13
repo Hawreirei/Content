@@ -1,7 +1,7 @@
 // Render a toon3d film: frames via headless Chromium (Playwright), encode with ffmpeg.
 //   node render.mjs <filmDir> --at 0,3.4,6,9.5            stills → <filmDir>/out/at_<t>.png + sheet.jpg
 //   node render.mjs <filmDir> [--fps 24] [--from 0] [--to DUR] [--out out/video.mp4]
-// Needs: playwright (Chromium), ffmpeg. Silent video; mux audio with STYLE.md §8 (mux.sh).
+// Needs: playwright (Chromium), ffmpeg. Silent video; mux audio with hawreirei-style/STYLE.md §8 (mux.sh).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

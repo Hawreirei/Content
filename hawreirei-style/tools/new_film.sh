@@ -1,7 +1,7 @@
 #!/bin/sh
 # Start a new film from the house-style template.
 # Usage: sh hawreirei-style/tools/new_film.sh /home/claude/<slug> [mode]
-#   mode: a folder under modes/ (cpns-sketch, toon3d); omitted = house template
+#   mode: a folder under modes/ (cpns-sketch); Toon 3D has its own: toon3d-style/tools/new_film.sh; omitted = house template
 set -e
 HERE=$(cd "$(dirname "$0")/.." && pwd); DST=$1; MODE=$2
 [ -z "$DST" ] && { echo "usage: new_film.sh <film dir> [mode]"; exit 1; }

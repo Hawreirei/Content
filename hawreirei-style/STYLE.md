@@ -147,4 +147,4 @@ $F/review.sh 0.5 8 22 40 58      # contact sheet → review/sheet.jpg
 ## 10. Mode
 
 - **Mode CPNS (Tablet Sketch Explainer)**: untuk soal CPNS/TIU SKD. Spesifikasi dan template ada di `modes/cpns-sketch/MODE.md`. Aturan rumah di atas tetap berlaku, kecuali dunianya: kanvas tablet krem, bukan kertas berpetak.
-- **Mode Toon 3D (diorama 3D kartun)**: set diorama 3D bergaya lukisan (three.js): ruang gelap berlampu hangat, garis tinta, butir film, kamera rendah, host Hawreirei 3D, label berkode warna, caption tanpa kotak. Spesifikasi dan template di `modes/toon3d/MODE.md`; film baru: `tools/new_film.sh <dir> toon3d`.
+- **Gaya Toon 3D** bukan mode lagi, melainkan gaya tersendiri di `toon3d-style/` (spesifikasi `toon3d-style/STYLE.md`).

@@ -1,4 +1,4 @@
-// Hawreirei × Toon 3D Diorama — scene kit (v2: painted look).
+// Toon 3D style — scene kit (v2: painted look). Spec: toon3d-style/STYLE.md
 // Everything visible is a function of t (seconds): no clock, no rAF loop, no unseeded random.
 // Works standalone (render.mjs calls window.renderAt) and in HyperFrames (hf-seek listener).
 //
@@ -9,7 +9,7 @@ import * as THREE from './lib/three.module.js';
 
 export { THREE };
 export const W = 1080, H = 1920;
-export const CAP_BOTTOM = 1480, WM_Y = 1530;          // house rules (STYLE.md §3)
+export const CAP_BOTTOM = 1480, WM_Y = 1530;          // same as the house style (hawreirei-style/STYLE.md §3)
 export const SHIFT = 0.1;                              // lens shift: look point lands at 40 % of frame height
 
 export const PAL = {

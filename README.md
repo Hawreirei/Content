@@ -8,16 +8,33 @@ Aset dan mesin video matematika 9:16 channel **Hawreirei**.
 |---|---|
 | `STYLE.md` | Spesifikasi gaya: dunia kertas berpetak tanpa panel, host stiker, watermark, struktur cerita, audio, alur VO, jebakan |
 | `template/` | Film contoh yang bisa langsung dirender (KPK "Ani & Budi ke perpustakaan"): mesin Canvas 2D, stiker host, font, mix |
-| `tools/new_film.sh` | Salin template untuk film baru; argumen kedua memilih mode (`cpns-sketch`, `toon3d`). `mix_silent.py` untuk draf bisu, `mix.py` untuk versi bersuara |
+| `tools/new_film.sh` | Salin template untuk film baru; argumen kedua memilih mode (`cpns-sketch`). `mix_silent.py` untuk draf bisu, `mix.py` untuk versi bersuara |
 | `tools/voice_prep.py` | mp3 narasi → `full.wav` 48 kHz + `env.json` |
 | `tools/check_sync.py` | Verifikasi posisi suara di mix (harus +0,300 dtk) |
 | `tools/cut_stickers.py` | Potong sheet stiker baru menjadi sprite PNG |
 | `refs/` | Sheet stiker sumber |
 | `examples/` | Naskah dan subtitle film yang sudah jadi |
 | `modes/cpns-sketch/` | **Mode CPNS** (Tablet Sketch Explainer): `MODE.md` + template (`engine.js`, `index.html`, `mix.py`, font Caveat). Contoh: `films/pasangan-sama-cpns` |
-| `modes/toon3d/` | **Mode Toon 3D** (diorama 3D kartun bergaya lukisan, three.js): `MODE.md` + template (`engine.js`, `props.js`, `film.js`, `render.mjs`). Film demo "Lupa 7 × 8?" ada di template |
 
-Butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
+## `toon3d-style/` — gaya Toon 3D (v2, terkunci)
+
+Diorama 3D kartun bergaya lukisan (three.js): ruang gelap berlampu hangat, garis tinta tangan, butir film, kamera rendah, host 3D, caption tanpa kotak.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Spesifikasi gaya: tampilan, suasana, host 3D, tata letak, tipografi, target ukur, jebakan, riwayat versi |
+| `template/` | Film demo "Lupa 7 × 8?" yang bisa langsung dirender: `engine.js`, `props.js`, `film.js`, `index.html`, `render.mjs`, three.js, font |
+| `tools/new_film.sh` | Salin template untuk film baru |
+| `demo/sheet.jpg` | Still demo dari kedua set |
+| `notes/referensi.md` | Bedah dua Shorts referensi yang jadi dasar tata bahasa visualnya |
+
+```
+sh /home/claude/content/toon3d-style/tools/new_film.sh /home/claude/<judul>
+```
+
+Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg; audio memakai alat gaya rumah.
+
+Gaya rumah dan CPNS butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 
 ```
 git clone https://github.com/Hawreirei/Content /home/claude/content
