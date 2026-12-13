@@ -131,6 +131,9 @@ Ubah proporsi di bagian `proportions` skrip (`HEAD_C`, `HR`, `head_shape`, `hair
 - Rambut host: volume rambut memakai `smooth(a, b, z)` dengan a < b. Kalau batas bawah lebih tinggi dari batas atas, kulit rambut terdorong keluar menembus wajah (pita hitam di tengah muka).
 - Rambut sebaiknya tidak dipotong (hapus verteks) di garis rambut: tepinya bergerigi. Benamkan bagian di bawah garis rambut ke dalam kepala, supaya tepinya jadi garis potong yang halus.
 - Volume rambut hanya di bagian atas; kalau rata, rambut jadi helm mangkuk dan telinga tertutup.
+- Leher tampak panjang kalau dagu berada di atas kerah dan kerah punya celah depan lebar. Turunkan kepala (`HEAD_C` z 0,212) sampai dagu menyentuh kerah, tebalkan tenggorokan, dan sempitkan celah kerah (`gap` 0,07 rad).
+- Telinga tertutup rambut kalau garis rambut samping lebih rendah dari puncak telinga. Garis rambut samping dinaikkan (`hairline` +0,045 di sisi), telinga dibesarkan dan diputar ±0,42 rad ke depan.
+- Tangan seukuran tangan orang dewasa terlihat kecil pada karikatur berkepala besar. Telapak dan jari dibesarkan ±1,3×.
 - Tiga bulatan emas kecil di atas bros terbaca sebagai jejak kaki kucing. Pakai kipas kelopak memanjang.
 - Render memakai SwiftShader (CPU), tiga pass per frame: ±0,9 dtk/frame (13 dtk video ≈ 5 menit). Bayangan 2048 px cukup; jangan naikkan tanpa alasan.
 

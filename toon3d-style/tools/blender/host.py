@@ -120,7 +120,7 @@ def smooth(a, b, x):
 
 # ---------- proportions ----------
 H_NECK = 1.36
-HEAD_C = Vector((0, 0, 0.235))          # head centre, relative to the neck pivot
+HEAD_C = Vector((0, 0, 0.212))          # head centre, relative to the neck pivot
 HR = (0.2, 0.18, 0.19)                # head radii (x, y, z)
 def head_shape(p):
     # widen the cheeks, soften the jaw into a round chin, flatten the back a touch
@@ -158,7 +158,7 @@ def jr(z):  # jacket radius at height z
     return JPROF[-1][0]
 def jpt(x, z, out=0.006):  # point on the jacket front at x, z
     r = jr(z); return (x, -SY * math.sqrt(max(r * r - x * x, 0.0)) - out, z)
-collar = lathe([(0.098, 1.325), (0.096, 1.37), (0.091, 1.42)], seg=30, sy=0.92, gap=0.22, cap_top=False, cap_bottom=False)
+collar = lathe([(0.104, 1.325), (0.103, 1.38), (0.099, 1.435)], seg=30, sy=0.92, gap=0.07, cap_top=False, cap_bottom=False)
 bmesh.ops.solidify(collar, geom=collar.faces[:], thickness=0.012)
 obj('collar', collar, 'jacket', body, subsurf=1)
 plk = [jpt(-0.012, 1.3, 0.004), jpt(-0.04, 1.25, 0.004), jpt(-0.065, 1.19), jpt(-0.07, 1.0), jpt(-0.07, 0.8), jpt(-0.068, 0.62)]
@@ -192,24 +192,24 @@ for side, sx in (('L', 1), ('R', -1)):
     obj('cuffline_' + side, tube(arc((0, 0, -0.235), 0.0605, 0.0605, 0, 2 * math.pi, 20), 0.004, seg=6, closed=True), 'gold', E, subsurf=0)
     for k, z in enumerate((-0.215, -0.185)):
         obj(f'cuffbtn_{side}{k}', ellipsoid((0.009, 0.006, 0.009), (sx * 0.0, -0.06, z), seg=10, rings=6), 'gold', E, subsurf=0)
-    obj('wrist_' + side, lathe([(0.028, -0.3), (0.031, -0.255)], seg=14), 'skin', E, subsurf=1)
+    obj('wrist_' + side, lathe([(0.034, -0.3), (0.037, -0.255)], seg=14), 'skin', E, subsurf=1)
     Hn = empty('hand_' + side, E, (0, 0, -0.3))
     inward = -sx
-    obj('palm_' + side, rbox((0.036, 0.074, 0.08), (inward * 0.004, 0, -0.035)), 'skin', Hn, subsurf=2, bevel=0.012)
-    for k, (y, ln) in enumerate(((-0.026, 0.048), (-0.009, 0.056), (0.009, 0.054), (0.026, 0.044))):
-        z0 = -0.07
-        pts = [(inward * 0.004, y, z0), (inward * 0.006, y, z0 - ln * 0.55), (inward * 0.018, y, z0 - ln * 0.95)]
-        obj(f'finger_{side}{k}', tube(pts, [0.0115, 0.011, 0.0095], seg=8), 'skin', Hn, subsurf=1)
-    obj('thumb_' + side, tube([(inward * 0.008, -0.03, -0.02), (inward * 0.018, -0.05, -0.045), (inward * 0.026, -0.058, -0.068)], [0.013, 0.012, 0.0105], seg=8), 'skin', Hn, subsurf=1)
+    obj('palm_' + side, rbox((0.047, 0.096, 0.1), (inward * 0.005, 0, -0.046)), 'skin', Hn, subsurf=2, bevel=0.012)
+    for k, (y, ln) in enumerate(((-0.034, 0.06), (-0.0115, 0.07), (0.0115, 0.068), (0.034, 0.056))):
+        z0 = -0.088
+        pts = [(inward * 0.004, y, z0), (inward * 0.006, y, z0 - ln * 0.55), (inward * 0.024, y, z0 - ln * 0.95)]
+        obj(f'finger_{side}{k}', tube(pts, [0.0148, 0.0142, 0.0125], seg=8), 'skin', Hn, subsurf=1)
+    obj('thumb_' + side, tube([(inward * 0.01, -0.038, -0.024), (inward * 0.022, -0.064, -0.056), (inward * 0.033, -0.074, -0.086)], [0.017, 0.0155, 0.0135], seg=8), 'skin', Hn, subsurf=1)
 
 # neck and head
-obj('throat', lathe([(0.062, -0.03), (0.064, 0.08), (0.07, 0.16)], seg=20), 'skin', neck, subsurf=1)
+obj('throat', lathe([(0.072, -0.03), (0.074, 0.06), (0.078, 0.14)], seg=20), 'skin', neck, subsurf=1)
 obj('head', ellipsoid(HR, HEAD_C, seg=48, rings=32, f=head_shape), 'skin', neck, subsurf=1)
 for sx in (-1, 1):
-    ear = ellipsoid((0.026, 0.04, 0.062), (0, 0, 0), seg=16, rings=10)
-    bmesh.ops.rotate(ear, verts=ear.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(sx * 0.25, 3, 'Z'))
-    obj(f'ear{sx}', ear, 'skin', neck, loc=HEAD_C + Vector((sx * 0.2, 0.012, -0.015)), subsurf=1)
-    obj(f'earin{sx}', ellipsoid((0.006, 0.02, 0.032), HEAD_C + Vector((sx * 0.222, 0.005, -0.015)), seg=10, rings=8), 'skin', neck, subsurf=0)
+    ear = ellipsoid((0.028, 0.044, 0.068), (0, 0, 0), seg=16, rings=10)
+    bmesh.ops.rotate(ear, verts=ear.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(sx * 0.42, 3, 'Z'))
+    obj(f'ear{sx}', ear, 'skin', neck, loc=HEAD_C + Vector((sx * 0.207, 0.012, -0.012)), subsurf=1)
+    obj(f'earin{sx}', ellipsoid((0.007, 0.022, 0.036), HEAD_C + Vector((sx * 0.226, 0.0, -0.012)), seg=10, rings=8), 'skin', neck, subsurf=0)
 # nose: soft button
 nz = -0.045; obj('nose', ellipsoid((0.028, 0.024, 0.03), HEAD_C + Vector((0, face_y(0, nz) - 0.006, nz)), seg=16, rings=10), 'skin', neck, subsurf=1)
 # eyes: white, iris, pupil, catch-light, grouped for blinking
@@ -231,7 +231,7 @@ for side, sx in (('L', 1), ('R', -1)):
         for i in range(5):
             a = a0 + math.pi / 2 * i / 4; pts.append((sx * EX + cx + rr * math.cos(a), gy, EZ + cz + rr * math.sin(a)))
     obj('rim_' + side, tube(pts, 0.0036, seg=6, closed=True), 'frame', neck, loc=HEAD_C, subsurf=0)
-    obj('temple_' + side, tube([(sx * (EX + w), gy, EZ + 0.02), (sx * 0.18, -0.09, 0.03), (sx * 0.2, 0.0, 0.02)], 0.0034, seg=6), 'frame', neck, loc=HEAD_C, subsurf=0)
+    obj('temple_' + side, tube([(sx * (EX + w), gy, EZ + 0.02), (sx * 0.185, -0.09, 0.03), (sx * 0.205, 0.0, 0.03)], 0.0034, seg=6), 'frame', neck, loc=HEAD_C, subsurf=0)
 obj('bridge', tube([(-EX + 0.054, face_y(0.012, EZ) - 0.03, EZ + 0.01), (0, face_y(0, EZ) - 0.034, EZ + 0.016), (EX - 0.054, face_y(0.012, EZ) - 0.03, EZ + 0.01)], 0.0034, seg=6), 'frame', neck, loc=HEAD_C, subsurf=0)
 # mouth: closed smile (an arc), on its own node so it can open
 mz = -0.105
@@ -250,7 +250,7 @@ obj('tongue', ellipsoid((0.022, 0.007, 0.012), (0, -0.009, -0.018), seg=14, ring
 # hair: a shell over the skull with a side-part, plus swept clumps
 def hairline(dx, dy):
     fr = -dy / max(math.hypot(dx, dy), 1e-6)            # 1 = front, -1 = back
-    return 0.1 * max(fr, 0) + 0.035 + 0.13 * min(fr, 0) - 0.01 * max(0, 1 - abs(fr) * 3)
+    return 0.1 * max(fr, 0) + 0.035 + 0.13 * min(fr, 0) + 0.045 * max(0, 1 - abs(fr) * 2.5)
 shell = ellipsoid((HR[0] + 0.014, HR[1] + 0.014, HR[2] + 0.012), (0, 0, 0), seg=56, rings=36, f=head_shape)
 for v in shell.verts:
     hl = hairline(v.co.x, v.co.y)
