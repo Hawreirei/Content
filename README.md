@@ -26,6 +26,8 @@ Diorama 3D kartun bergaya lukisan (three.js): ruang gelap berlampu hangat, garis
 | `template/` | Film demo "Lupa 7 × 8?" yang bisa langsung dirender: `engine.js`, `props.js`, `film.js`, `index.html`, `render.mjs`, three.js, font |
 | `tools/new_film.sh` | Salin template untuk film baru |
 | `tools/measure.py` | Ukur render terhadap target gaya (terang, area gelap, saturasi, hangat) |
+| `tools/setup.sh` | Siapkan mesin untuk render (Playwright + Chromium, ffmpeg, numpy/Pillow) |
+| `skill/toon3d.zip` | Skill `/toon3d` untuk diunggah ke akun claude.ai (chat dan Cowork) |
 | `tools/blender/host.py` | Skrip Blender (`bpy`) yang membangun host 3D → `template/assets/host.glb` |
 | `demo/sheet.jpg` | Still demo dari kedua set |
 | `notes/referensi.md` | Bedah dua Shorts referensi yang jadi dasar tata bahasa visualnya |
@@ -34,7 +36,7 @@ Diorama 3D kartun bergaya lukisan (three.js): ruang gelap berlampu hangat, garis
 sh /home/claude/content/toon3d-style/tools/new_film.sh /home/claude/<judul>
 ```
 
-Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg; audio memakai alat gaya rumah. Di Claude Code, skill `/toon3d` memandu alur film baru.
+Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg (`tools/setup.sh` memasangnya); audio memakai alat gaya rumah. Skill `/toon3d` memandu alur film baru: di Claude Code terbaca otomatis dari `.claude/skills/toon3d/`; untuk chat claude.ai/Cowork unggah `toon3d-style/skill/toon3d.zip` di Settings → Capabilities → Skills.
 
 Gaya rumah dan CPNS butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 

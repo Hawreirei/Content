@@ -7,7 +7,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-const { chromium } = createRequire(import.meta.url)('playwright');   // CommonJS lookup finds a global install too
+import os from 'node:os';
+// Playwright: next to the film, NODE_PATH, the cloud container's global install, or tools/setup.sh's ~/.toon3d.
+const { chromium } = (() => {
+  for (const base of [import.meta.url, '/opt/node22/lib/node_modules/', path.join(os.homedir(), '.toon3d/node_modules/')]) {
+    try { return createRequire(base)('playwright'); } catch {}
+  }
+  throw new Error('playwright not found: run sh toon3d-style/tools/setup.sh');
+})();
+
+// A browser setup.sh found when Playwright's own download was blocked.
+function chromePath() {
+  if (process.env.CHROMIUM) return process.env.CHROMIUM;
+  const f = path.join(os.homedir(), '.toon3d/chromium');
+  return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() || undefined : undefined;
+}
 
 const argv = process.argv.slice(2);
 const dir = path.resolve(argv[0] || '.');
@@ -22,7 +36,7 @@ const server = http.createServer((req, res) => {
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${server.address().port}/index.html`;
 
-const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const browser = await chromium.launch({ executablePath: chromePath(), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('page error:', e.message));
 page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
