@@ -84,19 +84,25 @@ const SURF = {
   skin: 'float m = fbm(vWP*14.); diffuseColor.rgb *= 0.95 + 0.08*m;',
 };
 const matCache = new Map();
+// sheen: grazing-angle light on cloth, so folds read even on a black jacket (ink lines vanish on black)
 export function toon(color, opts = {}) {
-  const { surf = 'grain', ...rest } = opts;
-  const key = rest.map ? null : color + surf + JSON.stringify(rest);
+  const { surf = 'grain', sheen = 0, ...rest } = opts;
+  const key = rest.map ? null : color + surf + sheen + JSON.stringify(rest);
   if (key && matCache.has(key)) return matCache.get(key);
   const m = new THREE.MeshToonMaterial({ color: new THREE.Color(color), gradientMap: gradTex, ...rest });
-  if (surf && SURF[surf]) {
+  const useSurf = surf && SURF[surf];
+  if (useSurf || sheen) {
     m.onBeforeCompile = s => {
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + NOISE_GLSL)
-        .replace('#include <color_fragment>', '#include <color_fragment>\n' + SURF[surf]);
+      if (useSurf) {
+        s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + NOISE_GLSL)
+          .replace('#include <color_fragment>', '#include <color_fragment>\n' + SURF[surf]);
+      }
+      if (sheen) s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>',
+        `outgoingLight += vec3(${sheen.toFixed(3)}) * pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.2) * (0.35 + 0.65 * clamp(dot(normal, vec3(0.3, 0.6, 0.75)), 0.0, 1.0));\n#include <opaque_fragment>`);
     };
-    m.customProgramCacheKey = () => 'surf-' + surf;
+    m.customProgramCacheKey = () => 'surf-' + (useSurf ? surf : '') + '-sheen-' + sheen;
   }
   if (key) matCache.set(key, m);
   return m;
@@ -412,19 +418,19 @@ export const makeHost = () => makeFigure();
 // A figure modelled in Blender (toon3d-style/tools/blender/host.py → assets/host.glb): smooth rigid parts on
 // empties named like the rig above, so poseFigure drives it unchanged. Blender material names become toon materials.
 export async function loadFigure(url, o = {}) {
-  const c = { skin: PAL.skin, hair: PAL.hair, jacket: PAL.jacket, trousers: PAL.trousers, ...o };
+  const c = { skin: PAL.skin, hair: PAL.hair, jacket: '#2A2830', trousers: PAL.trousers, ...o };
   const gltf = await new GLTFLoader().loadAsync(url);
   const M = {
-    skin: toon(c.skin, { surf: 'skin' }), hair: toon(c.hair, { surf: 'grain' }), jacket: toon(c.jacket, { surf: 'grain' }),
-    gold: toon(PAL.gold, { surf: '' }), trousers: toon(c.trousers, { surf: 'grain' }), shoe: toon('#1A1614', { surf: '' }),
-    songket: toon('#FFFFFF', { map: songketTexture(), surf: 'grain' }), white: toon('#F6F0E6', { surf: '' }),
+    skin: toon(c.skin, { surf: 'skin' }), hair: toon(c.hair, { surf: 'grain' }), jacket: toon(c.jacket, { surf: 'grain', sheen: 0.26 }), fold: toon('#56535E', { surf: '', sheen: 0.15 }),
+    gold: toon(PAL.gold, { surf: '' }), trousers: toon(c.trousers, { surf: 'grain', sheen: 0.2 }), shoe: toon('#1A1614', { surf: '' }),
+    songket: toon('#FFFFFF', { map: songketTexture(), surf: 'grain', sheen: 0.06 }), white: toon('#F6F0E6', { surf: '' }),
     iris: toon('#5A3A24', { surf: '' }), pupil: toon('#1A1210', { surf: '' }), mouth: toon('#8A3A2E', { surf: '' }), frame: toon('#3B342F', { surf: '' }),
   };
   const root = new THREE.Group(); root.add(gltf.scene);
   gltf.scene.traverse(m => {
     if (!m.isMesh) return;
     const name = m.material?.name; if (M[name]) m.material = M[name];
-    const small = /iris|pupil|glint|white|teeth|tongue|hole|lip|earin|button|crown|cuffbtn/.test(m.name);
+    const small = /iris|pupil|glint|white|teeth|tongue|hole|lip|earin|button|crown|cuffbtn|pull|waist|hem|elbow/.test(m.name);
     m.castShadow = !small; m.receiveShadow = true;
   });
   const N = n => { const x = gltf.scene.getObjectByName(n); if (!x) throw new Error('host.glb: no node ' + n); return x; };

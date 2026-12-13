@@ -16,7 +16,7 @@ Aset dan mesin video matematika 9:16 channel **Hawreirei**.
 | `examples/` | Naskah dan subtitle film yang sudah jadi |
 | `modes/cpns-sketch/` | **Mode CPNS** (Tablet Sketch Explainer): `MODE.md` + template (`engine.js`, `index.html`, `mix.py`, font Caveat). Contoh: `films/pasangan-sama-cpns` |
 
-## `toon3d-style/` — gaya Toon 3D (v2.1, terkunci)
+## `toon3d-style/` — gaya Toon 3D (v2.2, terkunci)
 
 Diorama 3D kartun bergaya lukisan (three.js): ruang gelap berlampu hangat, garis tinta tangan, butir film, kamera rendah, host 3D, caption tanpa kotak.
 

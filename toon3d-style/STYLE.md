@@ -8,7 +8,7 @@ Gaya ini mengambil **tata bahasa visual** dua Shorts referensi di `notes/referen
 
 Identitas channel tetap dipakai: host (versi 3D), palet angka, font kartu Lilita One, dan watermark HAWREIREI.
 
-Versi yang dikunci adalah **v2.1**: tampilan v2 + host yang dimodelkan di Blender. Perubahan gaya berikutnya dicatat sebagai versi baru di bagian *Riwayat versi*; jangan mengubah tampilan v2 diam-diam di film yang sedang berjalan.
+Versi yang dikunci adalah **v2.2**: tampilan v2 + host yang dimodelkan di Blender, dengan lipatan kain. Perubahan gaya berikutnya dicatat sebagai versi baru di bagian *Riwayat versi*; jangan mengubah tampilan v2 diam-diam di film yang sedang berjalan.
 
 ## Ringkas: apa bedanya dengan gaya rumah
 
@@ -19,7 +19,7 @@ Versi yang dikunci adalah **v2.1**: tampilan v2 + host yang dimodelkan di Blende
 | Permukaan | kertas | ramp toon lembut (bukan pita keras) + noise dunia per bahan: `grain`, `wood`, `plaster`, `skin` |
 | Dunia | lembar kertas berpetak di meja, kartu ditempel | **set ruangan padat** dari `props.js`: dinding plester/bata, papan lantai, lis kayu, rak buku, papan tulis kapur, jendela, lampu gantung, peti, karung, tong. Satu set = satu ide; pindah ide = potong ke set lain. Lantai kertas berpetak (`paperFloor`) tetap ada untuk film yang butuh "dunia kertas" |
 | Suasana | — | `MOODS` (`paper`, `study`, `storehouse`): warna latar, kabut, cahaya hemi/key/fill, grade (exposure, kontras, saturasi, bayangan dingin / sorot hangat). `setMood(world, nama)` per shot |
-| Host | stiker 2D, pose berganti | host 3D **dimodelkan di Blender** (`loadFigure('./assets/host.glb')`, sumber `tools/blender/host.py`): wajah bulat berpipi, kacamata persegi berujung bulat, mata cokelat berkilau, alis, hidung kancing, telinga besar, rambut hitam bervolume dengan belahan samping, beskap hitam berkerah tegak dengan piping emas di bahu, lis kancing emas, bros bermahkota dengan rantai, manset emas, tangan berjari, sarung songket, celana hitam, sepatu bersol emas; kepala ±1/4 tinggi (dekat proporsi stiker). Mulut tersenyum atau terbuka (`setMouth`). Cadangan tanpa file: `makeFigure()` dari bentuk dasar. Pose `POSES`: idle, palms, pointL/R, pointDown, explain, holdUp, cheer, wow; `poseFigure` dengan jalan (`walk`), arah tatap (`look`), dan gerak hidup kecil saat diam. Figuran: `makeFigure({ apron, bald, hat:'peci', … })` |
+| Host | stiker 2D, pose berganti | host 3D **dimodelkan di Blender** (`loadFigure('./assets/host.glb')`, sumber `tools/blender/host.py`): wajah bulat berpipi, kacamata persegi berujung bulat, mata cokelat berkilau, alis, hidung kancing, telinga besar, rambut hitam bervolume dengan belahan samping, beskap hitam berkerah tegak dengan piping emas di bahu dan **lipatan kain** (tarikan dari ketiak, kerut pinggang, lipatan jatuh di ujung bawah, kerut siku dan pergelangan), lis kancing emas, bros bermahkota dengan rantai, manset emas, tangan berjari, sarung songket, celana hitam, sepatu bersol emas; kepala ±1/4 tinggi (dekat proporsi stiker). Mulut tersenyum atau terbuka (`setMouth`). Cadangan tanpa file: `makeFigure()` dari bentuk dasar. Pose `POSES`: idle, palms, pointL/R, pointDown, explain, holdUp, cheer, wow; `poseFigure` dengan jalan (`walk`), arah tatap (`look`), dan gerak hidup kecil saat diam. Figuran: `makeFigure({ apron, bald, hat:'peci', … })` |
 | Kartu/label | kartu kertas | kartu angka berdiri (`card`), papan rambu (`signpost`, opsi `slate`), tulisan kapur di papan tulis/dinding (`chalkboard`, `chalkText`); angka kuning bertepi tinta, tanda tanya merah |
 | Muncul | stempel, tempel | kartu & papan **pop dari kaki** (pegas); peti **jatuh bertumpuk** per tingkat; tulisan kapur **tergores** dari kiri |
 | Kamera | geser, push, whip 2D | **rendah (setinggi mata host) dan dekat**, dolly/tilt/push terus-menerus + goyang tangan kecil (`sway`); potong keras saat pindah set |
@@ -112,6 +112,8 @@ python3.11 -m venv bvenv && bvenv/bin/pip install bpy==5.0.1          # Blender 
 bvenv/bin/python toon3d-style/tools/blender/host.py -- toon3d-style/template/assets/host.glb
 ```
 
+Lipatan kain dibuat dua lapis: (1) bentuk — `lathe(..., disp=…)` menggeser permukaan beskap, lengan, sarung, dan celana (`jacket_fold`, `upper_fold`, `fore_fold`, `sarong_fold`, `trouser_fold`); (2) goresan — tabung tipis meruncing (`stroke`, material `fold`) yang menempel di lembah lipatan, seperti garis lipatan pada ilustrasi. Beskap diberi kilau kain (`sheen`) di mesin.
+
 Ubah proporsi di bagian `proportions` skrip (`HEAD_C`, `HR`, `head_shape`, `hairline`), ekspor ulang, lalu cek dengan still close-up (`render.mjs --at`). Model buatan tangan (`.glb`) bisa menggantikannya selama nama node dan materialnya sama.
 
 ## Jebakan yang sudah ditemukan
@@ -134,6 +136,7 @@ Ubah proporsi di bagian `proportions` skrip (`HEAD_C`, `HR`, `head_shape`, `hair
 - Leher tampak panjang kalau dagu berada di atas kerah dan kerah punya celah depan lebar. Turunkan kepala (`HEAD_C` z 0,212) sampai dagu menyentuh kerah, tebalkan tenggorokan, dan sempitkan celah kerah (`gap` 0,07 rad).
 - Telinga tertutup rambut kalau garis rambut samping lebih rendah dari puncak telinga. Garis rambut samping dinaikkan (`hairline` +0,045 di sisi), telinga dibesarkan dan diputar ±0,42 rad ke depan.
 - Tangan seukuran tangan orang dewasa terlihat kecil pada karikatur berkepala besar. Telapak dan jari dibesarkan ±1,3×.
+- Lipatan kain yang hanya berupa bentuk tidak terlihat di beskap hitam: perbedaan terang-gelapnya nyaris nol dan lipatan lembut tidak memicu garis tinta. Tambahkan goresan lipatan abu terang (`stroke`), sedikit terangkan warna beskap (`#2A2830`), dan beri `sheen`.
 - Tiga bulatan emas kecil di atas bros terbaca sebagai jejak kaki kucing. Pakai kipas kelopak memanjang.
 - Render memakai SwiftShader (CPU), tiga pass per frame: ±0,9 dtk/frame (13 dtk video ≈ 5 menit). Bayangan 2048 px cukup; jangan naikkan tanpa alasan.
 
@@ -141,4 +144,5 @@ Ubah proporsi di bagian `proportions` skrip (`HEAD_C`, `HR`, `head_shape`, `hair
 
 - **v1** (13 Des 2026): lantai kertas berpetak, toon 4 pita + garis tepi inverted hull, kamera tinggi. Terlalu terang dan datar dibanding referensi (lihat tabel ukur).
 - **v2** (13 Des 2026): pasca-proses garis tinta + bayangan sudut + grade + butir film, set ruangan padat (`props.js`), suasana per set, kamera rendah, host berjalan dan memegang benda.
-- **v2.1** (13 Des 2026, terkunci): host dimodelkan di Blender (`tools/blender/host.py` → `assets/host.glb`), dimuat dengan `loadFigure`; mulut terbuka sungguhan (`setMouth`).
+- **v2.1** (13 Des 2026): host dimodelkan di Blender (`tools/blender/host.py` → `assets/host.glb`), dimuat dengan `loadFigure`; mulut terbuka sungguhan (`setMouth`).
+- **v2.2** (13 Des 2026, terkunci): leher tertutup kerah, telinga terlihat, tangan lebih besar, lipatan kain (bentuk + goresan) dan kilau kain pada beskap.

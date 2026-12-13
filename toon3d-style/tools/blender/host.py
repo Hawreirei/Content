@@ -17,7 +17,7 @@ col = bpy.context.scene.collection
 MATS = {
     'skin': (0.89, 0.71, 0.59), 'hair': (0.07, 0.065, 0.065), 'jacket': (0.08, 0.075, 0.085), 'gold': (0.85, 0.66, 0.23),
     'trousers': (0.1, 0.09, 0.1), 'shoe': (0.06, 0.05, 0.05), 'songket': (0.43, 0.43, 0.45), 'white': (0.96, 0.94, 0.9),
-    'iris': (0.33, 0.2, 0.12), 'pupil': (0.06, 0.04, 0.03), 'mouth': (0.48, 0.2, 0.16), 'frame': (0.23, 0.2, 0.18),
+    'iris': (0.33, 0.2, 0.12), 'fold': (0.3, 0.29, 0.32), 'pupil': (0.06, 0.04, 0.03), 'mouth': (0.48, 0.2, 0.16), 'frame': (0.23, 0.2, 0.18),
 }
 def mat(name):
     m = bpy.data.materials.get(name)
@@ -53,8 +53,26 @@ def ellipsoid(r, c=(0, 0, 0), seg=24, rings=16, f=None):
         v.co = p + Vector(c)
     return bm
 
-def lathe(profile, seg=40, sy=1.0, cap_top=True, cap_bottom=True, uv=False, gap=0.0):
-    """profile: [(radius, z)] bottom→top; ellipse squashed by sy along y; gap (rad) leaves the front open."""
+def resample(profile, n):
+    """n points spread evenly along the profile polyline (more rows = room for folds)"""
+    L = [0.0]
+    for (r0, z0), (r1, z1) in zip(profile, profile[1:]): L.append(L[-1] + math.hypot(r1 - r0, z1 - z0))
+    out, j = [], 0
+    for i in range(n):
+        d = L[-1] * i / (n - 1)
+        while j < len(L) - 2 and L[j + 1] < d: j += 1
+        u = (d - L[j]) / max(L[j + 1] - L[j], 1e-9); (r0, z0), (r1, z1) = profile[j], profile[j + 1]
+        out.append((r0 + (r1 - r0) * u, z0 + (z1 - z0) * u))
+    return out
+
+def crease(x, k=0.6):
+    """fold profile from a phase: |sin|^k has sharp valleys (crisp crease lines) and soft ridges; mean ≈ 0"""
+    return abs(math.sin(x)) ** k - 0.55
+
+def lathe(profile, seg=40, sy=1.0, cap_top=True, cap_bottom=True, uv=False, gap=0.0, rows=None, disp=None):
+    """profile: [(radius, z)] bottom→top; ellipse squashed by sy along y; gap (rad) leaves the front open.
+    rows: resample the profile to this many rows; disp(a, z) → radial offset (cloth folds)."""
+    if rows: profile = resample(profile, rows)
     bm = bmesh.new(); rows = []
     a0, a1 = -math.pi / 2 + gap, 3 * math.pi / 2 - gap          # front = -y = angle -pi/2
     n = seg if gap == 0 else seg + 1
@@ -62,7 +80,8 @@ def lathe(profile, seg=40, sy=1.0, cap_top=True, cap_bottom=True, uv=False, gap=
         row = []
         for i in range(n):
             a = a0 + (a1 - a0) * i / seg
-            row.append(bm.verts.new((r * math.cos(a), r * sy * math.sin(a), z)))
+            rr = r + (disp(a, z) if disp else 0.0)
+            row.append(bm.verts.new((rr * math.cos(a), rr * sy * math.sin(a), z)))
         rows.append(row)
     uvl = bm.loops.layers.uv.new() if uv else None
     closed = gap == 0
@@ -135,6 +154,25 @@ def face_y(x, z):
     u = 1 - (x / HR[0]) ** 2 - (z / HR[2]) ** 2
     return -HR[1] * math.sqrt(max(u, 0.0))
 
+# ---------- cloth folds (radial offsets on lathe surfaces; a = angle, front = -pi/2) ----------
+def jacket_fold(a, z):
+    front = max(0.0, -math.sin(a)); x = 0.25 * math.cos(a)
+    drape = 0.014 * smooth(0.95, 0.6, z) * crease(3.5 * a + 0.6 * math.sin(2 * a) + 0.4)           # hem drape
+    waist = 0.006 * abs(math.cos(a)) ** 2 * math.exp(-((z - 0.9) / 0.06) ** 2) * crease(z * 95 + 3 * a)  # side wrinkles
+    pull = 0.0
+    for sd in (-1, 1):                                                                          # armpit pull lines
+        u, v = x - sd * 0.2, z - 1.12
+        w = (u - sd * v) * 0.707
+        pull += 0.009 * front * math.exp(-(u * u + v * v) / 0.008) * crease(w * 70)
+    return drape + waist + pull
+def sarong_fold(a, z):
+    pleat = 0.009 * crease(4.5 * a + 0.5 * math.sin(3 * a)) * (0.4 + 0.6 * smooth(0.66, 0.42, z))
+    lap = 0.009 * math.exp(-((a - (-math.pi / 2 + 0.45)) / 0.06) ** 2)                         # front overlap edge
+    return pleat + lap
+def upper_fold(a, z): return 0.009 * smooth(-0.19, -0.3, z) * crease((z + 0.012 * math.cos(a)) * 120)
+def fore_fold(a, z): return 0.008 * (smooth(-0.07, 0.0, z) + smooth(-0.16, -0.225, z)) * crease((z + 0.01 * math.sin(2 * a)) * 130)
+def trouser_fold(a, z): return 0.007 * smooth(-0.38, -0.52, z) * crease(z * 150 + 1.5 * math.cos(a))
+
 # ---------- rig ----------
 root = empty('host')
 body = empty('body', root)
@@ -143,21 +181,29 @@ neck = empty('neck', body, (0, 0, H_NECK))
 # legs: hip pivots, trousers, shoes
 for side, sx in (('L', 1), ('R', -1)):
     hip = empty('hip_' + side, body, (sx * 0.1, 0, 0.6))
-    obj('leg_' + side, lathe([(0.07, -0.53), (0.073, -0.3), (0.079, -0.05), (0.08, 0.02)], seg=20), 'trousers', hip, subsurf=1)
+    obj('leg_' + side, lathe([(0.07, -0.53), (0.073, -0.3), (0.079, -0.05), (0.08, 0.02)], seg=32, rows=40, disp=trouser_fold), 'trousers', hip, subsurf=1)
     obj('shoe_' + side, rbox((0.115, 0.25, 0.085), (0, -0.045, -0.555)), 'shoe', hip, subsurf=2, bevel=0.02)
     obj('sole_' + side, rbox((0.12, 0.255, 0.02), (0, -0.045, -0.59)), 'gold', hip, subsurf=1, bevel=0.006)
 
 # sarong (songket, UV mapped), jacket (beskap), collar, placket, buttons, brooch
-obj('sarong', lathe([(0.268, 0.4), (0.262, 0.47), (0.25, 0.58), (0.236, 0.68)], seg=48, sy=0.8, uv=True, cap_top=False), 'songket', body, subsurf=1)
+obj('sarong', lathe([(0.268, 0.4), (0.262, 0.47), (0.25, 0.58), (0.236, 0.68)], seg=120, sy=0.8, uv=True, cap_top=False, rows=24, disp=sarong_fold), 'songket', body, subsurf=1)
 JPROF = [(0.272, 0.585), (0.268, 0.62), (0.25, 0.74), (0.242, 0.88), (0.248, 1.02), (0.255, 1.13), (0.248, 1.2), (0.215, 1.265), (0.16, 1.31), (0.1, 1.345)]
 SY = 0.74
-obj('jacket', lathe(JPROF, seg=48, sy=SY), 'jacket', body, subsurf=2)
+obj('jacket', lathe(JPROF, seg=120, sy=SY, rows=80, disp=jacket_fold), 'jacket', body, subsurf=1)
 def jr(z):  # jacket radius at height z
     for (r0, z0), (r1, z1) in zip(JPROF, JPROF[1:]):
         if z0 <= z <= z1: return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
     return JPROF[-1][0]
 def jpt(x, z, out=0.006):  # point on the jacket front at x, z
-    r = jr(z); return (x, -SY * math.sqrt(max(r * r - x * x, 0.0)) - out, z)
+    r = jr(z); a = math.atan2(-SY * math.sqrt(max(r * r - x * x, 0.0)), x); r += jacket_fold(a, z)
+    return (x, -SY * math.sqrt(max(r * r - x * x, 0.0)) - out, z)
+def jsurf(a, z, out=0.0025):  # point on the jacket at angle a (front = -pi/2), height z, incl. folds
+    r = jr(z) + jacket_fold(a, z) + out; return (r * math.cos(a), r * SY * math.sin(a), z)
+def stroke(name, pts, parent, w=0.0032, material='fold'):
+    """a drawn fold line: a tube tapered at both ends, lying on the cloth"""
+    n = len(pts); radii = [w * (0.35 + 0.65 * math.sin(math.pi * (i + 0.5) / n)) for i in range(n)]
+    obj(name, tube(pts, radii, seg=6), material, parent, subsurf=0)
+def curve(f, n=9): return [f(i / (n - 1)) for i in range(n)]
 collar = lathe([(0.104, 1.325), (0.103, 1.38), (0.099, 1.435)], seg=30, sy=0.92, gap=0.07, cap_top=False, cap_bottom=False)
 bmesh.ops.solidify(collar, geom=collar.faces[:], thickness=0.012)
 obj('collar', collar, 'jacket', body, subsurf=1)
@@ -183,12 +229,34 @@ for k, (end, sag) in enumerate(((0.19, 0.05), (0.2, 0.085), (0.17, 0.11))):
         pts.append(jpt(x, z, 0.011))
     obj(f'chain{k}', tube(pts, 0.0035, seg=6), 'gold', body, subsurf=0)
 
+# fold lines on the jacket: armpit pulls, waist wrinkles, hem drape
+FRONT = -math.pi / 2
+for sd in (-1, 1):
+    for k, (z0, ln) in enumerate(((1.17, 0.11), (1.12, 0.13), (1.07, 0.09))):
+        a0 = FRONT + sd * 0.95                    # near the armpit, sweeping toward the centre and down
+        stroke(f'pull{sd}{k}', curve(lambda u: jsurf(a0 - sd * (0.5 * ln / 0.13) * u, z0 - 0.09 * (ln / 0.13) * u - 0.015 * math.sin(math.pi * u))), body)
+    for k, z0 in enumerate((0.93, 0.88)):
+        a0 = FRONT + sd * (1.25 + 0.08 * k)
+        stroke(f'waist{sd}{k}', curve(lambda u: jsurf(a0 - sd * 0.32 * u, z0 + 0.012 * math.sin(math.pi * u) - 0.01 * u), 7), body, w=0.0026)
+for k, (a0, top) in enumerate(((FRONT - 0.75, 0.8), (FRONT - 0.3, 0.76), (FRONT + 0.25, 0.79), (FRONT + 0.62, 0.75), (FRONT + 1.05, 0.78))):
+    stroke(f'hem{k}', curve(lambda u: jsurf(a0 + 0.04 * math.sin(2.5 * u), 0.6 + (top - 0.6) * u ** 0.8)), body)
+
 # arms: shoulder cap, sleeve, elbow, forearm, cuff buttons, wrist, hand with fingers
 for side, sx in (('L', 1), ('R', -1)):
     S = empty('shoulder_' + side, body, (sx * 0.245, 0, 1.215))
-    obj('upper_' + side, lathe([(0.062, -0.31), (0.067, -0.15), (0.072, -0.02), (0.06, 0.04), (0.03, 0.065)], seg=20), 'jacket', S, subsurf=2)
+    obj('upper_' + side, lathe([(0.062, -0.31), (0.067, -0.15), (0.072, -0.02), (0.06, 0.04), (0.03, 0.065)], seg=36, rows=40, disp=upper_fold), 'jacket', S, subsurf=1)
+    UP = [(0.062, -0.31), (0.067, -0.15), (0.072, -0.02)]
+    def sleeve_pt(prof, fold, a, z, out=0.0025):
+        r = next(r0 + (r1 - r0) * (z - z0) / (z1 - z0) for (r0, z0), (r1, z1) in zip(prof, prof[1:]) if z0 <= z <= z1) + fold(a, z) + out
+        return (r * math.cos(a), r * math.sin(a), z)
+    INNER = math.pi / 2 + 0.0                      # elbow crease side (front of the arm, -y is front: a = -pi/2)
+    for k, z0 in enumerate((-0.27, -0.24, -0.215)):
+        stroke(f'elbowup_{side}{k}', curve(lambda u: sleeve_pt(UP, upper_fold, -math.pi / 2 + (u - 0.5) * 1.6, z0 + 0.012 * math.cos((u - 0.5) * 3)), 7), S, w=0.0026)
     E = empty('elbow_' + side, S, (0, 0, -0.3))
-    obj('fore_' + side, lathe([(0.058, -0.265), (0.059, -0.15), (0.062, -0.02), (0.05, 0.03)], seg=20), 'jacket', E, subsurf=2)
+    obj('fore_' + side, lathe([(0.058, -0.265), (0.059, -0.15), (0.062, -0.02), (0.05, 0.03)], seg=36, rows=36, disp=fore_fold), 'jacket', E, subsurf=1)
+    FO = [(0.058, -0.265), (0.059, -0.15), (0.062, -0.02)]
+    for k, z0 in enumerate((-0.04, -0.17, -0.195)):
+        stroke(f'elbowfo_{side}{k}', curve(lambda u: sleeve_pt(FO, fore_fold, -math.pi / 2 + (u - 0.5) * 1.5 + (0.6 if k else 0), z0 - 0.01 * math.cos((u - 0.5) * 3)), 7), E, w=0.0024)
     obj('cuffline_' + side, tube(arc((0, 0, -0.235), 0.0605, 0.0605, 0, 2 * math.pi, 20), 0.004, seg=6, closed=True), 'gold', E, subsurf=0)
     for k, z in enumerate((-0.215, -0.185)):
         obj(f'cuffbtn_{side}{k}', ellipsoid((0.009, 0.006, 0.009), (sx * 0.0, -0.06, z), seg=10, rings=6), 'gold', E, subsurf=0)
