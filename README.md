@@ -16,7 +16,7 @@ Aset dan mesin video matematika 9:16 channel **Hawreirei**.
 | `examples/` | Naskah dan subtitle film yang sudah jadi |
 | `modes/cpns-sketch/` | **Mode CPNS** (Tablet Sketch Explainer): `MODE.md` + template (`engine.js`, `index.html`, `mix.py`, font Caveat). Contoh: `films/pasangan-sama-cpns` |
 
-## `toon3d-style/` — gaya Toon 3D (v2.2, terkunci)
+## `toon3d-style/` — gaya Toon 3D (v3, terkunci)
 
 Diorama 3D kartun bergaya lukisan (three.js): ruang gelap berlampu hangat, garis tinta tangan, butir film, kamera rendah, host 3D, caption tanpa kotak.
 
@@ -25,6 +25,7 @@ Diorama 3D kartun bergaya lukisan (three.js): ruang gelap berlampu hangat, garis
 | `STYLE.md` | Spesifikasi gaya: tampilan, suasana, host 3D, tata letak, tipografi, target ukur, jebakan, riwayat versi |
 | `template/` | Film demo "Lupa 7 × 8?" yang bisa langsung dirender: `engine.js`, `props.js`, `film.js`, `index.html`, `render.mjs`, three.js, font |
 | `tools/new_film.sh` | Salin template untuk film baru |
+| `tools/measure.py` | Ukur render terhadap target gaya (terang, area gelap, saturasi, hangat) |
 | `tools/blender/host.py` | Skrip Blender (`bpy`) yang membangun host 3D → `template/assets/host.glb` |
 | `demo/sheet.jpg` | Still demo dari kedua set |
 | `notes/referensi.md` | Bedah dua Shorts referensi yang jadi dasar tata bahasa visualnya |
@@ -33,7 +34,7 @@ Diorama 3D kartun bergaya lukisan (three.js): ruang gelap berlampu hangat, garis
 sh /home/claude/content/toon3d-style/tools/new_film.sh /home/claude/<judul>
 ```
 
-Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg; audio memakai alat gaya rumah.
+Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg; audio memakai alat gaya rumah. Di Claude Code, skill `/toon3d` memandu alur film baru.
 
 Gaya rumah dan CPNS butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 

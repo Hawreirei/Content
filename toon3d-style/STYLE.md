@@ -1,4 +1,4 @@
-# Gaya Toon 3D — spesifikasi terkunci (v2)
+# Gaya Toon 3D — spesifikasi terkunci (v3)
 
 Gaya ketiga channel, berdiri sendiri di samping **gaya rumah Hawreirei** (kertas berpetak 2D, `hawreirei-style/`) dan **gaya CPNS** (tablet sketsa, `hawreirei-style/modes/cpns-sketch/`).
 
@@ -8,7 +8,9 @@ Gaya ini mengambil **tata bahasa visual** dua Shorts referensi di `notes/referen
 
 Identitas channel tetap dipakai: host (versi 3D), palet angka, font kartu Lilita One, dan watermark HAWREIREI.
 
-Versi yang dikunci adalah **v2.2**: tampilan v2 + host yang dimodelkan di Blender, dengan lipatan kain. Perubahan gaya berikutnya dicatat sebagai versi baru di bagian *Riwayat versi*; jangan mengubah tampilan v2 diam-diam di film yang sedang berjalan.
+Versi yang dikunci adalah **v3**: tampilan v2 + host Blender dengan semua penyempurnaan (leher, telinga, tangan, lipatan kain, warna beskap). Nilai-nilainya ada di *Nilai terkunci*. Perubahan gaya berikutnya dicatat sebagai versi baru di *Riwayat versi*; jangan mengubah tampilan diam-diam di film yang sedang berjalan.
+
+Cara pakai cepat: skill `/toon3d` (`.claude/skills/toon3d/SKILL.md` di repo ini) memandu alur film baru dari awal sampai render.
 
 ## Ringkas: apa bedanya dengan gaya rumah
 
@@ -90,18 +92,36 @@ Ukuran demo dibanding referensi (frame 2 fps, area di atas caption, skrip yang s
 | toon3d v1 | 0,79 | 5 % | 0,32 | 0,27 | 0,051 | 42 % |
 | toon3d v2 | 0,32 | 29 % | 0,46 | 0,14 | 0,106 | 22 % |
 | toon3d v2.1 (host Blender) | 0,31 | 30 % | 0,46 | 0,14 | 0,100 | 23 % |
+| **toon3d v3** | 0,31 | 29 % | 0,45 | 0,14 | 0,101 | 22 % |
 
 File `demo/lupa-7x8-draft.mp4` tidak masuk git (`*.mp4` di `.gitignore`); buat ulang dengan `node toon3d-style/template/render.mjs toon3d-style/template` (hasil di `template/out/`).
 
 ```
 sh toon3d-style/tools/new_film.sh /home/claude/<judul>
 cd /home/claude/<judul>
-node render.mjs . --at 0,2,5,8        # cek komposisi
-node render.mjs .                     # video bisu → out/video.mp4 (lihat kecepatan di bawah)
-sh $LIB/core/render/mux.sh out/video.mp4 out/mix.wav <judul>.mp4 24 1   # gaya rumah §8
+node render.mjs . --at 0,2,5,8        # cek komposisi → out/sheet.jpg
+python3 <repo>/toon3d-style/tools/measure.py 'out/at_*.png'      # cek target terang/gelap/warna
+node render.mjs .                     # video bisu → out/video.mp4 (±1 dtk/frame)
+python3 <repo>/toon3d-style/tools/measure.py out/video.mp4       # semua baris harus "ok"
+sh $LIB/core/render/mux.sh out/video.mp4 out/mix.wav <judul>.mp4 24 1   # audio: gaya rumah §8
 ```
 
-Sebelum render penuh, ukur still dengan target di *Prinsip visual* no. 1 (luma, area gelap).
+Kebutuhan: Node 22 + Playwright (Chromium) + ffmpeg. Blender (`bpy`) hanya perlu kalau host diubah; `assets/host.glb` sudah ada di template.
+
+## Nilai terkunci (v3)
+
+| Bagian | Nilai |
+|---|---|
+| Garis tinta (`makeWorld`) | warna `#241A14`, opasitas 0,9, `lineW` 2,4 px, `wob` 1,6 px, mendidih 8×/dtk, memudar 16–30 % jarak `far` |
+| Bayangan sudut | `aoR` 34 px, `aoAmt` 0,55 |
+| Akhir | vinyet 0,42 (pusat 0,5 / 0,45), butir 0,05 |
+| Suasana `study` | latar `#2E2620`, kabut 9–22, hemi 0,7, key `#FFE2C0` 3,0, fill `#7FA6D6` 0,7; exposure 1,6, kontras 1,08, saturasi 0,82 |
+| Suasana `storehouse` | latar `#1E1715`, kabut 8–20, hemi 0,6, key `#FFE0BE` 2,5, fill `#6F8FC4` 1,1; exposure 1,55, kontras 1,1, saturasi 0,78 |
+| Kamera | FOV 42–44, tinggi 1,3–1,7, `SHIFT` 0,1, `sway` 0,012 |
+| Host: proporsi (`host.py`) | tinggi ±1,9; kepala `HR` (0,2; 0,18; 0,19) di `HEAD_C` z 0,212 di atas leher; `HAND` 1,2 |
+| Host: warna (`loadFigure`) | kulit `#E2B596`, rambut `#1C1A1A`, beskap `#1F1E24` + `sheen` 0,18, goresan lipatan `#56535E`, celana `#232022` + `sheen` 0,2, emas `#D8A93A`, iris `#5A3A24`, rangka kacamata `#3B342F` |
+| Host: lipatan | beskap: jatuh 0,014, pinggang 0,006, ketiak 0,009; lengan 0,008–0,009; sarung 0,009 + tumpukan 0,009; celana 0,007 (meter, radial) |
+| Target ukur | luma 0,30–0,45; gelap 15–40 %; saturasi 0,38–0,48; hangat R−B ≤ 0,15 (`tools/measure.py`) |
 
 ## Host dari Blender
 
@@ -145,4 +165,5 @@ Ubah proporsi di bagian `proportions` skrip (`HEAD_C`, `HR`, `head_shape`, `hair
 - **v1** (13 Des 2026): lantai kertas berpetak, toon 4 pita + garis tepi inverted hull, kamera tinggi. Terlalu terang dan datar dibanding referensi (lihat tabel ukur).
 - **v2** (13 Des 2026): pasca-proses garis tinta + bayangan sudut + grade + butir film, set ruangan padat (`props.js`), suasana per set, kamera rendah, host berjalan dan memegang benda.
 - **v2.1** (13 Des 2026): host dimodelkan di Blender (`tools/blender/host.py` → `assets/host.glb`), dimuat dengan `loadFigure`; mulut terbuka sungguhan (`setMouth`).
-- **v2.2** (13 Des 2026, terkunci): leher tertutup kerah, telinga terlihat, tangan lebih besar, lipatan kain (bentuk + goresan) dan kilau kain pada beskap.
+- **v2.2** (13 Des 2026): leher tertutup kerah, telinga terlihat, tangan lebih besar, lipatan kain (bentuk + goresan) dan kilau kain pada beskap.
+- **v3** (13 Des 2026, terkunci): semua penyempurnaan host digabung dan dikunci — beskap `#1F1E24` dengan kilau 0,18, tangan `HAND` 1,2; skrip ukur `tools/measure.py`; skill `/toon3d`.
