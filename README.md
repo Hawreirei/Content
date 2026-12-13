@@ -15,7 +15,7 @@ Aset dan mesin video matematika 9:16 channel **Hawreirei**.
 | `refs/` | Sheet stiker sumber |
 | `examples/` | Naskah dan subtitle film yang sudah jadi |
 | `modes/cpns-sketch/` | **Mode CPNS** (Tablet Sketch Explainer): `MODE.md` + template (`engine.js`, `index.html`, `mix.py`, font Caveat). Contoh: `films/pasangan-sama-cpns` |
-| `modes/toon3d/` | **Mode Toon 3D** (diorama 3D kartun, three.js): `MODE.md` + template (`engine.js`, `film.js`, `render.mjs`). Film demo "Lupa 7 × 8?" ada di template |
+| `modes/toon3d/` | **Mode Toon 3D** (diorama 3D kartun bergaya lukisan, three.js): `MODE.md` + template (`engine.js`, `props.js`, `film.js`, `render.mjs`). Film demo "Lupa 7 × 8?" ada di template |
 
 Butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 

@@ -1,6 +1,6 @@
 # Mode Toon 3D — Hawreirei × diorama 3D kartun
 
-Gaya visual baru: dunia 3D kartun (toon shading, garis tepi tinta, bayangan lembut, kabut jarak) yang dijelajahi kamera, dengan host Hawreirei versi 3D. Mode ini mengambil **tata bahasa visual** dua Shorts referensi di `notes/referensi-paskoboy.md`: dunia penghubung, diorama di atasnya, label rambu berkode warna, kamera yang terus bergerak, dan caption tanpa kotak.
+Gaya visual baru: diorama 3D kartun yang tampak **dilukis**: ruang gelap berlampu hangat, garis tinta tangan, bayangan sudut, butir film, dan debu di udara. Kamera rendah dan dekat menjelajahinya, bersama host Hawreirei versi 3D. Mode ini mengambil **tata bahasa visual** dua Shorts referensi di `notes/referensi-paskoboy.md`: diorama padat dari bentuk sederhana, label berkode warna, kamera yang terus bergerak, dan caption tanpa kotak.
 
 Yang **tidak** diambil: tokoh, avatar, desain kartu akhir, mikrofon bernama, nama atau gaya kredit kreator itu. Host, dunia kertas berpetak, palet, font kartu (Lilita One), dan watermark tetap milik Hawreirei.
 
@@ -11,30 +11,34 @@ Aturan rumah di `STYLE.md` tetap berlaku (struktur cerita, VO, sinkron +0,3 dtk,
 | | Gaya rumah (kertas berpetak 2D) | Mode Toon 3D |
 |---|---|---|
 | Mesin | Canvas 2D (Lemo-Opuscar) | three.js (WebGL), `template/engine.js`; semua dari `t`, tanpa jam/rAF/acak tanpa seed |
-| Dunia | lembar kertas berpetak di meja, kartu ditempel | **lantai kertas berpetak raksasa** (sel 0,32 unit) sebagai dunia penghubung; diorama, papan, dan benda berdiri di atasnya |
-| Host | stiker 2D, pose berganti | host 3D dari primitif (`makeHost`): kacamata, rambut hitam, beskap hitam berkancing emas + bros, sarung songket abu, celana hitam. Pose `POSES`: idle, palms, pointL/pointR, cheer, wow; kedip & napas kecil |
-| Kartu/label | kartu kertas | **papan rambu** (`signpost`): tiang kayu + papan krem bertepi tinta; angka kuning `#F2B632` bertepi tinta, tanda tanya merah |
-| Muncul | stempel, tempel | papan & benda **pop dari kaki** (pegas, redaman 0,55); kotak/benda **naik dari kertas** |
-| Kamera | geser, push, whip 2D | dolly, crane, orbit pelan; potong keras hanya saat pindah "tempat" |
-| Cahaya | — | hemisphere hangat + matahari `#FFE6C2` dengan bayangan lembut, kabut `#E7DCC4` mulai 14 unit, vinyet hangat |
+| Tampilan | datar, kertas | **pasca-proses sendiri** (`world.render(t)`): pass normal → pass warna + depth → satu shader komposit: garis tinta dari tepi depth & normal (tebal tak rata, "mendidih" 8×/dtk), bayangan sudut/kontak, grade per suasana, vinyet, butir film |
+| Permukaan | kertas | ramp toon lembut (bukan pita keras) + noise dunia per bahan: `grain`, `wood`, `plaster`, `skin` |
+| Dunia | lembar kertas berpetak di meja, kartu ditempel | **set ruangan padat** dari `props.js`: dinding plester/bata, papan lantai, lis kayu, rak buku, papan tulis kapur, jendela, lampu gantung, peti, karung, tong. Satu set = satu ide; pindah ide = potong ke set lain. Lantai kertas berpetak (`paperFloor`) tetap ada untuk film yang butuh "dunia kertas" |
+| Suasana | — | `MOODS` (`paper`, `study`, `storehouse`): warna latar, kabut, cahaya hemi/key/fill, grade (exposure, kontras, saturasi, bayangan dingin / sorot hangat). `setMood(world, nama)` per shot |
+| Host | stiker 2D, pose berganti | host 3D (`makeFigure()`): kacamata, rambut hitam, beskap hitam berkancing emas + bros, sarung songket abu; kepala ±1/5,5 tinggi (karikatur, bukan chibi), rahang, hidung, telinga, alis, tangan mitten + jempol. Pose `POSES`: idle, palms, pointL/R, pointDown, explain, holdUp, cheer, wow; `poseFigure` dengan jalan (`walk`), arah tatap (`look`), dan gerak hidup kecil saat diam. Figuran: `makeFigure({ apron, bald, hat:'peci', … })` |
+| Kartu/label | kartu kertas | kartu angka berdiri (`card`), papan rambu (`signpost`, opsi `slate`), tulisan kapur di papan tulis/dinding (`chalkboard`, `chalkText`); angka kuning bertepi tinta, tanda tanya merah |
+| Muncul | stempel, tempel | kartu & papan **pop dari kaki** (pegas); peti **jatuh bertumpuk** per tingkat; tulisan kapur **tergores** dari kiri |
+| Kamera | geser, push, whip 2D | **rendah (setinggi mata host) dan dekat**, dolly/tilt/push terus-menerus + goyang tangan kecil (`sway`); potong keras saat pindah set |
+| Cahaya | — | key hangat berbayangan + fill biru dari sisi lain + lampu titik dari lampu gantung; debu melayang (`dust`) |
 | Caption | kotak krem bergaris tinta, IM Fell 56 | **tanpa kotak**: Montserrat ExtraBold 64 px putih, bayangan lembut, maks. 2 baris, sisi bawah `CAP_BOTTOM` |
 | Watermark | Lilita 40, 40 % di bawah caption | sama (`#wm`, y 1530) |
 
 ## Prinsip visual
 
-1. **Satu dunia penghubung, banyak diorama.** Semua adegan berdiri di lantai kertas berpetak yang sama, seperti peta di referensi. Pindah ide = pindah tempat di lantai; potong keras boleh, tapi dunianya tetap sama.
-2. **Matematika jadi benda.** Angka adalah papan, perkalian adalah susunan kotak di sel kertas, pecahan adalah potongan benda. Satu diagram yang tumbuh; jangan menaruh semuanya sekaligus.
-3. **Label rambu berkode warna yang bertambah.** Satu konsep = satu warna sepanjang film (mis. kuning = angka, merah = yang ditanyakan, biru = aturan). Label tetap di tempatnya sampai idenya selesai, lalu tenggelam (`pop(..., tOut)`).
-4. **Bertumpuk vertikal untuk 9:16.** Host di belakang atau di atas benda, bukan di sampingnya; susunan lebar dibangun ulang ke atas.
-5. **Kamera selalu sedikit bergerak** (push/orbit 3–5°/dtk) di dalam satu tempat. Judul/papan yang sudah mendarat diam total.
-6. **Frame 0 = thumbnail**: host + papan hook utuh di layar, caption pertama masuk 0,3 dtk.
+1. **Gelap dulu, lalu terangi yang penting.** Ruang gelap dan hangat; cahaya jatuh ke host dan benda yang sedang dibahas. Target ukur (dari referensi): luma rata-rata ±0,3–0,45, area gelap (< 0,2) 15–40 %.
+2. **Set padat dari bentuk sederhana.** Tiap set terasa seperti tempat nyata (ruang belajar, gudang, pasar…), bukan benda di ruang kosong: dinding, lantai, 3–6 perabot, satu benda latar depan. Setiap set memakai suasana sendiri.
+3. **Matematika jadi benda.** Angka adalah kartu di meja, perkalian adalah tumpukan peti 7 tingkat × 8 kolom, pecahan adalah potongan benda. Satu diagram yang tumbuh; jangan menaruh semuanya sekaligus.
+4. **Label berkode warna yang bertambah.** Satu konsep = satu warna sepanjang film (mis. kuning = angka, merah = yang ditanyakan, biru = aturan). Label tetap di tempatnya sampai idenya selesai, lalu tenggelam (`pop(..., tOut)`).
+5. **Bertumpuk vertikal untuk 9:16.** Host di belakang meja atau di samping tumpukan yang tinggi; susunan lebar dibangun ulang ke atas.
+6. **Kamera dan host selalu bergerak.** Kamera push/tilt di dalam satu set; host berjalan masuk, menunjuk, memegang benda. Papan yang sudah mendarat diam di tempatnya.
+7. **Frame 0 = thumbnail**: host + pertanyaan hook (mis. di papan tulis) utuh di layar, caption pertama masuk 0,3 dtk.
 
 ## Tata letak layar (1080×1920)
 
 - `SHIFT = 0,1`: titik bidik kamera jatuh di y ±770 sehingga isi cerita ada di atas caption.
 - Konten penting di y 160–1380 dan x 60–940; kanan (x > 900) kosong pada y 900–1500 (tombol TikTok). Caption sisi bawah y 1480 (`CAP_BOTTOM`), watermark y 1530, kosong di bawah y 1560 (sama dengan `STYLE.md` §3).
-- Satuan dunia: host ±1,9 unit tinggi; sel kertas 0,32 unit; papan angka 0,42 × 0,42.
-- FOV 40–46. Shot medium host: jarak ±5,5. Shot susunan: jarak ±6–8, tinggi kamera ±5.
+- Satuan dunia: host ±1,9 unit tinggi; meja 0,78; kartu angka 0,24 × 0,3; peti 0,2.
+- FOV 42–44. Kamera setinggi 1,3–1,7 (mata host). Shot medium host + papan: jarak ±4–4,5. Shot meja: ±4,3. Shot tumpukan: ±6. Lebar layar 9:16 sempit: pada jarak 4,5 hanya ±1,9 unit yang masuk, jadi hitung lebar susunan dulu.
 
 ## Struktur cerita
 
@@ -47,24 +51,25 @@ Tetap `STYLE.md` §2 (hook → cerita → payoff → cara → jebakan → tantan
 
 ## Template
 
-`template/` = film demo "Lupa 7 × 8?" (13,2 dtk, bisu): papan hook → papan 5, 6, 7, 8 pop → bergeser jadi `5 6 = 7 × 8` → potong ke 7 × 8 kotak naik dari kertas → papan 56 → host bersorak.
+`template/` = film demo "Lupa 7 × 8?" (13,2 dtk, bisu). Set 1 ruang belajar: papan tulis `7 × 8 = ?` → kartu 5, 6, 7, 8 pop di meja → bergeser jadi `5 6 = 7 × 8` → papan tulis berganti `= 56`. Potong ke set 2 gudang: host berjalan masuk, peti jatuh bertumpuk 7 tingkat × 8 kolom, angka kapur 1–8 dan 1–7 tergores di dinding, host mengangkat papan 56 lalu bersorak.
 
 | File | Isi |
 |---|---|
-| `engine.js` | kit: material toon 4 pita + garis tepi inverted hull, dunia & cahaya, kamera berkey (`setCamera`, `cut: true` untuk potong keras), lantai kertas, `signpost`, `pop`, `spring`, host + `poseHost`, `setCaption` |
-| `film.js` | cerita: `CAPS`, `CAM`, benda, dan `renderAt(t)` |
+| `engine.js` | kit: material toon (ramp lembut + noise permukaan), pipeline pasca-proses (`makeWorld`, `world.render`), `MOODS`/`setMood`, kamera berkey (`setCamera`, `cut: true`, `sway`), `dust`, lantai kertas, `textTexture` (opsi `chalk`), `face`, `signpost`, `card`, `pop`, `spring`, `makeFigure` + `poseFigure`, `setCaption` |
+| `props.js` | set dressing: tekstur bata/papan lantai/peti, `floor`, `wall`, `wainscot`, `table`, `shelf`, `books`, `bookStack`, `chalkboard`, `chalkText`, `windowFrame`, `lamp`, `bulb`, `plant`, `mug`, `crate`, `sack`, `barrel`, `beam` |
+| `film.js` | cerita: `CAPS`, `CAM`, set (`study()`, `storehouse()`), dan `renderAt(t)` |
 | `index.html` | panggung 1080×1920, caption & watermark DOM, listener `hf-seek` (kompatibel HyperFrames) |
 | `render.mjs` | Playwright + ffmpeg: `--at 0,3,6` untuk still + `out/sheet.jpg`, tanpa `--at` untuk video 24 fps (`out/video.mp4`) |
 | `lib/` | three.js r187 (MIT) |
 | `fonts/` | Montserrat ExtraBold (OFL), Lilita One (OFL) |
 
-Hasil render demo: `demo/sheet.jpg` (frame 0, 5, 10, 12,9 dtk). File `demo/lupa-7x8-draft.mp4` tidak masuk git (`*.mp4` di `.gitignore`); buat ulang dengan `node template/render.mjs template`.
+Hasil render demo: `demo/sheet.jpg` (still dari kedua set). File `demo/lupa-7x8-draft.mp4` tidak masuk git (`*.mp4` di `.gitignore`); buat ulang dengan `node template/render.mjs template`.
 
 ```
 sh hawreirei-style/tools/new_film.sh /home/claude/<judul> toon3d
 cd /home/claude/<judul>
 node render.mjs . --at 0,2,5,8        # cek komposisi
-node render.mjs .                     # video bisu → out/video.mp4 (±0,3 dtk/frame di CPU)
+node render.mjs .                     # video bisu → out/video.mp4 (lihat kecepatan di bawah)
 sh $LIB/core/render/mux.sh out/video.mp4 out/mix.wav <judul>.mp4 24 1   # STYLE.md §8
 ```
 
@@ -75,5 +80,10 @@ sh $LIB/core/render/mux.sh out/video.mp4 out/mix.wav <judul>.mp4 24 1   # STYLE.
 - Susunan lebar (8 kolom) di samping host terpotong di 9:16. Taruh host di belakang susunan.
 - Lengan pose `cheer` yang menekuk ke dada melintang di wajah dari kamera tinggi; tangan kedua dibiarkan di samping.
 - Papan label di tepi depan masuk ke area caption saat kamera mendorong masuk: tenggelamkan label sebelum push akhir.
-- Kotak bergeometri `BoxGeometry` memakai hull berskala (normalnya terpisah); bentuk bulat memakai dorongan normal.
-- Render memakai SwiftShader (CPU): ±0,3 dtk/frame pada 1080×1920. Bayangan 2048 px cukup; jangan naikkan tanpa alasan.
+- Garis tinta berasal dari tepi depth/normal, jadi teks di atas bidang datar tidak bergaris; bidang tulisan harus menempel ±0,005–0,03 di depan permukaannya.
+- Benda yang tidak boleh bergaris (partikel debu) masuk `world.noNormal` dan tidak menulis depth.
+- `toon()` dengan `map` tidak di-cache (kunci cache tidak boleh men-serialisasi tekstur).
+- Lampu kuning hangat + saturasi tinggi membuat semuanya oranye (kulit, bata, peti sewarna). Turunkan saturasi grade, gelapkan bata, buat peti lebih pucat, dan beri fill biru dari sisi lain.
+- Lantai kosong di separuh bawah: naikkan titik bidik ke ±1,2 untuk shot meja dan beri satu benda latar depan (kursi).
+- Benda yang dipegang tangan host (papan 56) diletakkan di ruang dunia tiap frame dari `hand.getWorldPosition` setelah `scene.updateMatrixWorld()`, bukan ditempel ke tangan (rotasi lengan akan memutarnya).
+- Render memakai SwiftShader (CPU), tiga pass per frame. Bayangan 2048 px cukup; jangan naikkan tanpa alasan.
