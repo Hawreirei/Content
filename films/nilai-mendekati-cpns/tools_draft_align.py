@@ -2,7 +2,9 @@
 import json, re
 L = [l.strip() for l in open('vo/el/lines.txt') if l.strip()]
 t = 0.15; out = []
+PAUSE = {16: 0.8}   # extra hold before a line (1-based): the TANTANGAN numbers are read, not spoken
 for i, s in enumerate(L):
+    t += PAUSE.get(i + 1, 0)
     parts = [p for p in re.split(r'(?<=[.?!:])\s+', s) if p]
     segs = []
     for p in parts:

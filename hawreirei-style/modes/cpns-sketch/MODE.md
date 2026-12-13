@@ -33,15 +33,15 @@ Tetap sama: kartu soal utuh di frame 1 (y 240–1680), host stiker (sprites/, sp
 
 Diadaptasi dari format iklan bercerita (referensi: iklan aplikasi latihan bicara, 52 dtk, Des 2026): satu aturan dunia yang absurd dengan angka terlihat di atas kepala tokoh, tokoh gagal, ketemu produk, angkanya naik, lalu punchline berupa pertanyaan yang jawabannya nama produk. Versi kita dipadatkan jadi ±12–15 dtk dan tetap di dunia tablet sketch.
 
-**Metafora: label skor = tinggi badan.** Host memakai chip kecil di atas kepala (kertas putih, tepi tinta, Caveat Bold 40, mis. `TIU 95`). Angkanya berjalan (DYN) dan **ukuran host ikut skor**: skala = skala dasar × skor/95, dibatasi 0,25–1,15. Chip berwarna sage di atas passing grade TIU (80) dan coral di bawahnya. Angka skor bersifat ilustrasi; jangan klaim kenaikan nyata.
+**Metafora: label skor = tinggi badan.** Host memakai chip kecil di atas kepala (kertas putih, tepi tinta, blok warna bergeser, Caveat Bold 52, mis. `TIU 90`). Angkanya berjalan dan **ukuran host ikut skor**: skala = skala dasar × skor/90, dibatasi 0,25–1,15. Chip berwarna sage di atas passing grade TIU (80) dan coral di bawahnya. Angka skor bersifat ilustrasi; jangan klaim kenaikan nyata.
 
 | Beat | ±dtk | Layar | Baris VO (contoh) |
 |---|---|---|---|
-| 1 Aturan dunia | 3 | Kamera cubit ke host di area iklan; chip `TIU 95` muncul | "Di dunia CPNS, tiap kamu ragu, skormu menyusut." |
-| 2 Gagal | 2,5 | Callback ke soal film ini: stopwatch berputar, chip turun 95 → 40, host menciut; caption diganti kata bunyi coral **SYUUT** | "Sepuluh detik mikir? Tinggal segini." |
+| 1 Aturan dunia | 3 | Pill DUNIA CPNS, "ragu = skor menyusut"; chip `TIU 90` muncul di "skormu" | "Di dunia CPNS, tiap kamu ragu, skormu menyusut." |
+| 2 Gagal | 2,5 | Callback ke soal film ini: pecahan soal ditulis kecil + stopwatch berputar, chip turun 90 → 35, host menciut; caption diganti kata bunyi coral **SYUUT** | "Sepuluh detik mikir? Tinggal segini." |
 | 3 Ketemu SKORIN | 3 | Ponsel digambar pensil; layarnya tangkapan layar asli skorin.pages.dev (taruh di `refs/skorin/`), atau sketsa sederhana (pill PERSIAPAN CPNS, timer, gelembung A–E) bila belum ada | "Makanya aku latihan di SKORIN. Satu soal, lalu satu tryout." |
-| 4 Naik | 2,5 | Tiga tick cepat: gelembung terisi grafit, chip +15 tiap tick, host tumbuh; melewati 80 chip jadi sage + burst ticks | "Tiap soal kejawab, skorku tumbuh lagi." |
-| 5 Punchline + kartu | 2 + 0,8 | Teman kecil (stiker baru, chip coral `TIU 40`) menarik lengan host; balon kata "Webnya apa?"; kartu SKORIN ditulis: pill sage PERSIAPAN CPNS, "SKORIN" besar di atas blok biru, tagline "satu web, semua latihan", "skorin.pages.dev" coral bergaris bawah + panah. Tahan ±0,8 dtk | "Temanku cuma nanya satu: webnya apa?" |
+| 4 Naik | 2,5 | Tiga tick cepat: gelembung terisi grafit, chip +20 tiap tick (35 → 55 → 75 → 95), host tumbuh; melewati 80 chip jadi sage + burst ticks | "Tiap soal kejawab, skorku tumbuh lagi." |
+| 5 Punchline + kartu | 2 + 0,8 | Teman kecil digambar pensil (chip coral `TIU 35`); balon kata "Webnya apa?"; kartu SKORIN ditulis: pill sage PERSIAPAN CPNS, "SKORIN" besar di atas blok biru, tagline "satu web, semua latihan", "skorin.pages.dev" coral bergaris bawah + panah. Tahan ±0,8 dtk | "Temanku cuma nanya satu: webnya apa?" |
 
 - **Callback ke film**: beat 2 memakai stopwatch dan kartu soal film itu sendiri, jadi iklan terasa lanjutan cerita, bukan sisipan. Kalimat VO beat 2 disesuaikan dengan soalnya.
 - **Nama produk diucapkan sekali** (beat 3). Punchline berupa pertanyaan; jawabannya kartu di layar. URL tidak diucapkan.
@@ -49,6 +49,7 @@ Diadaptasi dari format iklan bercerita (referensi: iklan aplikasi latihan bicara
 - **Suara**: SFX menciut (turun nada) di beat 2, tick pensil di beat 4, pop kecil saat chip berganti warna. Musik tetap jalan; tidak ada jingle.
 - **Area halaman**: x 1120–2160, y 2550–3900 (di bawah FOLLOW). Judul penutup ditulis setelah kartu SKORIN, di tampilan lebar.
 - **Loop**: chip skor dan teman memudar bersama watermark sebelum kamera kembali ke kartu soal; frame terakhir tetap sama dengan frame 1 (host BIG, tanpa chip).
+- **Implementasi acuan**: `films/nilai-mendekati-cpns` (blok "v17–v21", `SCORE`, `drawChip`, caption `chips` dengan kata bunyi `SFX`).
 - **Anggaran waktu**: film tetap ≤ ±1:30. Iklan ini ±9–11 dtk lebih panjang dari kartu lama, jadi pembahasan dipangkas dengan cara di **Target durasi**.
 
 ## Tata letak halaman (koordinat kanvas)

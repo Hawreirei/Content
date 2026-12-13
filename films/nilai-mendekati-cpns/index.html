@@ -36,6 +36,9 @@ function WD(i, needle, frac = 0) {
   let left = p * tot; for (const g of segs) { const d = g[1] - g[0]; if (left <= d) return g[0] + left + VO_OFF; left -= d; }
   return LB(i);
 }
+const WDk = (i, k) => WDp(i, k / LTXT[i - 1].length);   // time at character k of line i
+function WDp(i, p) { const segs = ALIGN[i - 1].segs, tot = segs.reduce((a, g) => a + g[1] - g[0], 0);
+  let left = p * tot; for (const g of segs) { const d = g[1] - g[0]; if (left <= d) return g[0] + left + VO_OFF; left -= d; } return LB(i); }
 // captions: the narration as spoken, display spelling, digits; [text] or [first, second, needle where the second starts]
 const SAY = {
   2: ['Kalikan dulu, lalu bagi 38? Kelamaan. Pakai 2 langkah.'],
@@ -50,11 +53,16 @@ const SAY = {
   11: ['D. 650, terlalu jauh. Coret!'],
   12: ['E. 700, makin jauh. Coret!'],
   13: ['Jawabannya C. Hasil tepatnya 603,8.'],
-  14: ['Ingat: bulatkan ke angka yang habis dibagi, lalu cek arah pembulatannya.'],
-  15: ['Giliranmu! 412 × 27 : 21.', 'Tulis hurufnya di komentar.', 'Tulis'],
+  14: ['Ingat: bulatkan, lalu cek arahnya.'],
+  15: ['Giliranmu! Tulis hurufnya di komentar.'],
   16: ['Follow, kalau mau trik cepat soal CPNS lainnya!'],
-  17: ['Kalau mau belajar persiapan CPNS, pakai SKORIN.'],
-  18: ['Sekarang coba lagi, 10 detik saja.'],
+  // the SKORIN mini-story: 2–3 words per chip, [shown, needle in the spoken line]; 'SFX' = the coral sound word, no chip
+  17: { chips: [['Di dunia CPNS,', 'Di dunia'], ['tiap kamu ragu,', 'tiap'], ['skormu menyusut.', 'skormu']] },
+  18: { chips: [['10 detik mikir?', 'Sepuluh'], ['SYUUT', 'SFX'], ['Tinggal segini.', 'Tinggal']] },
+  19: { chips: [['Makanya aku latihan', 'Makanya'], ['di SKORIN.', 'di SKORIN'], ['1 soal,', 'Satu soal'], ['lalu 1 tryout.', 'lalu satu']] },
+  20: { chips: [['Tiap soal kejawab,', 'Tiap'], ['skorku tumbuh lagi.', 'skorku']] },
+  21: { chips: [['Temanku cuma nanya satu:', 'Temanku'], ['webnya apa?', 'webnya']] },
+  22: ['Sekarang coba lagi, 10 detik saja.'],
 };
 let CAPS = [];
 function buildCaps() {
@@ -63,6 +71,12 @@ function buildCaps() {
   for (let i = 2; i <= NL; i++) {
     const s = SAY[i]; if (!s) continue;
     const a = LA(i) - 0.1, next = i < NL ? LA(i + 1) - 0.08 : DUR - 0.35, end = Math.min(next, LB(i) + 1.0);
+    if (s.chips) {   // short chips, each from the moment its first word is spoken (needles searched left to right)
+      let from = 0; const at = s.chips.map(([tx, nd]) => { if (nd === 'SFX') return CUE.drop - 0.02;
+        const k = LTXT[i - 1].indexOf(nd, from); if (k < 0) throw new Error('chip ' + nd); from = k + nd.length; return WDk(i, k) - 0.08; });
+      s.chips.forEach(([tx, nd], k) => CAPS.push([k ? at[k] : a, k < at.length - 1 ? at[k + 1] : end, tx, nd === 'SFX']));
+      continue;
+    }
     const both = s.length === 3 ? s[0] + ' ' + s[1] : null;
     if (both && both.length <= 70) CAPS.push([a, end, both]);   // one caption per line (two rows) whenever it fits: longer on screen
     else if (s.length === 3) { const cut = WD(i, s[2]) - 0.05; CAPS.push([a, cut, s[0]], [cut, end, s[1]]); }
@@ -119,12 +133,14 @@ function check(cx, cy, s, t0) { return PEN([[cx - s * 0.5, cy], [cx - s * 0.12, 
 // ---------------------------------------------------------------- the page
 // CPNS mode (TIU SKD) — "nilai paling mendekati": A soal card + LJK · rounding worked on the card · N number line (500–700)
 // · every option judged one by one on the number line (zoom + focus veil, struck on the card and the LJK too)
-// · B tips card (LANGKAH 1 / LANGKAH 2) · F TANTANGAN · G FOLLOW · H SKORIN ad · title written last, then the loop back to frame 1.
+// · B tips card (LANGKAH 1 / LANGKAH 2) · F TANTANGAN · G FOLLOW · H SKORIN mini-story ad (score chip over the host) · title written
+// last, then the loop back to frame 1.
 const CUE = {}; let CAM = [], DYN = [], SFX = [], HOSTK = [], POSES = [], FOCUS = [];
-const SHEETS = [[40, 150, 1050, 1560, -9], [1165, 1040, 2115, 1740, 0], [1320, 2290, 1960, 2730, 0]];   // x0 y0 x1 y1, appears at (time key, set in buildPage)
+const SHEETS = [[40, 150, 1050, 1560, -9], [1165, 1040, 2115, 1740, 0], [1150, 2540, 2150, 3700, 0]];   // x0 y0 x1 y1, appears at (time key, set in buildPage)
 const SHOT = {
   hook: [540, 960, 1.0, 0], tips: [540, 2980, 1.0, 1.2], expr: [550, 860, 1.2, -0.8], num: [1660, 1080, 1.05, 0.9],
-  opt: [540, 1525, 1.2, -0.6], tant: [1640, 1787, 0.95, 0.9], kom: [1640, 2330, 0.95, -0.8], ad: [1640, 2560, 0.95, 0.6],
+  opt: [540, 1525, 1.2, -0.6], tant: [1640, 1787, 0.95, 0.9], kom: [1640, 2330, 0.95, -0.8],
+  ad1: [1640, 3125, 1.0, -0.6], ad2: [1600, 3725, 0.95, 0.5], ad3: [1890, 3660, 1.15, -0.4],
 };
 const NX = v => 1240 + (v - 500) * 4.2, NY = 600;
 function buildPage() {
@@ -256,12 +272,12 @@ function buildPage() {
   // ================= v15 · TANTANGAN =================
   SHEETS[1][4] = LA(15) - 0.7;   // the challenge sheet slides in only when its turn comes
   t = PILL('TANTANGAN', 1640, 1110, 54, '#e8907a', LA(15) - 0.15, { sp: 1.12 });
-  const fT = FRAC([['412', 'graph'], [' × ', 'graph'], ['27', 'graph']], [['21', 'graph']], 1560, 1232, 84, {}, WD(15, 'Empat ratus') - 0.1, 0.8);
+  const fT = FRAC([['412', 'graph'], [' × ', 'graph'], ['27', 'graph']], [['21', 'graph']], 1560, 1232, 84, {}, LA(15) + 0.2, 0.7);
   LINE([['= ', 'graph'], ['?', 'coral']], fT.x1 + 34, 1264, 84, {}, fT.end, 0.2);
   const TO = [['A.', 450, 1300, 1390], ['B.', 500, 1300, 1490], ['C.', 530, 1300, 1590], ['D.', 560, 1760, 1390], ['E.', 600, 1760, 1490]];
-  t = WD(15, 'Empat ratus') + 0.9;
-  TO.forEach(([l, v, x, y], k) => LINE([[l + '  ', 'graph'], [String(v), 'graph']], x, y, 72, {}, t + k * 0.2, 0.22));
-  const tc = LINE([['tulis hurufnya di komentar', 'coral']], 1300, 1690, 52, { f: 'CM' }, WD(15, 'Tulis'), 0.7);
+  t = LA(15) + 0.9;
+  TO.forEach(([l, v, x, y], k) => LINE([[l + '  ', 'graph'], [String(v), 'graph']], x, y, 72, {}, t + k * 0.12, 0.18));
+  const tc = LINE([['tulis hurufnya di komentar', 'coral']], 1300, 1690, 52, { f: 'CM' }, Math.max(WD(15, 'Tulis'), LA(15) + 1.6), 0.6);
   arrow([[tc.x1 + 30, 1642], [tc.x1 + 34, 1685], [tc.x1 + 30, 1720]], { head: 16, w: 4 }, tc.end, 0.25);
 
   // ================= v16 · FOLLOW (follow first) =================
@@ -275,19 +291,69 @@ function buildPage() {
   LINE([['kalau mau trik cepat', 'graph']], 1640, 2135, 72, { align: 'center' }, WD(16, 'kalau'), 0.45);
   LINE([['soal ', 'graph'], ['CPNS', 'coral'], [' lainnya', 'graph']], 1640, 2225, 72, { align: 'center' }, WD(16, 'soal'), 0.5);
 
-  // ================= v17 · SKORIN (iklan; URL on screen only) =================
+  // ================= v17–v21 · SKORIN mini-story ad (MODE.md "Iklan SKORIN (mini-cerita)") =================
+  // A score chip rides over the host and the host's size follows it: doubt → it drops, practice on SKORIN → it climbs back.
   SHEETS[2][4] = LA(17) - 0.6;
-  PILL('PERSIAPAN CPNS', 1640, 2360, 42, C.sage, LA(17) - 0.3, { sp: 1.12 });
-  const sk = LINE([['SKORIN', 'graph']], 1640, 2520, 124, { align: 'center', sp: 1.1 }, WD(17, 'belajar'), 0.55);
-  BLOB(box(sk.x0 - 18, 2432, sk.x1 + 18, 2542), C.blue, { dx: 12, dy: 10, a: 0.85, amp: 2.4, sp: 14 }, WD(17, 'SKORIN') - 0.1, 0.3);
-  LINE([['satu web, semua latihan', 'light']], 1640, 2595, 46, { align: 'center' }, sk.end + 0.1, 0.45);
-  const url = LINE([['skorin.pages.dev', 'coral']], 1640, 2680, 64, { align: 'center' }, WD(17, 'pakai') - 0.2, 0.55);
-  PEN([[url.x0, 2702], [(url.x0 + url.x1) / 2, 2698], [url.x1, 2703]], { layer: 'coral', w: 5, ta: 0.06, tb: 0.2, wob: 1.0 }, url.end + 0.05, 0.25);
-  arrow([[url.x0 - 80, 2640], [url.x0 - 50, 2652], [url.x0 - 20, 2666]], { head: 14, w: 3.4 }, url.end + 0.3, 0.2);
+  // v17 · the rule of this world
+  PILL('DUNIA CPNS', 1640, 2620, 42, C.mustard, LA(17) - 0.1, { sp: 1.12 });
+  const rule = LINE([['ragu = skor ', 'graph'], ['menyusut', 'coral']], 1640, 2730, 64, { align: 'center', f: 'CM' }, WD(17, 'tiap') - 0.05, 0.9);
+  // v18 · callback to this film's soal: ten seconds of thinking, the stopwatch races, the score drops
+  CUE.drop = WD(18, 'Tinggal') - 0.5;
+  const fM = FRAC([['717', 'graph'], [' × ', 'graph'], ['32', 'graph']], [['38', 'graph']], 1450, 2830, 60, {}, LA(18) - 0.05, 0.5);
+  LINE([['= ', 'graph'], ['?', 'coral']], fM.x1 + 24, 2850, 60, {}, fM.end, 0.15);
+  const SW2 = [1930, 2828];
+  circleStroke(SW2[0], SW2[1], 56, { w: 2.8, ry: 56 }, LA(18), 0.3);
+  PEN([[SW2[0] - 10, SW2[1] - 60], [SW2[0] - 10, SW2[1] - 76], [SW2[0] + 10, SW2[1] - 76], [SW2[0] + 10, SW2[1] - 60]], { w: 2.6, smooth: false }, LA(18) + 0.3, 0.1);
+  BLOB(ell(SW2[0], SW2[1], 52, 52, 0, 0, TAU, 30), C.chair, { dx: 6, dy: 5, a: 0.6, sp: 10 }, LA(18) + 0.4, 0.15);
+  DYN.push({ t0: LA(18) + 0.4, t1: 1e9, draw(tt, cam) {
+    const u = Math.min(tt, CUE.drop) - (LA(18) + 0.4), a = -Math.PI / 2 + u * 14;
+    const [X, Y] = toScreen(cam, SW2[0] + 6, SW2[1] + 5), [X2, Y2] = toScreen(cam, SW2[0] + 6 + Math.cos(a) * 42, SW2[1] + 5 + Math.sin(a) * 42);
+    ctx.save(); ctx.strokeStyle = C.coral; ctx.lineCap = 'round'; ctx.lineWidth = 4.5 * cam.z; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X2, Y2); ctx.stroke();
+    ctx.fillStyle = C.graphite; ctx.beginPath(); ctx.arc(X, Y, 5 * cam.z, 0, TAU); ctx.fill(); ctx.restore(); } });
+  LINE([['10 detik...', 'coral']], SW2[0], SW2[1] + 112, 42, { align: 'center', f: 'CM' }, WD(18, 'detik'), 0.35);
+  // v19 · a phone drawn in pencil with SKORIN on it (sketch until a real screenshot sits in refs/skorin/)
+  const PH = [1180, 3000, 1580, 3640], phx = (PH[0] + PH[2]) / 2;
+  t = PEN(rrect(PH[0], PH[1], PH[2], PH[3], 46).concat([[PH[0] + 46, PH[1]]]), { w: 3, ta: 0.04, tb: 0.04 }, LA(19) - 0.15, 0.45);
+  PEN([[phx - 40, PH[1] + 26], [phx + 40, PH[1] + 26]], { w: 5, ta: 0.05, tb: 0.05 }, t, 0.08);
+  PEN([[phx - 60, PH[3] - 26], [phx + 60, PH[3] - 26]], { w: 4, ta: 0.05, tb: 0.05 }, t + 0.05, 0.08);
+  const skP = LINE([['SKORIN', 'graph']], phx, 3105, 62, { align: 'center', sp: 1.1 }, WD(19, 'SKORIN') - 0.15, 0.35);
+  BLOB(box(skP.x0 - 10, 3058, skP.x1 + 10, 3115), C.blue, { dx: 8, dy: 7, a: 0.85, amp: 2, sp: 10 }, WD(19, 'SKORIN') + 0.15, 0.2);
+  LINE([['persiapan CPNS · sisa 29:41', 'light']], phx, 3160, 30, { align: 'center', f: 'CM' }, skP.end, 0.3);
+  [[3235, 330], [3280, 300], [3325, 200]].forEach(([y, w], k) => PEN([[PH[0] + 35, y], [PH[0] + 35 + w, y + 1]], { layer: 'light', w: 3, ta: 0.05, tb: 0.05 }, WD(19, 'Satu soal') + k * 0.1, 0.12));
+  const bx = k => PH[0] + 60 + k * 70, BY = 3420;
+  'ABCDE'.split('').forEach((ch, k) => { circleStroke(bx(k), BY, 24, { w: 2.2, ry: 24 }, WD(19, 'Satu soal') + 0.3 + k * 0.05, 0.08);
+    LINE([[ch, 'light']], bx(k), BY + 11, 30, { align: 'center', f: 'CM' }, WD(19, 'Satu soal') + 0.3 + k * 0.05, 0.08); });
+  LINE([['1 soal, lalu ', 'graph'], ['1 tryout', 'coral']], phx, 3540, 40, { align: 'center', f: 'CM' }, WD(19, 'lalu satu') - 0.3, 0.55);
+  // v20 · three quick answers: bubble filled, a tick, the score climbs (+20 each); past 80 the chip turns sage
+  CUE.ticks = [WD(20, 'Tiap'), WD(20, 'kejawab'), WD(20, 'tumbuh')];
+  [1, 3, 2].forEach((k, j) => { const tk = CUE.ticks[j];
+    BLOB(ell(bx(k), BY, 21, 21, 0, 0, TAU, 24), C.graphite, { dx: 2, dy: 2, a: 0.88, sp: 4, amp: 0.8 }, tk, 0.18);
+    check(bx(k) + 4, BY - 52, 34, tk + 0.12); });
+  // v21 · the punchline: a small friend (score 35) asks for the web, then the SKORIN card
+  const FX = 1700, FY = 3640, fs = 1.45;   // a little pencil figure, feet at FY
+  const F = (x, y) => [FX + x * fs, FY - y * fs];
+  circleStroke(...F(0, 118), 18 * fs, { w: 2.8, ry: 18 * fs }, LA(21) - 0.1, 0.2);
+  PEN([F(0, 100), F(1, 50)], { w: 3, ta: 0.05, tb: 0.05 }, LA(21) + 0.1, 0.1);
+  PEN([F(-22, 0), F(0, 50), F(22, 0)], { w: 3, ta: 0.05, tb: 0.05, smooth: false }, LA(21) + 0.2, 0.12);
+  PEN([F(-26, 70), F(0, 86), F(30, 104)], { w: 3, ta: 0.05, tb: 0.05, smooth: false }, LA(21) + 0.3, 0.12);
+  PEN(rrect(FX - 58, FY - 262, FX + 58, FY - 214, 12).concat([[FX - 46, FY - 262]]), { layer: 'coral', w: 2.6, ta: 0.05, tb: 0.05 }, LA(21) + 0.4, 0.15);
+  LINE([['TIU 35', 'coral']], FX, FY - 224, 38, { align: 'center', f: 'CB' }, LA(21) + 0.5, 0.15);
+  const BL = [1800, 3420, 2140, 3530];
+  PEN(rrect(BL[0], BL[1], BL[2], BL[3], 24).concat([[BL[0] + 24, BL[1]]]), { w: 2.8, ta: 0.04, tb: 0.04 }, WD(21, 'webnya') - 0.35, 0.25);
+  PEN([[BL[0] + 30, BL[3]], F(32, 128), [BL[0] + 74, BL[3]]], { w: 2.8, ta: 0.04, tb: 0.04, smooth: false }, WD(21, 'webnya') - 0.1, 0.08);
+  LINE([['Webnya apa?', 'graph']], (BL[0] + BL[2]) / 2, BL[3] - 34, 60, { align: 'center' }, WD(21, 'webnya'), 0.4);
+  t = PILL('PERSIAPAN CPNS', 1890, 3040, 34, C.sage, WD(21, 'apa') + 0.05, { sp: 1.12 });
+  const sk = LINE([['SKORIN', 'graph']], 1890, 3170, 108, { align: 'center', sp: 1.1 }, t - 0.2, 0.4);
+  BLOB(box(sk.x0 - 16, 3092, sk.x1 + 16, 3188), C.blue, { dx: 11, dy: 9, a: 0.85, amp: 2.4, sp: 14 }, sk.end - 0.05, 0.2);
+  LINE([['satu web, semua latihan', 'light']], 1890, 3240, 40, { align: 'center' }, sk.end, 0.3);
+  const url = LINE([['skorin.pages.dev', 'coral']], 1890, 3320, 58, { align: 'center' }, sk.end + 0.1, 0.4);
+  PEN([[url.x0, 3340], [(url.x0 + url.x1) / 2, 3336], [url.x1, 3341]], { layer: 'coral', w: 5, ta: 0.06, tb: 0.2, wob: 1.0 }, url.end, 0.2);
+  CUE.card = url.end + 0.2;
+  SFX.push({ t: CUE.drop, type: 'punch', d: 0.3, pan: 0.4 }, { t: CUE.ticks[2] + 0.1, type: 'bell2', d: 0, pan: 0.4 });
 
   // ================= the loop: whole page, title, back into the soal card, rub-out → frame 1 =================
   const NL = ALIGN.length;
-  CUE.out = LB(NL - 1) + 0.8; CUE.whole = CUE.out + 0.7;   // hold so the URL can be read
+  CUE.out = Math.max(LB(NL - 1), CUE.card) + 0.8; CUE.whole = CUE.out + 0.7;   // hold so the URL can be read
   const ti = LINE([['Nilai Paling ', 'graph'], ['Mendekati', 'graph']], 90, 3230, 110, {}, CUE.whole - 0.2, 0.6);
   BLOB(box(ti.at(1) - 6, 3160, ti.x1 + 8, 3242), C.mustard, { dx: 12, dy: 10, a: 0.85, amp: 2.6, sp: 14 }, ti.end, 0.2);
   PEN([[96, 3272], [330, 3266], [600, 3274], [ti.x1, 3264]], { layer: 'coral', w: 6, ta: 0.06, tb: 0.25, wob: 1.1 }, ti.end + 0.2, 0.2);
@@ -326,7 +392,10 @@ function buildPage() {
   go(LA(14), 'tips'); hold(LB(14), 'tips', 1.03);
   go(LA(15) - 0.2, 'tant'); hold(LB(15), 'tant', 1.02, -0.3);
   go(LA(16) - 0.3, 'kom'); hold(LB(16), 'kom', 1.02);
-  go(LA(17) - 0.2, 'ad'); hold(CUE.out, 'ad', 1.02);
+  go(LA(17) - 0.2, 'ad1'); hold(CUE.drop - 0.05, 'ad1', 1.02, 0.2);
+  CAM.push(K(CUE.drop + 0.15, 'ad1', 'p', 1.08)); CAM.push(K(CUE.drop + 0.8, 'ad1', 'g', 1.02));
+  go(LA(19) - 0.25, 'ad2'); hold(LB(20) + 0.1, 'ad2', 1.03, -0.2);
+  go(LA(21) - 0.2, 'ad3'); hold(CUE.out, 'ad3', 1.02);
   const zW = 0.38, yW = 1650 + (960 - 770) / zW;
   CAM.push({ t: CUE.whole, x: 1080, y: yW, z: zW, r: 0, k: 'g' }, { t: CUE.back0, x: 1080, y: yW, z: zW * 1.01, r: 0, k: 'd' });
   CAM.push(K(CUE.back1, 'hook', 'g'), K(DUR, 'hook', 'd'));
@@ -335,12 +404,17 @@ function buildPage() {
   SFX.push({ t: CUE.ketemu, type: 'bell', d: 0, pan: -0.3 }, { t: CUE.whole, type: 'whole', d: 0, pan: 0 });
 
   // ================= host =================
-  const BR = [890, 1290], BIG = [890, 1720], SM = [945, 1290, 0.55];
-  HOSTK = [[0, ...BIG, 0.8], [LA(2) - 0.4, ...BR, 0.72], [LA(4) - 0.4, ...SM], [LA(14) - 0.4, ...BR, 0.72], [CUE.out, ...BR, 0.72], [CUE.whole, 950, 1370, 0.52], [CUE.back1 - 0.1, ...BIG, 0.8]];
+  const BR = [890, 1290], BIG = [890, 1720], SM = [945, 1290, 0.55], ADH = [800, 1290, 0.8];
+  HOSTK = [[0, ...BIG, 0.8], [LA(2) - 0.4, ...BR, 0.72], [LA(4) - 0.4, ...SM], [LA(14) - 0.4, ...BR, 0.72], [LA(17) - 0.4, ...ADH], [CUE.out, ...ADH], [CUE.whole, 950, 1370, 0.52], [CUE.back1 - 0.1, ...BIG, 0.8]];
   POSES = [[-1, 'palms'], [LA(2), 'confused'], [LA(3), 'idea'], [LA(4), 'write'], [LA(6), 'pointer'], [WD(6, 'jadi hasilnya'), 'think'], [LA(7), 'idea'],
     [WD(8, 'Coret'), 'wrong'], [WD(9, 'Coret'), 'crossed'], [WD(10, 'Cocok'), 'clap'], [WD(11, 'Coret'), 'wrong'], [WD(12, 'Coret'), 'shrug'],
     [CUE.ketemu - 0.05, 'cheer'], [WD(13, 'Hasil'), 'thumbs'], [LA(14), 'pointer'], [LA(15), 'pointyou'], [LA(16), 'present'], [WD(16, 'Follow'), 'thumbs'],
-    [LA(17), 'present'], [WD(17, 'pakai'), 'pointer'], [CUE.out + 0.4, 'wave'], [CUE.back1 - 0.1, 'palms']];
+    [LA(17), 'present'], [WD(17, 'menyusut'), 'cheeks'], [LA(18), 'think'], [CUE.drop, 'confused'], [WD(18, 'Tinggal'), 'shrug'],
+    [LA(19), 'idea'], [WD(19, 'Satu soal'), 'write'], [CUE.ticks[2], 'cheer'], [LA(21), 'thumbs'], [WD(21, 'webnya'), 'pointer'],
+    [CUE.out + 0.4, 'wave'], [CUE.back1 - 0.1, 'palms']];
+  // the score over the host: [time, value]; eased between keys
+  SCORE = [[WD(17, 'skormu') - 0.1, 90], [CUE.drop, 90], [CUE.drop + 0.55, 35], ...CUE.ticks.flatMap((tk, j) => [[tk, 35 + 20 * j], [tk + 0.3, 55 + 20 * j]])];
+  CUE.chip0 = SCORE[0][0]; CUE.chip1 = CUE.whole;
 }
 
 // ---------------------------------------------------------------- host (sticker sprites from the channel's set)
@@ -348,6 +422,10 @@ const SPR = {}, BODY_H = 380, SHEET_BODY = { a: 361, b: 510 };
 const POSE = { neutral: ['a', 0], palms: ['a', 1], cheer: ['a', 2], cheeks: ['a', 3], armsup: ['a', 4], present: ['a', 5],
   think: ['b', 1], idea: ['b', 2], pointyou: ['b', 3], confused: ['b', 4], wrong: ['b', 5], thumbs: ['b', 6], write: ['b', 7], wave: ['b', 14],
   shrug: ['b', 17], clap: ['b', 18], pointer: ['b', 21], crossed: ['b', 24] };
+let SCORE = [];
+function scoreAt(t) { if (!SCORE.length || t < SCORE[0][0]) return null; let i = 0; while (i < SCORE.length - 1 && t >= SCORE[i + 1][0]) i++;
+  const a = SCORE[i], b = SCORE[i + 1]; if (!b) return a[1]; return lerp(a[1], b[1], eio(clamp((t - a[0]) / (b[0] - a[0])))); }
+const chipVis = t => Math.min(clamp((t - CUE.chip0) / 0.3), clamp((CUE.chip1 - t) / 0.35));
 function poseAt(t) { let p = POSES[0], t0 = 0; for (const [a, n] of POSES) if (t >= a) { p = [a, n]; } return p; }
 function hostAt(t) {
   let i = 0; while (i < HOSTK.length - 1 && t >= HOSTK[i + 1][0]) i++;
@@ -356,12 +434,31 @@ function hostAt(t) {
   return [a[1], a[2], a[3]];
 }
 function drawHost(t) {
-  const [x, y, sc] = hostAt(t), [p0, name] = poseAt(t), [sh, i] = POSE[name], im = SPR[sh + i]; if (!im) return;
+  const [x, y, sc0] = hostAt(t), [p0, name] = poseAt(t), [sh, i] = POSE[name], im = SPR[sh + i]; if (!im) return;
+  const sv = scoreAt(t), cv = sv == null ? 0 : chipVis(t), sc = sc0 * lerp(1, clamp(sv / 90, 0.25, 1.15), cv);   // size follows the score
   const pop = 1 + 0.12 * Math.exp(-(t - p0) * 9) * Math.cos((t - p0) * 26);
   const k = BODY_H / SHEET_BODY[sh] * sc, w = im.width * k, h = im.height * k, br = 1 + 0.012 * Math.sin(t * 3.1);
   ctx.save(); ctx.translate(x, y); ctx.scale(pop, pop * br);
   ctx.shadowColor = 'rgba(80,60,40,.28)'; ctx.shadowBlur = 10; ctx.shadowOffsetX = 9; ctx.shadowOffsetY = 8;   // a sticker on the glass
   ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore();
+  if (cv > 0) drawChip(t, x, y - h - 40, sv, cv);
+}
+// the score chip: paper label with an offset colour block, coral under the TIU passing grade (80), sage above; +20 floats up on each tick
+function drawChip(t, x, y, v, a) {
+  const tx = 'TIU ' + Math.round(v), fs = 52; ctx.save(); ctx.globalAlpha = a; ctx.font = `${fs}px CB`;
+  const w = ctx.measureText(tx).width + 40, h = 66;
+  ctx.fillStyle = v >= 80 ? C.sage : C.coral; ctx.globalAlpha = a * 0.85; ctx.beginPath(); ctx.roundRect(x - w / 2 + 7, y - h / 2 + 6, w, h, 12); ctx.fill();
+  ctx.globalAlpha = a; ctx.fillStyle = '#fbf7ee'; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 12); ctx.fill();
+  ctx.strokeStyle = 'rgba(67,54,46,.7)'; ctx.lineWidth = 2.4; ctx.stroke();
+  ctx.fillStyle = C.graphite; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(tx, x, y + 3);
+  for (const tk of CUE.ticks || []) { const u = (t - tk) / 0.7; if (u < 0 || u > 1) continue;
+    ctx.globalAlpha = a * (1 - u); ctx.fillStyle = C.coral; ctx.font = `48px CB`; ctx.fillText('+20', x + w / 2 + 44, y - 10 - u * 60); }
+  const ub = (t - CUE.ticks[2] - 0.1) / 0.45;   // a burst when the chip passes 80
+  if (ub > 0 && ub < 1) { ctx.globalAlpha = a * (1 - ub); ctx.strokeStyle = C.coral; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+    for (let k = 0; k < 7; k++) { const an = -Math.PI + k * Math.PI / 6, r0 = w / 2 + 14 + ub * 20, r1 = r0 + 26;
+      ctx.beginPath(); ctx.moveTo(x + Math.cos(an) * r0, y + Math.sin(an) * r0 * 0.7); ctx.lineTo(x + Math.cos(an) * r1, y + Math.sin(an) * r1 * 0.7); ctx.stroke(); } }
+  ctx.restore();
+  SHOWN.push({ id: 'chip', text: tx, x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2, pass: true });
 }
 
 // ---------------------------------------------------------------- bottom block: caption chip (ends at y 1480) + watermark (y 1530)
@@ -378,7 +475,14 @@ function capLines(tx, size) {
 }
 function drawCaption(t) {
   const i = CAPS.findIndex(([a, b]) => t >= a && t < b); if (i < 0) return;
-  const [a, b, tx] = CAPS[i], size = 62, lines = capLines(tx, size), lh = 70;
+  const [a, b, tx, sfx] = CAPS[i], size = 62, lines = capLines(tx, size), lh = 70;
+  if (sfx) {   // the sound word: big coral letters, no chip, a quick pop
+    const u = clamp((t - a) / 0.12), sh = (1 - clamp((t - a) / 0.35)) * 10;
+    ctx.save(); ctx.translate(W / 2 + Math.sin(t * 90) * sh, CAP_BOTTOM - 70); ctx.scale(0.6 + 0.4 * eo(u), 0.6 + 0.4 * eo(u)); ctx.globalAlpha = clamp((b - t) / 0.1);
+    ctx.font = '130px Lilita'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.letterSpacing = '6px';
+    ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = '#fbf7ee'; ctx.strokeText(tx, 0, 0); ctx.fillStyle = C.coral; ctx.fillText(tx, 0, 0);
+    ctx.letterSpacing = '0px'; ctx.restore();
+    SHOWN.push({ id: 'sfx' + i, text: tx, x0: W / 2 - 260, y0: CAP_BOTTOM - 140, x1: W / 2 + 260, y1: CAP_BOTTOM, pass: true }); return; }
   const w = Math.max(...lines.map(l => meas(l, size))) + 70, h = lines.length * lh + 40, x = W / 2 - w / 2, y = CAP_BOTTOM - h;
   const fin = clamp((t - a) / 0.2), fout = clamp((b - t) / 0.15);
   ctx.save(); ctx.globalAlpha = fout;
@@ -544,7 +648,7 @@ async function boot() {
   GLY = await (await fetch('glyphs.json')).json();
   ALIGN = await (await fetch('vo/el/align.json')).json();
   LTXT = (await (await fetch('vo/el/lines.txt')).text()).split('\n').map(s => s.trim()).filter(Boolean);
-  await Promise.all([['CB', 'Ag'], ['CM', 'Ag'], ['Lilita', 'HAWREIREI']].map(([f, s]) => document.fonts.load(`40px ${f}`, s)));
+  await Promise.all([['CB', 'Ag'], ['CM', 'Ag'], ['Lilita', 'HAWREIREI SYUUT']].map(([f, s]) => document.fonts.load(`40px ${f}`, s)));
   const load = async (key, src) => { const im = new Image(); im.src = src; await im.decode(); SPR[key] = im; };
   await Promise.all([...[0, 1, 2, 3, 4, 5].map(i => load('a' + i, `sprites/hw_${i}.png`)), ...Array.from({ length: 30 }, (_, i) => load('b' + (i + 1), `sprites30/p${String(i + 1).padStart(2, '0')}.png`))]);
   buildGrain();
