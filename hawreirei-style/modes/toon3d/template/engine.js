@@ -5,8 +5,8 @@ import * as THREE from './lib/three.module.js';
 
 export { THREE };
 export const W = 1080, H = 1920;
-export const CAP_BOTTOM = 1248, WM_Y = 1298;          // house rules (STYLE.md §3)
-export const SHIFT = 0.16;                             // lens shift: look point lands at 34 % of frame height
+export const CAP_BOTTOM = 1480, WM_Y = 1530;          // house rules (STYLE.md §3)
+export const SHIFT = 0.1;                              // lens shift: look point lands at 40 % of frame height
 
 export const PAL = {
   paper: '#F1E9D6', haze: '#E7DCC4', ink: '#2B2219', red: '#C8463A', brass: '#D9B158',

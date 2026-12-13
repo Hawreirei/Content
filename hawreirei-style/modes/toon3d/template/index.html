@@ -11,9 +11,9 @@
   #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
   /* warm vignette: gives the bright paper world some depth */
   #vig { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, rgba(0,0,0,0) 55%, rgba(60,38,16,.30) 100%); }
-  /* caption: no box; white ExtraBold, soft shadow; bottom edge at CAP_BOTTOM (1248) */
+  /* caption: no box; white ExtraBold, soft shadow; bottom edge at CAP_BOTTOM (1480) */
   #cap {
-    position: absolute; left: 90px; right: 90px; bottom: calc(1920px - 1248px);
+    position: absolute; left: 90px; right: 90px; bottom: calc(1920px - 1480px);
     text-align: center; white-space: pre-line; color: #fff;
     font: 800 64px/1.12 Montserrat, sans-serif; letter-spacing: -0.5px;
     text-shadow: 0 3px 0 rgba(30,20,10,.55), 0 6px 18px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.6);
@@ -21,7 +21,7 @@
   }
   /* watermark under the caption (STYLE.md §3), 40 % */
   #wm {
-    position: absolute; left: 0; right: 0; top: calc(1298px - 24px); text-align: center;
+    position: absolute; left: 0; right: 0; top: calc(1530px - 24px); text-align: center;
     font: 400 40px/48px Lilita, sans-serif; letter-spacing: 10px; color: #2B2219;
     -webkit-text-stroke: 7px #FBF3DF; paint-order: stroke fill; opacity: .4;
   }

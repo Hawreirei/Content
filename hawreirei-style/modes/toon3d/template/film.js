@@ -23,8 +23,8 @@ const C = new THREE.Vector3(25 * CELL, 0, 0.5 * CELL);      // array centre, on 
 const CAM = [
   { t: 0, pos: [0.15, 1.5, 5.6], look: [0.15, 1.0, 0], fov: 40 },            // frame 0: host + whole hook board
   { t: 1.9, pos: [0.2, 1.5, 5.15], look: [0.18, 1.02, 0], fov: 40 },          // slow push on the hook
-  { t: 3.3, pos: [0, 3.3, 7.9], look: [0, 0.75, 1.1], fov: 44 },             // crane back: the row in front
-  { t: 7.25, pos: [0.15, 3.0, 7.3], look: [0, 0.8, 1.2], fov: 44 },
+  { t: 3.3, pos: [0, 3.5, 8.9], look: [0, 0.75, 1.1], fov: 44 },             // crane back: the row in front
+  { t: 7.25, pos: [0.1, 3.2, 8.3], look: [0, 0.8, 1.2], fov: 44 },
   // the proof is stacked vertically for 9:16: host behind the array, labels on its edges
   { t: 7.3, pos: [C.x + 6.2 * Math.sin(0.26), 5.6, C.z + 6.2 * Math.cos(0.26)], look: [C.x - 0.22, 0.45, C.z - 0.35], fov: 46, cut: true },
   { t: 10.9, pos: [C.x + 6.2 * Math.sin(-0.04), 5.3, C.z + 6.2 * Math.cos(-0.04)], look: [C.x - 0.22, 0.5, C.z - 0.35], fov: 46 },

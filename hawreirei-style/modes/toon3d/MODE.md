@@ -18,7 +18,7 @@ Aturan rumah di `STYLE.md` tetap berlaku (struktur cerita, VO, sinkron +0,3 dtk,
 | Kamera | geser, push, whip 2D | dolly, crane, orbit pelan; potong keras hanya saat pindah "tempat" |
 | Cahaya | — | hemisphere hangat + matahari `#FFE6C2` dengan bayangan lembut, kabut `#E7DCC4` mulai 14 unit, vinyet hangat |
 | Caption | kotak krem bergaris tinta, IM Fell 56 | **tanpa kotak**: Montserrat ExtraBold 64 px putih, bayangan lembut, maks. 2 baris, sisi bawah `CAP_BOTTOM` |
-| Watermark | Lilita 40, 40 % di bawah caption | sama (`#wm`, y 1298) |
+| Watermark | Lilita 40, 40 % di bawah caption | sama (`#wm`, y 1530) |
 
 ## Prinsip visual
 
@@ -31,8 +31,8 @@ Aturan rumah di `STYLE.md` tetap berlaku (struktur cerita, VO, sinkron +0,3 dtk,
 
 ## Tata letak layar (1080×1920)
 
-- `SHIFT = 0,16`: titik bidik kamera jatuh di y ±650 sehingga isi cerita ada di atas caption.
-- Konten penting di y 160–1148 dan x 120–888 (kanan ≤ 780 di bawah y 840). Caption sisi bawah y 1248 (`CAP_BOTTOM`), watermark y 1298.
+- `SHIFT = 0,1`: titik bidik kamera jatuh di y ±770 sehingga isi cerita ada di atas caption.
+- Konten penting di y 160–1380 dan x 60–940; kanan (x > 900) kosong pada y 900–1500 (tombol TikTok). Caption sisi bawah y 1480 (`CAP_BOTTOM`), watermark y 1530, kosong di bawah y 1560 (sama dengan `STYLE.md` §3).
 - Satuan dunia: host ±1,9 unit tinggi; sel kertas 0,32 unit; papan angka 0,42 × 0,42.
 - FOV 40–46. Shot medium host: jarak ±5,5. Shot susunan: jarak ±6–8, tinggi kamera ±5.
 
