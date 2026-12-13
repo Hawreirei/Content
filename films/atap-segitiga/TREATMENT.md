@@ -2,6 +2,8 @@
 
 Gaya `/toon3d` v3 · 1080×1920 · ±42 dtk · seri `films/matematika-receh/SERI.md`. Status: naskah + storyboard (film.js belum).
 
+> **Catatan:** naskah dan storyboard di bawah adalah v1. Versi terbaru (v2: gang kampung, Pak Darto, Nisa, Si Oren, bebek) ada di `storyboard.html`. File ini diperbarui setelah storyboard v2 disetujui.
+
 **Pesan matematis:**
 1. **Segitiga itu kaku.** Kalau panjang 3 sisinya tetap, bentuknya cuma ada **satu** (kekongruenan sisi-sisi-sisi). Kotak dengan 4 sisi yang sama panjang bisa "mlenyot" jadi jajargenjang, bentuknya tak terhingga. Tambah satu batang diagonal, kotak jadi 2 segitiga, langsung kaku.
 2. **Kemiringan mengalirkan hujan.** Atap datar menampung air; atap miring membuang air ke bawah. Genteng tanah liat dipasang ±30° atau lebih.
