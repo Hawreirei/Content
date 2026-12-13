@@ -136,7 +136,7 @@ Ubah proporsi di bagian `proportions` skrip (`HEAD_C`, `HR`, `head_shape`, `hair
 - Leher tampak panjang kalau dagu berada di atas kerah dan kerah punya celah depan lebar. Turunkan kepala (`HEAD_C` z 0,212) sampai dagu menyentuh kerah, tebalkan tenggorokan, dan sempitkan celah kerah (`gap` 0,07 rad).
 - Telinga tertutup rambut kalau garis rambut samping lebih rendah dari puncak telinga. Garis rambut samping dinaikkan (`hairline` +0,045 di sisi), telinga dibesarkan dan diputar ±0,42 rad ke depan.
 - Tangan seukuran tangan orang dewasa terlihat kecil pada karikatur berkepala besar. Telapak dan jari dibesarkan ±1,3×.
-- Lipatan kain yang hanya berupa bentuk tidak terlihat di beskap hitam: perbedaan terang-gelapnya nyaris nol dan lipatan lembut tidak memicu garis tinta. Tambahkan goresan lipatan abu terang (`stroke`), sedikit terangkan warna beskap (`#2A2830`), dan beri `sheen`.
+- Lipatan kain yang hanya berupa bentuk tidak terlihat di beskap hitam: perbedaan terang-gelapnya nyaris nol dan lipatan lembut tidak memicu garis tinta. Tambahkan goresan lipatan abu terang (`stroke`), dan beri `sheen` secukupnya. Warna beskap `#2A2830` (dicoba di v2.2 awal) terbaca abu; yang dipakai `#1F1E24` dengan `sheen` 0,18: tetap hitam, goresan lipatan masih terlihat.
 - Tiga bulatan emas kecil di atas bros terbaca sebagai jejak kaki kucing. Pakai kipas kelopak memanjang.
 - Render memakai SwiftShader (CPU), tiga pass per frame: ±0,9 dtk/frame (13 dtk video ≈ 5 menit). Bayangan 2048 px cukup; jangan naikkan tanpa alasan.
 

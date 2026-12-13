@@ -418,10 +418,10 @@ export const makeHost = () => makeFigure();
 // A figure modelled in Blender (toon3d-style/tools/blender/host.py → assets/host.glb): smooth rigid parts on
 // empties named like the rig above, so poseFigure drives it unchanged. Blender material names become toon materials.
 export async function loadFigure(url, o = {}) {
-  const c = { skin: PAL.skin, hair: PAL.hair, jacket: '#2A2830', trousers: PAL.trousers, ...o };
+  const c = { skin: PAL.skin, hair: PAL.hair, jacket: '#1F1E24', trousers: PAL.trousers, ...o };
   const gltf = await new GLTFLoader().loadAsync(url);
   const M = {
-    skin: toon(c.skin, { surf: 'skin' }), hair: toon(c.hair, { surf: 'grain' }), jacket: toon(c.jacket, { surf: 'grain', sheen: 0.26 }), fold: toon('#56535E', { surf: '', sheen: 0.15 }),
+    skin: toon(c.skin, { surf: 'skin' }), hair: toon(c.hair, { surf: 'grain' }), jacket: toon(c.jacket, { surf: 'grain', sheen: 0.18 }), fold: toon('#56535E', { surf: '', sheen: 0.15 }),
     gold: toon(PAL.gold, { surf: '' }), trousers: toon(c.trousers, { surf: 'grain', sheen: 0.2 }), shoe: toon('#1A1614', { surf: '' }),
     songket: toon('#FFFFFF', { map: songketTexture(), surf: 'grain', sheen: 0.06 }), white: toon('#F6F0E6', { surf: '' }),
     iris: toon('#5A3A24', { surf: '' }), pupil: toon('#1A1210', { surf: '' }), mouth: toon('#8A3A2E', { surf: '' }), frame: toon('#3B342F', { surf: '' }),
