@@ -18,7 +18,7 @@ Tetap sama: kartu soal utuh di frame 1 (y 240–1680), host stiker (sprites/, sp
 
 ## Ciri khas CPNS
 - **CTA akhir = FOLLOW** (sejak Des 2026), menggantikan kartu KOMENTAR: pill biru FOLLOW, lalu "follow @hawreirei" (blok mustard + tanda plus coral) di atas, lalu "kalau mau trik cepat / soal CPNS lainnya". Ajakan follow selalu di depan. Baris VO: "Follow, kalau mau trik cepat soal CPNS lainnya!"
-- **Iklan SKORIN menutup setiap film CPNS** (sejak Des 2026), tepat setelah kartu FOLLOW dan sebelum baris loop. Kartu kertas kecil di bawah FOLLOW: pill sage PERSIAPAN CPNS, "SKORIN" besar di atas blok biru, tagline tipis "satu web, semua latihan", lalu "skorin.pages.dev" coral bergaris bawah dengan panah. Baris VO: "Kalau mau belajar persiapan CPNS, pakai SKORIN." URL tidak diucapkan, cukup tampil di kartu; kamera menahan kartu ±0,8 dtk setelah baris selesai supaya URL terbaca. Judul penutup di tampilan lebar digeser ke bawah kartu iklan. Ajakan menulis jawaban tantangan di komentar tetap ada di kartu TANTANGAN.
+- **Iklan SKORIN menutup setiap film CPNS** (sejak Des 2026), tepat setelah kartu FOLLOW dan sebelum baris loop. Bentuknya mini-cerita ±12–15 dtk, bukan kartu statis; aturannya di bagian **Iklan SKORIN (mini-cerita)** di bawah. Ajakan menulis jawaban tantangan di komentar tetap ada di kartu TANTANGAN.
 - **Kertas soal**: kartu soal dan kartu TANTANGAN menjadi lembar kertas di atas kanvas. Kanvas di sekitarnya diberi multiply sedikit lebih gelap, lalu bayangan lembut ke bawah dan garis tepi tipis (`drawPaperSheets`, default `DECO = 'p'`). Dekorasi lain sudah diuji dan ditolak karena terlalu ramai: cat air per area, grid tray, daun blur di depan, kecambah, daun potongan kertas. Kodenya masih tersedia lewat `?deco=a` atau `?deco=b`.
 - **Pill label**: `TIU SKD · <MODEL>` dengan blok mustard.
 - **Baris LJK** di bawah pilihan ("Jawab:" + gelembung A–E). Pilihan yang gugur dicoret di soal dan gelembungnya ikut digaris coral. Jawaban akhir diisi blok grafit seperti pensil 2B.
@@ -29,11 +29,33 @@ Tetap sama: kartu soal utuh di frame 1 (y 240–1680), host stiker (sprites/, sp
 - **Catatan kecil di atas angka** (Caveat 48, coral), mis. `4×6=24` dengan digit terakhir dilingkari atau `2×19` dengan faktor dilingkari. Catatan lama dihapus (OCC lapisan coral) sebelum catatan baru di tempat yang sama.
 - **Bukti visual** (opsional; default-nya tidak dipakai karena video jadi terlalu panjang): blok warna pecah menjadi keping yang dihitung kode lalu mendarat di tempat baru. Kodenya ada di riwayat git `films/pasangan-sama-cpns` (commit 2ac13ef).
 
+## Iklan SKORIN (mini-cerita)
+
+Diadaptasi dari format iklan bercerita (referensi: iklan aplikasi latihan bicara, 52 dtk, Des 2026): satu aturan dunia yang absurd dengan angka terlihat di atas kepala tokoh, tokoh gagal, ketemu produk, angkanya naik, lalu punchline berupa pertanyaan yang jawabannya nama produk. Versi kita dipadatkan jadi ±12–15 dtk dan tetap di dunia tablet sketch.
+
+**Metafora: label skor = tinggi badan.** Host memakai chip kecil di atas kepala (kertas putih, tepi tinta, Caveat Bold 40, mis. `TIU 95`). Angkanya berjalan (DYN) dan **ukuran host ikut skor**: skala = skala dasar × skor/95, dibatasi 0,25–1,15. Chip berwarna sage di atas passing grade TIU (80) dan coral di bawahnya. Angka skor bersifat ilustrasi; jangan klaim kenaikan nyata.
+
+| Beat | ±dtk | Layar | Baris VO (contoh) |
+|---|---|---|---|
+| 1 Aturan dunia | 3 | Kamera cubit ke host di area iklan; chip `TIU 95` muncul | "Di dunia CPNS, tiap kamu ragu, skormu menyusut." |
+| 2 Gagal | 2,5 | Callback ke soal film ini: stopwatch berputar, chip turun 95 → 40, host menciut; caption diganti kata bunyi coral **SYUUT** | "Sepuluh detik mikir? Tinggal segini." |
+| 3 Ketemu SKORIN | 3 | Ponsel digambar pensil; layarnya tangkapan layar asli skorin.pages.dev (taruh di `refs/skorin/`), atau sketsa sederhana (pill PERSIAPAN CPNS, timer, gelembung A–E) bila belum ada | "Makanya aku latihan di SKORIN. Satu soal, lalu satu tryout." |
+| 4 Naik | 2,5 | Tiga tick cepat: gelembung terisi grafit, chip +15 tiap tick, host tumbuh; melewati 80 chip jadi sage + burst ticks | "Tiap soal kejawab, skorku tumbuh lagi." |
+| 5 Punchline + kartu | 2 + 0,8 | Teman kecil (stiker baru, chip coral `TIU 40`) menarik lengan host; balon kata "Webnya apa?"; kartu SKORIN ditulis: pill sage PERSIAPAN CPNS, "SKORIN" besar di atas blok biru, tagline "satu web, semua latihan", "skorin.pages.dev" coral bergaris bawah + panah. Tahan ±0,8 dtk | "Temanku cuma nanya satu: webnya apa?" |
+
+- **Callback ke film**: beat 2 memakai stopwatch dan kartu soal film itu sendiri, jadi iklan terasa lanjutan cerita, bukan sisipan. Kalimat VO beat 2 disesuaikan dengan soalnya.
+- **Nama produk diucapkan sekali** (beat 3). Punchline berupa pertanyaan; jawabannya kartu di layar. URL tidak diucapkan.
+- **Caption iklan** tetap chip kertas mode CPNS, tapi 2–3 kata per chip supaya temponya cepat seperti referensi. Kata bunyi (SYUUT) tampil di posisi caption, coral, tanpa chip.
+- **Suara**: SFX menciut (turun nada) di beat 2, tick pensil di beat 4, pop kecil saat chip berganti warna. Musik tetap jalan; tidak ada jingle.
+- **Area halaman**: x 1120–2160, y 2550–3900 (di bawah FOLLOW). Judul penutup ditulis setelah kartu SKORIN, di tampilan lebar.
+- **Loop**: chip skor dan teman memudar bersama watermark sebelum kamera kembali ke kartu soal; frame terakhir tetap sama dengan frame 1 (host BIG, tanpa chip).
+- **Anggaran waktu**: film tetap ≤ ±1:30. Iklan ini ±9–11 dtk lebih panjang dari kartu lama, jadi pembahasan dipangkas dengan cara di **Target durasi**.
+
 ## Tata letak halaman (koordinat kanvas)
 - A kartu soal: x 0–1080, y 0–1700. Pilihan di y 860 + 145k, ukuran 72. LJK di y 1615.
 - Kartu cek: x 0–1080, mulai y ±2280. Harus cukup jauh di bawah LJK supaya shot pilihan tidak memperlihatkannya di atas caption.
 - Area bukti: x 1160–2160, y 120–1000.
-- TANTANGAN: x 1120–2160, y 1150–1950. KOMENTAR: y 2050–2480. Judul ditulis terakhir di kolom kiri bawah.
+- TANTANGAN: x 1120–2160, y 1150–1950. FOLLOW: y 2050–2480. Iklan SKORIN: y 2550–3900. Judul ditulis terakhir di kolom kiri bawah.
 - Setiap shot: konten di layar y 200–950, host di pojok kanan bawah (feet y 1290, skala .72), caption 1290–1480.
 
 ## Alur kerja
