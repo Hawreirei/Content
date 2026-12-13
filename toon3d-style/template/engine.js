@@ -6,6 +6,7 @@
 // hand-inked lines (depth + normal edges, wobbly width, "boiling" 8×/s), screen-space crease shading,
 // grade (exposure, contrast, saturation, cool shadows / warm highlights), vignette and film grain.
 import * as THREE from './lib/three.module.js';
+import { GLTFLoader } from './lib/addons/loaders/GLTFLoader.js';
 
 export { THREE };
 export const W = 1080, H = 1920;
@@ -408,6 +409,41 @@ export function makeFigure(o = {}) {
   return root;
 }
 export const makeHost = () => makeFigure();
+// A figure modelled in Blender (toon3d-style/tools/blender/host.py → assets/host.glb): smooth rigid parts on
+// empties named like the rig above, so poseFigure drives it unchanged. Blender material names become toon materials.
+export async function loadFigure(url, o = {}) {
+  const c = { skin: PAL.skin, hair: PAL.hair, jacket: PAL.jacket, trousers: PAL.trousers, ...o };
+  const gltf = await new GLTFLoader().loadAsync(url);
+  const M = {
+    skin: toon(c.skin, { surf: 'skin' }), hair: toon(c.hair, { surf: 'grain' }), jacket: toon(c.jacket, { surf: 'grain' }),
+    gold: toon(PAL.gold, { surf: '' }), trousers: toon(c.trousers, { surf: 'grain' }), shoe: toon('#1A1614', { surf: '' }),
+    songket: toon('#FFFFFF', { map: songketTexture(), surf: 'grain' }), white: toon('#F6F0E6', { surf: '' }),
+    iris: toon('#5A3A24', { surf: '' }), pupil: toon('#1A1210', { surf: '' }), mouth: toon('#8A3A2E', { surf: '' }), frame: toon('#3B342F', { surf: '' }),
+  };
+  const root = new THREE.Group(); root.add(gltf.scene);
+  gltf.scene.traverse(m => {
+    if (!m.isMesh) return;
+    const name = m.material?.name; if (M[name]) m.material = M[name];
+    const small = /iris|pupil|glint|white|teeth|tongue|hole|lip|earin|button|crown|cuffbtn/.test(m.name);
+    m.castShadow = !small; m.receiveShadow = true;
+  });
+  const N = n => { const x = gltf.scene.getObjectByName(n); if (!x) throw new Error('host.glb: no node ' + n); return x; };
+  const mouth = N('mouth'), open = gltf.scene.getObjectByName('mouth_open');
+  if (open) open.visible = false;
+  root.userData = {
+    body: N('body'), neck: N('neck'), mouth, mouthOpen: open, lip: gltf.scene.getObjectByName('lip'),
+    arms: { L: { S: N('shoulder_L'), E: N('elbow_L'), hand: N('hand_L'), sx: 1 }, R: { S: N('shoulder_R'), E: N('elbow_R'), hand: N('hand_R'), sx: -1 } },
+    legs: { L: N('hip_L'), R: N('hip_R') }, eyes: [N('eye_L'), N('eye_R')],
+  };
+  if (o.scale) root.scale.setScalar(o.scale);
+  return root;
+}
+// open/close the mouth: modelled figures swap in an open mouth, primitive ones stretch the smile
+export function setMouth(fig, open) {
+  const u = fig.userData;
+  if (u.mouthOpen) { u.mouthOpen.visible = open; if (u.lip) u.lip.visible = !open; }
+  else u.mouth.scale.y = open ? 1.6 : 1;
+}
 // poses: shoulder [forward (x), out (z)], elbow bend, per side; head [yaw, pitch]
 export const POSES = {
   idle: { L: [0.05, 0.12, 0.15], R: [0.05, 0.12, 0.15], head: [0, 0.04] },
@@ -441,7 +477,7 @@ export function poseFigure(fig, t, keys, { blinkSeed = 3, walk = [], look, life 
   body.rotation.z = life * 0.012 * Math.sin(t * 0.8);
   const rnd = mulberry32(blinkSeed); let blink = 1;
   for (let bt = 0.9 + rnd() * 1.5; bt < t + 1; bt += 2.2 + rnd() * 2) { const d = Math.abs(t - bt); if (d < 0.07) blink = Math.min(blink, d / 0.07); }
-  for (const e of eyes) e.scale.y = Math.max(0.12, blink) * (e.geometry.parameters.radius > 0.03 ? 1.1 : 1);
+  for (const e of eyes) { const by = (e.userData.baseY ??= e.scale.y); e.scale.y = by * Math.max(0.12, blink); }
 }
 export const poseHost = poseFigure;
 

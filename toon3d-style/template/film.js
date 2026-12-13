@@ -2,7 +2,7 @@
 // the study (beat 1 hook on the chalkboard, beat 2 number cards 5-6-7-8 on the table → 56 = 7 × 8),
 // hard cut, the storehouse (beat 3 crates stack up 7 levels × 8 columns, beat 4 the host holds up 56).
 import {
-  THREE, PAL, makeWorld, setMood, setCamera, card, pop, makeFigure, poseFigure, box, face, textTexture,
+  THREE, PAL, makeWorld, setMood, setCamera, card, pop, loadFigure, setMouth, poseFigure, box, face, textTexture,
   spring, ramp, ease, lerp, setCaption, fontsReady, dust,
 } from './engine.js';
 import * as P from './props.js';
@@ -103,7 +103,7 @@ export async function build(canvas) {
   dust(world, new THREE.Vector3(0, 0, 0.2), { n: 220, size: [3, 2.8, 3], seed: 5 });
   dust(world, new THREE.Vector3(O.x, 0, 0), { n: 320, size: [3.4, 2.8, 3.4], seed: 9 });
 
-  const host = makeFigure(); scene.add(host);
+  const host = await loadFigure('./assets/host.glb'); scene.add(host);
 
   // number cards on the table: 5 6 = 7 × 8 (5 and 6 slide together to read 56)
   const row = [['5', Y], ['6', Y], ['=', I], ['7', Y], ['×', I], ['8', Y]].map(([s, col]) => { const c = card([{ text: s, color: col }]); scene.add(c); return c; });
@@ -140,7 +140,7 @@ export async function build(canvas) {
       ], { walk: [{ t0: CUT, t1: 8.05 }], blinkSeed: 7,
         look: [{ t: CUT, v: [0, 0] }, { t: 8.3, v: [0, 0] }, { t: 8.6, v: [0.45, 0.05] }, { t: 9.2, v: [0.45, 0.05] }, { t: 9.5, v: [0, 0] }] });
     }
-    host.userData.mouth.scale.y = (t > 10.95 || (t > 0.3 && t < 1.2)) ? 1.6 : 1;
+    setMouth(host, t > 10.95 || (t > 0.3 && t < 1.2));
 
     // study
     A.board.userData.faces[0].visible = t < 6.2; A.board.userData.faces[1].visible = t >= 6.2;

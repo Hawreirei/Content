@@ -12,7 +12,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');   // CommonJS
 const argv = process.argv.slice(2);
 const dir = path.resolve(argv[0] || '.');
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.json': 'application/json', '.jpg': 'image/jpeg' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.json': 'application/json', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 
 const server = http.createServer((req, res) => {
   const p = path.join(dir, decodeURIComponent(req.url.split('?')[0]));

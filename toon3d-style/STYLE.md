@@ -8,7 +8,7 @@ Gaya ini mengambil **tata bahasa visual** dua Shorts referensi di `notes/referen
 
 Identitas channel tetap dipakai: host (versi 3D), palet angka, font kartu Lilita One, dan watermark HAWREIREI.
 
-Versi yang dikunci adalah **v2** (commit "Toon3D v2…"). Perubahan gaya berikutnya dicatat sebagai versi baru di bagian *Riwayat versi*; jangan mengubah tampilan v2 diam-diam di film yang sedang berjalan.
+Versi yang dikunci adalah **v2.1**: tampilan v2 + host yang dimodelkan di Blender. Perubahan gaya berikutnya dicatat sebagai versi baru di bagian *Riwayat versi*; jangan mengubah tampilan v2 diam-diam di film yang sedang berjalan.
 
 ## Ringkas: apa bedanya dengan gaya rumah
 
@@ -19,7 +19,7 @@ Versi yang dikunci adalah **v2** (commit "Toon3D v2…"). Perubahan gaya berikut
 | Permukaan | kertas | ramp toon lembut (bukan pita keras) + noise dunia per bahan: `grain`, `wood`, `plaster`, `skin` |
 | Dunia | lembar kertas berpetak di meja, kartu ditempel | **set ruangan padat** dari `props.js`: dinding plester/bata, papan lantai, lis kayu, rak buku, papan tulis kapur, jendela, lampu gantung, peti, karung, tong. Satu set = satu ide; pindah ide = potong ke set lain. Lantai kertas berpetak (`paperFloor`) tetap ada untuk film yang butuh "dunia kertas" |
 | Suasana | — | `MOODS` (`paper`, `study`, `storehouse`): warna latar, kabut, cahaya hemi/key/fill, grade (exposure, kontras, saturasi, bayangan dingin / sorot hangat). `setMood(world, nama)` per shot |
-| Host | stiker 2D, pose berganti | host 3D (`makeFigure()`): kacamata, rambut hitam, beskap hitam berkancing emas + bros, sarung songket abu; kepala ±1/5,5 tinggi (karikatur, bukan chibi), rahang, hidung, telinga, alis, tangan mitten + jempol. Pose `POSES`: idle, palms, pointL/R, pointDown, explain, holdUp, cheer, wow; `poseFigure` dengan jalan (`walk`), arah tatap (`look`), dan gerak hidup kecil saat diam. Figuran: `makeFigure({ apron, bald, hat:'peci', … })` |
+| Host | stiker 2D, pose berganti | host 3D **dimodelkan di Blender** (`loadFigure('./assets/host.glb')`, sumber `tools/blender/host.py`): wajah bulat berpipi, kacamata persegi berujung bulat, mata cokelat berkilau, alis, hidung kancing, telinga besar, rambut hitam bervolume dengan belahan samping, beskap hitam berkerah tegak dengan piping emas di bahu, lis kancing emas, bros bermahkota dengan rantai, manset emas, tangan berjari, sarung songket, celana hitam, sepatu bersol emas; kepala ±1/4 tinggi (dekat proporsi stiker). Mulut tersenyum atau terbuka (`setMouth`). Cadangan tanpa file: `makeFigure()` dari bentuk dasar. Pose `POSES`: idle, palms, pointL/R, pointDown, explain, holdUp, cheer, wow; `poseFigure` dengan jalan (`walk`), arah tatap (`look`), dan gerak hidup kecil saat diam. Figuran: `makeFigure({ apron, bald, hat:'peci', … })` |
 | Kartu/label | kartu kertas | kartu angka berdiri (`card`), papan rambu (`signpost`, opsi `slate`), tulisan kapur di papan tulis/dinding (`chalkboard`, `chalkText`); angka kuning bertepi tinta, tanda tanya merah |
 | Muncul | stempel, tempel | kartu & papan **pop dari kaki** (pegas); peti **jatuh bertumpuk** per tingkat; tulisan kapur **tergores** dari kiri |
 | Kamera | geser, push, whip 2D | **rendah (setinggi mata host) dan dekat**, dolly/tilt/push terus-menerus + goyang tangan kecil (`sway`); potong keras saat pindah set |
@@ -75,10 +75,11 @@ Sama dengan gaya rumah (`hawreirei-style/STYLE.md` §6–7): naskah bertag Eleve
 | `film.js` | cerita: `CAPS`, `CAM`, set (`study()`, `storehouse()`), dan `renderAt(t)` |
 | `index.html` | panggung 1080×1920, caption & watermark DOM, listener `hf-seek` (kompatibel HyperFrames) |
 | `render.mjs` | Playwright + ffmpeg: `--at 0,3,6` untuk still + `out/sheet.jpg`, tanpa `--at` untuk video 24 fps (`out/video.mp4`) |
-| `lib/` | three.js r187 (MIT) |
+| `assets/host.glb` | host hasil Blender (dibuat ulang dari `tools/blender/host.py`) |
+| `lib/` | three.js r187 (MIT) + `addons/` (GLTFLoader) |
 | `fonts/` | Montserrat ExtraBold (OFL), Lilita One (OFL) |
 
-Hasil render demo: `demo/sheet.jpg` (still dari kedua set).
+Hasil render demo: `demo/sheet.jpg` (still dari kedua set) dan `demo/host-closeup.jpg` (wajah host).
 
 Ukuran demo dibanding referensi (frame 2 fps, area di atas caption, skrip yang sama):
 
@@ -101,6 +102,17 @@ sh $LIB/core/render/mux.sh out/video.mp4 out/mix.wav <judul>.mp4 24 1   # gaya r
 
 Sebelum render penuh, ukur still dengan target di *Prinsip visual* no. 1 (luma, area gelap).
 
+## Host dari Blender
+
+Host dibangun lewat skrip, bukan dipahat tangan: bagian-bagian halus (subdivisi) digantung pada *empty* bernama sama dengan rig mesin (`body`, `hip_L/R`, `shoulder_L/R`, `elbow_L/R`, `hand_L/R`, `neck`, `eye_L/R`, `mouth`, `mouth_open`). Karena itu `poseFigure` (pose, jalan, tatap, kedip) menggerakkannya tanpa perubahan. Nama material Blender (`skin`, `hair`, `jacket`, `gold`, `songket`, …) diganti material toon oleh mesin, jadi warna akhir tetap diatur di `engine.js`.
+
+```
+python3.11 -m venv bvenv && bvenv/bin/pip install bpy==5.0.1          # Blender sebagai modul Python, ±375 MB
+bvenv/bin/python toon3d-style/tools/blender/host.py -- toon3d-style/template/assets/host.glb
+```
+
+Ubah proporsi di bagian `proportions` skrip (`HEAD_C`, `HR`, `head_shape`, `hairline`), ekspor ulang, lalu cek dengan still close-up (`render.mjs --at`). Model buatan tangan (`.glb`) bisa menggantikannya selama nama node dan materialnya sama.
+
 ## Jebakan yang sudah ditemukan
 
 - Papan dengan teks panjang meluber: `textTexture` mengecilkan huruf otomatis sampai lebar teks ≤ 82 % papan; tetap pilih papan yang cukup lebar.
@@ -115,9 +127,14 @@ Sebelum render penuh, ukur still dengan target di *Prinsip visual* no. 1 (luma, 
 - Lantai kosong di separuh bawah: naikkan titik bidik ke ±1,2 untuk shot meja dan beri satu benda latar depan (kursi).
 - Benda yang dipegang tangan host (papan 56) diletakkan di ruang dunia tiap frame dari `hand.getWorldPosition` setelah `scene.updateMatrixWorld()`, bukan ditempel ke tangan (rotasi lengan akan memutarnya).
 - Grade pertama (exposure 0,92, saturasi 1,15) kebablasan: luma 0,20, area gelap 58 %, saturasi 0,75. Exposure ±1,55–1,6 dengan saturasi 0,8 masuk rentang referensi. Ukur dulu sebelum render penuh.
+- Rambut host: volume rambut memakai `smooth(a, b, z)` dengan a < b. Kalau batas bawah lebih tinggi dari batas atas, kulit rambut terdorong keluar menembus wajah (pita hitam di tengah muka).
+- Rambut sebaiknya tidak dipotong (hapus verteks) di garis rambut: tepinya bergerigi. Benamkan bagian di bawah garis rambut ke dalam kepala, supaya tepinya jadi garis potong yang halus.
+- Volume rambut hanya di bagian atas; kalau rata, rambut jadi helm mangkuk dan telinga tertutup.
+- Tiga bulatan emas kecil di atas bros terbaca sebagai jejak kaki kucing. Pakai kipas kelopak memanjang.
 - Render memakai SwiftShader (CPU), tiga pass per frame: ±0,9 dtk/frame (13 dtk video ≈ 5 menit). Bayangan 2048 px cukup; jangan naikkan tanpa alasan.
 
 ## Riwayat versi
 
 - **v1** (13 Des 2026): lantai kertas berpetak, toon 4 pita + garis tepi inverted hull, kamera tinggi. Terlalu terang dan datar dibanding referensi (lihat tabel ukur).
-- **v2** (13 Des 2026, terkunci): pasca-proses garis tinta + bayangan sudut + grade + butir film, set ruangan padat (`props.js`), suasana per set, kamera rendah, host berjalan dan memegang benda.
+- **v2** (13 Des 2026): pasca-proses garis tinta + bayangan sudut + grade + butir film, set ruangan padat (`props.js`), suasana per set, kamera rendah, host berjalan dan memegang benda.
+- **v2.1** (13 Des 2026, terkunci): host dimodelkan di Blender (`tools/blender/host.py` → `assets/host.glb`), dimuat dengan `loadFigure`; mulut terbuka sungguhan (`setMouth`).
