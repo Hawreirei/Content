@@ -48,7 +48,7 @@ Catatan ini analisis gaya saja; tokoh, aset, dan naskah tetap milik pembuatnya.
 
 - Montserrat ExtraBold/Black putih, bayangan gelap lembut, **tanpa kotak**. ±40 px di 720p (±60 px di 1080p).
 - 2–5 kata per grup, maksimal 2 baris, ganti setiap ±1–2 dtk mengikuti frasa ucapan, tanpa animasi masuk yang menonjol.
-- Posisi: pusat vertikal sekitar y 985 dari 1280 → **±y 1480 di 1080×1920**; sisi bawah ±y 1515–1545. Ini **di bawah** batas y 1248 yang baru kita pasang di STYLE.md, mirip posisi lama kita (1480).
+- Posisi: pusat vertikal sekitar y 985 dari 1280 → **±y 1480 di 1080×1920**; sisi bawah ±y 1515–1545. Sama dengan posisi caption kita (y 1480); karena itu STYLE.md tetap memakai 1480, bukan batas HyperFrames y 1248.
 - Teks caption = naskah ucapan persis, termasuk ragam lisan ("sampe", "nggak", "di-DO").
 
 ## Yang bisa diambil untuk Hawreirei
