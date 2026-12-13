@@ -89,6 +89,7 @@ Ukuran demo dibanding referensi (frame 2 fps, area di atas caption, skrip yang s
 | referensi B | 0,44 | 15 % | 0,40 | 0,11 | 0,112 | 34 % |
 | toon3d v1 | 0,79 | 5 % | 0,32 | 0,27 | 0,051 | 42 % |
 | toon3d v2 | 0,32 | 29 % | 0,46 | 0,14 | 0,106 | 22 % |
+| toon3d v2.1 (host Blender) | 0,31 | 30 % | 0,46 | 0,14 | 0,100 | 23 % |
 
 File `demo/lupa-7x8-draft.mp4` tidak masuk git (`*.mp4` di `.gitignore`); buat ulang dengan `node toon3d-style/template/render.mjs toon3d-style/template` (hasil di `template/out/`).
 
