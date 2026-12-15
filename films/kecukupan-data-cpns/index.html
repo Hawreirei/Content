@@ -17,7 +17,7 @@ canvas{display:block}
 const W = 1080, H = 1920, FPS = 24;
 const QS = new URLSearchParams(location.search), CLEAN = QS.get('clean') === '1';
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
-const X0 = -200, Y0 = -260, DW = 2560, DH = 4500, S = 1.1;
+const X0 = -200, Y0 = -260, DW = 2560, DH = 4720, S = 1.1;
 const BW = Math.round(DW * S), BH = Math.round(DH * S);
 const PX = x => (x - X0) * S, PY = y => (y - Y0) * S;
 const C = { paper: '#f3eadb', graphite: '#43362e', light: '#a8998a', coral: '#dc6a4c', mustard: '#f1c04f',
@@ -39,20 +39,22 @@ function WD(i, needle, frac = 0) {
 // captions: the narration as spoken, display spelling, digits; [text] or [first, second, needle where the second starts]
 const SAY = {
   2: ['Jangan dihitung! Kecukupan data cuma tanya satu hal:', 'datanya mengunci jawaban jadi satu, atau tidak?', 'datanya'],
-  3: ['Ujinya: cari 2 kemungkinan yang sama-sama cocok.', 'Kalau ketemu, berarti tidak cukup.', 'Kalau'],
-  4: ['Pernyataan 1: bisa 8 dan 5, bisa 10 dan 7.', 'Tidak cukup, A dan D gugur.', 'Tidak'],
-  5: ['Pernyataan 2: bisa 12 dan 13, bisa 15 dan 10.', 'Tidak cukup, B gugur.', 'Tidak'],
-  6: ['Digabung, cuma ada 1 kemungkinan: 14 dan 11. Jawabannya C!'],
-  7: ['Uji 2 kemungkinan ini berlaku di semua jenis soal. Begini cara pakainya.'],
-  8: ['SPL: 2 variabel butuh 2 persamaan yang beda.', 'Kalau cuma kelipatan, itu tetap satu.', 'Kalau'],
-  9: ['Proyek: yang penting kecepatan kerja tiap orang.', 'Besar pekerjaannya biasanya tidak perlu.', 'Besar'],
-  10: ['Lebih besar atau lebih kecil: coba angka negatif dan pecahan. Jebakannya di situ.'],
-  11: ['Perbandingan dan persen: cuma memberi bentuk. Tetap butuh 1 nilai asli.'],
-  12: ['Rata-rata: butuh jumlah dan banyak datanya.'],
-  13: ['Giliranmu! Apakah x > 1? (1) x² > x. (2) x > 2.', 'Tulis hurufnya di komentar.', 'Tulis'],
-  14: ['Follow, kalau mau trik cepat soal CPNS lainnya!'],
-  15: ['Kalau mau belajar persiapan CPNS, pakai SKORIN.'],
-  16: ['Sekarang coba lagi, 10 detik saja.'],
+  3: ['Caranya: cari 2 kemungkinan yang sama-sama cocok.', 'Kalau ketemu 2, berarti tidak cukup.', 'Kalau'],
+  4: ['Pernyataan 1: Ani 8, Budi 5. Bisa juga 10 dan 7.', 'Tidak cukup.', 'Tidak'],
+  5: ['Jadi A dan D gugur, karena keduanya butuh pernyataan 1 cukup.'],
+  6: ['Pernyataan 2: 12 dan 13, atau 15 dan 10.', 'Tidak cukup, B gugur.', 'Tidak'],
+  7: ['Digabung, cuma ada satu: Ani 14, Budi 11. Cukup!'],
+  8: ['Jawabannya C, keduanya bersama cukup.'],
+  9: ['Uji 2 kemungkinan ini berlaku di semua jenis soal.'],
+  10: ['SPL: 2 variabel butuh 2 persamaan yang beda.', 'Kalau cuma kelipatan, itu tetap satu.', 'Kalau'],
+  11: ['Proyek: yang penting kecepatan kerja tiap orang.', 'Besar pekerjaannya biasanya tidak perlu.', 'Besar'],
+  12: ['Lebih besar atau lebih kecil: coba pecahan atau negatif.', 'Kalau jawabannya beda, tidak cukup.', 'Kalau'],
+  13: ['Perbandingan dan persen: bisa 2 dan 3, bisa 20 dan 30.', 'Butuh 1 nilai asli.', 'Butuh'],
+  14: ['Rata-rata: butuh jumlah dan banyak datanya.'],
+  15: ['Giliranmu! Apakah x > 1? (1) x² > x. (2) x > 2.', 'Tulis hurufnya di komentar.', 'Tulis'],
+  16: ['Follow, kalau mau trik cepat soal CPNS lainnya!'],
+  17: ['Kalau mau belajar persiapan CPNS, pakai SKORIN.'],
+  18: ['Sekarang coba lagi, 10 detik saja.'],
 };
 let CAPS = [];
 function buildCaps() {
@@ -119,11 +121,11 @@ function check(cx, cy, s, t0) { return PEN([[cx - s * 0.5, cy], [cx - s * 0.12, 
 // W work column (the two-scenario test on (1), (2), both) · B tips card (the test, then how to use it per question type) ·
 // F TANTANGAN · G FOLLOW · H SKORIN ad · title, then the loop.
 const CUE = {}; let CAM = [], DYN = [], SFX = [], HOSTK = [], POSES = [], FOCUS = [], SLIPS = [];
-const SHEETS = [[40, 150, 1050, 1520, -9], [1165, 1180, 2115, 1900, 0], [1320, 2410, 1960, 2850, 0]];
+const SHEETS = [[40, 150, 1050, 1520, -9], [1165, 1660, 2115, 2370, 0], [1320, 2830, 1960, 3270, 0]];
 const SHOT = {
-  hook: [540, 900, 1.0, 0], tipsA: [540, 2640, 1.0, 1.0], opts: [540, 1100, 1.0, -0.5],
-  w1: [1640, 470, 1.05, 0.8], w2: [1640, 800, 1.05, -0.7], w3: [1640, 1080, 1.05, 0.6], cara: [540, 3270, 1.0, -0.8],
-  tant: [1640, 1540, 0.95, 0.9], kom: [1640, 2560, 0.95, -0.8], ad: [1640, 2650, 0.95, 0.6],
+  hook: [540, 900, 1.0, 0], tipsA: [540, 2700, 1.0, 1.0], opts: [540, 1100, 1.0, -0.5],
+  w1: [1640, 600, 1.05, 0.8], w2: [1640, 1060, 1.05, -0.7], w3: [1640, 1420, 1.05, 0.6], cara: [540, 3300, 1.0, -0.8],
+  tant: [1640, 2020, 0.95, 0.9], kom: [1640, 2980, 0.95, -0.8], ad: [1640, 3070, 0.95, 0.6],
 };
 function buildPage() {
   R = mulberry(20261215);
@@ -152,130 +154,131 @@ function buildPage() {
   const row = (k, t0) => { strike(OL[k].x0 - 8, OL[k].x1 + 10, OY(k) - 18, t0, 0.24); ljkOut(k, t0 + 0.26); };
 
   // ================= v02 · don't compute: does the data lock the answer to one? (tips card) =================
-  const dc = LINE([['Ani = ', 'light'], ['. . . ?', 'light']], 90, 2380, 62, { f: 'CM' }, WD(2, 'Jangan') - 0.3, 0.4);
-  scribble(80, 2340, dc.x1 + 20, 2390, 9, WD(2, 'dihitung'), 0.3);
-  LINE([['jangan dihitung!', 'coral']], 420, 2385, 66, { rot: -0.04 }, WD(2, 'dihitung'), 0.45);
-  const lk = LINE([['cukup = jawabannya ', 'graph'], ['terkunci jadi 1', 'coral']], 90, 2490, 58, { f: 'CM' }, WD(2, 'mengunci') - 0.2, 0.9);
-  BLOB(box(lk.at(1) - 4, 2446, lk.x1 + 6, 2502), C.mustard, { dx: 8, dy: 6, a: 0.7, amp: 2, sp: 12 }, lk.end, 0.25);
+  LINE([['jangan dihitung!', 'coral']], 90, 2400, 76, { rot: -0.03 }, WD(2, 'Jangan') - 0.05, 0.5);
+  const lk = LINE([['cukup = jawabannya ', 'graph'], ['terkunci jadi 1', 'coral']], 90, 2510, 60, { f: 'CM' }, WD(2, 'satu hal'), 1.0);
+  BLOB(box(lk.at(1) - 4, 2464, lk.x1 + 6, 2522), C.mustard, { dx: 8, dy: 6, a: 0.7, amp: 2, sp: 12 }, WD(2, 'mengunci'), 0.25);
 
   // ================= v03 · the test: two scenarios that both fit =================
-  PILL('JURUS · UJI 2 KEMUNGKINAN', 420, 2625, 44, C.mustard, LA(3) - 0.1, { sp: 1.08 });
-  const kbox = (x0, label, t0) => { PEN(rrect(x0, 2690, x0 + 380, 2790, 18).concat([[x0 + 18, 2690]]), { w: 2.6, ta: 0.05, tb: 0.05 }, t0, 0.3);
-    LINE([[label, 'graph']], x0 + 30, 2755, 48, { f: 'CM' }, t0 + 0.3, 0.4); check(x0 + 330, 2738, 40, t0 + 0.75); };
+  PILL('JURUS · UJI 2 KEMUNGKINAN', 420, 2630, 44, C.mustard, LA(3) - 0.15, { sp: 1.08 });
+  const kbox = (x0, label, t0) => { PEN(rrect(x0, 2700, x0 + 390, 2800, 18).concat([[x0 + 18, 2700]]), { w: 2.6, ta: 0.05, tb: 0.05 }, t0, 0.25);
+    LINE([[label, 'graph']], x0 + 30, 2765, 48, { f: 'CM' }, t0 + 0.25, 0.4); check(x0 + 340, 2748, 40, t0 + 0.7); };
   kbox(90, 'kemungkinan 1', WD(3, 'cari dua'));
-  kbox(520, 'kemungkinan 2', WD(3, 'sama-sama'));
-  LINE([['ketemu 2 → ', 'graph'], ['tidak cukup', 'coral']], 90, 2875, 58, { f: 'CM' }, WD(3, 'Kalau ketemu'), 0.7);
-  LINE([['cuma 1 → ', 'graph'], ['cukup', 'coral']], 600, 2875, 58, { f: 'CM' }, WD(3, 'tidak cukup') + 0.2, 0.5);
+  kbox(530, 'kemungkinan 2', WD(3, 'cari dua') + 0.7);
+  LINE([['ketemu 2 → ', 'graph'], ['tidak cukup', 'coral']], 90, 2900, 62, { f: 'CM' }, WD(3, 'Kalau ketemu') - 0.1, 0.6);
 
-  // ================= v04–v06 · the work column: (1), (2), both =================
-  const pair = (x, y, a, b, t0, mark = 'check') => {
-    const L = LINE([[a, 'graph'], ['  &  ', 'light'], [b, 'graph']], x, y, 70, {}, t0, 0.45);
-    if (mark === 'check') check(L.x1 + 40, y - 22, 42, L.end + 0.05);
+  // ================= v04–v08 · the work column: (1), (2), both — then the card =================
+  const pair = (y, a, b, t0, mark = true) => {
+    const L = LINE([['Ani ', 'light'], [a, 'graph'], [', Budi ', 'light'], [b, 'graph']], 1220, y, 64, {}, t0, 0.5);
+    if (mark) check(L.x1 + 44, y - 22, 44, L.end + 0.05);
     return L;
   };
   // (1) alone
-  LINE([['(1) ', 'coral'], ['Ani = Budi + 3', 'graph']], 1220, 330, 64, {}, LA(4) - 0.1, 0.6);
-  LINE([['(Ani, Budi)', 'light']], 1220, 395, 40, { f: 'CM' }, LA(4) + 0.3, 0.3);
-  pair(1220, 490, '8', '5', WD(4, 'delapan dan lima'));
-  pair(1640, 490, '10', '7', WD(4, 'sepuluh dan tujuh'));
-  LINE([['2 kemungkinan → ', 'graph'], ['tidak cukup', 'coral']], 1220, 580, 54, { f: 'CM' }, WD(4, 'Tidak cukup') - 0.4, 0.5);
-  row(0, WD(4, 'A dan D')); row(3, WD(4, 'A dan D') + 0.35);
+  LINE([['(1) ', 'coral'], ['Ani = Budi + 3', 'graph']], 1220, 350, 66, {}, LA(4) - 0.3, 0.6);
+  pair(460, '8', '5', WD(4, 'Ani delapan') - 0.1);
+  pair(555, '10', '7', WD(4, 'sepuluh dan tujuh') - 0.1);
+  LINE([['2 kemungkinan → ', 'graph'], ['tidak cukup', 'coral']], 1220, 670, 60, { f: 'CM' }, WD(4, 'Tidak cukup') - 0.4, 0.5);
+  // v05 on the card: A and D both need (1) to be enough
+  row(0, WD(5, 'gugur')); row(3, WD(5, 'gugur') + 0.35);
+  [0, 3].forEach((k, j) => { const x0 = OL[k].at(1), w = meas('(1)', 54); circleStroke(x0 + w / 2, OY(k) - 18, w / 2 + 16, { layer: 'coral', w: 3, ry: 30 }, WD(5, 'pernyataan satu') + j * 0.25, 0.25); });
   // (2) alone
-  LINE([['(2) ', 'coral'], ['Ani + Budi = 25', 'graph']], 1220, 690, 64, {}, LA(5) - 0.1, 0.6);
-  pair(1220, 800, '12', '13', WD(5, 'dua belas dan tiga belas'));
-  pair(1640, 800, '15', '10', WD(5, 'lima belas dan sepuluh'));
-  LINE([['2 kemungkinan → ', 'graph'], ['tidak cukup', 'coral']], 1220, 890, 54, { f: 'CM' }, WD(5, 'Tidak cukup') - 0.4, 0.5);
-  row(1, WD(5, 'B gugur'));
+  LINE([['(2) ', 'coral'], ['Ani + Budi = 25', 'graph']], 1220, 880, 66, {}, LA(6) - 0.3, 0.6);
+  pair(990, '12', '13', WD(6, 'dua belas') - 0.1);
+  pair(1085, '15', '10', WD(6, 'lima belas') - 0.1);
+  LINE([['2 kemungkinan → ', 'graph'], ['tidak cukup', 'coral']], 1220, 1185, 56, { f: 'CM' }, WD(6, 'Tidak cukup') - 0.2, 0.5);
+  LINE([['→ B gugur', 'coral']], 1220, 1270, 56, { f: 'CM' }, WD(6, 'B gugur') - 0.1, 0.35);
+  row(1, WD(6, 'B gugur'));   // struck on the card too (seen when the camera comes back)
   // both
-  LINE([['(1) + (2)', 'coral']], 1220, 1000, 64, {}, LA(6) - 0.1, 0.5);
-  const p14 = pair(1220, 1100, '14', '11', WD(6, 'empat belas'), 'none');
-  BLOB(box(p14.x0 - 12, 1040, p14.x1 + 12, 1115), C.mustard, { dx: 9, dy: 7, a: 0.8, amp: 2, sp: 12 }, p14.end + 0.05, 0.25);
-  LINE([['cuma 1 → ', 'graph'], ['cukup!', 'coral']], p14.x1 + 50, 1095, 58, { f: 'CM' }, WD(6, 'cuma ada') + 0.4 > p14.end ? p14.end + 0.2 : p14.end + 0.2, 0.5);
-  // the answer on the card
-  let t = WD(6, 'Jawabannya') + 0.1; CUE.ketemu = t;
-  row(4, t + 0.6);   // (1) and (2) together are enough, so E is out too
+  LINE([['(1) + (2)', 'coral']], 1220, 1390, 66, {}, LA(7) - 0.3, 0.5);
+  const p14 = pair(1495, '14', '11', WD(7, 'Ani empat belas') - 0.1, false);
+  BLOB(box(p14.x0 - 12, 1440, p14.x1 + 12, 1510), C.mustard, { dx: 9, dy: 7, a: 0.8, amp: 2, sp: 12 }, p14.end + 0.05, 0.25);
+  const c1 = LINE([['cuma 1 kemungkinan → ', 'graph']], 1220, 1590, 60, { f: 'CM' }, WD(7, 'cuma ada') - 0.1, 0.6);
+  LINE([['cukup!', 'coral']], c1.x1 + 10, 1590, 60, { f: 'CM' }, WD(7, 'Cukup') - 0.2, 0.3);
+  // v08 · the answer on the card
+  let t = WD(8, 'Jawabannya') + 0.8; CUE.ketemu = t;
   circleStroke(ctrN(OL[2], 0) - 6, OY(2) - 18, 40, { layer: 'coral', w: 5, ry: 36 }, t, 0.25);
   burst(ctrN(OL[2], 0) - 6, OY(2) - 18, 56, 86, 6, t + 0.2, -2.9, -0.3);
   BLOB(box(OL[2].at(1) - 6, OY(2) - 50, OL[2].x1 + 8, OY(2) + 8), C.mustard, { dx: 9, dy: 7, a: 0.75, amp: 2, sp: 12 }, t + 0.25, 0.25);
+  row(4, WD(8, 'keduanya') + 0.1);   // together they are enough, so E is out too
   BLOB(ell(bub(2), LJ, 27, 27, 0, 0, TAU, 28), C.graphite, { dx: 2, dy: 2, a: 0.88, sp: 5, amp: 1 }, t + 0.5, 0.4);
   check(bub(2) + 2, LJ - 70, 50, t + 0.9);
 
-  // ================= v07–v12 · how to use it, per question type (tips card) =================
-  PILL('CARA PAKAI · SEMUA JENIS SOAL', 450, 3010, 42, C.sage, LA(7) - 0.1, { sp: 1.08 });
-  const RY = [3130, 3290, 3450, 3610, 3770];
+  // ================= v09–v14 · how to use it, per question type (tips card) =================
+  PILL('CARA PAKAI · SEMUA JENIS SOAL', 450, 3020, 42, C.sage, LA(9) - 0.15, { sp: 1.08 });
+  const RY = [3140, 3390, 3640, 3890, 4140];
   const head = (k, name, rule, li, nName, nRule) => {
-    const N = LINE([[name, 'graph']], 90, RY[k], 62, {}, WD(li, nName) - 0.1, 0.4);
-    LINE([[rule, 'graph']], N.x1 + 26, RY[k], 46, { f: 'CM' }, WD(li, nRule) - 0.1, 0.6);
+    const N = LINE([[name, 'graph']], 90, RY[k], 62, {}, WD(li, nName) - 0.15, 0.4);
+    LINE([[rule, 'graph']], N.x1 + 26, RY[k], 46, { f: 'CM' }, WD(li, nRule) - 0.2, 0.6);
   };
+  const verd = (k, parts, t0, x = 110) => LINE(parts, x, RY[k] + 150, 50, { f: 'CM' }, t0, 0.5);
   // SPL
-  head(0, 'SPL', '2 variabel → 2 persamaan beda', 8, 'SPL', 'dua variabel');
-  const e1 = LINE([['x + y = 10', 'graph']], 110, RY[0] + 85, 54, { f: 'CM' }, WD(8, 'Kalau'), 0.4);
-  const e2 = LINE([['2x + 2y = 20', 'graph']], e1.x1 + 60, RY[0] + 85, 54, { f: 'CM' }, WD(8, 'kelipatan'), 0.45);
-  LINE([['×2', 'coral']], (e1.x1 + e2.x0) / 2, RY[0] + 40, 40, { align: 'center', f: 'CM' }, WD(8, 'kelipatan') + 0.2, 0.2);
-  LINE([['= 1 info', 'coral']], e2.x1 + 30, RY[0] + 85, 54, { f: 'CM' }, WD(8, 'tetap satu'), 0.45);
+  head(0, 'SPL', '2 variabel → 2 persamaan beda', 10, 'SPL', 'dua variabel');
+  const e1 = LINE([['x + y = 10', 'graph']], 110, RY[0] + 82, 54, { f: 'CM' }, WD(10, 'persamaan yang beda'), 0.4);
+  const e2 = LINE([['2x + 2y = 20', 'graph']], e1.x1 + 70, RY[0] + 82, 54, { f: 'CM' }, WD(10, 'Kalau'), 0.45);
+  LINE([['×2', 'coral']], (e1.x1 + e2.x0) / 2, RY[0] + 40, 40, { align: 'center', f: 'CM' }, WD(10, 'kelipatan'), 0.2);
+  verd(0, [['kelipatan → ', 'graph'], ['tetap 1 info', 'coral']], WD(10, 'kelipatan') + 0.2);
   // Proyek
-  head(1, 'Proyek', 'yang penting: kecepatan tiap orang', 9, 'Proyek', 'kecepatan');
-  const f1 = FRAC([['1', 'graph']], [['6', 'graph']], 140, RY[1] + 70, 46, { f: 'CM' }, WD(9, 'tiap orang') - 0.2, 0.35);
-  LINE([['+', 'graph']], f1.x1 + 16, RY[1] + 86, 50, { f: 'CM' }, f1.end, 0.1);
-  const f2 = FRAC([['1', 'graph']], [['3', 'graph']], f1.x1 + 76, RY[1] + 70, 46, { f: 'CM' }, f1.end + 0.1, 0.35);
-  LINE([['per hari', 'light']], f2.x1 + 20, RY[1] + 86, 44, { f: 'CM' }, f2.end, 0.3);
-  const lu = LINE([['luas 120 m²', 'light']], 620, RY[1] + 86, 48, { f: 'CM' }, WD(9, 'Besar pekerjaannya') - 0.1, 0.4);
-  strike(lu.x0 - 8, lu.x1 + 8, RY[1] + 70, WD(9, 'tidak perlu'), 0.22, 4);
+  head(1, 'Proyek', 'yang penting: kecepatan tiap orang', 11, 'Proyek', 'kecepatan');
+  const hr = LINE([['6 hari LINE([['6 hari & 3 hari →', 'graph']] 3 hari:', 'graph']], 110, RY[1] + 92, 46, { f: 'CM' }, WD(11, 'kecepatan') + 0.2, 0.45);
+  const f1 = FRAC([['1', 'graph']], [['6', 'graph']], hr.x1 + 44, RY[1] + 74, 46, { f: 'CM' }, WD(11, 'tiap orang') - 0.1, 0.3);
+  LINE([['+', 'graph']], f1.x1 + 14, RY[1] + 92, 50, { f: 'CM' }, f1.end, 0.1);
+  FRAC([['1', 'graph']], [['3', 'graph']], f1.x1 + 72, RY[1] + 74, 46, { f: 'CM' }, f1.end + 0.1, 0.3);
+  const lu = LINE([['luas 120 m²', 'light']], 700, RY[1] + 92, 48, { f: 'CM' }, WD(11, 'Besar') - 0.1, 0.4);
+  strike(lu.x0 - 8, lu.x1 + 8, RY[1] + 76, WD(11, 'tidak perlu') - 0.1, 0.22, 4);
+  verd(1, [['besar pekerjaan → ', 'graph'], ['tidak perlu', 'coral']], WD(11, 'tidak perlu') - 0.1);
   // Lebih besar / lebih kecil
-  head(2, 'Lebih besar?', 'coba negatif & pecahan', 10, 'Lebih besar', 'negatif');
-  LINE([['x² > x ?', 'graph']], 110, RY[2] + 85, 54, { f: 'CM' }, WD(10, 'coba angka'), 0.35);
-  const xa = LINE([['x = 2', 'graph']], 360, RY[2] + 85, 54, { f: 'CM' }, WD(10, 'negatif'), 0.3);
-  check(xa.x1 + 32, RY[2] + 66, 36, xa.end + 0.05);
-  const xb = LINE([['x = 0,5', 'graph']], 580, RY[2] + 85, 54, { f: 'CM' }, WD(10, 'pecahan'), 0.3);
-  xmark(xb.x1 + 32, RY[2] + 66, 30, xb.end + 0.05);
-  circleStroke((xb.x0 + xb.x1) / 2 + 20, RY[2] + 68, 125, { layer: 'coral', w: 3.2, ry: 44 }, WD(10, 'Jebakannya'), 0.3);
-  LINE([['jebakan!', 'coral']], (xb.x0 + xb.x1) / 2 + 160, RY[2] + 95, 46, { f: 'CM', rot: -0.06 }, WD(10, 'Jebakannya') + 0.3, 0.3);
+  head(2, 'Lebih besar?', 'coba pecahan & negatif', 12, 'Lebih besar', 'coba');
+  LINE([['x² > x ?', 'graph']], 110, RY[2] + 82, 54, { f: 'CM' }, WD(12, 'coba') + 0.1, 0.35);
+  LINE([['x = 2: ', 'graph'], ['ya', 'coral']], 340, RY[2] + 82, 54, { f: 'CM' }, WD(12, 'pecahan'), 0.4);
+  LINE([['x = 0,5: ', 'graph'], ['tidak', 'coral']], 600, RY[2] + 82, 54, { f: 'CM' }, WD(12, 'negatif'), 0.45);
+  verd(2, [['jawaban beda → ', 'graph'], ['tidak cukup', 'coral']], WD(12, 'Kalau') - 0.05);
   // Perbandingan & persen
-  head(3, 'Perbandingan', 'cuma bentuk', 11, 'Perbandingan', 'bentuk');
-  const rb = LINE([['Ani : Budi = 2 : 3', 'graph']], 110, RY[3] + 85, 54, { f: 'CM' }, WD(11, 'bentuk') + 0.2, 0.5);
-  LINE([['→ nilai asli?', 'coral']], rb.x1 + 30, RY[3] + 85, 54, { f: 'CM' }, WD(11, 'nilai asli') - 0.4, 0.5);
+  head(3, 'Perbandingan', 'cuma bentuk', 13, 'Perbandingan', 'persen');
+  LINE([['Ani : Budi = 2 : 3', 'graph']], 110, RY[3] + 82, 54, { f: 'CM' }, WD(13, 'persen') + 0.2, 0.5);
+  LINE([['bisa 2 & 3', 'graph']], 600, RY[3] + 82, 52, { f: 'CM' }, WD(13, 'dua dan tiga') - 0.2, 0.4);
+  LINE([['bisa 20 & 30', 'graph']], 600, RY[3] + 150, 52, { f: 'CM' }, WD(13, 'dua puluh') - 0.2, 0.4);
+  verd(3, [['→ butuh 1 nilai asli', 'coral']], WD(13, 'Butuh') - 0.1);
   // Rata-rata
-  head(4, 'Rata-rata', 'butuh 2 angka', 12, 'Rata-rata', 'butuh');
-  const rr = LINE([['rata-rata =', 'graph']], 110, RY[4] + 95, 54, { f: 'CM' }, WD(12, 'jumlah') - 0.3, 0.35);
-  FRAC([['jumlah', 'coral']], [['banyak data', 'coral']], rr.x1 + 150, RY[4] + 78, 50, { f: 'CM' }, WD(12, 'jumlah'), 0.7);
+  head(4, 'Rata-rata', 'butuh 2 angka', 14, 'Rata-rata', 'butuh');
+  const rr = LINE([['rata-rata =', 'graph']], 110, RY[4] + 100, 54, { f: 'CM' }, WD(14, 'butuh') + 0.1, 0.35);
+  FRAC([['jumlah', 'coral']], [['banyak data', 'coral']], rr.x1 + 150, RY[4] + 82, 50, { f: 'CM' }, WD(14, 'jumlah') - 0.1, 0.8);
 
-  // ================= v13 · TANTANGAN =================
-  SHEETS[1][4] = LA(13) - 0.7;
-  PILL('TANTANGAN', 1640, 1250, 54, '#e8907a', LA(13) - 0.15, { sp: 1.12 });
-  LINE([['Apakah ', 'graph'], ['x > 1', 'coral'], ['?', 'graph']], 1640, 1385, 84, { align: 'center' }, WD(13, 'Apakah'), 0.6);
-  LINE([['(1) ', 'coral'], ['x² > x', 'graph']], 1260, 1500, 66, { f: 'CM' }, WD(13, 'Satu'), 0.45);
-  LINE([['(2) ', 'coral'], ['x > 2', 'graph']], 1260, 1585, 66, { f: 'CM' }, WD(13, 'Dua'), 0.45);
-  LINE([['pilihan A–E sama seperti soal tadi', 'light']], 1260, 1680, 44, { f: 'CM' }, WD(13, 'Dua') + 0.6, 0.6);
-  const tc = LINE([['tulis hurufnya di komentar', 'coral']], 1260, 1800, 52, { f: 'CM' }, WD(13, 'Tulis'), 0.7);
-  arrow([[tc.x1 + 30, 1752], [tc.x1 + 34, 1795], [tc.x1 + 30, 1830]], { head: 16, w: 4 }, tc.end, 0.25);
+  // ================= v15 · TANTANGAN =================
+  SHEETS[1][4] = LA(15) - 0.7;
+  PILL('TANTANGAN', 1640, 1730, 54, '#e8907a', LA(15) - 0.15, { sp: 1.12 });
+  LINE([['Apakah ', 'graph'], ['x > 1', 'coral'], ['?', 'graph']], 1640, 1865, 84, { align: 'center' }, WD(15, 'Apakah'), 0.6);
+  LINE([['(1) ', 'coral'], ['x² > x', 'graph']], 1260, 1980, 66, { f: 'CM' }, WD(15, 'Satu'), 0.45);
+  LINE([['(2) ', 'coral'], ['x > 2', 'graph']], 1260, 2065, 66, { f: 'CM' }, WD(15, 'Dua'), 0.45);
+  LINE([['pilihan A–E sama seperti soal tadi', 'light']], 1260, 2160, 44, { f: 'CM' }, WD(15, 'Dua') + 0.6, 0.6);
+  const tc = LINE([['tulis hurufnya di komentar', 'coral']], 1260, 2280, 52, { f: 'CM' }, WD(15, 'Tulis'), 0.7);
+  arrow([[tc.x1 + 30, 2232], [tc.x1 + 34, 2275], [tc.x1 + 30, 2310]], { head: 16, w: 4 }, tc.end, 0.25);
 
   // ================= v16 · FOLLOW =================
-  PILL('FOLLOW', 1640, 2000, 54, C.blue, LA(14) - 0.25, { sp: 1.12 });
-  const fw = LINE([['follow ', 'graph'], ['@hawreirei', 'coral']], 1640, 2140, 80, { align: 'center' }, WD(14, 'Follow'), 0.5);
-  BLOB(box(fw.at(1) - 6, 2078, fw.x1 + 8, 2155), C.mustard, { dx: 10, dy: 8, a: 0.8, amp: 2, sp: 12 }, fw.end, 0.25);
-  const px = fw.x0 - 62, py = 2116;   // a hand-drawn plus, like a follow button
+  PILL('FOLLOW', 1640, 2420, 54, C.blue, LA(16) - 0.25, { sp: 1.12 });
+  const fw = LINE([['follow ', 'graph'], ['@hawreirei', 'coral']], 1640, 2560, 80, { align: 'center' }, WD(16, 'Follow'), 0.5);
+  BLOB(box(fw.at(1) - 6, 2498, fw.x1 + 8, 2155), C.mustard, { dx: 10, dy: 8, a: 0.8, amp: 2, sp: 12 }, fw.end, 0.25);
+  const px = fw.x0 - 62, py = 2536;   // a hand-drawn plus, like a follow button
   PEN([[px - 22, py], [px + 22, py]], { layer: 'coral', w: 5, ta: 0.05, tb: 0.05 }, fw.end + 0.2, 0.1);
   PEN([[px, py - 22], [px, py + 22]], { layer: 'coral', w: 5, ta: 0.05, tb: 0.05 }, fw.end + 0.3, 0.1);
   circleStroke(px, py, 36, { layer: 'coral', w: 3.4, ry: 36 }, fw.end + 0.4, 0.2);
-  LINE([['kalau mau trik cepat', 'graph']], 1640, 2255, 72, { align: 'center' }, WD(14, 'kalau'), 0.45);
-  LINE([['soal ', 'graph'], ['CPNS', 'coral'], [' lainnya', 'graph']], 1640, 2345, 72, { align: 'center' }, WD(14, 'soal'), 0.5);
+  LINE([['kalau mau trik cepat', 'graph']], 1640, 2675, 72, { align: 'center' }, WD(16, 'kalau'), 0.45);
+  LINE([['soal ', 'graph'], ['CPNS', 'coral'], [' lainnya', 'graph']], 1640, 2765, 72, { align: 'center' }, WD(16, 'soal'), 0.5);
 
   // ================= v16 · SKORIN (iklan; URL on screen only) =================
-  SHEETS[2][4] = LA(15) - 0.6;
-  PILL('PERSIAPAN CPNS', 1640, 2480, 42, C.sage, LA(15) - 0.3, { sp: 1.12 });
-  const sk = LINE([['SKORIN', 'graph']], 1640, 2640, 124, { align: 'center', sp: 1.1 }, WD(15, 'belajar'), 0.55);
-  BLOB(box(sk.x0 - 18, 2552, sk.x1 + 18, 2662), C.blue, { dx: 12, dy: 10, a: 0.85, amp: 2.4, sp: 14 }, WD(15, 'SKORIN') - 0.1, 0.3);
-  LINE([['satu web, semua latihan', 'light']], 1640, 2715, 46, { align: 'center' }, sk.end + 0.1, 0.45);
-  const url = LINE([['skorin.pages.dev', 'coral']], 1640, 2800, 64, { align: 'center' }, WD(15, 'pakai') - 0.2, 0.55);
-  PEN([[url.x0, 2822], [(url.x0 + url.x1) / 2, 2818], [url.x1, 2823]], { layer: 'coral', w: 5, ta: 0.06, tb: 0.2, wob: 1.0 }, url.end + 0.05, 0.25);
-  arrow([[url.x0 - 80, 2760], [url.x0 - 50, 2772], [url.x0 - 20, 2786]], { head: 14, w: 3.4 }, url.end + 0.3, 0.2);
+  SHEETS[2][4] = LA(17) - 0.6;
+  PILL('PERSIAPAN CPNS', 1640, 2900, 42, C.sage, LA(17) - 0.3, { sp: 1.12 });
+  const sk = LINE([['SKORIN', 'graph']], 1640, 3060, 124, { align: 'center', sp: 1.1 }, WD(17, 'belajar'), 0.55);
+  BLOB(box(sk.x0 - 18, 2972, sk.x1 + 18, 2662), C.blue, { dx: 12, dy: 10, a: 0.85, amp: 2.4, sp: 14 }, WD(17, 'SKORIN') - 0.1, 0.3);
+  LINE([['satu web, semua latihan', 'light']], 1640, 3135, 46, { align: 'center' }, sk.end + 0.1, 0.45);
+  const url = LINE([['skorin.pages.dev', 'coral']], 1640, 3220, 64, { align: 'center' }, WD(17, 'pakai') - 0.2, 0.55);
+  PEN([[url.x0, 3242], [(url.x0 + url.x1) / 2, 3238], [url.x1, 3243]], { layer: 'coral', w: 5, ta: 0.06, tb: 0.2, wob: 1.0 }, url.end + 0.05, 0.25);
+  arrow([[url.x0 - 80, 3180], [url.x0 - 50, 3192], [url.x0 - 20, 3206]], { head: 14, w: 3.4 }, url.end + 0.3, 0.2);
 
   // ================= the loop =================
   const NLn = ALIGN.length;
   CUE.out = LB(NLn - 1) + 0.8; CUE.whole = CUE.out + 0.7;   // hold so the URL can be read
-  const ti = LINE([['Kecukupan ', 'graph'], ['Data', 'graph']], 1200, 3010, 100, {}, CUE.whole - 0.2, 0.6);
-  BLOB(box(ti.at(1) - 6, 2945, ti.x1 + 8, 3022), C.mustard, { dx: 12, dy: 10, a: 0.85, amp: 2.6, sp: 14 }, ti.end, 0.2);
-  PEN([[1206, 3050], [1500, 3044], [1800, 3052], [ti.x1, 3042]], { layer: 'coral', w: 6, ta: 0.06, tb: 0.25, wob: 1.1 }, ti.end + 0.2, 0.2);
+  const ti = LINE([['Kecukupan ', 'graph'], ['Data', 'graph']], 1200, 3440, 100, {}, CUE.whole - 0.2, 0.6);
+  BLOB(box(ti.at(1) - 6, 3375, ti.x1 + 8, 3452), C.mustard, { dx: 12, dy: 10, a: 0.85, amp: 2.6, sp: 14 }, ti.end, 0.2);
+  PEN([[1206, 3480], [1500, 3474], [1800, 3482], [ti.x1, 3472]], { layer: 'coral', w: 6, ta: 0.06, tb: 0.25, wob: 1.1 }, ti.end + 0.2, 0.2);
   CUE.back0 = Math.max(ti.end + 0.2, LA(NLn) + 0.3); CUE.back1 = CUE.back0 + 0.8;
   CUE.e0 = CUE.back1 - 0.1; const eStep = 0.065, NB = BANDS.length - 1;
   for (let i = 0; i < NB; i++) { const te = CUE.e0 + i * eStep;
@@ -299,22 +302,22 @@ function buildPage() {
   const K = (t, s, k, dz = 1, dr = 0) => ({ t, x: SHOT[s][0], y: SHOT[s][1], z: SHOT[s][2] * dz, r: SHOT[s][3] + dr, k });
   const go = (a, s, dz = 1) => { const P = CAM[CAM.length - 1]; CAM.push({ ...P, t: Math.max(P.t + 0.05, a - 0.45), k: 'd' }, K(a + 0.4, s, 'g', dz)); };
   const hold = (t, s, dz = 1, dr = 0) => CAM.push(K(t, s, 'd', dz, dr));
-  RY.forEach((y, k) => { SHOT['q' + k] = [540, y + 60 + (960 - 760) / 1.05, 1.05, [0.8, -0.7, 0.6, -0.8, 0.7][k]]; });
+  RY.forEach((y, k) => { SHOT['q' + k] = [540, y + 75 + (960 - 700) / 1.05, 1.05, [0.8, -0.7, 0.6, -0.8, 0.7][k]]; });
   CAM = [K(0, 'hook', 'd'), K(LB(1) - 0.2, 'hook', 'd', 1.015)];
-  go(LA(2) - 0.1, 'tipsA'); hold(LB(3), 'tipsA', 1.03, 0.3);
-  go(LA(4) - 0.15, 'w1'); hold(WD(4, 'Tidak cukup') - 0.35, 'w1', 1.02);
-  go(WD(4, 'A dan D') - 0.1, 'opts'); hold(LB(4) + 0.1, 'opts', 1.02);
-  go(LA(5) - 0.15, 'w2'); hold(WD(5, 'Tidak cukup') - 0.35, 'w2', 1.02);
-  go(WD(5, 'B gugur') - 0.1, 'opts'); hold(LB(5) + 0.1, 'opts', 1.02);
-  go(LA(6) - 0.15, 'w3'); hold(WD(6, 'Jawabannya') - 0.4, 'w3', 1.02);
-  go(WD(6, 'Jawabannya') - 0.1, 'opts'); hold(CUE.ketemu + 0.05, 'opts', 1.0);
-  CAM.push(K(CUE.ketemu + 0.2, 'opts', 'p', 1.1)); CAM.push(K(CUE.ketemu + 0.9, 'opts', 'g', 1.0)); hold(LB(6) + 0.3, 'opts', 1.01);
-  go(LA(7) - 0.1, 'cara'); hold(LB(7), 'cara', 1.02);
-  [8, 9, 10, 11, 12].forEach((li, k) => { go(LA(li) - 0.15, 'q' + k); hold(LB(li) + 0.1, 'q' + k, 1.02); });
-  go(LA(13) - 0.2, 'tant'); hold(LB(13), 'tant', 1.02, -0.3);
-  go(LA(14) - 0.3, 'kom'); hold(LB(14), 'kom', 1.02);
-  go(LA(15) - 0.2, 'ad'); hold(CUE.out, 'ad', 1.02);
-  const zW = 0.33, yW = 2000;
+  go(LA(2) - 0.1, 'tipsA'); hold(LB(3) + 0.2, 'tipsA', 1.03, 0.3);
+  go(LA(4) - 0.15, 'w1'); hold(LA(5) + 0.45, 'w1', 1.02);
+  go(LA(5) + 0.9, 'opts'); hold(LB(5) + 0.2, 'opts', 1.02);
+  go(LA(6) - 0.15, 'w2'); hold(LB(6) + 0.25, 'w2', 1.02);
+  go(LA(7) - 0.15, 'w3'); hold(LA(8) + 0.3, 'w3', 1.02);
+  go(LA(8) + 0.75, 'opts'); hold(CUE.ketemu + 0.05, 'opts', 1.0);
+  CAM.push(K(CUE.ketemu + 0.2, 'opts', 'p', 1.1)); CAM.push(K(CUE.ketemu + 0.9, 'opts', 'g', 1.0)); hold(LB(8) + 0.3, 'opts', 1.01);
+  go(LA(9) - 0.1, 'cara'); hold(LB(9), 'cara', 1.02);
+  [10, 11, 12, 13, 14].forEach((li, k) => { go(LA(li) - 0.15, 'q' + k); hold(LB(li) + (k === 4 ? 0.7 : 0.15), 'q' + k, 1.02); });
+  // the last row needs a beat before the challenge
+  go(LA(15) + 0.35, 'tant'); hold(LB(15), 'tant', 1.02, -0.3);
+  go(LA(16) - 0.3, 'kom'); hold(LB(16), 'kom', 1.02);
+  go(LA(17) - 0.2, 'ad'); hold(CUE.out, 'ad', 1.02);
+  const zW = 0.3, yW = 2220;
   CAM.push({ t: CUE.whole, x: 1080, y: yW, z: zW, r: 0, k: 'g' }, { t: CUE.back0, x: 1080, y: yW, z: zW * 1.01, r: 0, k: 'd' });
   CAM.push(K(CUE.back1, 'hook', 'g'), K(DUR, 'hook', 'd'));
   CAM.sort((a, b) => a.t - b.t);
@@ -323,10 +326,11 @@ function buildPage() {
 
   // ================= host =================
   const BR = [890, 1290], BIG = [890, 1720], SM = [945, 1290, 0.55];
-  HOSTK = [[0, ...BIG, 0.8], [LA(2) - 0.4, ...BR, 0.72], [LA(4) - 0.4, ...SM], [LA(13) - 0.4, ...BR, 0.72], [CUE.out, ...BR, 0.72], [CUE.whole, 950, 1370, 0.52], [CUE.back1 - 0.1, ...BIG, 0.8]];
-  POSES = [[-1, 'palms'], [LA(2), 'wrong'], [WD(2, 'mengunci'), 'idea'], [LA(3), 'pointer'], [LA(4), 'write'], [WD(4, 'Tidak cukup'), 'crossed'], [LA(5), 'write'], [WD(5, 'Tidak cukup'), 'shrug'],
-    [LA(6), 'think'], [CUE.ketemu - 0.05, 'cheer'], [LA(7), 'present'], [LA(8), 'pointer'], [LA(9), 'write'], [LA(10), 'pointer'], [WD(10, 'Jebakannya'), 'wrong'], [LA(11), 'think'], [LA(12), 'idea'],
-    [LA(13), 'pointyou'], [LA(14), 'present'], [WD(14, 'Follow'), 'thumbs'], [LA(15), 'present'], [WD(15, 'pakai'), 'pointer'], [CUE.out + 0.4, 'wave'], [CUE.back1 - 0.1, 'palms']];
+  HOSTK = [[0, ...BIG, 0.8], [LA(2) - 0.4, ...SM], [LA(16) - 0.4, ...BR, 0.72], [CUE.out, ...BR, 0.72], [CUE.whole, 950, 1370, 0.52], [CUE.back1 - 0.1, ...BIG, 0.8]];
+  POSES = [[-1, 'palms'], [LA(2), 'wrong'], [WD(2, 'mengunci'), 'idea'], [LA(3), 'pointer'], [LA(4), 'write'], [WD(4, 'Tidak cukup'), 'shrug'], [LA(5), 'crossed'],
+    [LA(6), 'write'], [WD(6, 'Tidak cukup'), 'shrug'], [LA(7), 'think'], [WD(7, 'Cukup'), 'idea'], [CUE.ketemu - 0.05, 'cheer'], [LA(9), 'present'],
+    [LA(10), 'pointer'], [LA(11), 'write'], [LA(12), 'pointer'], [WD(12, 'Kalau'), 'wrong'], [LA(13), 'think'], [LA(14), 'idea'],
+    [LA(15), 'pointyou'], [LA(16), 'present'], [WD(16, 'Follow'), 'thumbs'], [LA(17), 'present'], [WD(17, 'pakai'), 'pointer'], [CUE.out + 0.4, 'wave'], [CUE.back1 - 0.1, 'palms']];
 }
 
 // ---------------------------------------------------------------- host (sticker sprites from the channel's set)
