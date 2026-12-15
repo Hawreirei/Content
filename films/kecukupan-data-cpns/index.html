@@ -156,7 +156,7 @@ function buildPage() {
   // ================= v02 · don't compute: does the data lock the answer to one? (tips card) =================
   LINE([['jangan dihitung!', 'coral']], 90, 2400, 76, { rot: -0.03 }, WD(2, 'Jangan') - 0.05, 0.5);
   const lk = LINE([['cukup = jawabannya ', 'graph'], ['terkunci jadi 1', 'coral']], 90, 2510, 60, { f: 'CM' }, WD(2, 'satu hal'), 1.0);
-  BLOB(box(lk.at(1) - 4, 2464, lk.x1 + 6, 2522), C.mustard, { dx: 8, dy: 6, a: 0.7, amp: 2, sp: 12 }, WD(2, 'mengunci'), 0.25);
+  BLOB(box(lk.at(1) - 4, 2464, lk.x1 + 6, 2522), C.mustard, { dx: 8, dy: 6, a: 0.7, amp: 2, sp: 12 }, Math.max(WD(2, 'mengunci'), lk.end + 0.05), 0.25);
 
   // ================= v03 · the test: two scenarios that both fit =================
   PILL('JURUS · UJI 2 KEMUNGKINAN', 420, 2630, 44, C.mustard, LA(3) - 0.15, { sp: 1.08 });
@@ -255,7 +255,7 @@ function buildPage() {
   // ================= v16 · FOLLOW =================
   PILL('FOLLOW', 1640, 2420, 54, C.blue, LA(16) - 0.25, { sp: 1.12 });
   const fw = LINE([['follow ', 'graph'], ['@hawreirei', 'coral']], 1640, 2560, 80, { align: 'center' }, WD(16, 'Follow'), 0.5);
-  BLOB(box(fw.at(1) - 6, 2498, fw.x1 + 8, 2155), C.mustard, { dx: 10, dy: 8, a: 0.8, amp: 2, sp: 12 }, fw.end, 0.25);
+  BLOB(box(fw.at(1) - 6, 2498, fw.x1 + 8, 2575), C.mustard, { dx: 10, dy: 8, a: 0.8, amp: 2, sp: 12 }, fw.end, 0.25);
   const px = fw.x0 - 62, py = 2536;   // a hand-drawn plus, like a follow button
   PEN([[px - 22, py], [px + 22, py]], { layer: 'coral', w: 5, ta: 0.05, tb: 0.05 }, fw.end + 0.2, 0.1);
   PEN([[px, py - 22], [px, py + 22]], { layer: 'coral', w: 5, ta: 0.05, tb: 0.05 }, fw.end + 0.3, 0.1);
@@ -267,7 +267,7 @@ function buildPage() {
   SHEETS[2][4] = LA(17) - 0.6;
   PILL('PERSIAPAN CPNS', 1640, 2900, 42, C.sage, LA(17) - 0.3, { sp: 1.12 });
   const sk = LINE([['SKORIN', 'graph']], 1640, 3060, 124, { align: 'center', sp: 1.1 }, WD(17, 'belajar'), 0.55);
-  BLOB(box(sk.x0 - 18, 2972, sk.x1 + 18, 2662), C.blue, { dx: 12, dy: 10, a: 0.85, amp: 2.4, sp: 14 }, WD(17, 'SKORIN') - 0.1, 0.3);
+  BLOB(box(sk.x0 - 18, 2972, sk.x1 + 18, 3082), C.blue, { dx: 12, dy: 10, a: 0.85, amp: 2.4, sp: 14 }, WD(17, 'SKORIN') - 0.1, 0.3);
   LINE([['satu web, semua latihan', 'light']], 1640, 3135, 46, { align: 'center' }, sk.end + 0.1, 0.45);
   const url = LINE([['skorin.pages.dev', 'coral']], 1640, 3220, 64, { align: 'center' }, WD(17, 'pakai') - 0.2, 0.55);
   PEN([[url.x0, 3242], [(url.x0 + url.x1) / 2, 3238], [url.x1, 3243]], { layer: 'coral', w: 5, ta: 0.06, tb: 0.2, wob: 1.0 }, url.end + 0.05, 0.25);

@@ -152,6 +152,7 @@ function BLOB(poly, col, o, t0, d) {
     for (const u of ends) path.push([u * ca - v * sa, u * sa + v * ca]);
     dir = -dir; rows++;
   }
+  if (!o.ghost) d = Math.max(d, 0.5 + 0.035 * rows);   // colour in at a hand's pace: a highlight never pops in
   const L = plen(path), stop = o.stop ?? 1, alpha = o.a ?? 0.92;
   const x0 = Math.max(0, Math.floor(PX(a) - 4)), y0 = Math.max(0, Math.floor(PY(b) - 4)), x1 = Math.min(BW, Math.ceil(PX(c) + 4)), y1 = Math.min(BH, Math.ceil(PY(e) + 4)), w = x1 - x0, h = y1 - y0;
   const toT = P => P.map(([x, y]) => [PX(x) - x0, PY(y) - y0]);
