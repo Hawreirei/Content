@@ -1,0 +1,28 @@
+Jumlah digit seribu seratus tujuh puluh enam itu lima belas, lalu enam.
+Sisa seribu seratus tujuh puluh enam dibagi sembilan, juga enam. Kebetulan?
+Bukan. Rahasianya: sepuluh itu sembilan tambah satu.
+Seratus, sembilan puluh sembilan tambah satu. Seribu, sembilan ratus sembilan puluh sembilan tambah satu.
+Sembilan, sembilan puluh sembilan, sembilan ratus sembilan puluh sembilan: semua habis dibagi sembilan.
+Sekarang bongkar seribu seratus tujuh puluh enam.
+Seribu: buang sembilan ratus sembilan puluh sembilan, sisa satu.
+Seratus: buang sembilan puluh sembilan, sisa satu.
+Tiap puluhan: buang sembilan, sisa satu. Tujuh puluhan, sisa tujuh.
+Satuannya enam, tetap enam.
+Sisanya satu, satu, tujuh, enam. Persis digit-digitnya!
+Jumlahnya lima belas. Buang sembilan lagi, sisa enam.
+Jadi jumlah digit selalu sama dengan sisa bagi sembilan.
+Kenapa digital root boleh dikalikan? Lihat sebelas kali dua belas.
+Sebelas itu sembilan tambah dua. Dua belas itu sembilan tambah tiga.
+Bagian yang kena sembilan pasti habis dibagi sembilan. Buang.
+Sisanya dua kali tiga, enam. Seratus tiga puluh dua dibagi sembilan, sisanya juga enam.
+Sekarang pasangan pembagian: dua banding tiga sama dengan empat banding enam.
+Ujung kali ujung, dua kali enam, dua belas. Tengah kali tengah, tiga kali empat, dua belas.
+Kalau pasangannya benar, dua hasil kali itu sama. Jadi sisa bagi sembilannya juga sama.
+Maka kalau digital root-nya beda, pasangan itu pasti salah. Langsung coret.
+Tapi awas angka sembilan. Sembilan kali apa pun, digital root-nya sembilan.
+Seribu dua ratus enam puluh dan seribu empat ratus empat puluh, dua-duanya kelipatan sembilan.
+Dua sisi jadi sembilan, lolos, padahal salah. Jadi digital root cuma bisa mencoret. Untuk memastikan, pakai cek selisih.
+Giliranmu: digital root dua ribu empat ratus enam puluh delapan berapa? Tulis di komentar.
+Follow, kalau mau trik cepat soal CPNS lainnya!
+Kalau mau belajar persiapan CPNS, pakai SKORIN.
+Jadi tiap kamu menjumlahkan digit, sebenarnya kamu sedang membuang sembilan.
