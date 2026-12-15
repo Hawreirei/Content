@@ -518,8 +518,9 @@ export async function build(canvas) {
 
     // ---------- E: the trap ----------
     const EL = E.L, t9 = WD(22, 'Sembilan kali');
-    for (const { k, y, at } of E.nine) { const ta = t9 - 0.2 + at; k.visible = t >= ta; k.position.y = y + 0.5 * (1 - spring(t - ta, 0.55, 16)); }
-    draw(E.n9, t, t9 + 0.5, 0.3);
+    // the block only illustrates "9 × anything"; it sinks before the camera tilts up to the board (it would sit behind the caption)
+    for (const { k, y, at } of E.nine) { const ta = t9 - 0.2 + at, out = ease.in(ramp(t, LA(23) - 0.3 + at, LA(23) + at)); k.visible = t >= ta && out < 1; k.position.y = y + 0.5 * (1 - spring(t - ta, 0.55, 16)); k.scale.setScalar(Math.max(1e-4, 1 - out)); }
+    draw(E.n9, t, t9 + 0.5, 0.3, LA(23) - 0.2);
     const swapE = LA(23) - 0.05;
     draw(EL.a, t, t9 - 0.1, 0.7, swapE); draw(EL.b, t, WD(22, 'digital root') - 0.4, 0.7, swapE); draw(EL.c, t, WD(22, 'digital root') + 0.3, 0.6, swapE);
     draw(EL.p, t, swapE + 0.2, 0.9); draw(EL.k, t, WD(23, 'kelipatan'), 0.8);
