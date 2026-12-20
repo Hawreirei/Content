@@ -206,6 +206,7 @@ export function blockFigure(o = {}) {
   }
   if (c.hat === 'chef') { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.26, 20), plastic('#FAFAF6')); h.position.y = top + 0.14; h.castShadow = true; N.add(h);
     const puff = new THREE.Mesh(new THREE.SphereGeometry(0.22, 18, 12), plastic('#FAFAF6')); puff.position.y = top + 0.3; puff.scale.y = 0.6; N.add(puff); }
+  if (c.hat === 'peci') add(part(HEAD_W * 0.98, 0.17, HEAD_W * 0.9, '#1C1A1A', { r: 0.03 }), 0, top + 0.05, 0);
   if (c.hat === 'cap') { add(part(HEAD_W + 0.04, 0.1, HEAD_W * 0.92 + 0.04, c.capColor || '#D94A3A', { r: 0.04 }), 0, top + 0.01, 0);
     add(part(HEAD_W * 0.8, 0.025, 0.18, c.capColor || '#D94A3A', { r: 0.01 }), 0, top - 0.02, HEAD_W * 0.5); }
   if (o.scale) root.scale.setScalar(o.scale);
@@ -236,6 +237,8 @@ export const BPOSES = {
   hip: { L: [0.15, 0.45], R: [0.15, 0.45], head: [0, 0] },
   lens: { L: [0.02, 0.06], R: [-1.75, -0.32], head: [0, 0.1] },
   cut: { L: [-0.9, -0.1], R: [-1.15, -0.05], head: [0, 0.35] },
+  calc: { L: [-0.55, -0.12], R: [-1.2, -0.2], head: [0, 0.3] },
+  think: { L: [-0.75, -0.35], R: [-2.35, -0.6], head: [0, -0.05] },
 };
 function pl(a, b, u) { const o = {}; for (const k of ['L', 'R', 'head']) o[k] = a[k].map((x, i) => lerp(x, b[k][i], u)); return o; }
 // keys [{t, pose}]; walk [{t0,t1}]; look [{t, v:[yaw,pitch]}]; nod [{t0,t1}]

@@ -1,38 +1,45 @@
-// "Kue yang Tidak Pernah Habis" — format "Di dunia ini…", mode blok (block-figure story animation), silent draft v2.
+// "Kue yang Tidak Pernah Habis" — format "Di dunia ini…", mode blok, silent draft v4 (±93 s).
+// v4: a longer story with a resolution: the birthday, the whole kampung in line, Pak RT and his calculator,
+// night, then every friend brings their piece back and the cake is whole again: 1/2 + 1/4 + 1/8 + … = 1.
 // Naskah: vo/el/lines.txt; shot list: TREATMENT.md; fakta: FACTS.md.
-// v2: establishing long shots of the town and of the queue, close-ups of the people waiting, day turning to dusk,
-// labels kept clear of faces, props and the caption.
-// Sets far apart: town (hook), Ibu's living room, pizza shop, the narrator's house (inside + the street behind it).
 import { THREE, PAL, MOODS, makeWorld, setMood, setCamera, spring, ramp, ease, lerp, fontsReady, mulberry32 } from './engine.js';
 import { mergeGeometries } from './lib/addons/utils/BufferGeometryUtils.js';
 import { blokLook, skyTexture, part, plastic, blockFigure, setFace, exprAt, poseBlock, label, labelTex, showLabel } from './blok.js';
 
-export const DURATION = 42.6;
-const END = 42.1;                                   // hard cut to black after the twist hold
+export const DURATION = 93.0;
+const END = 92.5;                                   // hard cut to black after the conclusion holds
 
-// spoken lines (estimate until the VO is recorded): [t0, t1, caption text as spoken, digits as digits]
+// spoken lines (estimate until the VO is recorded): [t0, t1, caption text, digits as digits]
 const LINES = [
-  [0.3, 4.9, 'Di dunia ini, kalau kamu berbagi, kamu wajib memberi tepat 1/2 dari yang kamu punya.'],
-  [5.1, 7.8, 'Ibu punya 10 permen. Adik dapat 5.'],
-  [8.1, 11.3, 'Tukang pizza punya 1 loyang. Pembeli pertama dapat setengahnya.'],
-  [11.6, 12.9, 'Nggak ada yang protes.'],
-  [13.1, 15.3, 'Masalahnya, aku cuma punya 1 kue.'],
-  [15.6, 17.4, 'Dan temanku banyak sekali.'],
-  [18.8, 20.6, 'Teman pertama dapat 1/2.'],
-  [20.8, 22.1, 'Kedua, 1/4.'],
-  [22.3, 25.1, 'Ketiga, 1/8. Keempat, 1/16.'],
-  [25.3, 28.1, 'Antreannya makin panjang. Potongannya makin tipis.'],
-  [28.3, 31.5, 'Teman kesepuluh dapat 1/1.024.'],
-  [31.8, 34.5, 'Semua orang bilang, kuemu pasti sudah habis.'],
-  [34.8, 37.0, 'Sudah 20 orang kebagian.'],
-  [37.8, 39.4, 'Kueku masih ada.'],
+  [0.3, 5.3, 'Di dunia ini, kalau kamu berbagi, kamu wajib memberi tepat 1/2 dari yang kamu punya.'],
+  [5.8, 8.7, 'Ibu punya 10 permen. Adik dapat 5.'],
+  [9.2, 12.8, 'Tukang pizza punya 1 loyang. Pembeli pertama dapat setengahnya.'],
+  [13.6, 17.0, 'Aturan ini sudah turun-temurun. Nggak ada yang protes.'],
+  [17.6, 22.6, 'Hari ini aku ulang tahun. Ibu membuatkan 1 kue lapis. Cuma 1.'],
+  [23.0, 25.4, 'Masalahnya, aku mengundang 1 kampung.'],
+  [26.0, 28.6, 'Semua datang. Semua berharap.'],
+  [29.8, 33.6, 'Raka, sahabatku, dapat 1/2. Potongan paling besar hari ini.'],
+  [34.0, 38.4, 'Kedua, 1/4. Ketiga, 1/8. Keempat, 1/16.'],
+  [38.8, 42.0, 'Siang berganti sore. Antreannya sampai ujung jalan.'],
+  [42.4, 48.6, 'Potongannya makin tipis. Teman kesepuluh dapat 1/1.024. Dia butuh kaca pembesar.'],
+  [49.0, 52.4, 'Orang-orang mulai berbisik. Kuemu pasti sudah habis.'],
+  [52.8, 55.0, 'Pak RT datang membawa kalkulator.'],
+  [55.4, 58.6, 'Malam tiba. Sudah 20 orang kebagian.'],
+  [59.4, 61.4, 'Tapi kueku masih ada.'],
+  [62.6, 67.4, 'Pak RT bingung. Kalau kuenya nggak pernah habis, ke mana semua potongannya?'],
+  [67.8, 71.8, 'Jadi semua teman kembali, dan menaruh potongannya di atas nampan.'],
+  [72.2, 73.5, '1/2,'], [73.5, 74.9, 'ditambah 1/4,'], [74.9, 76.0, 'ditambah 1/8,'], [76.0, 77.1, 'ditambah 1/16.'],
+  [77.4, 79.8, 'Potongan demi potongan, kuenya menyatu lagi.'],
+  [80.4, 87.6, 'Kesimpulannya: 1/2 + 1/4 + 1/8, terus sampai tak terhingga, hasilnya tepat 1.'],
+  [88.2, 90.2, 'Satu kue utuh.'],
 ];
-const TWIST_CAP_END = 39.4;
-// word chunks of ≤ 3 words, timed by length; the twist line stays whole
+const TWIST_CAP_END = 1e9;
+const WHOLE = ['Tapi kueku', 'Satu kue'];             // lines kept as one caption
+// word chunks of ≤ 3 words, timed by length
 const CHUNKS = [];
 for (const [t0, t1, text] of LINES) {
   const words = text.split(' '), groups = [];
-  if (text.startsWith('Kueku')) groups.push(words);
+  if (WHOLE.some(w => text.startsWith(w))) groups.push(words);
   else for (let i = 0; i < words.length;) { let n = Math.min(3, words.length - i); if (words.length - i - n === 1) n = 2; groups.push(words.slice(i, i + n)); i += n; }
   const len = groups.map(g => g.join(' ').length + 4), tot = len.reduce((a, b) => a + b, 0);
   let t = t0; groups.forEach((g, i) => { const d = (t1 - t0) * len[i] / tot; CHUNKS.push({ t0: t, t1: i === groups.length - 1 ? t1 : t + d, text: g.join(' ') }); t += d; });
@@ -49,108 +56,142 @@ for (let i = 0; i < 7; i++) Q.push({ x: -1.3 + (i % 2 ? 0.07 : -0.05), z: -2.15 
 for (let j = 0; j < 55; j++) Q.push({ x: -2.05 - j * 0.75, z: ROADZ + (j % 2 ? 0.06 : -0.05), ry: Math.PI / 2 });
 const KID = 4, HOPE = 9, DOUBT1 = 14, WH_A = 18, WH_B = 19, CROWD = [23, 26, 29, 32];
 const q = i => Q[i];
-// close-up camera on a queue member's face (they face along the line: +z on the path, +x on the street)
-const faceCam = (i, t, { d = 0.85, side = 0.3, y = 1.62, ly = 1.58, cut = true, fov = 40 } = {}) => {
-  const p = q(i), fx = Math.sin(p.ry), fz = Math.cos(p.ry), sx = Math.cos(p.ry), sz = -Math.sin(p.ry);
-  return { t, pos: v(OD, p.x + fx * d + sx * side, y, p.z + fz * d + sz * side), look: v(OD, p.x, ly, p.z), fov, cut };
-};
+
+// ---------- story clock ----------
+const T_CUT = [30.6, 34.5, 35.9, 37.3, 42.7, 43.0, 43.3, 43.6, 43.9, 44.2];       // friend k takes piece k
+for (let k = 11; k <= 20; k++) T_CUT.push(56.8 + (k - 11) * 0.2);                // 11–20 while night falls
+const T_DOOR = 24.5, T_DUSK = 38.6, T_DOUBT = 48.8, T_LENS = 47.2, T_RT = 52.8, T_NIGHT = 55.2, T_BACK = 67.6;
+const TR = [72.4, 73.6, 75.0, 76.1]; for (let k = 4; k < 20; k++) TR.push(77.4 + (k - 4) * 0.14);   // pieces return
+const TOPS = [[59.8, 62.4], [72.0, 79.8], [84.0, 99]];
+const isTop = t => TOPS.some(([a, b]) => t >= a && t < b);
 
 // ---------- shots: set, light, background; the camera keys follow ----------
 // kind: T town, H Ibu, P pizza, D inside the house, X outside the house; aerial: wide shadow box; roof: the house gets its roof
 const SHOTS = [
   { t: 0, kind: 'T', mood: 'day' },
-  { t: 5.0, kind: 'H', mood: 'room' },
-  { t: 8.0, kind: 'P', mood: 'shop' },
-  { t: 12.2, kind: 'T', mood: 'day', aerial: true },
-  { t: 13.0, kind: 'X', mood: 'day', roof: true },
-  { t: 13.9, kind: 'D', mood: 'room' },
-  { t: 15.5, kind: 'D', mood: 'room' },
-  { t: 16.3, kind: 'X', mood: 'day', roof: true, aerial: true },
+  { t: 5.6, kind: 'H', mood: 'room' },
+  { t: 9.0, kind: 'P', mood: 'shop' },
+  { t: 13.4, kind: 'T', mood: 'day', aerial: true },
   { t: 17.4, kind: 'X', mood: 'day', roof: true },
-  { t: 18.7, kind: 'D', mood: 'room' },
-  { t: 25.3, kind: 'X', mood: 'dusk', roof: true, aerial: true },
-  { t: 26.7, kind: 'D', mood: 'roomDusk' },
-  { t: 31.7, kind: 'X', mood: 'dusk', roof: true },
-  { t: 33.5, kind: 'X', mood: 'dusk', roof: true, aerial: true },
-  { t: 34.7, kind: 'D', mood: 'roomDusk' },
+  { t: 19.4, kind: 'D', mood: 'room' },
+  { t: 25.6, kind: 'X', mood: 'day', roof: true, aerial: true },
+  { t: 27.4, kind: 'X', mood: 'day', roof: true },
+  { t: 29.6, kind: 'D', mood: 'room' },
+  { t: 38.6, kind: 'X', mood: 'dusk', roof: true, aerial: true },
+  { t: 42.2, kind: 'D', mood: 'roomDusk' },
+  { t: 48.8, kind: 'X', mood: 'dusk', roof: true },
+  { t: 51.2, kind: 'X', mood: 'dusk', roof: true, aerial: true },
+  { t: 52.8, kind: 'X', mood: 'dusk', roof: true },
+  { t: 54.0, kind: 'D', mood: 'roomDusk' },
+  { t: 55.2, kind: 'X', mood: 'night', roof: true, aerial: true },
+  { t: 56.6, kind: 'D', mood: 'roomNight' },
 ];
 const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t) s = x; return s; };
 
 // every shot leaves air around the people: wide sets, full bodies, headroom; close-ups stop at the chest
-const side = (i, t, { dx = 1.8, dz = -3.6, y = 1.65, ly = 1.42, lx = -0.4, cut = true, fov = 42 } = {}) => {   // a queue member, three-quarter front, from the kerb
+const side = (i, t, { dx = 2.5, dz = -4.3, y = 1.8, ly = 1.42, lx = -0.4, cut = true, fov = 42 } = {}) => {   // a queue member, three-quarter front, from the kerb
   const p = q(i); return { t, pos: v(OD, p.x + dx, y, ROADZ + dz), look: v(OD, p.x + lx, ly, p.z), fov, cut };
 };
+const RT_PATH = [{ t: T_RT, x: -5.2 }, { t: T_RT + 1.2, x: -3.4 }];   // Pak RT walks up the street, by the kerb
+const MED = (t, z = 4.6, x = -0.5, cut = true) => ({ t, pos: v(OD, x, 1.75, z), look: v(OD, -0.5, 1.25, -0.2), fov: 42, cut });
+const FACE = (t, d = 0, cut = true) => ({ t, pos: v(OD, 1.0 - d * 0.1, 1.7, 1.7 - d * 0.15), look: v(OD, -0.95, 1.45, 0.0), fov: 42, cut });
+const TOPCAM = (t, cut = true) => ({ t, pos: v(OD, 0.0, 2.75, 0.0), look: v(OD, 0.0, 0.9, 0.0), fov: 42, cut });
 const CAM = [
-  // 1 · the rule: frame 0 = host + sign in the plaza, the street behind; the whole town from above; one pair
+  // 1 · the rule: frame 0 = host + sign in the plaza; the whole town from above; one pair
   { t: 0, pos: v(OT, 0.5, 1.75, 6.4), look: v(OT, 0, 1.75, 0), fov: 42 },
-  { t: 1.7, pos: v(OT, 0.35, 1.72, 5.9), look: v(OT, 0, 1.75, 0), fov: 42 },
-  { t: 1.7, pos: v(OT, 15, 16, 24), look: v(OT, -1, 0, -4), fov: 42, cut: true },
-  { t: 3.3, pos: v(OT, 11, 13.5, 20), look: v(OT, -1.5, 0, -4), fov: 42 },
-  { t: 3.3, pos: v(OT, -4.2, 1.45, 6.9), look: v(OT, -2.8, 1.3, 1.6), fov: 42, cut: true },
-  { t: 5.0, pos: v(OT, -4.1, 1.45, 6.4), look: v(OT, -2.8, 1.3, 1.6), fov: 42 },
+  { t: 1.8, pos: v(OT, 0.35, 1.72, 5.9), look: v(OT, 0, 1.75, 0), fov: 42 },
+  { t: 1.8, pos: v(OT, 15, 16, 24), look: v(OT, -1, 0, -4), fov: 42, cut: true },
+  { t: 3.6, pos: v(OT, 11, 13.5, 20), look: v(OT, -1.5, 0, -4), fov: 42 },
+  { t: 3.6, pos: v(OT, -4.2, 1.45, 6.9), look: v(OT, -2.8, 1.3, 1.6), fov: 42, cut: true },
+  { t: 5.6, pos: v(OT, -4.1, 1.45, 6.4), look: v(OT, -2.8, 1.3, 1.6), fov: 42 },
   // 2 · Ibu
-  { t: 5.0, pos: v(OH, -0.5, 1.7, 5.6), look: v(OH, -0.3, 1.35, -0.2), fov: 42, cut: true },
-  { t: 6.5, pos: v(OH, -0.35, 1.68, 5.2), look: v(OH, -0.25, 1.33, -0.2), fov: 42 },
-  { t: 6.5, pos: v(OH, 0.9, 1.6, 6.0), look: v(OH, 0.1, 1.2, -0.2), fov: 42, cut: true },
-  { t: 8.0, pos: v(OH, 1.1, 1.6, 5.8), look: v(OH, 0.2, 1.2, -0.2), fov: 42 },
-  // 3–4 · pizza, then the town again: nobody protests
-  { t: 8.0, pos: v(OP, -0.3, 1.8, 5.8), look: v(OP, 0.1, 1.4, -0.3), fov: 42, cut: true },
-  { t: 9.7, pos: v(OP, -0.2, 1.75, 5.4), look: v(OP, 0.15, 1.38, -0.3), fov: 42 },
-  { t: 9.7, pos: v(OP, 1.2, 1.65, 5.5), look: v(OP, 0.5, 1.25, 0.0), fov: 42, cut: true },
-  { t: 11.5, pos: v(OP, 1.1, 1.65, 5.2), look: v(OP, 0.5, 1.25, 0.0), fov: 42 },
-  { t: 11.5, pos: v(OP, 0.3, 2.0, 6.8), look: v(OP, 0.3, 1.3, -0.2), fov: 43, cut: true },
-  { t: 12.2, pos: v(OP, 0.3, 2.05, 7.1), look: v(OP, 0.3, 1.3, -0.2), fov: 43 },
-  { t: 12.2, pos: v(OT, -4.5, 5.5, 19), look: v(OT, 0.5, 1.0, -1), fov: 42, cut: true },
-  { t: 13.0, pos: v(OT, -2.5, 5.0, 18), look: v(OT, 0.5, 1.0, -1), fov: 42 },
-  // 5 · my house from across the street; inside: one cake
-  { t: 13.0, pos: v(OD, 7.5, 2.0, -10.9), look: v(OD, -1.0, 2.5, -3.0), fov: 42, cut: true },
-  { t: 13.9, pos: v(OD, 6.6, 2.0, -10.7), look: v(OD, -1.0, 2.5, -3.0), fov: 42 },
-  { t: 13.9, pos: v(OD, 0.15, 1.55, 4.0), look: v(OD, 0.05, 1.4, -0.6), fov: 42, cut: true },
-  { t: 15.5, pos: v(OD, 0.1, 1.5, 3.5), look: v(OD, 0.05, 1.38, -0.6), fov: 42 },
-  // 6 · the door bursts open; the line down the street; faces waiting
-  { t: 15.5, pos: v(OD, 0.9, 1.55, 3.6), look: v(OD, -1.3, 1.3, -1.8), fov: 42, cut: true },
-  { t: 16.3, pos: v(OD, 0.7, 1.55, 3.3), look: v(OD, -1.3, 1.32, -1.8), fov: 42 },
-  { t: 16.3, pos: v(OD, 13, 19, 9), look: v(OD, -13, 0, -9), fov: 42, cut: true },
-  { t: 17.4, pos: v(OD, 11, 23, 7), look: v(OD, -16, 0, -9), fov: 42 },
-  side(HOPE, 17.4, { dx: 2.5, dz: -4.3, y: 1.8 }), { ...side(HOPE, 18.05, { dx: 2.3, dz: -4.0, y: 1.78 }), cut: false },
-  { t: 18.05, pos: v(OD, -4.7, 1.55, -3.2), look: v(OD, -1.35, 1.0, -5.05), fov: 42, cut: true },
-  { t: 18.7, pos: v(OD, -4.5, 1.53, -3.3), look: v(OD, -1.35, 1.0, -5.05), fov: 42 },
-  // 7–9 · the first four slices
-  { t: 18.7, pos: v(OD, -0.5, 1.75, 4.6), look: v(OD, -0.5, 1.25, -0.2), fov: 42, cut: true },
-  { t: 20.7, pos: v(OD, -0.5, 1.73, 4.3), look: v(OD, -0.5, 1.25, -0.2), fov: 42 },
-  { t: 20.7, pos: v(OD, 1.0, 1.7, 1.7), look: v(OD, -0.95, 1.45, 0.0), fov: 42, cut: true },
-  { t: 22.3, pos: v(OD, 0.9, 1.7, 1.55), look: v(OD, -0.95, 1.45, 0.0), fov: 42 },
-  { t: 22.3, pos: v(OD, -0.2, 1.78, 4.5), look: v(OD, -0.5, 1.25, -0.2), fov: 42, cut: true },
-  { t: 23.7, pos: v(OD, -0.22, 1.76, 4.2), look: v(OD, -0.5, 1.25, -0.2), fov: 42 },
-  { t: 23.7, pos: v(OD, 1.05, 1.7, 1.75), look: v(OD, -0.95, 1.45, 0.0), fov: 42, cut: true },
-  { t: 25.3, pos: v(OD, 0.95, 1.7, 1.6), look: v(OD, -0.95, 1.45, 0.0), fov: 42 },
-  // 10 · dusk: the line reaches the end of the street; the slices get thin
-  { t: 25.3, pos: v(OD, 12, 24, 7), look: v(OD, -24, 0, -10), fov: 42, cut: true },
-  { t: 26.7, pos: v(OD, 10, 28, 6), look: v(OD, -30, 0, -10), fov: 42 },
-  { t: 26.7, pos: v(OD, 0.55, 1.9, 1.35), look: v(OD, 0.05, 0.9, 0.0), fov: 42, cut: true },
-  { t: 28.3, pos: v(OD, 0.5, 1.82, 1.2), look: v(OD, 0.08, 0.9, 0.0), fov: 42 },
-  // 11 · friend ten: the crumb, the lens
-  { t: 28.3, pos: v(OD, 0.25, 1.95, 0.75), look: v(OD, -0.6, 1.0, 0.02), fov: 40, cut: true },
-  { t: 29.8, pos: v(OD, 0.18, 1.9, 0.68), look: v(OD, -0.62, 1.0, 0.02), fov: 40 },
-  { t: 29.8, pos: v(OD, 1.5, 1.75, 1.5), look: v(OD, -0.95, 1.55, 0.0), fov: 42, cut: true },
-  { t: 31.7, pos: v(OD, 1.35, 1.75, 1.35), look: v(OD, -0.95, 1.57, 0.0), fov: 42 },
-  // 12 · outside at dusk, the waiting faces doubt; two whisper; then the whole street
-  side(DOUBT1, 31.7, { dx: 2.5, dz: -4.3, y: 1.8 }), { ...side(DOUBT1, 32.6, { dx: 2.3, dz: -4.0, y: 1.78 }), cut: false },
-  { t: 32.6, pos: v(OD, q(WH_A).x + 1.2, 1.95, ROADZ - 3.8), look: v(OD, q(WH_A).x - 0.4, 1.4, ROADZ), fov: 42, cut: true },
-  { t: 33.5, pos: v(OD, q(WH_A).x + 1.1, 1.92, ROADZ - 3.6), look: v(OD, q(WH_A).x - 0.4, 1.4, ROADZ), fov: 42 },
-  { t: 33.5, pos: v(OD, q(CROWD[0]).x + 7, 3.4, ROADZ - 6.5), look: v(OD, q(CROWD[1]).x - 1.5, 1.4, ROADZ), fov: 42, cut: true },
-  { t: 34.7, pos: v(OD, q(CROWD[0]).x + 6.4, 3.2, ROADZ - 6.0), look: v(OD, q(CROWD[1]).x - 1.5, 1.4, ROADZ), fov: 42 },
-  // 13 · back inside, the lamp light: twenty served
-  { t: 34.7, pos: v(OD, 0.3, 1.85, 4.0), look: v(OD, 0.3, 1.6, -0.8), fov: 42, cut: true },
-  { t: 37.0, pos: v(OD, 0.3, 1.82, 3.4), look: v(OD, 0.3, 1.62, -0.8), fov: 42 },
-  // beat: over the host's shoulder, down to the tray
-  { t: 37.0, pos: v(OD, 0.85, 2.35, -1.6), look: v(OD, 0.0, 0.88, 0.1), fov: 42, cut: true },
-  { t: 37.8, pos: v(OD, 0.78, 2.3, -1.45), look: v(OD, 0.0, 0.88, 0.08), fov: 42 },
-  // 14 · the twist: straight down, still
-  { t: 37.8, pos: v(OD, 0.0, 2.75, 0.0), look: v(OD, 0.0, 0.9, 0.0), fov: 42, cut: true },
-  { t: END, pos: v(OD, 0.0, 2.75, 0.0), look: v(OD, 0.0, 0.9, 0.0), fov: 42 },
+  { t: 5.6, pos: v(OH, -0.5, 1.7, 5.6), look: v(OH, -0.3, 1.35, -0.2), fov: 42, cut: true },
+  { t: 7.2, pos: v(OH, -0.35, 1.68, 5.2), look: v(OH, -0.25, 1.33, -0.2), fov: 42 },
+  { t: 7.2, pos: v(OH, 0.9, 1.6, 6.0), look: v(OH, 0.1, 1.2, -0.2), fov: 42, cut: true },
+  { t: 9.0, pos: v(OH, 1.1, 1.6, 5.8), look: v(OH, 0.2, 1.2, -0.2), fov: 42 },
+  // 3 · pizza
+  { t: 9.0, pos: v(OP, -0.3, 1.8, 5.8), look: v(OP, 0.1, 1.4, -0.3), fov: 42, cut: true },
+  { t: 10.8, pos: v(OP, -0.2, 1.75, 5.4), look: v(OP, 0.15, 1.38, -0.3), fov: 42 },
+  { t: 10.8, pos: v(OP, 1.2, 1.65, 5.5), look: v(OP, 0.5, 1.25, 0.0), fov: 42, cut: true },
+  { t: 12.6, pos: v(OP, 1.1, 1.65, 5.2), look: v(OP, 0.5, 1.25, 0.0), fov: 42 },
+  { t: 12.6, pos: v(OP, 0.3, 2.0, 6.8), look: v(OP, 0.3, 1.3, -0.2), fov: 43, cut: true },
+  { t: 13.4, pos: v(OP, 0.3, 2.05, 7.1), look: v(OP, 0.3, 1.3, -0.2), fov: 43 },
+  // 4 · the rule is old: the whole kampung from high up, then everyone nods
+  { t: 13.4, pos: v(OT, 16, 30, 30), look: v(OT, -6, 0, -10), fov: 42, cut: true },
+  { t: 15.4, pos: v(OT, 12, 25, 26), look: v(OT, -5, 0, -9), fov: 42 },
+  { t: 15.4, pos: v(OT, -4.5, 5.5, 19), look: v(OT, 0.5, 1.0, -1), fov: 42, cut: true },
+  { t: 17.4, pos: v(OT, -2.5, 5.0, 18), look: v(OT, 0.5, 1.0, -1), fov: 42 },
+  // 5 · my birthday: the house with balloons; inside, the banner; one cake
+  { t: 17.4, pos: v(OD, 4.2, 1.9, -11.4), look: v(OD, -1.4, 2.0, -4.0), fov: 42, cut: true },
+  { t: 19.4, pos: v(OD, 3.4, 1.9, -11.1), look: v(OD, -1.4, 2.0, -4.0), fov: 42 },
+  { t: 19.4, pos: v(OD, 0.2, 1.8, 5.4), look: v(OD, 0.0, 1.7, -0.8), fov: 42, cut: true },
+  { t: 21.2, pos: v(OD, 0.15, 1.75, 4.8), look: v(OD, 0.0, 1.65, -0.8), fov: 42 },
+  { t: 21.2, pos: v(OD, 0.4, 1.55, 2.3), look: v(OD, 0.0, 0.95, 0.0), fov: 42, cut: true },
+  { t: 22.8, pos: v(OD, 0.35, 1.5, 2.0), look: v(OD, 0.0, 0.95, 0.0), fov: 42 },
+  // 6 · the whole kampung: the door bursts open; the line down the street; faces waiting
+  { t: 22.8, pos: v(OD, 0.15, 1.55, 4.0), look: v(OD, 0.05, 1.4, -0.6), fov: 42, cut: true },
+  { t: 24.4, pos: v(OD, 0.1, 1.5, 3.6), look: v(OD, 0.05, 1.38, -0.6), fov: 42 },
+  { t: 24.4, pos: v(OD, 0.9, 1.55, 3.6), look: v(OD, -1.3, 1.3, -1.8), fov: 42, cut: true },
+  { t: 25.6, pos: v(OD, 0.7, 1.55, 3.3), look: v(OD, -1.3, 1.32, -1.8), fov: 42 },
+  { t: 25.6, pos: v(OD, 13, 19, 9), look: v(OD, -13, 0, -9), fov: 42, cut: true },
+  { t: 27.4, pos: v(OD, 11, 23, 7), look: v(OD, -16, 0, -9), fov: 42 },
+  side(HOPE, 27.4), { ...side(HOPE, 28.6, { dx: 2.3, dz: -4.0, y: 1.78 }), cut: false },
+  { t: 28.6, pos: v(OD, -4.7, 1.55, -3.2), look: v(OD, -1.35, 1.0, -5.05), fov: 42, cut: true },
+  { t: 29.6, pos: v(OD, -4.5, 1.53, -3.3), look: v(OD, -1.35, 1.0, -5.05), fov: 42 },
+  // 7 · Raka: the biggest piece of the day
+  MED(29.6), MED(32.2, 4.3, -0.5, false),
+  FACE(32.2), FACE(34.0, 1, false),
+  // 8 · two, three (wide), four (close)
+  MED(34.0, 4.6, -0.2), MED(37.0, 4.2, -0.22, false),
+  FACE(37.0), FACE(38.6, 1, false),
+  // 9 · dusk: the line reaches the end of the street
+  { t: 38.6, pos: v(OD, 12, 24, 7), look: v(OD, -24, 0, -10), fov: 42, cut: true },
+  { t: 42.2, pos: v(OD, 9, 29, 6), look: v(OD, -30, 0, -10), fov: 42 },
+  // 10 · thinner and thinner; friend ten and the lens
+  { t: 42.2, pos: v(OD, 0.55, 1.9, 1.35), look: v(OD, 0.05, 0.9, 0.0), fov: 42, cut: true },
+  { t: 44.4, pos: v(OD, 0.5, 1.82, 1.2), look: v(OD, 0.08, 0.9, 0.0), fov: 42 },
+  { t: 44.4, pos: v(OD, 0.25, 1.95, 0.75), look: v(OD, -0.6, 1.0, 0.02), fov: 40, cut: true },
+  { t: 45.8, pos: v(OD, 0.18, 1.9, 0.68), look: v(OD, -0.62, 1.0, 0.02), fov: 40 },
+  { t: 45.8, pos: v(OD, 1.5, 1.75, 1.5), look: v(OD, -0.95, 1.55, 0.0), fov: 42, cut: true },
+  { t: 48.8, pos: v(OD, 1.3, 1.75, 1.3), look: v(OD, -0.95, 1.57, 0.0), fov: 42 },
+  // 11 · the whispers
+  side(DOUBT1, 48.8), { ...side(DOUBT1, 50.0, { dx: 2.3, dz: -4.0, y: 1.78 }), cut: false },
+  { t: 50.0, pos: v(OD, q(WH_A).x + 1.2, 1.95, ROADZ - 3.8), look: v(OD, q(WH_A).x - 0.4, 1.4, ROADZ), fov: 42, cut: true },
+  { t: 51.2, pos: v(OD, q(WH_A).x + 1.1, 1.92, ROADZ - 3.6), look: v(OD, q(WH_A).x - 0.4, 1.4, ROADZ), fov: 42 },
+  { t: 51.2, pos: v(OD, q(CROWD[0]).x + 7, 3.4, ROADZ - 6.5), look: v(OD, q(CROWD[1]).x - 1.5, 1.4, ROADZ), fov: 42, cut: true },
+  { t: 52.8, pos: v(OD, q(CROWD[0]).x + 6.4, 3.2, ROADZ - 6.0), look: v(OD, q(CROWD[1]).x - 1.5, 1.4, ROADZ), fov: 42 },
+  // 12 · Pak RT walks up the line with his calculator, and comes in
+  { t: 52.8, pos: v(OD, -1.2, 1.7, -11.4), look: v(OD, -5.4, 1.35, -9.2), fov: 42, cut: true },
+  { t: 54.0, pos: v(OD, -0.6, 1.7, -11.2), look: v(OD, -3.6, 1.35, -9.2), fov: 42 },
+  { t: 54.0, pos: v(OD, 0.9, 1.6, 3.8), look: v(OD, -1.3, 1.3, -1.6), fov: 42, cut: true },
+  { t: 55.2, pos: v(OD, 0.75, 1.6, 3.5), look: v(OD, -1.2, 1.3, -1.4), fov: 42 },
+  // 13 · night: the street under the lamps; inside, the counter runs to twenty
+  { t: 55.2, pos: v(OD, 12, 20, 6), look: v(OD, -16, 0, -10), fov: 42, cut: true },
+  { t: 56.6, pos: v(OD, 10.5, 18.5, 5), look: v(OD, -16, 0, -10), fov: 42 },
+  { t: 56.6, pos: v(OD, 0.45, 1.85, 4.2), look: v(OD, 0.35, 1.6, -0.8), fov: 42, cut: true },
+  { t: 59.0, pos: v(OD, 0.42, 1.82, 3.6), look: v(OD, 0.35, 1.62, -0.8), fov: 42 },
+  // 14 · over the shoulder, down: the piece is still there
+  { t: 59.0, pos: v(OD, 0.85, 2.35, -1.6), look: v(OD, 0.0, 0.88, 0.1), fov: 42, cut: true },
+  { t: 59.8, pos: v(OD, 0.78, 2.3, -1.45), look: v(OD, 0.0, 0.88, 0.08), fov: 42 },
+  TOPCAM(59.8), TOPCAM(62.4, false),
+  // 15 · Pak RT's calculator; then the two of them, puzzled
+  { t: 62.4, pos: v(OD, -1.0, 1.72, 0.95), look: v(OD, 1.15, 1.36, -0.5), fov: 42, cut: true },
+  { t: 64.6, pos: v(OD, -0.82, 1.71, 0.82), look: v(OD, 1.15, 1.38, -0.5), fov: 42 },
+  { t: 64.6, pos: v(OD, 1.7, 1.8, 4.4), look: v(OD, 0.45, 1.4, -0.3), fov: 42, cut: true },
+  { t: 67.6, pos: v(OD, 1.5, 1.78, 4.0), look: v(OD, 0.45, 1.4, -0.3), fov: 42 },
+  // 16 · everyone comes back with their piece
+  { t: 67.6, pos: v(OD, 0.9, 1.6, 3.8), look: v(OD, -1.3, 1.3, -1.4), fov: 42, cut: true },
+  { t: 69.6, pos: v(OD, 0.75, 1.6, 3.5), look: v(OD, -1.2, 1.3, -1.2), fov: 42 },
+  { t: 69.6, pos: v(OD, 0.2, 2.2, 5.2), look: v(OD, 0.0, 1.1, -0.2), fov: 42, cut: true },
+  { t: 72.0, pos: v(OD, 0.2, 2.1, 4.7), look: v(OD, 0.0, 1.1, -0.2), fov: 42 },
+  // 17 · the pieces go home: straight down
+  TOPCAM(72.0), TOPCAM(79.8, false),
+  // 18 · the whole cake again, everyone cheers; then the conclusion, from above
+  { t: 79.8, pos: v(OD, 0.2, 2.1, 5.0), look: v(OD, 0.0, 1.25, -0.2), fov: 42, cut: true },
+  { t: 84.0, pos: v(OD, 0.2, 2.0, 4.4), look: v(OD, 0.0, 1.25, -0.2), fov: 42 },
+  TOPCAM(84.0), TOPCAM(END, false),
 ];
-const TOP_T = 37.8;
+const TOP_T = 0;   // (v4 uses isTop)
 
 // ---------- set dressing ----------
 function ground(g, size, color) { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), plastic(color)); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; g.add(m); return m; }
@@ -572,15 +613,22 @@ function street(g, { roadZ, x0, x1, seed, skipNear = [], skipFar = [], nearLots 
   return { nearZ, farZ, SW, RW };
 }
 
-// when each friend gets a piece (the wall counter goes up then)
-const T_CUT = [19.2, 21.15, 22.45, 23.95, 26.85, 27.13, 27.41, 27.69, 27.97, 28.25];
-for (let k = 11; k <= N_CUTS; k++) T_CUT.push(32.1 + (k - 11) * 0.26);
-
 // ---------- light: dusk outside, lamp light inside ----------
 MOODS.dusk = { bg: '#E9A27A', fog: ['#E6A584', 55, 210], hemi: ['#FFD6B0', '#5E4658', 0.85], key: ['#FFB27A', 2.5, [-7, 4, 3]], fill: ['#8C7FE0', 0.65, [5, 3, -2]],
   grade: { exposure: 1.05, contrast: 1.08, sat: 1.12, shadow: [0.9, 0.92, 1.1], high: [1.06, 0.99, 0.92] } };
 MOODS.roomDusk = { bg: '#D9BC98', fog: ['#D9BC98', 14, 50], hemi: ['#FFE0BC', '#5E4A3E', 0.7], key: ['#FFC88C', 2.3, [2, 7, 4]], fill: ['#8E9AD8', 0.5, [-5, 3, -1]],
   grade: { exposure: 1.0, contrast: 1.1, sat: 1.05, shadow: [0.88, 0.92, 1.1], high: [1.06, 1.0, 0.93] } };
+MOODS.night = { bg: '#1B2546', fog: ['#1E2850', 60, 220], hemi: ['#5A6EB0', '#141826', 0.4], key: ['#9FB4FF', 0.75, [-6, 9, 4]], fill: ['#FFB46A', 0.45, [5, 3, -2]],
+  grade: { exposure: 0.9, contrast: 1.1, sat: 1.05, shadow: [0.85, 0.9, 1.15], high: [1.02, 1.0, 0.95] } };
+MOODS.roomNight = { bg: '#3A3550', fog: ['#3A3550', 14, 50], hemi: ['#FFD2A0', '#2E2430', 0.5], key: ['#FFBE70', 1.9, [1, 7, 3]], fill: ['#7D8CD8', 0.45, [-5, 3, -1]],
+  grade: { exposure: 1.02, contrast: 1.1, sat: 1.05, shadow: [0.88, 0.9, 1.1], high: [1.06, 1.0, 0.92] } };
+function nightTexture() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#0E1530'); gr.addColorStop(0.6, '#25356A'); gr.addColorStop(1, '#4C4A7C');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 512); const r = mulberry32(5);
+  for (let i = 0; i < 120; i++) { g.fillStyle = `rgba(255,255,240,${0.4 + r() * 0.6})`; g.fillRect(r() * 256, r() * 300, 1.6, 1.6); }
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+}
 function duskTexture() {
   const c = document.createElement('canvas'); c.width = 8; c.height = 256; const g = c.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#4E4A9A'); gr.addColorStop(0.45, '#C4709A'); gr.addColorStop(0.75, '#F2946A'); gr.addColorStop(1, '#FFD08A');
@@ -595,7 +643,7 @@ export async function build(canvas) {
   MOODS.day.fog = ['#CFE8F8', 60, 230];
   camera.far = 260; camera.updateProjectionMatrix(); world.comp.uniforms.far.value = 260;
   const lampM = new THREE.MeshBasicMaterial({ color: '#FFF1C2' });
-  const sky = skyTexture(), dusk = duskTexture(), roomBg = new THREE.Color(PAL.cream);
+  const sky = skyTexture(), dusk = duskTexture(), nightSky = nightTexture(), roomBg = new THREE.Color(PAL.cream);
   const labels = [];
   const L = (lines, o) => { const lb = label(lines, o); scene.add(lb); world.noNormal.push(lb); labels.push(lb); return lb; };
   const host = blockFigure({ host: true, hair: 'host' }); scene.add(host);
@@ -626,6 +674,8 @@ export async function build(canvas) {
     kite(T, -16, 17, -14, '#E24B4B', 1); kite(T, 12, 21, -26, '#3D7DD8', 2); kite(T, 30, 19, -34, '#F2B632', 3);
     LIFE.push({ g: T, f: t => { poseBlock(kid1, t, [{ t: 0, pose: 'point' }], { look: [{ t: 0, v: [0, -0.5] }] }); poseBlock(kid2, t, [{ t: 0, pose: 'cheer' }], { look: [{ t: 0, v: [0, -0.4] }] });
       poseBlock(sit, t, [{ t: 0, pose: 'idle' }]); poseBlock(vendor, t, [{ t: 0, pose: 'idle' }], { look: [{ t: 0, v: [0.3, 0] }] }); } });
+    const prtT = blockFigure({ shirt: '#F4F1E6', pants: '#3A3A3A', hair: 'short', hairColor: '#8E8E8E', hat: 'peci', skin: '#C98E6B' }); prtT.position.set(-10.2, 0.1, 1.9); prtT.rotation.y = 0.5; T.add(prtT);
+    LIFE.push({ g: T, f: t => { if (!T.visible) return; poseBlock(prtT, t, [{ t: 0, pose: 'hip' }], { nod: [{ t0: 15.9, t1: 16.7 }] }); setFace(prtT, 'smile', t, 71); } });
     birdFlock(T, 0, 18, -30, 7, 3); birdFlock(T, 40, 24, -45, 5, 4); clouds(T, 10, 5, 42, -90, 260);
   }
   const signRule = L([[{ text: 'DI DUNIA INI', color: INK }], [{ text: 'BERBAGI = ', color: INK }, { text: '1/2', color: BLUE }]], { w: 1.9, h: 0.79 });
@@ -753,12 +803,27 @@ export async function build(canvas) {
   const LAMP = [];
   { const cord = part(0.02, 0.9, 0.02, '#3A3F48', { r: 0.005 }); cord.position.set(0, 3.15, 0); cord.userData.keep = true; D.add(cord); LAMP.push(cord);
     const shade = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.2, 20, 1, true), plastic('#F2B632', { side: THREE.DoubleSide })); shade.position.set(0, 2.25, 0); shade.userData.keep = true; D.add(shade); LAMP.push(shade); }
+  const balloons = [];
+  { const BC = ['#E24B4B', '#F2B632', '#3D7DD8', '#F07FB0', '#3FAE5A', '#9B59D0'];
+    [[-3.7, 2.3, -1.25], [-3.3, 2.55, -1.35], [-3.95, 2.6, -1.15], [3.6, 2.4, -1.25], [3.95, 2.25, -1.1], [-2.25, 1.95, -6.4], [-2.45, 2.25, -6.5], [-2.0, 2.4, -6.3], [-0.35, 2.0, -6.4], [-0.15, 2.3, -6.5], [-0.5, 2.45, -6.3]].forEach(([x, y, z], i) => {
+      const b = new THREE.Group(); const s = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 14), plastic(BC[i % 6])); s.scale.y = 1.15; s.castShadow = true; b.add(s);
+      const st = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.9, 0.01), plastic('#F4F1E6')); st.position.y = -0.65; b.add(st);
+      b.userData = { x: OD.x + x, y, z: OD.z + z, ph: i * 1.3 }; scene.add(b); balloons.push(b); }); }
+  const prt = blockFigure({ shirt: '#F4F1E6', pants: '#3A3A3A', hair: 'short', hairColor: '#8E8E8E', hat: 'peci', skin: '#C98E6B' }); scene.add(prt);
+  const calc = new THREE.Group(); scene.add(calc);
+  { put(calc, part(0.16, 0.035, 0.24, '#2B2F36', { r: 0.01 }), 0, 0, 0); put(calc, box(0.12, 0.01, 0.06, '#BFD9A8'), 0, 0.02, -0.07);
+    for (let a = 0; a < 3; a++) for (let b = 0; b < 4; b++) put(calc, box(0.028, 0.012, 0.028, b === 3 ? '#F2B632' : '#E9ECEF'), -0.04 + a * 0.04, 0.02, -0.01 + b * 0.034); }
+  const RSPOT = [[-1.0, 0.05, Math.PI / 2], [-1.0, -0.7, Math.PI / 2], [-1.75, 0.45, Math.PI / 2], [-1.75, -0.4, Math.PI / 2], [1.8, 0.45, -Math.PI / 2],
+    [1.05, 0.25, -Math.PI / 2], [-0.7, -1.25, 0], [0.75, -1.3, 0], [1.8, -0.35, -Math.PI / 2], [-1.65, 1.05, 2.0]];
   const tray = part(0.64, 0.025, 0.64, '#C9CDD3', { r: 0.01 }); tray.position.set(OD.x, 0.7925, OD.z); scene.add(tray);
   { const rim = (w, d, x, z) => { const m = part(w, 0.035, d, '#B8BCC4', { r: 0.008 }); m.position.set(OD.x + x, 0.81, OD.z + z); scene.add(m); };
     rim(0.66, 0.02, 0, -0.32); rim(0.66, 0.02, 0, 0.32); rim(0.02, 0.66, -0.32, 0); rim(0.02, 0.66, 0.32, 0); }
   const counterBoard = part(0.66, 0.42, 0.05, '#2F3B35', { r: 0.02 }); counterBoard.position.set(0.62, 2.02, -1.74); D.add(counterBoard);
   const cntTex = new Map(), counterMat = new THREE.MeshBasicMaterial();
   const counterFace = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), counterMat); counterFace.position.set(0.62, 2.02, -1.71); counterFace.userData.keep = true; D.add(counterFace);
+  { const bn = signBoard(D, 'SELAMAT ULANG TAHUN!', 0.1, 3.0, -1.72, 2.5, 0.4, '#FFFFFF', '#E24B4B'); bn.userData.keep = true;
+    const FL = ['#F2B632', '#3D7DD8', '#3FAE5A', '#F07FB0', '#9B59D0'];
+    for (let k = 0; k < 22; k++) { const x = -4.2 + k * 0.4, y = 3.38 - 0.22 * Math.sin(Math.PI * ((k % 11) / 10)); const f = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.26, 3), plastic(FL[k % 5])); f.rotation.set(Math.PI, 0, 0); f.position.set(x, y, -1.7); D.add(f); } }
   bake(D);
   traffic(D, -12.0, -110, 40, 9, { cars: 5, bikes: 3, walkers: [[-16.4, 5]], only: -1 });
   birdFlock(D, -20, 18, -35, 6, 7); clouds(D, 10, 8, 42, -95, 260);
@@ -799,6 +864,11 @@ export async function build(canvas) {
   const frLab = FR.map(s => L([[{ text: s, color: Y }]], { w: s.length > 5 ? 0.5 : 0.38, h: 0.21 }));
   const doubt = Array.from({ length: 7 }, (_, i) => L([[{ text: '0?', color: RED }]], i >= 3 ? { w: 0.6, h: 0.42 } : { w: 0.3, h: 0.21 }));
   const sisa = L([[{ text: 'sisa ', color: INK }, { text: '1/1.048.576', color: Y }]], { w: 0.62, h: 0.15 });
+  const calcLab = L([[{ text: '0,999999…', color: INK }]], { w: 0.62, h: 0.2 });
+  const EQ = [['1/2'], ['1/2 + 1/4'], ['1/2 + 1/4 + 1/8'], ['1/2 + 1/4 + 1/8', '+ 1/16'], ['1/2 + 1/4 + 1/8', '+ 1/16 + …']];
+  const eqL = EQ.map((ls, i) => L(ls.map(s => [{ text: s, color: Y }]), { w: [0.3, 0.48, 0.64, 0.64, 0.64][i], h: ls.length > 1 ? 0.27 : 0.14 }));
+  const eqF = L([[{ text: '1/2 + 1/4 + 1/8 + …', color: Y }], [{ text: '= 1', color: INK }]], { w: 0.66, h: 0.28 });
+  const START = REG.map((r, k) => { const s = RSPOT[Math.min(k, 9)], a = k * 2.4; return k < 10 ? new THREE.Vector3(OD.x + s[0] * 0.75, 1.25, OD.z + s[1] * 0.75) : new THREE.Vector3(OD.x + Math.sin(a) * 0.35, 1.5, OD.z + Math.cos(a) * 0.35); });
 
   const cap = document.getElementById('cap'), black = document.getElementById('black');
   const hp = new THREE.Vector3(), hq = new THREE.Vector3(), h2 = new THREE.Vector3();
@@ -810,13 +880,15 @@ export async function build(canvas) {
     t = Math.max(0, Math.min(DURATION - 1e-4, t));
     const S = shotAt(t), kind = S.kind, inHouse = kind === 'D' || kind === 'X';
     setMood(world, S.mood);
+    if (S.aerial) { scene.fog.near = 110; scene.fog.far = 420; }
     T.visible = kind === 'T'; H.visible = kind === 'H'; P.visible = kind === 'P'; D.visible = inHouse;
     for (const l of LIFE) l.f(t);
-    const duskOut = S.mood === 'dusk' || S.mood === 'roomDusk';
-    scene.background = kind === 'H' || kind === 'P' ? roomBg : duskOut ? dusk : sky;
+    const duskOut = S.mood === 'dusk' || S.mood === 'roomDusk', night = S.mood === 'night' || S.mood === 'roomNight';
+    scene.background = kind === 'H' || kind === 'P' ? roomBg : night ? nightSky : duskOut ? dusk : sky;
+    { const gm = plastic(GLASS); gm.emissive.set(night ? '#FFC870' : duskOut ? '#F5B26A' : '#000000'); gm.emissiveIntensity = night ? 0.9 : duskOut ? 0.3 : 0; }
     if (kind === 'H') roomBg.set('#F3E6CF'); if (kind === 'P') roomBg.set('#F6E1C2');
     const outdoor = kind === 'T' || kind === 'X', big = S.aerial ? 48 : outdoor ? 20 : 6; if (sc.right !== big) { sc.left = sc.bottom = -big; sc.right = sc.top = big; sc.far = outdoor ? 160 : 30; sc.updateProjectionMatrix(); }
-    const top = t >= TOP_T;
+    const top = isTop(t);
     camera.up.set(0, top ? 0 : 1, top ? -1 : 0);
     if (S.aerial) { world.sun.position.multiplyScalar(1); }
     setCamera(world, t, CAM, { sway: top ? 0 : 0.012 });
@@ -827,14 +899,16 @@ export async function build(canvas) {
     // --- host ---
     if (kind === 'T') {
       host.visible = true; host.position.set(0, 0, 0); host.rotation.y = 0;
-      poseBlock(host, t, [{ t: 0, pose: 'hold' }], { nod: [{ t0: 12.3, t1: 12.9 }] });
+      poseBlock(host, t, [{ t: 0, pose: 'hold' }], { nod: [{ t0: 15.9, t1: 16.7 }] });
       setFace(host, exprAt([{ t: 0, e: 'neutral' }, { t: 1.2, e: 'smile' }], t), t, 2);
     } else if (inHouse) {
       host.visible = !top;
       host.position.set(OD.x, 0, OD.z - 0.62); host.rotation.y = 0;
-      poseBlock(host, t, [{ t: 0, pose: 'idle' }, { t: 18.5, pose: 'cut' }, { t: 28.4, pose: 'idle' }, { t: 34.6, pose: 'idle' }],
-        { look: [{ t: 0, v: [0, 0.05] }, { t: 15.5, v: [0, 0] }, { t: 15.7, v: [0.65, -0.05] }, { t: 18.5, v: [0.3, 0.3] }, { t: 34.6, v: [0, 0.05] }, { t: 36.8, v: [0, 0.12] }, { t: 37.3, v: [0, 0.5] }] });
-      setFace(host, exprAt([{ t: 0, e: 'flat' }, { t: 15.6, e: 'surprise' }, { t: 18.6, e: 'neutral' }, { t: 26.7, e: 'worried' }, { t: 28.4, e: 'flat' }, { t: 34.7, e: 'worried' }, { t: 36.2, e: 'flat' }], t), t, 2);
+      poseBlock(host, t, [{ t: 0, pose: 'idle' }, { t: 19.5, pose: 'wave' }, { t: 20.8, pose: 'idle' }, { t: 29.9, pose: 'cut' }, { t: 44.6, pose: 'idle' }, { t: 64.8, pose: 'shrug' }, { t: 66.9, pose: 'idle' }, { t: 80.1, pose: 'cheer' }],
+        { look: [{ t: 0, v: [0, 0.05] }, { t: T_DOOR, v: [0, 0] }, { t: T_DOOR + 0.2, v: [0.65, -0.05] }, { t: 29.9, v: [0.3, 0.3] }, { t: 54.2, v: [0.6, 0] }, { t: 56.6, v: [0, 0.05] }, { t: 58.4, v: [0, 0.12] }, { t: 58.9, v: [0, 0.5] },
+          { t: 62.4, v: [-0.55, 0.05] }, { t: 67.8, v: [0.65, 0] }, { t: 69.6, v: [0, 0.3] }, { t: 80.0, v: [0, -0.05] }], wave: t > 19.5 && t < 20.8 });
+      setFace(host, exprAt([{ t: 0, e: 'smile' }, { t: 21.0, e: 'flat' }, { t: T_DOOR + 0.05, e: 'surprise' }, { t: 29.9, e: 'neutral' }, { t: 42.2, e: 'worried' }, { t: 44.6, e: 'flat' }, { t: 56.6, e: 'worried' },
+        { t: 59.2, e: 'flat' }, { t: 62.4, e: 'skeptic' }, { t: 67.8, e: 'surprise' }, { t: 69.6, e: 'neutral' }, { t: 74.0, e: 'smile' }], t), t, 2);
     } else host.visible = false;
 
     // --- town ---
@@ -844,10 +918,10 @@ export async function build(canvas) {
       scene.updateMatrixWorld();
       const a = handPos(host, 'L', hp), b = handPos(host, 'R', h2);
       carry.position.set((a.x + b.x) / 2, (a.y + b.y) / 2 + 0.06, (a.z + b.z) / 2 + 0.06);
-      signRule.position.set(0, 2.62, -0.25); showLabel(signRule, camera, t, -1, 1.7);
+      signRule.position.set(0, 2.62, -0.25); showLabel(signRule, camera, t, -1, 1.8);
       PAIRS.forEach((p, i) => {
-        poseBlock(p.giver, t, [{ t: 0, pose: 'give' }, { t: p.tEx + 0.7, pose: 'idle' }], { nod: [{ t0: 12.25 + i * 0.07, t1: 12.95 }] });
-        poseBlock(p.taker, t, [{ t: 0, pose: 'idle' }, { t: p.tEx - 0.3, pose: 'takeL' }], { nod: [{ t0: 12.3 + i * 0.05, t1: 12.95 }] });
+        poseBlock(p.giver, t, [{ t: 0, pose: 'give' }, { t: p.tEx + 0.7, pose: 'idle' }], { nod: [{ t0: 15.85 + i * 0.07, t1: 16.75 }] });
+        poseBlock(p.taker, t, [{ t: 0, pose: 'idle' }, { t: p.tEx - 0.3, pose: 'takeL' }], { nod: [{ t0: 15.9 + i * 0.05, t1: 16.75 }] });
         setFace(p.giver, t < p.tEx ? 'neutral' : 'smile', t, p.seed); setFace(p.taker, t < p.tEx + 0.2 ? 'neutral' : 'smile', t, p.seed + 50);
       });
       scene.updateMatrixWorld();
@@ -859,51 +933,53 @@ export async function build(canvas) {
         p.a.position.copy(a0); if (after) p.a.position.set(ha.x, ha.y + 0.06, ha.z);
         p.b.position.set(lerp(b0.x, hb.x, u), lerp(b0.y, hb.y + 0.06, u) + 0.08 * Math.sin(Math.PI * u), lerp(b0.z, hb.z, u));
         above(p.lab, p.taker, i ? 0.5 : 0.3);
-        showLabel(p.lab, camera, t, p.tEx + 0.3, 5.0); if (t >= 12.2) showLabel(p.lab, camera, t, 12.25 + i * 0.06);
+        showLabel(p.lab, camera, t, p.tEx + 0.3, 5.6); if (t >= 15.4) showLabel(p.lab, camera, t, 15.45 + i * 0.06);
       });
     }
 
     // --- Ibu ---
     if (kind === 'H') {
-      poseBlock(ibu, t, [{ t: 0, pose: 'idle' }, { t: 6.6, pose: 'give' }]); poseBlock(adik, t, [{ t: 0, pose: 'idle' }, { t: 7.1, pose: 'cheer' }]);
-      setFace(ibu, exprAt([{ t: 0, e: 'smile' }, { t: 6.6, e: 'neutral' }], t), t, 8); setFace(adik, t < 7.0 ? 'neutral' : 'smile', t, 9);
+      poseBlock(ibu, t, [{ t: 0, pose: 'idle' }, { t: 7.3, pose: 'give' }]); poseBlock(adik, t, [{ t: 0, pose: 'idle' }, { t: 7.8, pose: 'cheer' }]);
+      setFace(ibu, exprAt([{ t: 0, e: 'smile' }, { t: 7.3, e: 'neutral' }], t), t, 8); setFace(adik, t < 7.7 ? 'neutral' : 'smile', t, 9);
       candies.forEach((c, i) => {
-        const x0 = -0.62 + i * 0.075, give = i >= 5, u = give ? ease.inOut(ramp(t, 6.7 + (i - 5) * 0.06, 7.2 + (i - 5) * 0.06)) : 0;
-        const s = spring(t - (5.25 + i * 0.07), 0.5, 15); c.scale.setScalar(Math.max(s, 1e-4)); c.visible = s > 0.002;
+        const x0 = -0.62 + i * 0.075, give = i >= 5, u = give ? ease.inOut(ramp(t, 7.4 + (i - 5) * 0.06, 7.9 + (i - 5) * 0.06)) : 0;
+        const s = spring(t - (5.85 + i * 0.07), 0.5, 15); c.scale.setScalar(Math.max(s, 1e-4)); c.visible = s > 0.002;
         c.position.set(OH.x + x0 + u * 0.75, 0.81 + 0.06 * Math.sin(Math.PI * u), OH.z + 0.3 + u * 0.02);
       });
       scene.updateMatrixWorld();
-      above(ibu10, ibu); showLabel(ibu10, camera, t, 5.45, 6.85);
-      above(ibu5, ibu); showLabel(ibu5, camera, t, 6.95);
-      above(adik5, adik, 0.3); showLabel(adik5, camera, t, 7.15);
+      above(ibu10, ibu); showLabel(ibu10, camera, t, 6.05, 7.55);
+      above(ibu5, ibu); showLabel(ibu5, camera, t, 7.65);
+      above(adik5, adik, 0.3); showLabel(adik5, camera, t, 7.85);
     } else candies.forEach(c => (c.visible = false));
 
     // --- pizza ---
     if (kind === 'P') {
-      poseBlock(chef, t, [{ t: 0, pose: 'idle' }, { t: 9.9, pose: 'give' }, { t: 11.6, pose: 'hip' }], { nod: [{ t0: 11.7, t1: 12.2 }] });
-      poseBlock(buyer, t, [{ t: 0, pose: 'idle' }, { t: 10.4, pose: 'takeL' }], { nod: [{ t0: 11.75, t1: 12.2 }] });
-      setFace(chef, t < 11.5 ? 'neutral' : 'smile', t, 11); setFace(buyer, t < 10.5 ? 'neutral' : 'smile', t, 12);
-      const u = ease.inOut(ramp(t, 10.0, 10.6)), sep = 0.03 * ramp(t, 9.8, 9.95);
+      poseBlock(chef, t, [{ t: 0, pose: 'idle' }, { t: 11.0, pose: 'give' }, { t: 12.7, pose: 'hip' }], { nod: [{ t0: 12.8, t1: 13.3 }] });
+      poseBlock(buyer, t, [{ t: 0, pose: 'idle' }, { t: 11.5, pose: 'takeL' }], { nod: [{ t0: 12.85, t1: 13.3 }] });
+      setFace(chef, t < 12.6 ? 'neutral' : 'smile', t, 11); setFace(buyer, t < 11.6 ? 'neutral' : 'smile', t, 12);
+      const u = ease.inOut(ramp(t, 11.1, 11.7)), sep = 0.03 * ramp(t, 10.9, 11.05);
       pzL.visible = pzR.visible = true;
       pzL.position.set(OP.x + 0.1 - sep, 0.97, OP.z);
       pzR.position.set(OP.x + 0.1 + sep + u * 0.5, 0.97 + 0.08 * Math.sin(Math.PI * u), OP.z + u * 0.15);
       scene.updateMatrixWorld();
-      pizza1.position.set(OP.x + 0.1, 1.28, OP.z + 0.05); showLabel(pizza1, camera, t, 8.5, 9.75);
-      above(buyerHalf, buyer, 0.3); showLabel(buyerHalf, camera, t, 10.55);
+      pizza1.position.set(OP.x + 0.1, 1.28, OP.z + 0.05); showLabel(pizza1, camera, t, 9.5, 10.85);
+      above(buyerHalf, buyer, 0.3); showLabel(buyerHalf, camera, t, 11.65);
     } else pzL.visible = pzR.visible = false;
 
     // --- the house, inside and out ---
-    [rest, tray, knife, glow, halo, ...pieces, ...outlines, ...friends, ...plates, lens, hopePlate].forEach(o => (o.visible = inHouse));
-    const qn = t < 15.5 ? 0 : t < 25.3 ? 42 : Math.min(Q.length, 42 + Math.floor((t - 25.3) * 14));
+    [rest, tray, knife, glow, halo, ...pieces, ...outlines, ...friends, ...plates, lens, hopePlate, calc, ...balloons].forEach(o => (o.visible = inHouse));
+    prt.visible = false; calc.visible = false;
+    const qn = t < T_DOOR - 0.1 ? 0 : t < T_DUSK ? 42 : Math.min(Q.length, 42 + Math.floor((t - T_DUSK) * 14));
     QF.forEach((f, i) => (f.visible = inHouse && i < qn));
     if (inHouse) {
-      const n = nCut(t);
-      door.rotation.y = -1.75 * ease.out(ramp(t, 15.55, 15.85));
+      const n = nCut(t), back = t >= T_BACK;
+      balloons.forEach(b => { const u = b.userData; b.position.set(u.x + 0.04 * Math.sin(t * 0.9 + u.ph), u.y + 0.06 * Math.sin(t * 1.4 + u.ph), u.z); b.rotation.z = 0.08 * Math.sin(t * 1.1 + u.ph); });
+      door.rotation.y = -1.75 * ease.out(ramp(t, T_DOOR, T_DOOR + 0.3));
       counterMat.map = counterTex(Math.min(n, 20)); counterMat.needsUpdate = true;
       const R = n ? REG[n - 1].rest : { x0: -CAKE.s / 2, x1: CAKE.s / 2, z0: -CAKE.s / 2, z1: CAKE.s / 2 };
       const minS = 0.016, rw = Math.max(R.x1 - R.x0, minS), rd = Math.max(R.z1 - R.z0, minS);
       rest.scale.set(rw, 1, rd); rest.position.set(OD.x + R.x1 - rw / 2, CAKE.y + CAKE.h / 2, OD.z + R.z1 - rd / 2);
-      const lit = t >= 28.25;
+      const lit = t >= T_CUT[9];
       glow.visible = halo.visible = lit;
       if (lit) {
         const gs = 0.02 + (top ? 0.004 * Math.sin(t * 6) : 0);
@@ -911,49 +987,83 @@ export async function build(canvas) {
         halo.scale.setScalar(top ? 0.075 + 0.012 * Math.sin(t * 6) : 0.045); halo.position.set(glow.position.x, CAKE.y + CAKE.h * 0.5 + 0.004, glow.position.z);
         rest.visible = false;
       }
-      // friends at the table: friend k holds a plate from its cut until the next friend steps up
+      // friends: one by one at the left of the table; at the end all ten come back and stand around it
       friends.forEach((f, i) => {
-        const on = t >= (i ? T_CUT[i] - 0.45 : 18.7) && (i === 9 || t < T_CUT[i + 1] - 0.45) && t < 34.7;
+        const on = (back && (i < 3 || t >= 69.6)) || (!back && t >= (i ? T_CUT[i] - 0.45 : 29.6) && (i === 9 || t < T_CUT[i + 1] - 0.45) && t < T_DOUBT);
         f.visible = on && !top; plates[i].visible = f.visible;
         if (!f.visible) return;
-        f.position.copy(SPOT); f.rotation.y = Math.PI / 2;
-        poseBlock(f, t, [{ t: 0, pose: 'hold' }, ...(i === 9 ? [{ t: 29.7, pose: 'lens' }] : [])], { look: [{ t: 0, v: [0, 0.25] }, { t: 29.7, v: [0, 0.05] }] });
-        setFace(f, i === 9 ? (t < 29.7 ? 'neutral' : 'squint') : t < T_CUT[i] + 0.3 ? 'surprise' : 'smile', t, 20 + i);
+        if (!back) {
+          f.position.copy(SPOT); f.rotation.y = Math.PI / 2;
+          poseBlock(f, t, [{ t: 0, pose: 'hold' }, ...(i === 9 ? [{ t: T_LENS, pose: 'lens' }] : [])], { look: [{ t: 0, v: [0, 0.25] }, { t: T_LENS, v: [0, 0.05] }] });
+          setFace(f, i === 9 ? (t < T_LENS ? 'neutral' : 'squint') : t < T_CUT[i] + 0.3 ? 'surprise' : 'smile', t, 20 + i);
+          return;
+        }
+        const tw0 = T_BACK + 0.15 + i * 0.6, tw1 = tw0 + 1.3, s = RSPOT[i];
+        if (i < 3 && t < Math.min(tw1, 69.6)) {          // the first three walk in through the back door
+          f.visible = t >= tw0; plates[i].visible = f.visible;
+          f.position.set(OD.x - 1.3, 0, OD.z - 2.7 + ramp(t, tw0, tw1) * 1.8); f.rotation.y = 0;
+          poseBlock(f, t, [{ t: 0, pose: 'hold' }], { walk: [{ t0: tw0, t1: tw1 }] });
+        } else {
+          f.position.set(OD.x + s[0], 0, OD.z + s[1]); f.rotation.y = s[2];
+          poseBlock(f, t, [{ t: 0, pose: 'hold' }, { t: TR[i] + 0.1, pose: 'idle' }, { t: 80.1 + i * 0.04, pose: 'cheer' }], { look: [{ t: 0, v: [0, 0.3] }, { t: 80.0, v: [0, -0.05] }] });
+        }
+        setFace(f, t < 74 ? 'neutral' : 'smile', t, 20 + i);
       });
+      // Pak RT: up the street at dusk, in through the door, then by the table with his calculator
+      const rtOn = (kind === 'X' && t >= T_RT && t < T_RT + 1.2) || (kind === 'D' && t >= T_RT + 1.2 && !top);
+      prt.visible = calc.visible = rtOn;
+      if (rtOn) {
+        if (kind === 'X') { prt.position.set(OD.x + lerp(RT_PATH[0].x, RT_PATH[1].x, ramp(t, T_RT, T_RT + 1.2)), 0, OD.z - 9.3); prt.rotation.y = Math.PI / 2; poseBlock(prt, t, [{ t: 0, pose: 'calc' }], { walk: [{ t0: T_RT - 1, t1: T_RT + 1.3 }] }); }
+        else if (t < T_NIGHT) { prt.position.set(OD.x - 1.3, 0, OD.z - 2.6 + ramp(t, 54.0, 55.0) * 1.5); prt.rotation.y = 0; poseBlock(prt, t, [{ t: 0, pose: 'calc' }], { walk: [{ t0: 54.0, t1: 55.0 }] }); }
+        else { prt.position.set(OD.x + 1.25, 0, OD.z - 0.55); prt.rotation.y = -1.1;
+          poseBlock(prt, t, [{ t: 0, pose: 'calc' }, { t: 64.8, pose: 'think' }, { t: 69.6, pose: 'calc' }, { t: 80.2, pose: 'cheer' }], { look: [{ t: 0, v: [0, 0.35] }, { t: 64.8, v: [-0.45, 0.05] }, { t: 69.6, v: [0, 0.35] }, { t: 80.2, v: [0, -0.05] }] }); }
+        setFace(prt, exprAt([{ t: 0, e: 'skeptic' }, { t: 62.4, e: 'surprise' }, { t: 64.6, e: 'worried' }, { t: 72, e: 'neutral' }, { t: 79.8, e: 'smile' }], t), t, 77);
+      }
       // the queue: hopeful by day, tired at dusk, doubtful at the end
       QF.forEach((f, i) => {
         if (!f.visible) return;
-        const lean = i === WH_A ? [{ t: 0, v: [0, 0] }, { t: 32.7, v: [-1.2, 0.05] }] : [{ t: 0, v: [0, 0] }];
-        poseBlock(f, t, [{ t: 0, pose: i === HOPE ? 'hold' : 'idle' }, ...(i === 0 ? [{ t: 15.6, pose: 'wave' }, { t: 17.0, pose: 'idle' }] : []),
-          ...(t >= 31.7 && i % 3 === 1 ? [{ t: 31.7, pose: 'shrug' }] : [])], { look: lean, wave: i === 0 && t < 17 });
+        const lean = i === WH_A ? [{ t: 0, v: [0, 0] }, { t: 50.1, v: [-1.2, 0.05] }] : [{ t: 0, v: [0, 0] }];
+        poseBlock(f, t, [{ t: 0, pose: i === HOPE ? 'hold' : 'idle' }, ...(i === 0 ? [{ t: T_DOOR + 0.1, pose: 'wave' }, { t: T_DOOR + 1.5, pose: 'idle' }] : []),
+          ...(t >= T_DOUBT && i % 3 === 1 ? [{ t: T_DOUBT, pose: 'shrug' }] : [])], { look: lean, wave: i === 0 && t < T_DOOR + 1.5 });
         if (i === KID) f.userData.body.position.y = 0.04 * Math.abs(Math.sin(t * 6));
-        if (i === WH_B) f.userData.body.rotation.x = t >= 32.6 ? 0.12 : 0;
-        const e = t < 25.3 ? (i === KID ? (t < 18.3 ? 'surprise' : 'smile') : i % 4 === 3 ? 'neutral' : 'smile')
-          : t < 31.7 ? (i % 3 === 0 ? 'worried' : i % 3 === 1 ? 'neutral' : 'sad')
+        if (i === WH_B) f.userData.body.rotation.x = t >= 50.0 ? 0.12 : 0;
+        const e = t < T_DUSK ? (i === KID ? (t < 28.9 ? 'surprise' : 'smile') : i % 4 === 3 ? 'neutral' : 'smile')
+          : t < T_DOUBT ? (i % 3 === 0 ? 'worried' : i % 3 === 1 ? 'neutral' : 'sad')
           : (i === WH_B ? 'flat' : i % 2 === 0 ? 'skeptic' : 'worried');
         setFace(f, e, t, 60 + i);
       });
       scene.updateMatrixWorld();
       { const a = handPos(QF[HOPE], 'L', hp), b = handPos(QF[HOPE], 'R', h2); hopePlate.position.set((a.x + b.x) / 2, (a.y + b.y) / 2 + 0.05, (a.z + b.z) / 2); hopePlate.visible = QF[HOPE].visible; }
-      const cur = friends.findIndex(f => f.visible);
+      if (prt.visible) { const a = handPos(prt, 'R', hp); calc.position.set(a.x, a.y + 0.04, a.z); calc.rotation.set(0.5, prt.rotation.y + Math.PI / 2, 0); }
       friends.forEach((f, i) => {
         if (!f.visible) return;
         const a = handPos(f, 'L', hp), b = handPos(f, 'R', h2);
         plates[i].position.set((a.x + b.x) / 2 + 0.04, (a.y + b.y) / 2 + 0.05, (a.z + b.z) / 2);
-        if (i === 9 && t >= 29.7) plates[i].position.set(a.x + 0.06, a.y + 0.05, a.z);
+        if (i === 9 && t >= T_LENS && !back) plates[i].position.set(a.x + 0.06, a.y + 0.05, a.z);
+        if (back && t >= TR[i] + 0.1) plates[i].visible = false;
       });
+      const c0 = new THREE.Vector3();
       pieces.forEach((m, k) => {
         const r = REG[k], tc = T_CUT[k], w = Math.max(r.x1 - r.x0, 0.006), d = Math.max(r.z1 - r.z0, 0.006);
-        m.scale.set(w, 1, d); m.rotation.x = k === 9 ? Math.PI / 2 * ease.inOut(ramp(t, tc + 0.3, tc + 0.55)) : 0;
+        m.scale.set(w, 1, d); m.rotation.x = 0;
+        c0.set(OD.x + (r.x0 + r.x1) / 2, CAKE.y + CAKE.h / 2, OD.z + (r.z0 + r.z1) / 2);
+        if (back) {                                  // every piece goes home
+          const tr = TR[k], fi = k < 10 ? k : -1, onPlate = fi >= 0 && friends[fi].visible && plates[fi].visible;
+          if (t >= tr + 0.5) { m.visible = true; m.position.copy(c0); return; }
+          if (t < tr) { m.visible = onPlate; if (onPlate) { const pl = plates[fi].position; m.position.set(pl.x, pl.y + 0.01 + CAKE.h / 2, pl.z); } return; }
+          const s0 = onPlate ? plates[fi].position : START[k], u = ease.inOut(ramp(t, tr, tr + 0.5));
+          m.visible = true; m.position.set(lerp(s0.x, c0.x, u), lerp(s0.y + (onPlate ? CAKE.h / 2 : 0), c0.y, u) + 0.22 * Math.sin(Math.PI * u), lerp(s0.z, c0.z, u));
+          return;
+        }
+        m.rotation.x = k === 9 ? Math.PI / 2 * ease.inOut(ramp(t, tc + 0.3, tc + 0.55)) : 0;
         const fi = Math.min(k, 9), onPlate = k < 10 && friends[fi].visible;
         if (t < tc - 0.05 || (!onPlate && t > tc + 0.6) || k >= 10 || top) { m.visible = false; return; }
-        const c0 = new THREE.Vector3(OD.x + (r.x0 + r.x1) / 2, CAKE.y + CAKE.h / 2, OD.z + (r.z0 + r.z1) / 2);
         const pl = plates[fi].position, u = ease.inOut(ramp(t, tc + 0.08, tc + 0.55));
         m.visible = true;
         m.position.set(lerp(c0.x, pl.x, u), lerp(c0.y, pl.y + 0.01 + CAKE.h / 2, u) + 0.18 * Math.sin(Math.PI * u), lerp(c0.z, pl.z, u));
       });
-      outlines.forEach((o, k) => { o.visible = t >= T_CUT[k] + 0.1; });
-      const kc = T_CUT.findIndex(tc => t >= tc - 0.4 && t < tc + 0.1);
+      outlines.forEach((o, k) => { o.visible = t >= T_CUT[k] + 0.1; o.position.y = back && t >= TR[k] + 0.5 ? CAKE.y + CAKE.h + 0.003 : CAKE.y + 0.002; });
+      const kc = back ? -1 : T_CUT.findIndex(tc => t >= tc - 0.4 && t < tc + 0.1);
       knife.visible = kc >= 0 && kc < 10;
       if (knife.visible) {
         const r = REG[kc], u = ramp(t, T_CUT[kc] - 0.4, T_CUT[kc]);
@@ -961,16 +1071,21 @@ export async function build(canvas) {
         knife.position.set(OD.x + cx, CAKE.y + CAKE.h + 0.12 - (CAKE.h + 0.1) * ease.inOut(Math.min(1, u * 1.4)), OD.z + cz);
         knife.rotation.set(0, r.vertical ? 0 : Math.PI / 2, 0);
       }
-      lens.visible = friends[9].visible && t >= 29.7;
+      lens.visible = friends[9].visible && t >= T_LENS && !back;
       if (lens.visible) { const h = handPos(friends[9], 'R', hp); lens.position.set(h.x + 0.12, h.y + 0.12, h.z); lens.rotation.set(0, Math.PI / 2, 0); }
       // labels: kept off faces and off each other
-      cake1.visible = false; LAMP.forEach(m => (m.visible = t < 37.0));
-      if (cur >= 0) { above(frLab[cur], friends[cur], 0.3); frLab[cur].position.z += 0.02; showLabel(frLab[cur], camera, t, T_CUT[cur] + 0.35, cur === 9 ? 31.7 : Infinity); }
+      cake1.visible = false; LAMP.forEach(m => (m.visible = !top && !(t >= 59.0 && t < 59.8)));
+      const cur = back ? -1 : friends.findIndex(f => f.visible);
+      if (cur >= 0) { above(frLab[cur], friends[cur], 0.3); frLab[cur].position.z += 0.02; showLabel(frLab[cur], camera, t, T_CUT[cur] + 0.35, cur === 9 ? T_DOUBT : Infinity); }
       doubt[0].visible = false;
-      above(doubt[1], QF[WH_A], 0.3); doubt[1].position.x += 0.1; showLabel(doubt[1], camera, t, 32.85, 33.5);
-      above(doubt[2], QF[WH_B], 0.3); doubt[2].position.x -= 0.1; showLabel(doubt[2], camera, t, 33.0, 33.5);
-      CROWD.forEach((ci, j) => { above(doubt[3 + j], QF[ci], 0.5); showLabel(doubt[3 + j], camera, t, 33.65 + j * 0.15, 34.7); });
-      sisa.position.set(OD.x, 1.0, OD.z - 0.43); showLabel(sisa, camera, t, 38.4);
+      above(doubt[1], QF[WH_A], 0.3); doubt[1].position.x += 0.1; showLabel(doubt[1], camera, t, 50.15, 51.2);
+      above(doubt[2], QF[WH_B], 0.3); doubt[2].position.x -= 0.1; showLabel(doubt[2], camera, t, 50.3, 51.2);
+      CROWD.forEach((ci, j) => { above(doubt[3 + j], QF[ci], 0.5); showLabel(doubt[3 + j], camera, t, 51.35 + j * 0.15, 52.8); });
+      sisa.position.set(OD.x, 1.0, OD.z - 0.43); showLabel(sisa, camera, t, 60.2, 62.4);
+      if (prt.visible) { calcLab.position.set(lerp(prt.position.x, calc.position.x, 0.35), calc.position.y + 0.1, lerp(prt.position.z, calc.position.z, 0.35)); showLabel(calcLab, camera, t, 62.9, 64.6); }
+      const landed = TR.slice(0, 4).filter(x => t >= x + 0.3).length, stage = t >= 77.6 ? 4 : landed - 1;
+      if (stage >= 0) { eqL[stage].position.set(OD.x, 1.0, OD.z - (stage >= 3 ? 0.45 : 0.5)); showLabel(eqL[stage], camera, t, 72.0, 79.8); }
+      eqF.position.set(OD.x, 1.0, OD.z - 0.44); showLabel(eqF, camera, t, 84.4);
       // no head right at the lens: hide queue figures standing within reach of the camera
       QF.forEach(f => { if (f.visible && Math.hypot(f.position.x - camera.position.x, f.position.z - camera.position.z) < 0.95) f.visible = false; });
     }

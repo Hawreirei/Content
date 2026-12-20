@@ -116,3 +116,25 @@ shot terlalu dekat ke karakter.
   kedai pizza (papan menu, rak kotak, kulkas minuman, kursi bar, lampu gantung); rumah host dinding 3,6 m.
 - **Ruang napas:** semua kamera mundur. Shot medium memperlihatkan badan utuh dengan ruang di atas kepala;
   close-up berhenti di dada; wajah antrean diambil dari tepi jalan, tiga-perempat depan, beberapa wajah sekaligus.
+
+## Versi 4: cerita lebih hidup, 93 detik, berakhir dengan kesimpulan
+
+Revisi atas catatan: cerita harus lebih menarik dan hidup, minimal 1 menit 30 detik, dan berakhir dengan
+satu kesimpulan (bukan menggantung lagi).
+
+**Alur baru**
+1. *Dunia & aturan (0–17 s):* kota pagi, Ibu dan permen, tukang pizza, aerial kota: "aturan turun-temurun".
+2. *Ulang tahun (17–29 s):* eksterior rumah berbalon, spanduk SELAMAT ULANG TAHUN!, kue lapis satu-satunya,
+   satu kampung datang, wajah-wajah berharap.
+3. *Pembagian (29–48 s):* Raka sahabatku dapat ½; ¼, ⅛, 1/16; senja, antrean sampai ujung jalan;
+   teman kesepuluh dapat 1/1.024 dan perlu kaca pembesar.
+4. *Keraguan (48–55 s):* bisik-bisik "0?", Pak RT berjalan di jalan dengan kalkulator, lalu masuk rumah.
+5. *Malam (55–62 s):* 20 orang kebagian; tampak atas: kueku masih ada.
+6. *Pertanyaan (62–68 s):* kalkulator Pak RT "0,999999…"; Pak RT dan host bingung: ke mana semua potongannya?
+7. *Penyatuan (68–80 s):* semua teman kembali, potongan ½, ¼, ⅛, 1/16, … mendarat kembali di nampan,
+   persamaan tersusun bertahap di layar.
+8. *Kesimpulan (80–92,5 s):* semua bersorak; tampak atas kue utuh dengan kartu
+   **½ + ¼ + ⅛ + … = 1**: "Satu kue utuh." Lalu hitam.
+
+Karakter baru: Pak RT (peci, kemeja putih, kalkulator), muncul di kota sejak awal, menjadi penanya di akhir.
+Suasana berganti pagi → siang → senja → malam (langit berbintang, jendela menyala).
