@@ -1,12 +1,12 @@
-# Kue yang Tidak Pernah Habis (format "Di dunia ini…", ±42 dtk, 9:16)
+# Kue yang Tidak Pernah Habis (format "Di dunia ini…", ±40 dtk, 9:16)
 
 Premis 4 dari `riset/in-this-world-matematika.md`. Konsep: memberi setengah berulang,
 1/2 + 1/4 + 1/8 + … tidak pernah mencapai 1. Jenjang SD 4–5.
 
 **Format:** struktur "In This World" (aturan di detik 0 → dunia → "kecuali aku" → memuncak →
 twist datar). Ini menggantikan struktur gaya rumah (hook → payoff → cara → jebakan): ceritanya
-sendiri yang mengajar. Tidak ada penjelasan setelah twist. Satu-satunya tambahan adalah
-pertanyaan komentar (baris 15), yang jawabannya (tepat 1 kue) sengaja tidak diucapkan.
+sendiri yang mengajar. **Akhirnya menggantung:** video selesai di "Kueku masih ada." Tidak ada
+penjelasan, pertanyaan lanjutan, ajakan komentar, atau ajakan follow.
 
 **Gaya:** Toon 3D. Narator "aku" = host. Warga = `makeFigure`, masing-masing dengan **kartu pecahan
 melayang di atas kepala** (`card`), yaitu ciri visual format ini.
@@ -24,7 +24,7 @@ Warna: kuning = sisa/angka kunci, biru = aturan (setengah), merah = keraguan ("p
 |---|---|---|---|
 | A ruang tamu | study | 1–2 | Meja, lampu, jendela. Papan `signpost` "BERBAGI = ½" di dinding. Ibu, adik, toples permen. |
 | B kedai pizza | storehouse | 3–4 | Meja kayu, peti, tong, papan "PIZZA". Tukang pizza, pembeli, loyang bundar. |
-| C meja makan narator | study (dinding lain) | 5–15 | Meja panjang, kue lapis persegi di nampan, pintu di belakang tempat antrean masuk. |
+| C meja makan narator | study (dinding lain) | 5–14 | Meja panjang, kue lapis persegi di nampan, pintu di belakang tempat antrean masuk. |
 
 ## Naskah dan shot
 
@@ -45,8 +45,7 @@ Waktu adalah perkiraan (TTS ±2,5 kata/dtk + jeda). Setelah VO direkam, waktu fi
 | 11 | 27,0–30,5 | Teman kesepuluh dapat satu per seribu dua puluh empat. | Teman 10: 1/1.024 | Teman 10 menyipitkan mata, membawa kaca pembesar. Remah kecil di piringnya. Kartu "1/1.024". | Macro ke piring, lalu ke wajah |
 | 12 | 30,5–33,5 | Semua orang bilang, kuemu pasti sudah habis. | "Pasti sudah habis" | Antrean menoleh ke host, kartu merah "0?" di atas beberapa kepala. Musik turun. | Over-the-shoulder dari antrean ke host |
 | 13 | 33,5–36,0 | Sudah dua puluh orang kebagian. | 20 orang kebagian | Host menatap nampan. Penghitung kuning di dinding: "20". | Close, lambat, tanpa sway |
-| 14 | 36,0–39,5 | Kueku masih ada. | Kueku masih ada. | **Twist.** Top-down penuh ke nampan: garis kuning membentuk diagram ½ + ¼ + ⅛ …, satu kotak kecil kue bersinar di pojok, kartu kuning "sisa 1/1.048.576". Host mengangkat alis. **Tahan 2,5 dtk.** | Top-down lurus, diam (satu-satunya shot diam) |
-| 15 | 39,5–44,0 | Kalau dibagi terus selamanya, totalnya jadi berapa kue? Tulis di komentar. | Total = ? kue / Tulis di komentar | Kartu merah "½ + ¼ + ⅛ + … = ?" melayang di atas nampan. Loop: kembali ke komposisi frame 0. | Naik dari top-down ke medium frame 0 |
+| 14 | 36,0–40,0 | Kueku masih ada. | Kueku masih ada. | **Twist, akhir.** Top-down penuh ke nampan: garis kuning membentuk diagram ½ + ¼ + ⅛ …, satu kotak kecil kue bersinar di pojok, kartu kuning "sisa 1/1.048.576". Host mengangkat alis. **Tahan ±2,5 dtk setelah kata terakhir, lalu potong keras ke hitam** (tanpa fade, tanpa musik penutup). | Top-down lurus, diam (satu-satunya shot diam) |
 
 ## Catatan arah
 
@@ -54,4 +53,4 @@ Waktu adalah perkiraan (TTS ±2,5 kata/dtk + jeda). Setelah VO direkam, waktu fi
 - Baris 1–4 tidak boleh lewat 13 dtk: dunia harus cepat dipahami.
 - Potongan ke-11 sampai ke-20 tidak diperagakan satu per satu. Montase baris 10 dan lompatan ke baris 13 sudah cukup.
 - Kotak sisa harus tetap terlihat di baris 14. Skala visualnya boleh dilebihkan (kotak sungguhan 1/1.048.576 tak kasatmata); kartu angka yang menjaga ketepatannya.
-- Kunci komentar: 1 kue (deret ½ + ¼ + ⅛ + … = 1). Bisa dijawab di video lanjutan atau komentar yang di-pin.
+- Akhir menggantung: jangan tambahkan caption, kartu tanya, atau ajakan setelah baris 14. Musik berhenti bersamaan dengan potongan ke hitam.
