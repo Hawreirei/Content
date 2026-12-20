@@ -13,3 +13,8 @@
 - Kue di tangan host tidak pernah nol, dan semua potongan disatukan kembali di nampan.
 - Kesimpulan yang diucapkan: ½ + ¼ + ⅛ + … (tanpa akhir) = 1, karena sisa 1/2ⁿ menuju 0.
   Jumlah parsial tidak pernah melewati 1 dan bisa dibuat sedekat apa pun dengan 1, jadi limitnya tepat 1.
+
+## Versi 5: penutup
+- Teman ke-21 akan mendapat setengah dari sisa 1/2²⁰, yaitu 1/2²¹ = 1/2.097.152, dan sisanya tetap 1/2²¹.
+- Jumlah tepat 1 adalah limit: untuk setiap n berhingga, jumlahnya 1 − 1/2ⁿ < 1. Karena itu "sampai kapan?"
+  tidak punya jawaban berhingga.

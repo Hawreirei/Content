@@ -1,13 +1,14 @@
-// "Kue yang Tidak Pernah Habis" — format "Di dunia ini…", mode blok, silent draft v4 (±93 s).
+// "Kue yang Tidak Pernah Habis" — format "Di dunia ini…", mode blok, silent draft v5 (±104 s).
 // v4: a longer story with a resolution: the birthday, the whole kampung in line, Pak RT and his calculator,
 // night, then every friend brings their piece back and the cake is whole again: 1/2 + 1/4 + 1/8 + … = 1.
+// v5: …but exactly 1 only if the cutting never stops. Friend 21 knocks. Until when do I have to cut?
 // Naskah: vo/el/lines.txt; shot list: TREATMENT.md; fakta: FACTS.md.
 import { THREE, PAL, MOODS, makeWorld, setMood, setCamera, spring, ramp, ease, lerp, fontsReady, mulberry32 } from './engine.js';
 import { mergeGeometries } from './lib/addons/utils/BufferGeometryUtils.js';
 import { blokLook, skyTexture, part, plastic, blockFigure, setFace, exprAt, poseBlock, label, labelTex, showLabel } from './blok.js';
 
-export const DURATION = 93.0;
-const END = 92.5;                                   // hard cut to black after the conclusion holds
+export const DURATION = 104.0;
+const END = 103.4;                                  // hard cut to black on the open question
 
 // spoken lines (estimate until the VO is recorded): [t0, t1, caption text, digits as digits]
 const LINES = [
@@ -31,10 +32,14 @@ const LINES = [
   [72.2, 73.5, '1/2,'], [73.5, 74.9, 'ditambah 1/4,'], [74.9, 76.0, 'ditambah 1/8,'], [76.0, 77.1, 'ditambah 1/16.'],
   [77.4, 79.8, 'Potongan demi potongan, kuenya menyatu lagi.'],
   [80.4, 87.6, 'Kesimpulannya: 1/2 + 1/4 + 1/8, terus sampai tak terhingga, hasilnya tepat 1.'],
-  [88.2, 90.2, 'Satu kue utuh.'],
+  [88.2, 90.0, 'Satu kue utuh.'],
+  [90.4, 93.8, 'Tapi tunggu. Hasilnya baru tepat 1 kalau aku memotong tanpa henti.'],
+  [94.2, 96.4, 'Tok, tok. Teman ke-21 datang.'],
+  [96.8, 99.0, 'Berarti aku harus memotong lagi.'],
+  [99.6, 102.8, 'Sampai kapan aku harus memotongnya?'],
 ];
 const TWIST_CAP_END = 1e9;
-const WHOLE = ['Tapi kueku', 'Satu kue'];             // lines kept as one caption
+const WHOLE = ['Tapi kueku', 'Satu kue', 'Sampai kapan'];             // lines kept as one caption
 // word chunks of ≤ 3 words, timed by length
 const CHUNKS = [];
 for (const [t0, t1, text] of LINES) {
@@ -62,7 +67,7 @@ const T_CUT = [30.6, 34.5, 35.9, 37.3, 42.7, 43.0, 43.3, 43.6, 43.9, 44.2];     
 for (let k = 11; k <= 20; k++) T_CUT.push(56.8 + (k - 11) * 0.2);                // 11–20 while night falls
 const T_DOOR = 24.5, T_DUSK = 38.6, T_DOUBT = 48.8, T_LENS = 47.2, T_RT = 52.8, T_NIGHT = 55.2, T_BACK = 67.6;
 const TR = [72.4, 73.6, 75.0, 76.1]; for (let k = 4; k < 20; k++) TR.push(77.4 + (k - 4) * 0.14);   // pieces return
-const TOPS = [[59.8, 62.4], [72.0, 79.8], [84.0, 99]];
+const TOPS = [[59.8, 62.4], [72.0, 79.8], [84.0, 90.0]];
 const isTop = t => TOPS.some(([a, b]) => t >= a && t < b);
 
 // ---------- shots: set, light, background; the camera keys follow ----------
@@ -189,7 +194,19 @@ const CAM = [
   // 18 · the whole cake again, everyone cheers; then the conclusion, from above
   { t: 79.8, pos: v(OD, 0.2, 2.1, 5.0), look: v(OD, 0.0, 1.25, -0.2), fov: 42, cut: true },
   { t: 84.0, pos: v(OD, 0.2, 2.0, 4.4), look: v(OD, 0.0, 1.25, -0.2), fov: 42 },
-  TOPCAM(84.0), TOPCAM(END, false),
+  TOPCAM(84.0), TOPCAM(90.0, false),
+  // 19 · the host works it out: exactly 1 only if the cutting never stops
+  { t: 90.0, pos: v(OD, 0.15, 1.72, 2.4), look: v(OD, 0.0, 1.45, -0.6), fov: 42, cut: true },
+  { t: 94.0, pos: v(OD, 0.12, 1.7, 1.95), look: v(OD, 0.0, 1.47, -0.6), fov: 42 },
+  // 20 · knock knock: friend 21 at the door with an empty plate
+  { t: 94.0, pos: v(OD, 0.6, 1.8, 1.85), look: v(OD, -1.3, 1.36, -1.75), fov: 42, cut: true },
+  { t: 96.6, pos: v(OD, 0.45, 1.77, 1.55), look: v(OD, -1.3, 1.38, -1.75), fov: 42 },
+  // 21 · the knife over the glowing corner
+  { t: 96.6, pos: v(OD, 0.78, 1.45, 1.2), look: v(OD, 0.18, 0.92, 0.15), fov: 42, cut: true },
+  { t: 99.2, pos: v(OD, 0.68, 1.38, 1.02), look: v(OD, 0.18, 0.92, 0.15), fov: 42 },
+  // 22 · close on the host: until when?
+  { t: 99.2, pos: v(OD, 0.3, 1.66, 1.45), look: v(OD, 0.0, 1.5, -0.62), fov: 42, cut: true },
+  { t: END, pos: v(OD, 0.25, 1.64, 1.05), look: v(OD, 0.0, 1.52, -0.62), fov: 42 },
 ];
 const TOP_T = 0;   // (v4 uses isTop)
 
@@ -853,6 +870,8 @@ export async function build(canvas) {
   const plates = friends.map(() => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.02, 24), plateM); p.castShadow = true; scene.add(p); return p; });
   // the queue
   const QF = Q.map((p, i) => { const f = npc(40 + i, i === KID ? { scale: 0.72, hair: 'short', hat: 'cap', capColor: '#F2B632' } : {}); f.position.set(OD.x + p.x, 0, OD.z + p.z); f.rotation.y = p.ry; scene.add(f); return f; });
+  const f21 = npc(77, { hat: 'cap', capColor: '#3FA34D' }); scene.add(f21);
+  const plate21 = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.02, 24), plateM); plate21.castShadow = true; scene.add(plate21);
   const hopePlate = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.02, 24), plateM); hopePlate.castShadow = true; scene.add(hopePlate);
   const lens = new THREE.Group(); scene.add(lens);
   { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.014, 10, 32), plastic('#2B2B30')); lens.add(ring);
@@ -904,11 +923,11 @@ export async function build(canvas) {
     } else if (inHouse) {
       host.visible = !top;
       host.position.set(OD.x, 0, OD.z - 0.62); host.rotation.y = 0;
-      poseBlock(host, t, [{ t: 0, pose: 'idle' }, { t: 19.5, pose: 'wave' }, { t: 20.8, pose: 'idle' }, { t: 29.9, pose: 'cut' }, { t: 44.6, pose: 'idle' }, { t: 64.8, pose: 'shrug' }, { t: 66.9, pose: 'idle' }, { t: 80.1, pose: 'cheer' }],
+      poseBlock(host, t, [{ t: 0, pose: 'idle' }, { t: 19.5, pose: 'wave' }, { t: 20.8, pose: 'idle' }, { t: 29.9, pose: 'cut' }, { t: 44.6, pose: 'idle' }, { t: 64.8, pose: 'shrug' }, { t: 66.9, pose: 'idle' }, { t: 80.1, pose: 'cheer' }, { t: 90.2, pose: 'idle' }, { t: 91.6, pose: 'think' }, { t: 96.4, pose: 'cut' }],
         { look: [{ t: 0, v: [0, 0.05] }, { t: T_DOOR, v: [0, 0] }, { t: T_DOOR + 0.2, v: [0.65, -0.05] }, { t: 29.9, v: [0.3, 0.3] }, { t: 54.2, v: [0.6, 0] }, { t: 56.6, v: [0, 0.05] }, { t: 58.4, v: [0, 0.12] }, { t: 58.9, v: [0, 0.5] },
-          { t: 62.4, v: [-0.55, 0.05] }, { t: 67.8, v: [0.65, 0] }, { t: 69.6, v: [0, 0.3] }, { t: 80.0, v: [0, -0.05] }], wave: t > 19.5 && t < 20.8 });
+          { t: 62.4, v: [-0.55, 0.05] }, { t: 67.8, v: [0.65, 0] }, { t: 69.6, v: [0, 0.3] }, { t: 80.0, v: [0, -0.05] }, { t: 90.4, v: [0, 0.32] }, { t: 92.4, v: [-0.15, 0.02] }, { t: 94.4, v: [0.65, 0] }, { t: 96.6, v: [0, 0.45] }, { t: 99.2, v: [0, 0.06] }], wave: t > 19.5 && t < 20.8 });
       setFace(host, exprAt([{ t: 0, e: 'smile' }, { t: 21.0, e: 'flat' }, { t: T_DOOR + 0.05, e: 'surprise' }, { t: 29.9, e: 'neutral' }, { t: 42.2, e: 'worried' }, { t: 44.6, e: 'flat' }, { t: 56.6, e: 'worried' },
-        { t: 59.2, e: 'flat' }, { t: 62.4, e: 'skeptic' }, { t: 67.8, e: 'surprise' }, { t: 69.6, e: 'neutral' }, { t: 74.0, e: 'smile' }], t), t, 2);
+        { t: 59.2, e: 'flat' }, { t: 62.4, e: 'skeptic' }, { t: 67.8, e: 'surprise' }, { t: 69.6, e: 'neutral' }, { t: 74.0, e: 'smile' }, { t: 90.6, e: 'flat' }, { t: 91.8, e: 'skeptic' }, { t: 93.0, e: 'worried' }, { t: 94.4, e: 'surprise' }, { t: 96.6, e: 'worried' }], t), t, 2);
     } else host.visible = false;
 
     // --- town ---
@@ -967,7 +986,7 @@ export async function build(canvas) {
     } else pzL.visible = pzR.visible = false;
 
     // --- the house, inside and out ---
-    [rest, tray, knife, glow, halo, ...pieces, ...outlines, ...friends, ...plates, lens, hopePlate, calc, ...balloons].forEach(o => (o.visible = inHouse));
+    [rest, tray, knife, glow, halo, f21, plate21, ...pieces, ...outlines, ...friends, ...plates, lens, hopePlate, calc, ...balloons].forEach(o => (o.visible = inHouse));
     prt.visible = false; calc.visible = false;
     const qn = t < T_DOOR - 0.1 ? 0 : t < T_DUSK ? 42 : Math.min(Q.length, 42 + Math.floor((t - T_DUSK) * 14));
     QF.forEach((f, i) => (f.visible = inHouse && i < qn));
@@ -1005,9 +1024,9 @@ export async function build(canvas) {
           poseBlock(f, t, [{ t: 0, pose: 'hold' }], { walk: [{ t0: tw0, t1: tw1 }] });
         } else {
           f.position.set(OD.x + s[0], 0, OD.z + s[1]); f.rotation.y = s[2];
-          poseBlock(f, t, [{ t: 0, pose: 'hold' }, { t: TR[i] + 0.1, pose: 'idle' }, { t: 80.1 + i * 0.04, pose: 'cheer' }], { look: [{ t: 0, v: [0, 0.3] }, { t: 80.0, v: [0, -0.05] }] });
+          poseBlock(f, t, [{ t: 0, pose: 'hold' }, { t: TR[i] + 0.1, pose: 'idle' }, { t: 80.1 + i * 0.04, pose: 'cheer' }, { t: 90.3 + i * 0.05, pose: 'idle' }], { look: [{ t: 0, v: [0, 0.3] }, { t: 80.0, v: [0, -0.05] }, { t: 94.5, v: [0.5, 0] }] });
         }
-        setFace(f, t < 74 ? 'neutral' : 'smile', t, 20 + i);
+        setFace(f, t < 74 ? 'neutral' : t < 90.6 ? 'smile' : t < 94.4 ? 'neutral' : 'surprise', t, 20 + i);
       });
       // Pak RT: up the street at dusk, in through the door, then by the table with his calculator
       const rtOn = (kind === 'X' && t >= T_RT && t < T_RT + 1.2) || (kind === 'D' && t >= T_RT + 1.2 && !top);
@@ -1016,8 +1035,8 @@ export async function build(canvas) {
         if (kind === 'X') { prt.position.set(OD.x + lerp(RT_PATH[0].x, RT_PATH[1].x, ramp(t, T_RT, T_RT + 1.2)), 0, OD.z - 9.3); prt.rotation.y = Math.PI / 2; poseBlock(prt, t, [{ t: 0, pose: 'calc' }], { walk: [{ t0: T_RT - 1, t1: T_RT + 1.3 }] }); }
         else if (t < T_NIGHT) { prt.position.set(OD.x - 1.3, 0, OD.z - 2.6 + ramp(t, 54.0, 55.0) * 1.5); prt.rotation.y = 0; poseBlock(prt, t, [{ t: 0, pose: 'calc' }], { walk: [{ t0: 54.0, t1: 55.0 }] }); }
         else { prt.position.set(OD.x + 1.25, 0, OD.z - 0.55); prt.rotation.y = -1.1;
-          poseBlock(prt, t, [{ t: 0, pose: 'calc' }, { t: 64.8, pose: 'think' }, { t: 69.6, pose: 'calc' }, { t: 80.2, pose: 'cheer' }], { look: [{ t: 0, v: [0, 0.35] }, { t: 64.8, v: [-0.45, 0.05] }, { t: 69.6, v: [0, 0.35] }, { t: 80.2, v: [0, -0.05] }] }); }
-        setFace(prt, exprAt([{ t: 0, e: 'skeptic' }, { t: 62.4, e: 'surprise' }, { t: 64.6, e: 'worried' }, { t: 72, e: 'neutral' }, { t: 79.8, e: 'smile' }], t), t, 77);
+          poseBlock(prt, t, [{ t: 0, pose: 'calc' }, { t: 64.8, pose: 'think' }, { t: 69.6, pose: 'calc' }, { t: 80.2, pose: 'cheer' }, { t: 90.3, pose: 'calc' }], { look: [{ t: 0, v: [0, 0.35] }, { t: 64.8, v: [-0.45, 0.05] }, { t: 69.6, v: [0, 0.35] }, { t: 80.2, v: [0, -0.05] }] }); }
+        setFace(prt, exprAt([{ t: 0, e: 'skeptic' }, { t: 62.4, e: 'surprise' }, { t: 64.6, e: 'worried' }, { t: 72, e: 'neutral' }, { t: 79.8, e: 'smile' }, { t: 90.8, e: 'skeptic' }, { t: 94.4, e: 'surprise' }], t), t, 77);
       }
       // the queue: hopeful by day, tired at dusk, doubtful at the end
       QF.forEach((f, i) => {
@@ -1071,6 +1090,25 @@ export async function build(canvas) {
         knife.position.set(OD.x + cx, CAKE.y + CAKE.h + 0.12 - (CAKE.h + 0.1) * ease.inOut(Math.min(1, u * 1.4)), OD.z + cz);
         knife.rotation.set(0, r.vertical ? 0 : Math.PI / 2, 0);
       }
+      // v5 ending: the knife over the last glowing corner, then in the host's hand
+      if (t >= 96.6) {
+        knife.visible = !top;
+        if (t < 99.2) { const u = ease.inOut(ramp(t, 97.0, 98.4)), w = ease.inOut(ramp(t, 98.6, 99.1));
+          knife.position.set(glow.position.x + 0.068, CAKE.y + CAKE.h + 0.16 - 0.18 * u + 0.12 * w, glow.position.z + 0.099); knife.rotation.set(0, 0.6, 0); }
+        else { const h = handPos(host, 'R', hp); knife.position.set(h.x, h.y - 0.06, h.z + 0.08); knife.rotation.set(-0.5, 0, 0); }
+      }
+      f21.visible = plate21.visible = t >= 94.0 && !top;
+      if (f21.visible) {
+        f21.position.set(OD.x - 1.3, 0, OD.z - 2.45 + 0.9 * ease.out(ramp(t, 94.1, 95.1))); f21.rotation.y = 0;
+        poseBlock(f21, t, [{ t: 0, pose: 'hold' }], { walk: [{ t0: 94.1, t1: 95.1 }], look: [{ t: 0, v: [0, 0.05] }] });
+        setFace(f21, 'smile', t, 81);
+        const h = handPos(f21, 'L', hp), g = handPos(f21, 'R', h2); plate21.position.set((h.x + g.x) / 2, (h.y + g.y) / 2 + 0.02, (h.z + g.z) / 2 + 0.06);
+      }
+      if (f21.visible && t >= 94.0 && t < 96.6) {       // the door shot: nobody between the lens and friend 21
+        const ax = camera.position.x, az = camera.position.z, bx = f21.position.x - ax, bz = f21.position.z - az, bb = bx * bx + bz * bz;
+        friends.forEach(f => { if (!f.visible) return; const u = Math.max(0, Math.min(1, ((f.position.x - ax) * bx + (f.position.z - az) * bz) / bb));
+          if (Math.hypot(f.position.x - ax - u * bx, f.position.z - az - u * bz) < 0.55 && u < 0.92) { f.visible = false; if (friends.includes(f)) plates[friends.indexOf(f)].visible = false; } });
+      }
       lens.visible = friends[9].visible && t >= T_LENS && !back;
       if (lens.visible) { const h = handPos(friends[9], 'R', hp); lens.position.set(h.x + 0.12, h.y + 0.12, h.z); lens.rotation.set(0, Math.PI / 2, 0); }
       // labels: kept off faces and off each other
@@ -1085,7 +1123,7 @@ export async function build(canvas) {
       if (prt.visible) { calcLab.position.set(lerp(prt.position.x, calc.position.x, 0.35), calc.position.y + 0.1, lerp(prt.position.z, calc.position.z, 0.35)); showLabel(calcLab, camera, t, 62.9, 64.6); }
       const landed = TR.slice(0, 4).filter(x => t >= x + 0.3).length, stage = t >= 77.6 ? 4 : landed - 1;
       if (stage >= 0) { eqL[stage].position.set(OD.x, 1.0, OD.z - (stage >= 3 ? 0.45 : 0.5)); showLabel(eqL[stage], camera, t, 72.0, 79.8); }
-      eqF.position.set(OD.x, 1.0, OD.z - 0.44); showLabel(eqF, camera, t, 84.4);
+      eqF.position.set(OD.x, 1.0, OD.z - 0.44); showLabel(eqF, camera, t, 84.4, 90.0);
       // no head right at the lens: hide queue figures standing within reach of the camera
       QF.forEach(f => { if (f.visible && Math.hypot(f.position.x - camera.position.x, f.position.z - camera.position.z) < 0.95) f.visible = false; });
     }

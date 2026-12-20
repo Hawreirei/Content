@@ -91,5 +91,21 @@ Potongan demi potongan, kuenya menyatu lagi.
 Kesimpulannya: 1/2 + 1/4 + 1/8, terus sampai tak terhingga, hasilnya tepat 1.
 
 24
-00:01:28,200 --> 00:01:30,200
+00:01:28,200 --> 00:01:30,000
 Satu kue utuh.
+
+25
+00:01:30,400 --> 00:01:33,800
+Tapi tunggu. Hasilnya baru tepat 1 kalau aku memotong tanpa henti.
+
+26
+00:01:34,200 --> 00:01:36,400
+Tok, tok. Teman ke-21 datang.
+
+27
+00:01:36,800 --> 00:01:39,000
+Berarti aku harus memotong lagi.
+
+28
+00:01:39,600 --> 00:01:42,800
+Sampai kapan aku harus memotongnya?

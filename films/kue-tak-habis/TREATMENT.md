@@ -138,3 +138,19 @@ satu kesimpulan (bukan menggantung lagi).
 
 Karakter baru: Pak RT (peci, kemeja putih, kalkulator), muncul di kota sejak awal, menjadi penanya di akhir.
 Suasana berganti pagi → siang → senja → malam (langit berbintang, jendela menyala).
+
+## Versi 5: kesimpulan, lalu kebingungan (104 detik)
+
+Revisi atas catatan: akhir dibuat seperti "sampai kapan aku harus memotongnya?". Setelah host tahu
+½ + ¼ + ⅛ + … pasti sama dengan 1, host justru bingung.
+
+| Waktu (s) | Shot | Isi |
+|---|---|---|
+| 84,0–90,0 | Top-down | Kue utuh, kartu ½ + ¼ + ⅛ + … = 1, "Satu kue utuh." |
+| 90,0–94,0 | Medium host, dorong pelan | Sorakan berhenti. Host berpikir (tangan di dagu): "Tapi tunggu. Hasilnya baru tepat 1 kalau aku memotong tanpa henti." Wajah berubah cemas. |
+| 94,0–96,6 | Ke arah pintu | Teman ke-21 (topi hijau) masuk membawa piring kosong. Semua menoleh. "Tok, tok. Teman ke-21 datang." |
+| 96,6–99,2 | Close-up pisau | Pisau turun ke pojok kecil yang bersinar, sisa yang tidak pernah habis. "Berarti aku harus memotong lagi." |
+| 99,2–103,4 | Close-up host, dorong pelan | Host memegang pisau, wajah cemas: "Sampai kapan aku harus memotongnya?" Potong ke hitam. |
+
+Logikanya: jumlah ½ + ¼ + … baru tepat 1 setelah potongan yang tak terhingga banyaknya. Setiap
+pemotongan yang nyata selalu menyisakan 1/2ⁿ > 0. Kesimpulannya benar, tetapi pertanyaan host tetap terbuka.
