@@ -8,8 +8,17 @@ twist datar). Ini menggantikan struktur gaya rumah (hook → payoff → cara →
 sendiri yang mengajar. **Akhirnya menggantung:** video selesai di "Kueku masih ada." Tidak ada
 penjelasan, pertanyaan lanjutan, ajakan komentar, atau ajakan follow.
 
-**Gaya:** Toon 3D. Narator "aku" = host. Warga = `makeFigure`, masing-masing dengan **kartu pecahan
-melayang di atas kepala** (`card`), yaitu ciri visual format ini.
+**Gaya:** mode **blok** (animasi cerita karakter balok, seperti video "In This World" yang
+dibedah di `riset/in-this-world-roblox.md`), dibangun di atas mesin Toon 3D. Narator "aku" = host
+Hawreirei versi balok: beskap hitam berpiping emas, kancing dan bros emas, sarung songket,
+kacamata persegi, rambut belah samping. Warga = figur balok berwarna cerah dengan wajah 2D yang
+berganti ekspresi, masing-masing dengan **label angka melayang di atas kepala**. Tanpa logo,
+aset, atau karakter dari game mana pun.
+
+File mode blok di folder ini: `blok.js` (figur balok, wajah, label, suasana terang), `engine.js`
+(salinan mesin Toon 3D + kendali kekuatan garis tinta), `film.js` (cerita), `index.html`
+(caption per potongan kata, angka kuning, layar hitam di akhir). Render: salin
+`toon3d-style/template/` ke folder kerja, timpa dengan empat file ini, lalu `node render.mjs .`.
 
 **Kue:** kue lapis legit **persegi** di atas nampan. Setiap potongan diambil berselang tegak/datar
 (setengah kiri, seperempat atas, seperdelapan kanan, …). Bekas potongan tergambar sebagai garis

@@ -1,0 +1,55 @@
+1
+00:00:00,300 --> 00:00:04,900
+Di dunia ini, kalau kamu berbagi, kamu wajib memberi tepat 1/2 dari yang kamu punya.
+
+2
+00:00:05,100 --> 00:00:07,800
+Ibu punya 10 permen. Adik dapat 5.
+
+3
+00:00:08,100 --> 00:00:11,300
+Tukang pizza punya 1 loyang. Pembeli pertama dapat setengahnya.
+
+4
+00:00:11,600 --> 00:00:12,900
+Nggak ada yang protes.
+
+5
+00:00:13,100 --> 00:00:15,300
+Masalahnya, aku cuma punya 1 kue.
+
+6
+00:00:15,600 --> 00:00:17,400
+Dan temanku banyak sekali.
+
+7
+00:00:17,600 --> 00:00:19,400
+Teman pertama dapat 1/2.
+
+8
+00:00:19,600 --> 00:00:20,900
+Kedua, 1/4.
+
+9
+00:00:21,100 --> 00:00:23,900
+Ketiga, 1/8. Keempat, 1/16.
+
+10
+00:00:24,100 --> 00:00:26,900
+Antreannya makin panjang. Potongannya makin tipis.
+
+11
+00:00:27,100 --> 00:00:30,300
+Teman kesepuluh dapat 1/1.024.
+
+12
+00:00:30,600 --> 00:00:33,300
+Semua orang bilang, kuemu pasti sudah habis.
+
+13
+00:00:33,600 --> 00:00:35,800
+Sudah 20 orang kebagian.
+
+14
+00:00:36,100 --> 00:00:37,700
+Kueku masih ada.
