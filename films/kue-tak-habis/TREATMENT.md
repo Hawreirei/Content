@@ -63,3 +63,37 @@ Waktu adalah perkiraan (TTS ±2,5 kata/dtk + jeda). Setelah VO direkam, waktu fi
 - Potongan ke-11 sampai ke-20 tidak diperagakan satu per satu. Montase baris 10 dan lompatan ke baris 13 sudah cukup.
 - Kotak sisa harus tetap terlihat di baris 14. Skala visualnya boleh dilebihkan (kotak sungguhan 1/1.048.576 tak kasatmata); kartu angka yang menjaga ketepatannya.
 - Akhir menggantung: jangan tambahkan caption, kartu tanya, atau ajakan setelah baris 14. Musik berhenti bersamaan dengan potongan ke hitam.
+
+## Versi 2: mode blok, lebih dramatis (`film.js`; versi 1 di `film_v1.js`)
+
+Revisi atas catatan: ada bagian yang tumpang tindih, dan adegan kurang dramatis. Versi 2 menambah long shot,
+wide shot, close-up wajah orang yang mengantre, dan memperlihatkan lingkungan (kota, jalan, rumah, senja).
+Durasi 42,6 dtk; potong ke hitam di 42,1. Waktu VO ada di `LINES` (`film.js`) dan `kue-tak-habis.srt`.
+
+| Waktu | Shot | Isi |
+|---|---|---|
+| 0–1,7 | Medium, frame 0 | Host + nampan kue, papan hook "BERBAGI = ½" utuh di atas. |
+| 1,7–3,3 | Aerial kota | Jalan, rumah, lima pasang warga saling memberi setengah. |
+| 3,3–5,0 | Two-shot dekat | Dua tetangga bertukar roti, satu kartu "1/2". |
+| 5,0–8,0 | Two-shot | Ibu dan adik, 10 permen, 5 meluncur. |
+| 8,0–12,2 | Kedai pizza | Loyang dibelah, pembeli dapat ½. |
+| 12,2–13,0 | Wide tinggi | Warga kota mengangguk, tak ada yang protes. |
+| 13,0–13,9 | Eksterior rumah host | Rumah dengan jalan di belakangnya. |
+| 13,9–15,5 | Close host | Satu kue di nampan, penghitung "0" di dinding. |
+| 15,5–16,3 | Pintu terbuka | Teman pertama melambai di pintu. |
+| 16,3–17,4 | Aerial antrean | Antrean dari pintu belakang mengular sepanjang jalan. |
+| 17,4–18,7 | Close-up wajah | Wajah-wajah yang menunggu (berharap), lalu anak bertopi kuning. |
+| 18,7–25,3 | Medium ↔ wajah teman | Potongan 1–4, kartu ½, ¼, ⅛, 1/16 di atas kepala penerima. |
+| 25,3–26,7 | Aerial senja | Antrean sudah sampai ujung jalan. |
+| 26,7–29,8 | Nampan + makro | Potongan makin tipis; irisan tipis di piring tamu. |
+| 29,8–31,7 | Teman ke-10 | Kaca pembesar, kartu "1/1.024". |
+| 31,7–33,5 | Wajah ragu + bisik-bisik | Antrean senja mulai ragu. |
+| 33,5–34,7 | Wide kerumunan | Kartu merah besar "0?" di atas beberapa kepala. |
+| 34,7–37,0 | Host + penghitung "20" | Cahaya lampu, wajah cemas. |
+| 37,0–37,8 | Dari atas bahu host | Turun ke nampan. |
+| 37,8–42,1 | Top-down diam | Diagram ½ + ¼ + …, sisa bersinar di pojok, kartu "sisa 1/1.048.576". Lalu hitam. |
+
+Perbaikan tumpang tindih: kartu "½" tidak lagi menutupi papan hook; tetangga tidak saling tembus;
+kartu "1 loyang" di atas pizza, bukan di topi koki; kartu "1 kue" dihapus (caption sudah menyebutnya);
+teman tidak menutupi host; kartu "0?" tidak bertumpuk; kartu "sisa" di atas, jauh dari caption;
+figur antrean yang berdiri di depan lensa disembunyikan saat close-up; lampu gantung disembunyikan di shot top-down.
