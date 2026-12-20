@@ -1,3 +1,4 @@
+const LANG = 'id';
 // "Kue yang Tidak Pernah Habis" — format "Di dunia ini…", mode blok, silent draft v5 (±104 s).
 // v4: a longer story with a resolution: the birthday, the whole kampung in line, Pak RT and his calculator,
 // night, then every friend brings their piece back and the cake is whole again: 1/2 + 1/4 + 1/8 + … = 1.
@@ -38,11 +39,44 @@ const LINES = [
   [96.8, 99.0, 'Berarti aku harus memotong lagi.'],
   [99.6, 102.8, 'Sampai kapan aku harus memotongnya?'],
 ];
+// English version: each caption card is a whole phrase (" | " between cards, "\n" a line break inside one)
+const LINES_EN = [
+  [0.3, 5.3, 'In this world, | when you share, | you must give away | exactly 1/2 | of what you have.'],
+  [5.8, 8.7, 'Mom has 10 candies. | My little brother\ngets 5.'],
+  [9.2, 12.8, 'The pizza man\nhas 1 pizza. | The first customer\ngets half.'],
+  [13.6, 17.0, 'This rule is\ncenturies old. | Nobody complains.'],
+  [17.6, 22.6, 'Today is\nmy birthday. | Mom baked me\n1 layer cake. | Just 1.'],
+  [23.0, 25.4, 'The problem is, | I invited\nthe whole village.'],
+  [26.0, 28.6, 'Everyone came. | Everyone hoped.'],
+  [29.8, 33.6, 'Raka, my best friend, | gets 1/2. | The biggest piece\nof the day.'],
+  [34.0, 38.4, 'The second, 1/4. | The third, 1/8. | The fourth, 1/16.'],
+  [38.8, 42.0, 'Noon turns\nto evening. | The line reaches\nthe end of the street.'],
+  [42.4, 48.6, 'The pieces\nget thinner. | Friend number ten\ngets 1/1,024. | He needs\na magnifying glass.'],
+  [49.0, 52.4, 'People start\nto whisper. | Your cake\nmust be gone by now.'],
+  [52.8, 55.0, 'The neighborhood\nchief shows up | with a calculator.'],
+  [55.4, 58.6, 'Night falls. | 20 people\nhave had a piece.'],
+  [59.4, 61.4, 'But my cake\nis still here.'],
+  [62.6, 67.4, 'The chief is puzzled. | If the cake\nnever runs out, | where did\nall the pieces go?'],
+  [67.8, 71.8, 'So every friend\ncame back | and put their piece\non the tray.'],
+  [72.2, 73.5, '1/2,'], [73.5, 74.9, 'plus 1/4,'], [74.9, 76.0, 'plus 1/8,'], [76.0, 77.1, 'plus 1/16.'],
+  [77.4, 79.8, 'Piece by piece, | the cake\nbecame whole again.'],
+  [80.4, 87.6, 'The conclusion: | 1/2 + 1/4 + 1/8, | on and on\nto infinity, | equals exactly 1.'],
+  [88.2, 90.0, 'One whole cake.'],
+  [90.4, 93.8, 'But wait. | It is exactly 1 | only if I keep\ncutting forever.'],
+  [94.2, 96.4, 'Knock, knock. | Friend number 21\nis here.'],
+  [96.8, 99.0, 'So I have to\ncut again.'],
+  [99.6, 102.8, 'How long do I\nhave to keep cutting?'],
+];
 const TWIST_CAP_END = 1e9;
 const WHOLE = ['Tapi kueku', 'Satu kue', 'Sampai kapan'];             // lines kept as one caption
 // word chunks of ≤ 3 words, timed by length
 const CHUNKS = [];
-for (const [t0, t1, text] of LINES) {
+for (const [t0, t1, text] of (LANG === 'en' ? LINES_EN : LINES)) {
+  if (text.includes(' | ') || LANG === 'en') {        // hand-made cards: whole phrases, timed by length
+    const cards = text.split(' | '), len = cards.map(c => c.length + 6), tot = len.reduce((a, b) => a + b, 0);
+    let t = t0; cards.forEach((c, i) => { const d = (t1 - t0) * len[i] / tot; CHUNKS.push({ t0: t, t1: i === cards.length - 1 ? t1 : t + d, text: c }); t += d; });
+    continue;
+  }
   const words = text.split(' '), groups = [];
   if (WHOLE.some(w => text.startsWith(w))) groups.push(words);
   else for (let i = 0; i < words.length;) { let n = Math.min(3, words.length - i); if (words.length - i - n === 1) n = 2; groups.push(words.slice(i, i + n)); i += n; }
@@ -695,7 +729,7 @@ export async function build(canvas) {
     LIFE.push({ g: T, f: t => { if (!T.visible) return; poseBlock(prtT, t, [{ t: 0, pose: 'hip' }], { nod: [{ t0: 15.9, t1: 16.7 }] }); setFace(prtT, 'smile', t, 71); } });
     birdFlock(T, 0, 18, -30, 7, 3); birdFlock(T, 40, 24, -45, 5, 4); clouds(T, 10, 5, 42, -90, 260);
   }
-  const signRule = L([[{ text: 'DI DUNIA INI', color: INK }], [{ text: 'BERBAGI = ', color: INK }, { text: '1/2', color: BLUE }]], { w: 1.9, h: 0.79 });
+  const signRule = L([[{ text: LANG === 'en' ? 'IN THIS WORLD' : 'DI DUNIA INI', color: INK }], [{ text: LANG === 'en' ? 'SHARING = ' : 'BERBAGI = ', color: INK }, { text: '1/2', color: BLUE }]], { w: 1.9, h: 0.79 });
   // pairs all over the street, each passing half of something; the first is the close-up pair
   const ITEMS = ['#D99A4E', '#E24B4B', '#F2B632', '#3FAE5A', '#9B59D0'];
   const PAIRS = [[-2.9, 1.6, 3.9], [3.2, 3.4, 2.0], [0.9, 7.2, 2.3], [-7.4, -2.6, 2.6], [8.6, -2.6, 2.8]].map(([x, z, tEx], i) => {
@@ -732,7 +766,7 @@ export async function build(canvas) {
     put(H, box(3.2, 0.025, 2.0, '#E9B44C'), 0, 0.02, 0.4);
     put(H, cyl(0.015, 0.015, 1.2, DARK, 6), 0, 3.8, 0.2); put(H, cyl(0.12, 0.35, 0.3, '#F2B632', 16), 0, 3.1, 0.2);
     plant(H, 4.0, 0.4, 1.2); plant(H, -4.0, -0.9, 1.0);
-    signBoard(H, 'DESEMBER', 0.0, 2.6, -1.52, 0.6, 0.18, '#FFFFFF', '#E24B4B'); put(H, box(0.6, 0.55, 0.02, '#FFFFFF'), 0.0, 2.25, -1.53);
+    signBoard(H, LANG === 'en' ? 'DECEMBER' : 'DESEMBER', 0.0, 2.6, -1.52, 0.6, 0.18, '#FFFFFF', '#E24B4B'); put(H, box(0.6, 0.55, 0.02, '#FFFFFF'), 0.0, 2.25, -1.53);
     const cat1 = cat(H, -1.6, 0.5, -1.1, 0.4, '#5A4632');
   }
   { const s = part(1.5, 0.45, 0.6, '#C8574A', { r: 0.06 }); s.position.set(-1.6, 0.25, -1.15); H.add(s); const b = part(1.5, 0.5, 0.18, '#B84A3E', { r: 0.06 }); b.position.set(-1.6, 0.65, -1.4); H.add(b); }
@@ -784,7 +818,7 @@ export async function build(canvas) {
     scene.add(g); return g;
   };
   const pzL = pizzaHalf(Math.PI), pzR = pizzaHalf(0);
-  const pizza1 = L([[{ text: '1 loyang', color: INK }]], { w: 0.62, h: 0.22 }), buyerHalf = L([[{ text: '1/2', color: BLUE }]], { w: 0.42, h: 0.24 });
+  const pizza1 = L([[{ text: LANG === 'en' ? '1 pizza' : '1 loyang', color: INK }]], { w: 0.62, h: 0.22 }), buyerHalf = L([[{ text: '1/2', color: BLUE }]], { w: 0.42, h: 0.24 });
 
   // ===== the narrator's house and the street behind it =====
   const D = new THREE.Group(); D.position.copy(OD); scene.add(D);
@@ -885,7 +919,7 @@ export async function build(canvas) {
   const counterBoard = part(0.66, 0.42, 0.05, '#2F3B35', { r: 0.02 }); counterBoard.position.set(0.62, 2.02, -1.74); D.add(counterBoard);
   const cntTex = new Map(), counterMat = new THREE.MeshBasicMaterial();
   const counterFace = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.34), counterMat); counterFace.position.set(0.62, 2.02, -1.71); counterFace.userData.keep = true; D.add(counterFace);
-  { const bn = signBoard(D, 'SELAMAT ULANG TAHUN!', 0.1, 3.0, -1.72, 2.5, 0.4, '#FFFFFF', '#E24B4B'); bn.userData.keep = true;
+  { const bn = signBoard(D, LANG === 'en' ? 'HAPPY BIRTHDAY!' : 'SELAMAT ULANG TAHUN!', 0.1, 3.0, -1.72, 2.5, 0.4, '#FFFFFF', '#E24B4B'); bn.userData.keep = true;
     const FL = ['#F2B632', '#3D7DD8', '#3FAE5A', '#F07FB0', '#9B59D0'];
     for (let k = 0; k < 22; k++) { const x = -4.2 + k * 0.4, y = 3.38 - 0.22 * Math.sin(Math.PI * ((k % 11) / 10)); const f = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.26, 3), plastic(FL[k % 5])); f.rotation.set(Math.PI, 0, 0); f.position.set(x, y, -1.7); D.add(f); } }
   bake(D);
@@ -926,11 +960,11 @@ export async function build(canvas) {
     const hd = part(0.03, 0.16, 0.03, '#2B2B30', { r: 0.01 }); hd.position.y = -0.16; lens.add(hd); }
   // labels in the house and the street
   const cake1 = L([[{ text: '1 kue', color: INK }]], { w: 0.4, h: 0.2 });
-  const FR = ['1/2', '1/4', '1/8', '1/16', '1/32', '1/64', '1/128', '1/256', '1/512', '1/1.024'];
+  const FR = ['1/2', '1/4', '1/8', '1/16', '1/32', '1/64', '1/128', '1/256', '1/512', LANG === 'en' ? '1/1,024' : '1/1.024'];
   const frLab = FR.map(s => L([[{ text: s, color: Y }]], { w: s.length > 5 ? 0.5 : 0.38, h: 0.21 }));
   const doubt = Array.from({ length: 7 }, (_, i) => L([[{ text: '0?', color: RED }]], i >= 3 ? { w: 0.6, h: 0.42 } : { w: 0.3, h: 0.21 }));
-  const sisa = L([[{ text: 'sisa ', color: INK }, { text: '1/1.048.576', color: Y }]], { w: 0.62, h: 0.15 });
-  const calcLab = L([[{ text: '0,999999…', color: INK }]], { w: 0.62, h: 0.2 });
+  const sisa = L([[{ text: LANG === 'en' ? 'left ' : 'sisa ', color: INK }, { text: LANG === 'en' ? '1/1,048,576' : '1/1.048.576', color: Y }]], { w: 0.62, h: 0.15 });
+  const calcLab = L([[{ text: LANG === 'en' ? '0.999999…' : '0,999999…', color: INK }]], { w: 0.62, h: 0.2 });
   const EQ = [['1/2'], ['1/2 + 1/4'], ['1/2 + 1/4 + 1/8'], ['1/2 + 1/4 + 1/8', '+ 1/16'], ['1/2 + 1/4 + 1/8', '+ 1/16 + …']];
   const eqL = EQ.map((ls, i) => L(ls.map(s => [{ text: s, color: Y }]), { w: [0.3, 0.48, 0.64, 0.64, 0.64][i], h: ls.length > 1 ? 0.27 : 0.14 }));
   const eqF = L([[{ text: '1/2 + 1/4 + 1/8 + …', color: Y }], [{ text: '= 1', color: INK }]], { w: 0.66, h: 0.28 });
@@ -1182,7 +1216,7 @@ export async function build(canvas) {
     const c = CHUNKS.find(c => t >= c.t0 && t < c.t1);
     if (!c || t >= TWIST_CAP_END) cap.style.opacity = 0;
     else {
-      const html = c.text.replace(/(\d[\d./]*)/g, '<b>$1</b>');
+      const html = c.text.replace(/(\d(?:[\d./]|,\d)*)/g, '<b>$1</b>');
       if (cap.innerHTML !== html) cap.innerHTML = html;
       const u = ramp(t, c.t0, c.t0 + 0.09);
       cap.style.opacity = 1; cap.style.transform = `scale(${0.82 + 0.18 * ease.out(u)})`;

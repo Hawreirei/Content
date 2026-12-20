@@ -173,3 +173,15 @@ dan vibrance diperkaya. Cerita dan timing sama dengan versi 5.
   Kilau plastik tipis di sudut-sudut balok dan bloom lembut pada lampu, jendela menyala, langit dan pojok kue.
 - **Warna:** saturasi dinaikkan per suasana, ditambah vibrance (warna kusam diangkat lebih banyak,
   kulit tetap wajar), kontras kurva-S, dan split-toning (bayangan sedikit biru, sorotan hangat).
+
+## English version ("The Endless Cake")
+
+Same picture and timing as version 6, with the story told in English.
+- Captions are hand-cut into whole phrases ("In this world, | when you share, | you must give away | exactly 1/2 | …"),
+  with line breaks placed between phrases. No card wraps on its own; this was checked in the browser for all 59 cards.
+- Text in the scenes is translated: IN THIS WORLD / SHARING = 1/2, DECEMBER, 1 pizza, HAPPY BIRTHDAY!,
+  1/1,024, left 1/1,048,576, 0.999999…. Pak RT is "the neighborhood chief". Shop signs stay Indonesian
+  because the story is set in an Indonesian town.
+- Files: `film_en.js` (assembled with `LANG = 'en'`), `endless-cake-en.srt` (one cue per caption card),
+  `vo/el/lines_en.txt` (numbers spelled out for the voice-over).
+- To build: `cat lang_en.js head.js helpers.js town.js build.js > film.js` (or `lang_id.js` for Indonesian).
