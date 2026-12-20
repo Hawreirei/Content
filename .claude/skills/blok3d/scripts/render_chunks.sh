@@ -4,6 +4,8 @@
 set -e
 DIR=$(cd "$1" && pwd); OUT=$2; FPS=${3:-30}; CH=${4:-13}
 [ -z "$OUT" ] && { echo "usage: render_chunks.sh <film dir> <output.mp4> [fps] [chunk s]"; exit 1; }
+case "$OUT" in /*) ;; *) OUT="$PWD/$OUT" ;; esac      # relative to where it was called, not the film dir
+mkdir -p "$(dirname "$OUT")"
 cd "$DIR"; mkdir -p out/chunks
 DUR=$(node -e "const s=require('fs').readFileSync('film.js','utf8');const m=s.match(/export const DURATION = ([\d.]+)/);console.log(m?m[1]:'')")
 [ -z "$DUR" ] && { echo "DURATION not found in film.js"; exit 1; }
