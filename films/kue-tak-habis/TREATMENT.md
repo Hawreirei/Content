@@ -97,3 +97,22 @@ Perbaikan tumpang tindih: kartu "½" tidak lagi menutupi papan hook; tetangga ti
 kartu "1 loyang" di atas pizza, bukan di topi koki; kartu "1 kue" dihapus (caption sudah menyebutnya);
 teman tidak menutupi host; kartu "0?" tidak bertumpuk; kartu "sisa" di atas, jauh dari caption;
 figur antrean yang berdiri di depan lensa disembunyikan saat close-up; lampu gantung disembunyikan di shot top-down.
+
+## Versi 3: proporsi nyata, lingkungan hidup, ruang napas
+
+Revisi atas catatan: rumah dan karakter tidak proporsional, lingkungan terlalu padat tapi tidak hidup,
+shot terlalu dekat ke karakter.
+
+- **Skala:** orang 1,8 m, pintu 2,1 m, satu lantai 3,1 m. Rumah 6,5–9,5 m lebar dengan teras, tiang,
+  pagar besi, gerbang geser, halaman, motor parkir, AC, tandon air atau parabola. Jalan dua lajur 6,4 m,
+  trotoar 2,4 m dengan kanstin dan saluran air.
+- **Lingkungan lebih kompleks, kepadatan lebih longgar:** kavling 10 m; deretan ruko (TOKO KUE, WARUNG MAKAN,
+  APOTEK, FOTOKOPI, LAUNDRY, BENGKEL, SEMBAKO, BAKSO, PULSA, ROTI) dengan tenda bergaris dan papan nama;
+  masjid berkubah dan menara; baris rumah kedua; gedung-gedung di latar; tiang listrik dengan kabel,
+  lampu jalan, zebra cross, polisi tidur, halte, pohon kelapa dan pohon peneduh.
+- **Hidup:** mobil dan motor (dengan pengendara) lalu-lalang, pejalan kaki di trotoar, burung terbang,
+  awan bergerak, layangan, uap gerobak bakso, jemuran bergoyang, kucing, anak-anak di lapangan.
+- **Interior:** rumah Ibu (bingkai foto, jam dinding, rak buku, TV, karpet, lampu, kalender, tanaman);
+  kedai pizza (papan menu, rak kotak, kulkas minuman, kursi bar, lampu gantung); rumah host dinding 3,6 m.
+- **Ruang napas:** semua kamera mundur. Shot medium memperlihatkan badan utuh dengan ruang di atas kepala;
+  close-up berhenti di dada; wajah antrean diambil dari tepi jalan, tiga-perempat depan, beberapa wajah sekaligus.
