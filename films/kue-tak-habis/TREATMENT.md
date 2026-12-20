@@ -184,4 +184,4 @@ Same picture and timing as version 6, with the story told in English.
   because the story is set in an Indonesian town.
 - Files: `film_en.js` (assembled with `LANG = 'en'`), `endless-cake-en.srt` (one cue per caption card),
   `vo/el/lines_en.txt` (numbers spelled out for the voice-over).
-- To build: `cat lang_en.js head.js helpers.js town.js build.js > film.js` (or `lang_id.js` for Indonesian).
+- `film.js` is the Indonesian build (`LANG = 'id'`) and `film_en.js` the English one. To render English, use `film_en.js` as the page's `film.js`.
