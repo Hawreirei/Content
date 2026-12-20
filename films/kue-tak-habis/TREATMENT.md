@@ -154,3 +154,22 @@ Revisi atas catatan: akhir dibuat seperti "sampai kapan aku harus memotongnya?".
 
 Logikanya: jumlah ½ + ¼ + … baru tepat 1 setelah potongan yang tak terhingga banyaknya. Setiap
 pemotongan yang nyata selalu menyisakan 1/2ⁿ > 0. Kesimpulannya benar, tetapi pertanyaan host tetap terbuka.
+
+## Versi 6: gerakan halus, detail, cahaya dan warna
+
+Revisi atas catatan: gerakan dibuat lebih halus; detail tiap aset ditambah; pencahayaan, saturasi
+dan vibrance diperkaya. Cerita dan timing sama dengan versi 5.
+
+- **Gerakan:** 30 fps (sebelumnya 24). Pergantian pose dicampur selama ~0,5 detik dengan kurva smootherstep,
+  tanpa lompatan. Langkah kaki masuk dan keluar perlahan, dengan bob tubuh yang lembut dan ayunan kiri-kanan.
+  Saat diam, karakter bernapas dan memindahkan berat badan, masing-masing dengan fase sendiri supaya tidak serempak.
+  Gerak kamera memakai kurva sinus yang lebih lembut daripada kubik. FXAA menghaluskan tepi yang bergerak.
+- **Detail aset:** baju NPC kini punya kerah, plaket kancing, saku dan jahitan ujung; ada ikat pinggang
+  bergesper dan sol sepatu. Rumah host diberi lantai papan kayu, wainscot dengan list putih, plint,
+  gorden bertali, tiga foto berbingkai, jam dinding yang jarumnya berjalan, karpet, lemari kecil dan
+  tanaman, serta bola lampu di bawah kap.
+- **Cahaya:** lampu belakang (rim light) yang mengikuti kamera memisahkan karakter dari latar.
+  Lampu gantung menjadi sumber cahaya nyata yang makin terang dari siang ke senja ke malam.
+  Kilau plastik tipis di sudut-sudut balok dan bloom lembut pada lampu, jendela menyala, langit dan pojok kue.
+- **Warna:** saturasi dinaikkan per suasana, ditambah vibrance (warna kusam diangkat lebih banyak,
+  kulit tetap wajar), kontras kurva-S, dan split-toning (bayangan sedikit biru, sorotan hangat).

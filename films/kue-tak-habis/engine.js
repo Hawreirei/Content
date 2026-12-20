@@ -121,7 +121,7 @@ export function at(parent, obj, x = 0, y = 0, z = 0, ry = 0) { obj.position.set(
 const COMP_FS = `
 precision highp float;
 uniform sampler2D tColor, tNormal, tDepth; uniform vec2 res; uniform float near, far, time;
-uniform vec3 ink; uniform float inkA, boilOn; uniform float lineW, wob, aoAmt, aoR, grain, vig, exposure, contrast, sat; uniform vec3 shTint, hiTint;
+uniform vec3 ink; uniform float inkA, boilOn; uniform float lineW, wob, aoAmt, aoR, grain, vig, exposure, contrast, sat, vib, bloom, bloomR; uniform vec3 shTint, hiTint;
 varying vec2 vUv;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
@@ -153,16 +153,53 @@ void main(){
   }
   occ /= 10.;
   vec3 col = texture2D(tColor, vUv).rgb * exposure * (1. - aoAmt * occ);
+  // soft bloom: bright neighbours spill a little light (lamps, lit windows, glowing cake corner, sky)
+  if (bloom > 0.) {
+    vec3 gsum = vec3(0.); float rr = h(vUv * res + 3.1) * 6.283;
+    for (int i = 0; i < 12; i++) {
+      float a = rr + float(i) * 2.399, r = bloomR * (0.2 + 0.8 * fract(float(i) * .618 + .31));
+      vec3 c = texture2D(tColor, vUv + vec2(cos(a), sin(a)) * r * px).rgb * exposure;
+      gsum += max(c - 0.72, 0.);
+    }
+    col += gsum / 12. * bloom;
+  }
   float l = dot(col, vec3(.2126, .7152, .0722));
   col *= mix(shTint, hiTint, smoothstep(0.05, 0.6, l));
   col = mix(vec3(l), col, sat);
+  // vibrance: lift the muted colours more than the already-saturated ones (skin stays natural)
+  float mx = max(col.r, max(col.g, col.b)), mn = min(col.r, min(col.g, col.b));
+  float cs = (mx - mn) / max(mx, 1e-4);
+  col = mix(vec3(l), col, 1. + vib * (1. - cs) * (1. - cs));
   vec3 s = toSRGB(col);
-  s = (s - .5) * contrast + .5;
+  // gentle S-curve around mid grey instead of a straight contrast line
+  s = clamp(s, 0., 1.);
+  vec3 sc = s * s * (3. - 2. * s);
+  s = mix(s, sc, clamp((contrast - 1.) * 2.2, 0., 1.)) + (s - .5) * max(contrast - 1., 0.) * 0.25;
   s = mix(s, ink, clamp(edge, 0., 1.) * inkA);
   vec2 v = (vUv - vec2(.5, .45)) * vec2(1., .62);
   s *= 1. - vig * smoothstep(.22, .62, length(v));
   s += (h(vUv * res + fract(time * 24.) * 97.) - .5) * grain;
   gl_FragColor = vec4(clamp(s, 0., 1.), 1.);
+}`;
+
+// FXAA (after Lottes, the 'lite' variant): blend along the local edge direction
+const FXAA_FS = `
+precision highp float; uniform sampler2D tIn; uniform vec2 res; varying vec2 vUv;
+float lu(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
+void main(){
+  vec2 px = 1. / res;
+  vec3 cM = texture2D(tIn, vUv).rgb;
+  float lM = lu(cM), lNW = lu(texture2D(tIn, vUv + vec2(-1., 1.) * px).rgb), lNE = lu(texture2D(tIn, vUv + vec2(1., 1.) * px).rgb),
+        lSW = lu(texture2D(tIn, vUv + vec2(-1., -1.) * px).rgb), lSE = lu(texture2D(tIn, vUv + vec2(1., -1.) * px).rgb);
+  float lMin = min(lM, min(min(lNW, lNE), min(lSW, lSE))), lMax = max(lM, max(max(lNW, lNE), max(lSW, lSE)));
+  if (lMax - lMin < max(0.04, lMax * 0.1)) { gl_FragColor = vec4(cM, 1.); return; }
+  vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), ((lNW + lSW) - (lNE + lSE)));
+  float red = max((lNW + lNE + lSW + lSE) * 0.03125, 1. / 128.);
+  dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + red), -8., 8.) * px;
+  vec3 a = 0.5 * (texture2D(tIn, vUv - dir / 6.).rgb + texture2D(tIn, vUv + dir / 6.).rgb);
+  vec3 b = a * 0.5 + 0.25 * (texture2D(tIn, vUv - dir * 0.5).rgb + texture2D(tIn, vUv + dir * 0.5).rgb);
+  float lb = lu(b);
+  gl_FragColor = vec4((lb < lMin || lb > lMax) ? a : b, 1.);
 }`;
 
 // ---------- world ----------
@@ -178,6 +215,7 @@ export function makeWorld(canvas, { mood = 'paper' } = {}) {
   Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 30 });
   scene.add(sun); scene.add(sun.target);
   const fill = new THREE.DirectionalLight(); scene.add(fill); scene.add(fill.target);
+  const rim = new THREE.DirectionalLight(); scene.add(rim); scene.add(rim.target);   // back light: separates figures from the set
   const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 60);
 
   const mk = () => new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
@@ -189,7 +227,7 @@ export function makeWorld(canvas, { mood = 'paper' } = {}) {
       tColor: { value: rtC.texture }, tNormal: { value: rtN.texture }, tDepth: { value: rtC.depthTexture },
       res: { value: new THREE.Vector2(W, H) }, near: { value: camera.near }, far: { value: camera.far }, time: { value: 0 },
       ink: { value: new THREE.Color('#241A14') }, inkA: { value: 0.9 }, boilOn: { value: 1 }, lineW: { value: 2.4 }, wob: { value: 1.6 }, aoAmt: { value: 0.55 }, aoR: { value: 34 },
-      grain: { value: 0.05 }, vig: { value: 0.42 }, exposure: { value: 1 }, contrast: { value: 1.1 }, sat: { value: 1.1 },
+      grain: { value: 0.05 }, vig: { value: 0.42 }, exposure: { value: 1 }, contrast: { value: 1.1 }, sat: { value: 1.1 }, vib: { value: 0.3 }, bloom: { value: 0 }, bloomR: { value: 22 },
       shTint: { value: new THREE.Vector3(1, 1, 1) }, hiTint: { value: new THREE.Vector3(1, 1, 1) },
     },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
@@ -197,8 +235,16 @@ export function makeWorld(canvas, { mood = 'paper' } = {}) {
   });
   const quadScene = new THREE.Scene(), quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   quadScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), comp));
+  // FXAA on the graded image: no crawling stair-steps on moving edges
+  const rtF = new THREE.WebGLRenderTarget(W, H, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  const fxaa = new THREE.ShaderMaterial({
+    uniforms: { tIn: { value: rtF.texture }, res: { value: new THREE.Vector2(W, H) } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: FXAA_FS, depthTest: false, depthWrite: false,
+  });
+  const fxScene = new THREE.Scene(); fxScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fxaa));
   const normalBg = new THREE.Color(0.5, 0.5, 1.0);
-  const world = { renderer, scene, camera, sun, fill, hemi, comp, noNormal: [] };
+  const world = { renderer, scene, camera, sun, fill, rim, hemi, comp, noNormal: [] };
   world.render = t => {
     comp.uniforms.time.value = t;
     const bg = scene.background, fog = scene.fog;
@@ -210,7 +256,8 @@ export function makeWorld(canvas, { mood = 'paper' } = {}) {
     world.noNormal.forEach((o, i) => (o.visible = was[i]));
     renderer.shadowMap.needsUpdate = true;
     renderer.setRenderTarget(rtC); renderer.render(scene, camera);
-    renderer.setRenderTarget(null); renderer.render(quadScene, quadCam);
+    renderer.setRenderTarget(rtF); renderer.render(quadScene, quadCam);
+    renderer.setRenderTarget(null); renderer.render(fxScene, quadCam);
   };
   setMood(world, mood);
   return world;
@@ -223,21 +270,25 @@ export function setMood(world, name) {
   sun.color.set(m.key[0]); sun.intensity = m.key[1]; world.keyDir = m.key[2];
   fill.color.set(m.fill[0]); fill.intensity = m.fill[1]; world.fillDir = m.fill[2];
   const g = m.grade, u = comp.uniforms;
-  u.exposure.value = g.exposure; u.contrast.value = g.contrast; u.sat.value = g.sat;
+  u.exposure.value = g.exposure; u.contrast.value = g.contrast; u.sat.value = g.sat; u.vib.value = g.vib ?? 0.3; u.bloom.value = g.bloom ?? 0.35;
+  const rm = m.rim || ['#FFFFFF', 0.6]; world.rim.color.set(rm[0]); world.rim.intensity = rm[1];
   u.shTint.value.set(...g.shadow); u.hiTint.value.set(...g.high);
 }
 // camera from keys: pos, look, fov; lights and the shadow box follow the look point
 // sway: a slow hand-held drift (units) so no shot is ever dead still
+const sine = u => 0.5 - 0.5 * Math.cos(Math.PI * u);   // camera moves: gentler than cubic, no lurch
 export function setCamera(world, t, keys, { sway = 0.012 } = {}) {
-  const pos = track(keys.map(k => ({ t: k.t, v: k.pos, cut: k.cut })), t).slice();
+  const pos = track(keys.map(k => ({ t: k.t, v: k.pos, cut: k.cut })), t, sine).slice();
   pos[0] += sway * (Math.sin(t * 0.9) + 0.5 * Math.sin(t * 2.3 + 1)); pos[1] += sway * 0.6 * Math.sin(t * 1.3 + 2);
-  const look = track(keys.map(k => ({ t: k.t, v: k.look, cut: k.cut })), t);
-  const fov = track(keys.map(k => ({ t: k.t, v: k.fov ?? 42, cut: k.cut })), t);
+  const look = track(keys.map(k => ({ t: k.t, v: k.look, cut: k.cut })), t, sine);
+  const fov = track(keys.map(k => ({ t: k.t, v: k.fov ?? 42, cut: k.cut })), t, sine);
   const c = world.camera; c.position.set(...pos); c.fov = fov; c.lookAt(...look);
   c.setViewOffset(W, H, 0, H * SHIFT, W, H); c.updateProjectionMatrix();
   const [kx, ky, kz] = world.keyDir, [fx, fy, fz] = world.fillDir;
   world.sun.target.position.set(look[0], 0, look[2]); world.sun.position.set(look[0] + kx, ky, look[2] + kz);
   world.fill.target.position.set(look[0], 0, look[2]); world.fill.position.set(look[0] + fx, fy, look[2] + fz);
+  const bx = look[0] - pos[0], bz = look[2] - pos[2], bl = Math.hypot(bx, bz) || 1;
+  world.rim.target.position.set(look[0], look[1] * 0.6, look[2]); world.rim.position.set(look[0] + bx / bl * 4, look[1] + 3.2, look[2] + bz / bl * 4);
 }
 
 // grid-paper floor: the connecting world (cells of 0.32 units)

@@ -5,11 +5,11 @@ import { THREE, PAL, toon, MOODS, mulberry32, lerp, ease, ramp, spring, track } 
 
 // ---------- look ----------
 MOODS.day = { bg: '#8FCDF4', fog: ['#BFE3F8', 22, 70], hemi: ['#EAF4FF', '#7E9C5A', 1.05], key: ['#FFF3DE', 2.5, [4, 8, 6]], fill: ['#B5CFFF', 0.55, [-5, 3, -2]],
-  grade: { exposure: 1.12, contrast: 1.05, sat: 1.12, shadow: [0.93, 0.97, 1.07], high: [1.03, 1.0, 0.97] } };
+  rim: ['#FFF6E0', 0.9], grade: { exposure: 1.1, contrast: 1.12, sat: 1.18, vib: 0.45, bloom: 0.3, shadow: [0.9, 0.96, 1.1], high: [1.05, 1.0, 0.94] } };
 MOODS.room = { bg: '#F3E6CF', fog: ['#F3E6CF', 14, 40], hemi: ['#FFF7EA', '#8F7D66', 1.0], key: ['#FFF0D8', 2.3, [3, 7, 5]], fill: ['#BFD3F5', 0.6, [-5, 3, -1]],
-  grade: { exposure: 1.12, contrast: 1.05, sat: 1.1, shadow: [0.94, 0.97, 1.06], high: [1.03, 1.0, 0.97] } };
+  rim: ['#FFE8C8', 0.75], grade: { exposure: 1.08, contrast: 1.1, sat: 1.1, vib: 0.32, bloom: 0.3, shadow: [0.9, 0.95, 1.08], high: [1.06, 1.0, 0.93] } };
 MOODS.shop = { bg: '#F6E1C2', fog: ['#F6E1C2', 14, 40], hemi: ['#FFF2DE', '#8F7258', 1.0], key: ['#FFE9C8', 2.4, [3, 7, 5]], fill: ['#C2D2F2', 0.55, [-5, 3, -1]],
-  grade: { exposure: 1.12, contrast: 1.05, sat: 1.12, shadow: [0.95, 0.97, 1.05], high: [1.04, 1.0, 0.96] } };
+  rim: ['#FFE6C2', 0.75], grade: { exposure: 1.08, contrast: 1.1, sat: 1.12, vib: 0.32, bloom: 0.3, shadow: [0.9, 0.95, 1.08], high: [1.06, 1.0, 0.93] } };
 
 // clean plastic: no ink boil, thin soft outline, no film grain, light vignette
 export function blokLook(world) {
@@ -17,7 +17,7 @@ export function blokLook(world) {
   u.ink.value.set('#26303C'); u.inkA.value = 0.42; u.boilOn.value = 0; u.lineW.value = 1.5; u.wob.value = 0;
   u.grain.value = 0; u.vig.value = 0.16; u.aoAmt.value = 0.35; u.aoR.value = 26;
 }
-export const plastic = (c, o = {}) => toon(c, { surf: '', ...o });
+export const plastic = (c, o = {}) => toon(c, { surf: '', sheen: 0.06, ...o });
 
 // sky gradient (set as scene.background on outdoor shots)
 export function skyTexture() {
@@ -121,6 +121,23 @@ function beskapFrontTex() {
     for (const [x0, y0, x1, y1] of [[30, 200, 60, 250], [226, 200, 200, 252], [140, 230, 150, 268]]) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
   });
 }
+const shirtCache = new Map();
+function shirtFront(base) {     // collar, placket, buttons, pocket and hem stitching on any plain shirt
+  if (shirtCache.has(base)) return shirtCache.get(base);
+  const tx = canvasTex(128, 136, (g, w, h) => {
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    const sh = 'rgba(0,0,0,.16)', hi = 'rgba(255,255,255,.16)';
+    for (let y = 0; y < h; y += 4) { g.fillStyle = y % 8 ? 'rgba(255,255,255,.025)' : 'rgba(0,0,0,.025)'; g.fillRect(0, y, w, 2); }   // weave
+    g.fillStyle = sh; g.beginPath(); g.moveTo(42, 0); g.lineTo(64, 22); g.lineTo(86, 0); g.fill();                 // neck opening
+    g.fillStyle = hi; g.beginPath(); g.moveTo(38, 0); g.lineTo(56, 20); g.lineTo(62, 14); g.lineTo(50, 0); g.fill();
+    g.beginPath(); g.moveTo(90, 0); g.lineTo(72, 20); g.lineTo(66, 14); g.lineTo(78, 0); g.fill();                 // collar points
+    g.fillStyle = sh; g.fillRect(62, 22, 4, h - 30);                                                               // placket
+    g.fillStyle = 'rgba(255,255,255,.55)'; for (const y of [36, 62, 88, 114]) { g.beginPath(); g.arc(64, y, 3.2, 0, 7); g.fill(); }
+    g.strokeStyle = sh; g.lineWidth = 2; g.strokeRect(84, 40, 24, 22); g.fillStyle = sh; g.fillRect(84, 40, 24, 4); // pocket
+    g.setLineDash([4, 4]); g.beginPath(); g.moveTo(0, h - 6); g.lineTo(w, h - 6); g.stroke(); g.setLineDash([]);   // hem stitch
+  });
+  shirtCache.set(base, tx); return tx;
+}
 function shirtTex(base, o = {}) {
   return canvasTex(128, 136, (g, w, h) => {
     g.fillStyle = base; g.fillRect(0, 0, w, h);
@@ -146,11 +163,12 @@ export function blockFigure(o = {}) {
     const hip = new THREE.Group(); hip.position.set(sx * 0.155, LEG_H, 0); body.add(hip);
     const leg = part(0.3, LEG_H - 0.08, 0.31, host ? '#232022' : c.pants); leg.position.y = -(LEG_H - 0.08) / 2; hip.add(leg);
     const shoe = part(0.31, 0.1, 0.34, c.shoes); shoe.position.set(0, -LEG_H + 0.05, 0.015); hip.add(shoe);
+    if (!host) { const sole = part(0.315, 0.03, 0.35, '#E9E4DA', { r: 0.008, shadow: false }); sole.position.set(0, -LEG_H + 0.014, 0.015); hip.add(sole); }
     if (host) { const sole = part(0.315, 0.025, 0.345, PAL.gold, { r: 0.008 }); sole.position.set(0, -LEG_H + 0.012, 0.015); hip.add(sole); }
     legs[side] = hip;
   }
   // torso
-  const front = host ? plastic('#FFFFFF', { map: beskapFrontTex() }) : (c.shirtTex ? plastic('#FFFFFF', { map: c.shirtTex }) : plastic(c.shirt));
+  const front = host ? plastic('#FFFFFF', { map: beskapFrontTex() }) : plastic('#FFFFFF', { map: c.shirtTex || shirtFront(c.shirt) });
   const sideM = plastic(host ? '#1F1E24' : c.shirt);
   const torso = new THREE.Mesh(roundedBoxGeo(TOR_W, TOR_H, TOR_D, 0.035), [sideM, sideM, sideM, sideM, front, sideM]);
   torso.castShadow = torso.receiveShadow = true; torso.position.y = LEG_H + TOR_H / 2; body.add(torso);
@@ -158,6 +176,10 @@ export function blockFigure(o = {}) {
     const sar = new THREE.Mesh(roundedBoxGeo(TOR_W + 0.04, 0.3, TOR_D + 0.05, 0.03), plastic('#FFFFFF', { map: songketTex() }));
     sar.castShadow = sar.receiveShadow = true; sar.position.y = LEG_H - 0.02; body.add(sar);
     const collar = part(0.24, 0.05, 0.2, '#1F1E24', { r: 0.015 }); collar.position.set(0, LEG_H + TOR_H + 0.02, 0); body.add(collar);
+  }
+  if (!host) {   // belt with a small buckle where shirt meets trousers
+    const belt = part(TOR_W + 0.012, 0.055, TOR_D + 0.012, '#2A2420', { r: 0.01, shadow: false }); belt.position.y = LEG_H + 0.03; body.add(belt);
+    const bk = part(0.07, 0.045, 0.02, '#D8B45A', { r: 0.006, shadow: false }); bk.position.set(0, LEG_H + 0.03, TOR_D / 2 + 0.008); body.add(bk);
   }
   // arms (no elbows: the block look) on shoulder pivots; hand group carries props
   const arms = {};
@@ -240,24 +262,31 @@ export const BPOSES = {
   calc: { L: [-0.55, -0.12], R: [-1.2, -0.2], head: [0, 0.3] },
   think: { L: [-0.75, -0.35], R: [-2.35, -0.6], head: [0, -0.05] },
 };
+const smoother = u => u * u * u * (u * (u * 6 - 15) + 10);
 function pl(a, b, u) { const o = {}; for (const k of ['L', 'R', 'head']) o[k] = a[k].map((x, i) => lerp(x, b[k][i], u)); return o; }
 // keys [{t, pose}]; walk [{t0,t1}]; look [{t, v:[yaw,pitch]}]; nod [{t0,t1}]
 export function poseBlock(fig, t, keys, { walk = [], look, nod = [], life = 1, wave = false } = {}) {
   let p = BPOSES[keys[0].pose];
-  for (let i = 1; i < keys.length; i++) if (t >= keys[i].t) p = pl(p, BPOSES[keys[i].pose], ease.out(ramp(t, keys[i].t, keys[i].t + 0.25)));
+  // pose changes blend over ~0.5 s with an eased start and a soft landing (no snaps)
+  for (let i = 1; i < keys.length; i++) if (t >= keys[i].t) p = pl(p, BPOSES[keys[i].pose], smoother(ramp(t, keys[i].t, keys[i].t + 0.5)));
   const { arms, legs, neck, body } = fig.userData;
-  const wk = walk.find(w => t >= w.t0 && t < w.t1), ph = wk ? (t - wk.t0) * 2 * Math.PI * 1.8 : 0, amp = wk ? Math.min(1, (t - wk.t0) * 5, (wk.t1 - t) * 5) : 0;
+  const seed = fig.userData.seed ?? (fig.userData.seed = (fig.id * 0.618) % 1 * 6.283);
+  const wk = walk.find(w => t >= w.t0 - 0.1 && t < w.t1 + 0.1);
+  const ph = wk ? (t - wk.t0) * 2 * Math.PI * 1.7 : 0, amp = wk ? smoother(ramp(t, wk.t0 - 0.1, wk.t0 + 0.25)) * (1 - smoother(ramp(t, wk.t1 - 0.25, wk.t1 + 0.1))) : 0;
   for (const side of ['L', 'R']) {
     const a = arms[side], sg = side === 'L' ? 1 : -1, [fx, out] = p[side];
-    const drift = life * 0.035 * Math.sin(t * 1.4 + sg * 1.9);
-    a.S.rotation.set(fx + drift + amp * 0.6 * Math.sin(ph) * sg, 0, a.sx * out + (wave && side === 'R' ? 0.25 * Math.sin(t * 12) : 0));
-    legs[side].rotation.x = amp * 0.6 * Math.sin(ph) * -sg;
+    const drift = life * (0.03 * Math.sin(t * 1.1 + sg * 1.9 + seed) + 0.012 * Math.sin(t * 2.3 + seed * 2));
+    a.S.rotation.set(fx + drift + amp * 0.5 * Math.sin(ph) * sg, 0, a.sx * out + (wave && side === 'R' ? 0.25 * Math.sin(t * 9) : 0));
+    legs[side].rotation.x = amp * 0.55 * Math.sin(ph) * -sg;
   }
   let yaw = p.head[0], pitch = p.head[1];
   if (look) { const v = track(look, t); yaw += v[0]; pitch += v[1]; }
   const nd = nod.find(n => t >= n.t0 && t < n.t1); if (nd) pitch += 0.18 * Math.sin((t - nd.t0) * 14) * Math.sin(Math.PI * ramp(t, nd.t0, nd.t1));
-  neck.rotation.set(pitch + life * 0.015 * Math.sin(t * 0.9), yaw + life * 0.03 * Math.sin(t * 0.6), 0);
-  body.position.y = amp * 0.03 * Math.abs(Math.sin(ph)) + life * 0.004 * Math.sin(t * 2.2);
+  neck.rotation.set(pitch + life * (0.015 * Math.sin(t * 0.9 + seed) + 0.006 * Math.sin(t * 2.1 + seed)), yaw + life * 0.03 * Math.sin(t * 0.6 + seed), -0.6 * amp * 0.04 * Math.sin(ph));
+  // walking: a smooth bob (two per stride) and a side-to-side sway; standing: breathing and a slow weight shift
+  body.position.y = amp * 0.028 * (1 - Math.cos(2 * ph)) / 2 + life * 0.005 * Math.sin(t * 1.8 + seed);
+  body.rotation.z = amp * 0.035 * Math.sin(ph) + (1 - amp) * life * 0.012 * Math.sin(t * 0.55 + seed);
+  body.rotation.x = amp * 0.05;
 }
 
 // ---------- labels floating over heads (always face the camera, unlit, not in depth) ----------

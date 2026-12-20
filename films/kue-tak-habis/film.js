@@ -632,13 +632,13 @@ function street(g, { roadZ, x0, x1, seed, skipNear = [], skipFar = [], nearLots 
 
 // ---------- light: dusk outside, lamp light inside ----------
 MOODS.dusk = { bg: '#E9A27A', fog: ['#E6A584', 55, 210], hemi: ['#FFD6B0', '#5E4658', 0.85], key: ['#FFB27A', 2.5, [-7, 4, 3]], fill: ['#8C7FE0', 0.65, [5, 3, -2]],
-  grade: { exposure: 1.05, contrast: 1.08, sat: 1.12, shadow: [0.9, 0.92, 1.1], high: [1.06, 0.99, 0.92] } };
+  rim: ['#FFC89A', 1.0], grade: { exposure: 1.05, contrast: 1.12, sat: 1.18, vib: 0.4, bloom: 0.4, shadow: [0.88, 0.9, 1.12], high: [1.08, 0.99, 0.9] } };
 MOODS.roomDusk = { bg: '#D9BC98', fog: ['#D9BC98', 14, 50], hemi: ['#FFE0BC', '#5E4A3E', 0.7], key: ['#FFC88C', 2.3, [2, 7, 4]], fill: ['#8E9AD8', 0.5, [-5, 3, -1]],
-  grade: { exposure: 1.0, contrast: 1.1, sat: 1.05, shadow: [0.88, 0.92, 1.1], high: [1.06, 1.0, 0.93] } };
+  rim: ['#FFD2A0', 0.8], grade: { exposure: 1.0, contrast: 1.1, sat: 1.08, vib: 0.32, bloom: 0.4, shadow: [0.86, 0.9, 1.12], high: [1.08, 1.0, 0.91] } };
 MOODS.night = { bg: '#1B2546', fog: ['#1E2850', 60, 220], hemi: ['#5A6EB0', '#141826', 0.4], key: ['#9FB4FF', 0.75, [-6, 9, 4]], fill: ['#FFB46A', 0.45, [5, 3, -2]],
-  grade: { exposure: 0.9, contrast: 1.1, sat: 1.05, shadow: [0.85, 0.9, 1.15], high: [1.02, 1.0, 0.95] } };
+  rim: ['#8FA8FF', 0.7], grade: { exposure: 0.92, contrast: 1.12, sat: 1.14, vib: 0.45, bloom: 0.55, shadow: [0.84, 0.9, 1.18], high: [1.06, 1.0, 0.92] } };
 MOODS.roomNight = { bg: '#3A3550', fog: ['#3A3550', 14, 50], hemi: ['#FFD2A0', '#2E2430', 0.5], key: ['#FFBE70', 1.9, [1, 7, 3]], fill: ['#7D8CD8', 0.45, [-5, 3, -1]],
-  grade: { exposure: 1.02, contrast: 1.1, sat: 1.05, shadow: [0.88, 0.9, 1.1], high: [1.06, 1.0, 0.92] } };
+  rim: ['#9DAEFF', 0.65], grade: { exposure: 0.98, contrast: 1.1, sat: 1.06, vib: 0.32, bloom: 0.5, shadow: [0.86, 0.9, 1.14], high: [1.08, 1.0, 0.9] } };
 function nightTexture() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#0E1530'); gr.addColorStop(0.6, '#25356A'); gr.addColorStop(1, '#4C4A7C');
@@ -788,7 +788,15 @@ export async function build(canvas) {
 
   // ===== the narrator's house and the street behind it =====
   const D = new THREE.Group(); D.position.copy(OD); scene.add(D);
-  ground(D, 12, '#C9935E');
+  { // wooden plank floor
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = mulberry32(9);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const k = 0.9 + r() * 0.2; g.fillStyle = `rgb(${201 * k | 0},${147 * k | 0},${94 * k | 0})`; g.fillRect(j * 128 + (i % 2) * 64, i * 64, 128, 64); }
+    g.fillStyle = 'rgb(201,147,94)'; g.fillRect(0, 0, 64, 64); g.fillRect(0, 128, 64, 64);
+    for (let k = 0; k < 60; k++) { g.strokeStyle = `rgba(90,55,25,${0.05 + r() * 0.08})`; g.lineWidth = 1; const y = r() * 256; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(80, y + r() * 6 - 3, 170, y + r() * 6 - 3, 256, y); g.stroke(); }
+    g.fillStyle = 'rgba(70,40,20,.5)'; for (let i = 0; i <= 4; i++) g.fillRect(0, i * 64 - 1, 256, 2);
+    for (let i = 0; i < 4; i++) { const x = (i % 2) * 64; for (const xx of [x, x + 128]) g.fillRect(xx - 1, i * 64, 2, 64); }
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(12 / 1.8, 12 / 1.8); tx.anisotropy = 8;
+    const fl = ground(D, 12, '#FFFFFF'); fl.material = plastic('#FFFFFF', { map: tx }); }
   { // green ground everywhere outside the house; the yard, the back fence with its gate, the path out
     const gm = plastic('#7DBF58');
     for (const [w, d, x, z] of [[400, 200, 0, -101.85], [200, 40, -106, 18.2], [200, 40, 106, 18.2], [12, 6, 0, 10]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), gm); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.004, z); m.receiveShadow = true; D.add(m); }
@@ -817,7 +825,46 @@ export async function build(canvas) {
   const door = new THREE.Group(); door.userData.keep = true; door.position.set(-1.3 - 0.44, 0, -1.8); D.add(door);
   { const dp = part(0.86, 2.08, 0.05, '#8A5A36', { r: 0.015 }); dp.position.set(0.44, 1.04, 0); door.add(dp); const kn = part(0.05, 0.05, 0.06, PAL.gold, { r: 0.02 }); kn.position.set(0.76, 1.05, 0.04); door.add(kn); }
   table(D, 0, 0, 1.5, 0.85, '#E8E2D6', '#8A7A66');
+  { // the room's dressing: skirting, wainscot with a rail, curtains, framed photos, a clock, a rug, a cabinet with a plant
+    const WZ = -1.74, segs = [[-4.45, -1.76], [-0.84, 4.45]];
+    for (const [a, b] of segs) { const w = b - a, x = (a + b) / 2;
+      put(D, part(w, 0.95, 0.025, '#B9D6C2', { r: 0.005 }), x, 0.475, WZ + 0.01);
+      put(D, part(w, 0.05, 0.05, '#FFFFFF', { r: 0.01 }), x, 0.95, WZ + 0.02);
+      put(D, part(w, 0.12, 0.04, '#7A5A3E', { r: 0.008 }), x, 0.06, WZ + 0.025);
+      for (let px = a + 0.45; px < b - 0.2; px += 0.75) put(D, part(0.5, 0.55, 0.012, '#C6DFCC', { r: 0.004 }), px, 0.47, WZ + 0.03); }
+    for (const sx of [-1, 1]) { put(D, part(0.04, 0.12, 9, '#7A5A3E', { r: 0.008 }), sx * 4.43, 0.06, 2.7); put(D, part(0.025, 0.95, 9, '#B9D6C2', { r: 0.005 }), sx * 4.44, 0.475, 2.7); put(D, part(0.05, 0.05, 9, '#FFFFFF', { r: 0.01 }), sx * 4.42, 0.95, 2.7); }
+    put(D, part(1.5, 0.03, 0.03, '#8A6A4A', { r: 0.01 }), 1.6, 2.2, -1.66);
+    for (const sx of [-1, 1]) { const cu = part(0.24, 1.15, 0.05, '#E8735A', { r: 0.02 }); cu.position.set(1.6 + sx * 0.58, 1.6, -1.65); D.add(cu);
+      for (let k = -1; k <= 1; k++) put(D, part(0.012, 1.1, 0.055, '#C95A44', { r: 0.004, shadow: false }), 1.6 + sx * 0.58 + k * 0.07, 1.6, -1.65);
+      put(D, part(0.26, 0.05, 0.07, '#F2B632', { r: 0.01, shadow: false }), 1.6 + sx * 0.58, 1.35, -1.64); }
+    const photo = (x, y, w, h, cols) => { put(D, part(w + 0.08, h + 0.08, 0.035, '#5A3E2A', { r: 0.01 }), x, y, WZ + 0.02);
+      const c = document.createElement('canvas'); c.width = 128; c.height = Math.round(128 * h / w); const g = c.getContext('2d');
+      const gr = g.createLinearGradient(0, 0, 0, c.height); gr.addColorStop(0, cols[0]); gr.addColorStop(1, cols[1]); g.fillStyle = gr; g.fillRect(0, 0, 128, c.height);
+      g.fillStyle = cols[2]; g.beginPath(); g.arc(64, c.height * 0.62, c.height * 0.2, 0, 7); g.fill(); g.fillRect(64 - c.height * 0.24, c.height * 0.78, c.height * 0.48, c.height * 0.3);
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tx })); m.position.set(x, y, WZ + 0.04); D.add(m); };
+    photo(-2.55, 1.75, 0.42, 0.52, ['#9FD3F2', '#E8F4FB', '#3B5A7A']); photo(-3.2, 1.55, 0.36, 0.3, ['#F2C27A', '#F8E6C2', '#7A4A2A']); photo(3.05, 1.75, 0.5, 0.4, ['#8FD08A', '#E2F2D2', '#2F6A3A']);
+    { const ck = new THREE.Group(); ck.position.set(-2.55, 2.55, WZ + 0.03); D.add(ck);
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 28), plastic('#2B2F36')); rim.rotation.x = Math.PI / 2; ck.add(rim);
+      const fc = new THREE.Mesh(new THREE.CircleGeometry(0.17, 28), new THREE.MeshBasicMaterial({ color: '#FBF7EE' })); fc.position.z = 0.03; ck.add(fc);
+      for (let k = 0; k < 12; k++) { const tk = part(0.012, 0.03, 0.005, '#2B2F36', { r: 0.002, shadow: false }); const a = k / 12 * Math.PI * 2; tk.position.set(Math.sin(a) * 0.145, Math.cos(a) * 0.145, 0.032); tk.rotation.z = -a; ck.add(tk); }
+      const hh = part(0.014, 0.09, 0.006, '#2B2F36', { r: 0.003, shadow: false }); hh.geometry.translate(0, 0.04, 0); hh.position.z = 0.036; hh.rotation.z = -2.3; ck.add(hh);
+      const mh = part(0.01, 0.13, 0.006, '#2B2F36', { r: 0.003, shadow: false }); mh.geometry.translate(0, 0.06, 0); mh.position.z = 0.038; ck.add(mh);
+      const sh = part(0.005, 0.14, 0.004, '#E24B4B', { r: 0.002, shadow: false }); sh.geometry.translate(0, 0.06, 0); sh.position.z = 0.04; ck.add(sh);
+      ck.userData.keep = true; LIFE.push({ g: ck, f: t => { sh.rotation.z = -Math.floor(t) / 60 * Math.PI * 2; mh.rotation.z = -(t / 3600 + 0.1) * Math.PI * 2; } }); }
+    { const c = document.createElement('canvas'); c.width = 256; c.height = 180; const g = c.getContext('2d');
+      g.fillStyle = '#7C93A6'; g.fillRect(0, 0, 256, 180); g.fillStyle = '#E9DFC8'; g.fillRect(8, 8, 240, 164); g.fillStyle = '#8CA2B4'; g.fillRect(16, 16, 224, 148);
+      g.strokeStyle = 'rgba(233,223,200,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(128, 46); g.lineTo(188, 90); g.lineTo(128, 134); g.lineTo(68, 90); g.closePath(); g.stroke();
+      g.fillStyle = 'rgba(233,223,200,.5)'; for (let x = 24; x < 236; x += 14) { g.fillRect(x, 20, 6, 4); g.fillRect(x, 156, 6, 4); }
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+      const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.8), plastic('#FFFFFF', { map: tx })); rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.006, 0.1); rug.receiveShadow = true; D.add(rug); }
+    put(D, part(1.1, 0.8, 0.42, '#9C6B45', { r: 0.02 }), 3.4, 0.4, -1.5); put(D, part(1.12, 0.04, 0.44, '#7E5536', { r: 0.01 }), 3.4, 0.82, -1.5);
+    for (const sx of [-1, 1]) put(D, part(0.5, 0.6, 0.012, '#AE7A52', { r: 0.006 }), 3.4 + sx * 0.27, 0.4, -1.285);
+    plant(D, 3.75, -1.5, 0.55);
+  }
   const LAMP = [];
+  const lampLight = new THREE.PointLight('#FFC870', 0, 7, 1.3); lampLight.position.set(OD.x, 2.08, OD.z); scene.add(lampLight);
+  { const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), new THREE.MeshBasicMaterial({ color: '#FFF4D0' })); bulb.position.set(0, 2.17, 0); bulb.userData.keep = true; D.add(bulb); LAMP.push(bulb); }
   { const cord = part(0.02, 0.9, 0.02, '#3A3F48', { r: 0.005 }); cord.position.set(0, 3.15, 0); cord.userData.keep = true; D.add(cord); LAMP.push(cord);
     const shade = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.2, 20, 1, true), plastic('#F2B632', { side: THREE.DoubleSide })); shade.position.set(0, 2.25, 0); shade.userData.keep = true; D.add(shade); LAMP.push(shade); }
   const balloons = [];
@@ -899,6 +946,7 @@ export async function build(canvas) {
     t = Math.max(0, Math.min(DURATION - 1e-4, t));
     const S = shotAt(t), kind = S.kind, inHouse = kind === 'D' || kind === 'X';
     setMood(world, S.mood);
+    lampLight.intensity = S.kind === 'D' ? ({ room: 0.6, roomDusk: 1.3, roomNight: 2.0 }[S.mood] ?? 0) : 0;
     if (S.aerial) { scene.fog.near = 110; scene.fog.far = 420; }
     T.visible = kind === 'T'; H.visible = kind === 'H'; P.visible = kind === 'P'; D.visible = inHouse;
     for (const l of LIFE) l.f(t);
