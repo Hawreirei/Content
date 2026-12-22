@@ -38,6 +38,10 @@ sh /home/claude/content/toon3d-style/tools/new_film.sh /home/claude/<judul>
 
 Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg (`tools/setup.sh` memasangnya); audio memakai alat gaya rumah. Skill `/toon3d` memandu alur film baru: di Claude Code terbaca otomatis dari `.claude/skills/toon3d/`; untuk chat claude.ai/Cowork unggah `toon3d-style/skill/toon3d.zip` di Settings → Capabilities → Skills.
 
+## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
+
+Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
+
 ## `.claude/skills/blok3d/` — gaya Blok 3D ("Di dunia ini…")
 
 Film cerita bergaya figur blok (aset orisinal, terinspirasi format animasi "In This World") dengan host Hawreirei sebagai narator: kota Indonesia berskala nyata yang hidup, figur plastik berwajah 2D, garis tinta tipis, rim light, vibrance, caption per frasa dua bahasa. Dikembangkan lewat film `films/kue-tak-habis`.

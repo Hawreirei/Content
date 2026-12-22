@@ -29,6 +29,7 @@ Kebutuhan: Node, Playwright + Chromium, ffmpeg, python3. Di kontainer cloud Clau
 - `TREATMENT.md`: premis "Di dunia ini, …" dengan satu aturan dan satu celah, babak-babak dengan detiknya, daftar set dan mood, tokoh (host = "aku", teman bernama, figur otoritas). Durasi cerita penuh minimal 90 detik kecuali user minta short.
 - `FACTS.md`: setiap angka dihitung dengan Python. Tulis juga format angka per bahasa.
 - Kalimat VO, satu per baris, di `vo/el/lines.txt` (dan `lines_en.txt` untuk Inggris). Angka di VO ditulis dengan huruf.
+- Kalau ceritanya untuk seri "In This Town" ("Di kota ini…"), susun ceritanya dengan skill `in-this-town` (enam babaknya terkunci), lalu animasikan dengan alur blok3d ini. Struktur `format.md` hanya untuk film "Di dunia ini…" seperti Kue.
 - Kalau user sudah memberi naskah atau ingin ending menggantung, ikuti. Jangan menambah ajakan komentar atau pertanyaan lanjutan.
 
 ## 3. Tulis film
