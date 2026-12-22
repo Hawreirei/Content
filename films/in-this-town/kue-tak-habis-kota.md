@@ -1,60 +1,62 @@
 # Kue yang Tidak Pernah Habis — versi In This Town (2:15)
 
-Penulisan ulang `films/kue-tak-habis` (format "Di dunia ini…", 104 dtk) ke enam babak `in-this-town`. Narator: host Hawreirei. Sahabat: Raka. Otoritas: Pak RT.
+Penulisan ulang `films/kue-tak-habis` ke enam babak `in-this-town`, versi sederhana. Narator: host Hawreirei. Sahabat: Raka. Otoritas: Pak RT.
+
+Prinsip versi ini: satu benda (kue), satu tempat utama (rumah dan antrean), setiap kalimat menyebut hal yang terlihat di layar, tanpa istilah abstrak.
 
 ## 1. Kombinasi
 
 | Babak | Kode | Fungsi |
 |---|---|---|
-| 1 | **1I** (baru) | Aturan rumus: setiap pemberian harus mengikuti satu rumus tepat (tepat setengah dari yang kamu punya) |
-| 2 | 2B | Sahabat yang melihat, narator yang tidak percaya (Raka: kuenya tidak habis-habis) |
-| 3 | 3G | Merakit potongan yang tersebar di seluruh kota (dari rumah ke rumah, 20 potongan kembali) |
-| 4 | 4H | Hal sepele yang diabaikan ternyata yang paling penting (sisa di piring host = potongan terakhir) |
-| 5 | 5H | Seluruh kota harus bertindak bersamaan, dan kurang satu orang (kue utuh untuk tiup lilin sebelum tengah malam) |
-| 6 | 6H | Satu hal di latar yang tidak pernah dibahas mulai bergerak (anak di pinggir jalan, tamu ke-21) |
+| 1. Dunia dan aturan | 1I | Aturan rumus: setiap pemberian harus tepat setengah dari yang dimiliki (fungsi baru) |
+| 2. Kejanggalan | 2B | Sahabat yang melihat (Raka: kok belum habis?), narator yang belum sadar |
+| 3. Penyelidikan | 3I | Menguji aturan itu sendiri berulang-ulang untuk melihat ujungnya (fungsi baru) |
+| 4. Kebenaran | 4H | Hal sepele yang diabaikan paling penting: potongan kecil di piring host |
+| 5. Krisis | 5I | Aturan memaksa hal yang hampir mustahil di depan semua orang: membagi remah (fungsi baru) |
+| 6. Twist | 6C | Berhasil, tapi harga kecil baru terlihat: satu teman lagi datang |
 
-**Saling menyebabkan:** aturan "tepat setengah" (1) membuat kue tidak pernah habis (2). Potongan yang dikumpulkan (3) hampir menyusun satu kue, dan celahnya persis sebesar sisa di piring host (4). Untuk menutup celah itu, sisa tersebut harus dibagi lagi menurut aturan yang sama, jadi selalu butuh satu orang lagi (5). Anak yang sejak babak 1 duduk di latar adalah orang itu, dan kedatangannya membuat pemotongan mulai lagi (6).
+**Saling menyebabkan:** aturan "tepat setengah" (1) membuat kue tidak pernah habis (2). Pak RT mengujinya sendiri, dan hasilnya sama (3). Sebabnya: setengah selalu tertinggal di piring, dan semua potongan teman bila disatukan hampir jadi satu kue utuh (4). Karena aturan melarang memberi semuanya, host harus membagi remah di depan antrean (5). Saat semua sudah kebagian, satu teman lagi datang, jadi pemotongan tidak pernah selesai (6).
 
-**Bahan twist di babak 1:** di setiap shot lebar babak 1 ada seorang anak kecil yang duduk di trotoar dekat gerbang rumah sambil memegang kado. Ia tidak pernah disebut dan muncul lagi di shot lebar babak 3 dan 5. Komposisi shot lebar alun-alun babak 1 (siang) diulang di babak 6 (malam) dengan anak itu berdiri.
+**Bahan twist di babak 1:** "aku mengundang semua temanku", ditambah tumpukan undangan di meja dan pintu rumah yang terlihat di shot babak 1.
 
-**Angka** (dicek dengan Python): tamu ke-n mendapat 1/2ⁿ. Tamu ke-10 mendapat 1/1.024. Jumlah 20 potongan = 1.048.575/1.048.576. Kalkulator Pak RT menampilkan 0,999999. Celah = sisa = 1/1.048.576 = potongan terakhir. ½ + ¼ + ⅛ + … tanpa henti = 1.
+**Angka** (dicek dengan Python): teman ke-n mendapat 1/2ⁿ dari kue. Teman ke-10 mendapat 1/1.024, sekitar 2 cm³ untuk kue 20 × 20 × 5 cm (sebesar dadu). Label di layar: 1/2, 1/4, 1/8, …, 1/1.024. Di babak 4: 1/2 + 1/4 + 1/8 + … = 1.
 
-## 2. Naskah (EN 380 kata · ID 309 kata, dihitung dengan `wc -w`)
+## 2. Naskah (EN 380 kata · ID 307 kata, dihitung dengan `wc -w`)
 
-Dialog langsung: 1 kalimat (Raka). Kalimat penutup: 5 kata (ID) / 6 kata (EN), lalu langsung hitam.
+Dialog langsung: 2 kalimat (Raka di babak 2, teman di babak 5). Kalimat penutup 5 kata (ID) / 6 kata (EN), lalu langsung hitam.
 
-### 1. Dunia dan aturan · 0–27 dtk · 20% · 1I (baru) · warna: siang hijau-kuning (`day`)
+### 1. Dunia dan aturan · 0–27 dtk · 20% · 1I · warna: siang hijau-kuning (`day`)
 
-| English (69 kata) | Indonesia (63 kata) |
+| English (73 kata) | Indonesia (66 kata) |
 |---|---|
-| In this town, when you share, you must give away exactly half of what you have. Mrs. Sari has ten oranges. Her neighbor gets five. The meatball seller has one pot. His first customer gets half of it. Grandpa has two kites. His grandson gets one. Nobody complains. Here, half is fair. Today is my birthday. Mom baked one layer cake. Just one. And I invited the whole town. | Di kota ini, kalau kamu berbagi, kamu wajib memberi tepat setengah dari yang kamu punya. Bu Sari punya sepuluh jeruk. Tetangganya dapat lima. Tukang bakso punya satu panci. Pelanggan pertama dapat setengahnya. Kakek punya dua layangan. Cucunya dapat satu. Tidak ada yang protes. Setengah itu adil. Hari ini aku ulang tahun. Ibu membuat satu kue lapis. Cuma satu. Dan aku mengundang seluruh kota. |
+| In this town, there is one rule. When you share, you must give away exactly half of what you have. Not more. Not less. Mrs. Sari has ten oranges. Her neighbor gets five. Grandpa has two kites. His grandson gets one. The meatball seller has one bowl. His friend gets half a bowl. Everyone follows the rule. Today is my birthday. Mom made one cake. Just one. And I invited all my friends. | Di kota ini, ada satu aturan. Kalau kamu berbagi, kamu harus memberi tepat setengah dari yang kamu punya. Tidak boleh lebih. Tidak boleh kurang. Bu Sari punya sepuluh jeruk. Tetangganya dapat lima. Kakek punya dua layangan. Cucunya dapat satu. Tukang bakso punya satu mangkuk. Temannya dapat setengah. Semua orang menurut. Hari ini aku ulang tahun. Ibu membuat satu kue. Cuma satu. Dan aku mengundang semua temanku. |
 
 ### 2. Kejanggalan · 27–48 dtk · 16% · 2B · warna: oranye hangat pesta (`room`)
 
-| English (65 kata) | Indonesia (50 kata) |
+| English (68 kata) | Indonesia (48 kata) |
 |---|---|
-| My best friend Raka gets half. The biggest slice. The second guest gets a quarter. The third, an eighth. The line reaches the end of the street. The slices get thinner. The tenth guest gets one over one thousand and twenty-four. Then Raka whispers. "Why won't your cake run out?" I laugh. Cakes always run out. But on the tray, there is still a piece. | Raka, sahabatku, dapat setengah. Potongan paling besar hari ini. Tamu kedua dapat seperempat. Ketiga, seperdelapan. Antreannya sampai ke ujung jalan. Potongannya makin tipis. Tamu kesepuluh dapat satu per seribu dua puluh empat. Lalu Raka berbisik. "Kuemu kok nggak habis-habis?" Aku tertawa. Kue pasti habis. Tapi di nampan, masih ada sepotong. |
+| Raka comes first. He gets half the cake. Half is left on my plate. My second friend gets half of what is left. So does the third. My cake gets smaller. The line goes past the gate. My tenth friend gets a piece the size of a dice. Then Raka asks, "Why isn't your cake gone yet?" I look at my plate. There is still a tiny piece. | Raka datang pertama. Dia dapat setengah kue. Di piringku tinggal setengah. Teman kedua dapat setengah dari sisanya. Teman ketiga juga. Kueku makin kecil. Antreannya sampai ke luar pagar. Teman kesepuluh dapat potongan sebesar dadu. Lalu Raka bertanya, "Kok kuemu belum habis?" Aku melihat piringku. Masih ada sepotong kecil. |
 
-### 3. Penyelidikan · 48–69 dtk · 15% · 3G · warna: keemasan senja (`dusk`)
+### 3. Penyelidikan · 48–69 dtk · 15% · 3I · warna: krem terang, fokus ke meja (`room`, lampu lebih terang)
 
-| English (60 kata) | Indonesia (46 kata) |
+| English (52 kata) | Indonesia (41 kata) |
 |---|---|
-| We needed proof. Raka and I ran across the whole town. House by house, we asked for the slices back. Half from the food stall. A quarter from the mosque. An eighth from the night guard's post. Down to one as thin as paper. Pak RT, the neighborhood chief, added them up. By nightfall, twenty slices sat on the tray. | Kami butuh bukti. Raka dan aku berlari ke seluruh kota. Dari rumah ke rumah, kami minta potongannya kembali. Setengah dari warung. Seperempat dari masjid. Seperdelapan dari pos ronda. Sampai yang setipis kertas. Pak RT ikut menjumlah dengan kalkulator. Malam tiba. Dua puluh potongan terkumpul di nampan. |
+| We want to know when it ends. Pak RT, the neighborhood chief, brings a small knife. All my friends watch. He tries it himself. Cut it in half. Still there. Cut it in half again. Still there. A third time. Still there. The piece gets smaller every time, but it never disappears. | Kami ingin tahu, kapan kue ini habis. Pak RT datang membawa pisau kecil. Semua teman ikut menonton. Dia mencoba sendiri. Potong setengah. Masih ada. Potong setengah lagi. Masih ada. Ketiga kalinya. Tetap masih ada. Potongannya makin kecil, tapi tidak pernah hilang. |
 
-### 4. Kebenaran · 69–97 dtk · 21% · 4H · warna: biru malam + lampu (`roomNight`)
+### 4. Kebenaran · 69–97 dtk · 21% · 4H · warna: keemasan senja (`roomDusk`)
 
-| English (80 kata) | Indonesia (65 kata) |
+| English (85 kata) | Indonesia (71 kata) |
 |---|---|
-| We put them back together. A half, plus a quarter, plus an eighth. The cake was almost whole. Pak RT's calculator: almost one. Almost. One tiny gap was left, exactly the size of the piece on my plate. If you always give away half, what you keep is always as big as the last slice you gave. It never reaches zero. The cake never runs out. It only gets shared. And all the slices, added up forever, make exactly one. | Kami menyusunnya kembali. Setengah, ditambah seperempat, ditambah seperdelapan. Kuenya hampir utuh. Kalkulator Pak RT bilang: hampir satu. Hampir. Ada satu celah kecil, persis sebesar sisa di piringku. Itulah rahasianya. Kalau kamu selalu memberi setengah, sisamu selalu sama besar dengan potongan terakhir yang kamu berikan. Sisanya tidak pernah nol. Kuenya tidak pernah habis. Kuenya hanya terbagi. Dan semua potongan itu, kalau dijumlah tanpa henti, tepat satu. |
+| Then I understand. Every time I share, I only give away half. The other half always stays on my plate. However small it gets, half always stays behind. So my cake will never be gone. Pak RT collects all my friends' pieces. Half, plus a quarter, plus an eighth, and so on. Put back together, they make one cake. Almost whole. The only thing missing is the tiny piece on my plate. If I keep sharing forever, their pieces make one whole cake. Exactly one. | Lalu aku paham. Setiap kali berbagi, aku hanya memberi setengah. Setengahnya lagi selalu tinggal di piringku. Sekecil apa pun, selalu ada setengah yang tertinggal. Jadi kueku tidak akan pernah habis. Pak RT mengumpulkan semua potongan teman-teman. Setengah, ditambah seperempat, ditambah seperdelapan, dan seterusnya. Disatukan lagi, jadilah satu kue. Hampir utuh. Kurangnya cuma potongan kecil di piringku. Kalau aku terus membagi tanpa berhenti, potongan mereka akan jadi satu kue utuh. Tepat satu. |
 
-### 5. Krisis · 97–122 dtk · 19% · 5H · warna: ungu-merah, horizon miring (mood krisis baru)
+### 5. Krisis · 97–122 dtk · 19% · 5I · warna: ungu-merah malam, horizon miring (`roomNight` + mood krisis)
 
-| English (75 kata) | Indonesia (59 kata) |
+| English (71 kata) | Indonesia (56 kata) |
 |---|---|
-| Eleven at night. I wanted to blow out my candle on a whole cake. The whole town held their slices together, tight, with no gaps. But the gap was still there. To close it, my piece had to be shared too. The rule says half. Half always stays behind. We needed one more person. Everyone in town already had a slice. We were one person short. Only minutes left before midnight. The clock kept ticking. | Jam sebelas malam. Aku ingin meniup lilin di atas kue yang utuh. Seluruh kota memegang potongannya bersama-sama, rapat, tanpa celah. Tapi celah itu tetap ada. Supaya tertutup, sisaku juga harus dibagi. Aturannya setengah. Selalu tersisa setengah lagi. Kami butuh satu orang lagi. Semua warga sudah kebagian. Kurang satu orang. Tinggal beberapa menit sebelum tengah malam. Jarum jam terus berjalan. |
+| But the line is not over. More friends are still waiting. My piece is now as small as a crumb. The knife can barely cut it. My friends start to complain. "Where is my share?" A rule is a rule. I am not allowed to give it all away. I may only give half. The night gets late. The clock is past ten. I cut the crumb slowly, with shaking hands. | Tapi antrean belum selesai. Masih ada teman yang menunggu. Potonganku sekarang sebesar remah. Pisau hampir tidak bisa memotongnya. Teman-teman mulai protes. "Mana bagianku?" Aturan tetap aturan. Aku tidak boleh memberi semuanya. Aku hanya boleh memberi setengah. Malam makin larut. Jam dinding sudah lewat pukul sepuluh. Raka memegangi piringku. Aku memotong remah itu pelan-pelan, dengan tangan gemetar. |
 
-### 6. Twist · 122–134 dtk · 9% · 6H · warna: biru gelap jalanan (`night`)
+### 6. Twist · 122–134 dtk · 9% · 6C · warna: biru gelap, pintu diketuk (`roomNight`)
 
-| English (31 kata) | Indonesia (26 kata) |
+| English (31 kata) | Indonesia (25 kata) |
 |---|---|
-| Then the kid on the curb, who had been waiting since morning, stood up. Knock, knock. Guest number twenty-one. So I have to cut again. How long do I keep cutting? | Lalu anak di pinggir jalan, yang menunggu sejak pagi, berdiri. Tok, tok. Tamu kedua puluh satu. Berarti aku harus memotong lagi. Sampai kapan aku harus memotongnya? |
+| At last, the final friend gets his share. I sigh with relief. Then, knock, knock. Someone is at the door. One more friend has come. How long do I keep cutting? | Akhirnya, teman terakhir dapat bagiannya. Aku menarik napas lega. Lalu, tok, tok. Ada yang mengetuk pintu. Satu teman lagi datang. Sampai kapan aku harus memotongnya? |

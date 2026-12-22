@@ -71,6 +71,7 @@ Kode `0` adalah fungsi video referensi dan sudah tidak boleh dipakai.
 - 3F Memanjat ke atas, bukan turun ke bawah
 - 3G Merakit potongan yang tersebar di seluruh kota
 - 3H Mereka sendiri yang ternyata sedang diawasi
+- 3I Menguji aturan itu sendiri berulang-ulang untuk melihat ujungnya
 
 **Babak 4, kebenaran**
 - 4-0 Yang dikira diam ternyata melambat, dan ada musuh di baliknya
@@ -93,6 +94,7 @@ Kode `0` adalah fungsi video referensi dan sudah tidak boleh dipakai.
 - 5F Berlomba mencapai satu titik di kota
 - 5G Sahabat berubah atau memudar sedikit demi sedikit
 - 5H Seluruh kota harus bertindak bersamaan, dan kurang satu orang
+- 5I Aturan memaksa tokoh melakukan hal yang hampir mustahil di depan semua orang
 
 **Babak 6, twist**
 - 6-0 Ancaman sebenarnya sudah terlihat sejak awal
