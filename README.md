@@ -40,7 +40,7 @@ Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg (`tools/setup.s
 
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
-Struktur wajib untuk setiap cerita seri ini: 6 babak, 3 pembalikan makna, ritme shot, dan aturan kamera. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
+Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
 
 Gaya rumah dan CPNS butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 
