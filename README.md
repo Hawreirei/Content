@@ -38,6 +38,10 @@ sh /home/claude/content/toon3d-style/tools/new_film.sh /home/claude/<judul>
 
 Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg (`tools/setup.sh` memasangnya); audio memakai alat gaya rumah. Skill `/toon3d` memandu alur film baru: di Claude Code terbaca otomatis dari `.claude/skills/toon3d/`; untuk chat claude.ai/Cowork unggah `toon3d-style/skill/toon3d.zip` di Settings → Capabilities → Skills.
 
+## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
+
+Struktur wajib untuk setiap cerita seri ini: 6 babak, 3 pembalikan makna, ritme shot, dan aturan kamera. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
+
 Gaya rumah dan CPNS butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 
 ```
