@@ -60,3 +60,28 @@ Dialog langsung: 2 kalimat (Raka di babak 2, teman di babak 5). Kalimat penutup 
 | English (31 kata) | Indonesia (25 kata) |
 |---|---|
 | At last, the final friend gets his share. I sigh with relief. Then, knock, knock. Someone is at the door. One more friend has come. How long do I keep cutting? | Akhirnya, teman terakhir dapat bagiannya. Aku menarik napas lega. Lalu, tok, tok. Ada yang mengetuk pintu. Satu teman lagi datang. Sampai kapan aku harus memotongnya? |
+
+## Video (blok3d, versi Inggris saja)
+
+Sumber: `films/kue-tak-habis-kota/` (`src/`, `make.sh`, shot list lengkap di `TREATMENT.md`, SRT `endless-cake-town-en.srt`).
+
+Waktu sebenarnya per babak (narasi 137,6 dtk, lalu langsung hitam):
+
+| Babak | Waktu | Warna dominan (mood) |
+|---|---|---|
+| 1 Dunia & aturan | 0–27,0 | siang: langit biru, alun-alun hijau, ruang krem (`day`, `room`) |
+| 2 Kejanggalan | 27,0–51,4 | oranye hangat pesta sore (`party`, `afternoon`) |
+| 3 Penyelidikan | 51,4–70,8 | senja merah muda-keemasan (`roomDusk`) |
+| 4 Kebenaran | 70,8–100,8 | ruang biru malam, lampu emas (`roomNight`) |
+| 5 Krisis | 100,8–126,4 | merah-magenta, lampu berkedip, horizon miring 5–11° bergantian (`crisis`, `crisisOut`) |
+| 6 Twist | 126,4–137,6 | biru dingin larut malam, horizon datar, hening sebelum ketukan (`roomLate`) |
+
+Aturan In This Town yang dipakai:
+- 68 shot, rata-rata 2,02 dtk. Dua shot panjang: #0 (babak 1, 4,9 dtk) dan #48 (babak 4, persamaan, 5,0 dtk).
+- Potongan 0,08 dtk sebelum kata kunci. Satu gerak kamera pelan per shot. Close-up wajah hanya saat emosi berubah.
+- Pola tatap: Raka menoleh → kamera ikut → nampan; aku menunduk → kamera turun → remah.
+- Shot rumah dari jalan di babak 1 (#10) diulang malam hari di babak 5 (#49).
+- Roll hanya di babak 5.
+- 3 set: alun-alun, dalam rumah, dan rumah dari luar.
+- Caption satu kata.
+- Perubahan kecil dari rencana: rumah memakai meja panjang dengan talenan di samping nampan. Pak RT menyusun kembali potongan teman-teman di talenan, jadi lubang 1/8.192 terlihat. Remah tetap di nampanku.
