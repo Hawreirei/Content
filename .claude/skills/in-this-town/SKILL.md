@@ -48,6 +48,7 @@ Kode `0` adalah fungsi video referensi dan sudah tidak boleh dipakai.
 - 1F Aturannya berubah setiap pagi
 - 1G Satu hal biasa tidak ada di kota ini, dan tidak boleh ditanyakan
 - 1H Setiap tahun satu warga dipilih, dan semua menganggapnya kehormatan
+- 1I Aturan rumus: setiap pemberian harus mengikuti satu rumus tepat (mis. tepat setengah dari yang dimiliki)
 
 **Babak 2, kejanggalan**
 - 2-0 Benda bergeser sedikit, sahabat ragu, foto lama membuktikan
