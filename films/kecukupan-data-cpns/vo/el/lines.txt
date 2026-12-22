@@ -1,16 +1,16 @@
 Berapa umur Ani? Satu: Ani tiga tahun lebih tua dari Budi. Dua: jumlah umur mereka dua puluh lima.
-Jangan dihitung! Kecukupan data cuma tanya satu hal: datanya mengunci jawaban jadi satu, atau tidak?
-Caranya: cari dua kemungkinan yang sama-sama cocok. Kalau ketemu dua, berarti tidak cukup.
-Pernyataan satu: Ani delapan, Budi lima. Bisa juga sepuluh dan tujuh. Tidak cukup.
+Jangan dihitung! Kecukupan data cuma tanya satu hal: jawabannya bisa dipastikan cuma satu, atau tidak?
+Kuncinya: kalau jawabannya cuma satu, cukup. Kalau jawabannya bisa lebih dari satu, tidak cukup.
+Pernyataan satu: Ani bisa delapan, bisa juga sepuluh. Jawabannya lebih dari satu, tidak cukup.
 Jadi A dan D gugur, karena keduanya butuh pernyataan satu cukup.
-Pernyataan dua: dua belas dan tiga belas, atau lima belas dan sepuluh. Tidak cukup, B gugur.
-Digabung, cuma ada satu: Ani empat belas, Budi sebelas. Cukup!
+Pernyataan dua: Ani bisa dua belas, bisa juga lima belas. Lebih dari satu jawaban, B gugur.
+Digabung, Ani cuma bisa empat belas. Jawabannya satu, cukup!
 Jawabannya C, keduanya bersama cukup.
-Uji dua kemungkinan ini berlaku di semua jenis soal.
-SPL: dua variabel butuh dua persamaan yang beda. Kalau cuma kelipatan, itu tetap satu.
+Cara ini berlaku di semua jenis soal: cek, jawabannya satu atau lebih?
+SPL: dua variabel butuh dua persamaan yang beda. Kalau cuma kelipatan, jawabannya masih banyak.
 Proyek: yang penting kecepatan kerja tiap orang. Besar pekerjaannya biasanya tidak perlu.
-Lebih besar atau lebih kecil: coba pecahan atau negatif. Kalau jawabannya beda, tidak cukup.
-Perbandingan dan persen: bisa dua dan tiga, bisa dua puluh dan tiga puluh. Butuh satu nilai asli.
+Lebih besar atau lebih kecil: coba pecahan atau negatif. Kalau jawabannya bisa ya, bisa tidak, berarti tidak cukup.
+Perbandingan dan persen: dua banding tiga bisa dua dan tiga, bisa dua puluh dan tiga puluh. Jawabannya banyak, butuh satu nilai asli.
 Rata-rata: butuh jumlah dan banyak datanya.
 Giliranmu! Apakah x lebih dari satu? Satu: x kuadrat lebih dari x. Dua: x lebih dari dua. Tulis hurufnya di komentar.
 Follow, kalau mau trik cepat soal CPNS lainnya!

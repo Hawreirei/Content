@@ -38,18 +38,18 @@ function WD(i, needle, frac = 0) {
 }
 // captions: the narration as spoken, display spelling, digits; [text] or [first, second, needle where the second starts]
 const SAY = {
-  2: ['Jangan dihitung! Kecukupan data cuma tanya satu hal:', 'datanya mengunci jawaban jadi satu, atau tidak?', 'datanya'],
-  3: ['Caranya: cari 2 kemungkinan yang sama-sama cocok.', 'Kalau ketemu 2, berarti tidak cukup.', 'Kalau'],
-  4: ['Pernyataan 1: Ani 8, Budi 5. Bisa juga 10 dan 7.', 'Tidak cukup.', 'Tidak'],
+  2: ['Jangan dihitung! Kecukupan data cuma tanya satu hal:', 'jawabannya bisa dipastikan cuma satu, atau tidak?', 'jawabannya'],
+  3: ['Kuncinya: kalau jawabannya cuma 1, cukup.', 'Kalau jawabannya bisa lebih dari 1, tidak cukup.', 'Kalau'],
+  4: ['Pernyataan 1: Ani bisa 8, bisa juga 10.', 'Jawabannya lebih dari 1, tidak cukup.', 'Jawabannya'],
   5: ['Jadi A dan D gugur, karena keduanya butuh pernyataan 1 cukup.'],
-  6: ['Pernyataan 2: 12 dan 13, atau 15 dan 10.', 'Tidak cukup, B gugur.', 'Tidak'],
-  7: ['Digabung, cuma ada satu: Ani 14, Budi 11. Cukup!'],
+  6: ['Pernyataan 2: Ani bisa 12, bisa juga 15.', 'Lebih dari 1 jawaban, B gugur.', 'Lebih'],
+  7: ['Digabung, Ani cuma bisa 14. Jawabannya 1, cukup!'],
   8: ['Jawabannya C, keduanya bersama cukup.'],
-  9: ['Uji 2 kemungkinan ini berlaku di semua jenis soal.'],
-  10: ['SPL: 2 variabel butuh 2 persamaan yang beda.', 'Kalau cuma kelipatan, itu tetap satu.', 'Kalau'],
+  9: ['Cara ini berlaku di semua jenis soal: cek, jawabannya 1 atau lebih?'],
+  10: ['SPL: 2 variabel butuh 2 persamaan yang beda.', 'Kalau cuma kelipatan, jawabannya masih banyak.', 'Kalau'],
   11: ['Proyek: yang penting kecepatan kerja tiap orang.', 'Besar pekerjaannya biasanya tidak perlu.', 'Besar'],
-  12: ['Lebih besar atau lebih kecil: coba pecahan atau negatif.', 'Kalau jawabannya beda, tidak cukup.', 'Kalau'],
-  13: ['Perbandingan dan persen: bisa 2 dan 3, bisa 20 dan 30.', 'Butuh 1 nilai asli.', 'Butuh'],
+  12: ['Lebih besar atau lebih kecil: coba pecahan atau negatif.', 'Kalau jawabannya bisa ya, bisa tidak, berarti tidak cukup.', 'Kalau'],
+  13: ['Perbandingan dan persen: 2 : 3 bisa 2 dan 3, bisa 20 dan 30.', 'Jawabannya banyak, butuh 1 nilai asli.', 'Jawabannya'],
   14: ['Rata-rata: butuh jumlah dan banyak datanya.'],
   15: ['Giliranmu! Apakah x > 1? (1) x² > x. (2) x > 2.', 'Tulis hurufnya di komentar.', 'Tulis'],
   16: ['Follow, kalau mau trik cepat soal CPNS lainnya!'],
@@ -153,46 +153,42 @@ function buildPage() {
   const ljkOut = (k, t0) => PEN([[bub(k) - 26, LJ + 22], [bub(k) + 26, LJ - 22]], { layer: 'coral', w: 3.4, ta: 0.05, tb: 0.1 }, t0, 0.12);
   const row = (k, t0) => { strike(OL[k].x0 - 8, OL[k].x1 + 10, OY(k) - 18, t0, 0.24); ljkOut(k, t0 + 0.26); };
 
-  // ================= v02 · don't compute: does the data lock the answer to one? (tips card) =================
+  // ================= v02 · don't compute: can the answer be pinned down to just one? (tips card) =================
   LINE([['jangan dihitung!', 'coral']], 90, 2400, 76, { rot: -0.03 }, WD(2, 'Jangan') - 0.05, 0.5);
-  const lk = LINE([['cukup = jawabannya ', 'graph'], ['terkunci jadi 1', 'coral']], 90, 2510, 60, { f: 'CM' }, WD(2, 'satu hal'), 1.0);
-  BLOB(box(lk.at(1) - 4, 2464, lk.x1 + 6, 2522), C.mustard, { dx: 8, dy: 6, a: 0.7, amp: 2, sp: 12 }, Math.max(WD(2, 'mengunci'), lk.end + 0.05), 0.25);
+  const lk = LINE([['jawabannya cuma ', 'graph'], ['1', 'coral'], [' ?', 'graph']], 90, 2510, 64, { f: 'CM' }, WD(2, 'satu hal'), 0.9);
+  BLOB(box(lk.at(1) - 10, 2462, lk.at(1) + lk.w(1) + 10, 2524), C.mustard, { dx: 8, dy: 6, a: 0.75, amp: 2, sp: 12 }, Math.max(WD(2, 'cuma satu'), lk.end + 0.05), 0.25);
 
-  // ================= v03 · the test: two scenarios that both fit =================
-  PILL('JURUS · UJI 2 KEMUNGKINAN', 420, 2630, 44, C.mustard, LA(3) - 0.15, { sp: 1.08 });
-  const kbox = (x0, label, t0) => { PEN(rrect(x0, 2700, x0 + 390, 2800, 18).concat([[x0 + 18, 2700]]), { w: 2.6, ta: 0.05, tb: 0.05 }, t0, 0.25);
-    LINE([[label, 'graph']], x0 + 30, 2765, 48, { f: 'CM' }, t0 + 0.25, 0.4); check(x0 + 340, 2748, 40, t0 + 0.7); };
-  kbox(90, 'kemungkinan 1', WD(3, 'cari dua'));
-  kbox(530, 'kemungkinan 2', WD(3, 'cari dua') + 0.7);
-  LINE([['ketemu 2 → ', 'graph'], ['tidak cukup', 'coral']], 90, 2900, 62, { f: 'CM' }, WD(3, 'Kalau ketemu') - 0.1, 0.6);
+  // ================= v03 · the key: one answer = enough, more than one = not enough =================
+  PILL('KUNCI · JAWABANNYA CUMA 1?', 430, 2630, 44, C.mustard, LA(3) - 0.15, { sp: 1.08 });
+  const k1 = LINE([['1 jawaban → ', 'graph'], ['cukup', 'coral']], 90, 2760, 64, { f: 'CM' }, WD(3, 'kalau jawabannya') - 0.1, 0.6);
+  check(k1.x1 + 46, 2738, 44, WD(3, 'cukup.') - 0.05);
+  const k2 = LINE([['lebih dari 1 → ', 'graph'], ['tidak cukup', 'coral']], 90, 2880, 64, { f: 'CM' }, WD(3, 'Kalau jawabannya bisa') - 0.1, 0.7);
+  xmark(k2.x1 + 46, 2858, 38, WD(3, 'tidak cukup') - 0.05);
 
   // ================= v04–v08 · the work column: (1), (2), both — then the card =================
-  const pair = (y, a, b, t0, mark = true) => {
-    const L = LINE([['Ani ', 'light'], [a, 'graph'], [', Budi ', 'light'], [b, 'graph']], 1220, y, 64, {}, t0, 0.5);
-    if (mark) check(L.x1 + 44, y - 22, 44, L.end + 0.05);
-    return L;
-  };
+  // each line answers the question itself: "Ani = …" (Budi in brackets, grey)
+  const ani = (y, a, b, t0) => LINE([['Ani = ', 'graph'], [a, 'coral'], ['   (Budi ' + b + ')', 'light']], 1220, y, 64, {}, t0, 0.5);
   // (1) alone
   LINE([['(1) ', 'coral'], ['Ani = Budi + 3', 'graph']], 1220, 350, 66, {}, LA(4) - 0.3, 0.6);
-  pair(460, '8', '5', WD(4, 'Ani delapan') - 0.1);
-  pair(555, '10', '7', WD(4, 'sepuluh dan tujuh') - 0.1);
-  LINE([['2 kemungkinan → ', 'graph'], ['tidak cukup', 'coral']], 1220, 670, 60, { f: 'CM' }, WD(4, 'Tidak cukup') - 0.4, 0.5);
+  ani(460, '8', '5', WD(4, 'Ani bisa delapan') - 0.1);
+  ani(555, '10', '7', WD(4, 'bisa juga sepuluh') - 0.1);
+  LINE([['lebih dari 1 jawaban → ', 'graph'], ['tidak cukup', 'coral']], 1220, 670, 56, { f: 'CM' }, WD(4, 'Jawabannya lebih') - 0.2, 0.6);
   // v05 on the card: A and D both need (1) to be enough
   row(0, WD(5, 'gugur')); row(3, WD(5, 'gugur') + 0.35);
   [0, 3].forEach((k, j) => { const x0 = OL[k].at(1), w = meas('(1)', 54); circleStroke(x0 + w / 2, OY(k) - 18, w / 2 + 16, { layer: 'coral', w: 3, ry: 30 }, WD(5, 'pernyataan satu') + j * 0.25, 0.25); });
   // (2) alone
   LINE([['(2) ', 'coral'], ['Ani + Budi = 25', 'graph']], 1220, 880, 66, {}, LA(6) - 0.3, 0.6);
-  pair(990, '12', '13', WD(6, 'dua belas') - 0.1);
-  pair(1085, '15', '10', WD(6, 'lima belas') - 0.1);
-  LINE([['2 kemungkinan → ', 'graph'], ['tidak cukup', 'coral']], 1220, 1185, 56, { f: 'CM' }, WD(6, 'Tidak cukup') - 0.2, 0.5);
+  ani(990, '12', '13', WD(6, 'Ani bisa dua belas') - 0.1);
+  ani(1085, '15', '10', WD(6, 'bisa juga lima belas') - 0.1);
+  LINE([['lebih dari 1 jawaban → ', 'graph'], ['tidak cukup', 'coral']], 1220, 1185, 56, { f: 'CM' }, WD(6, 'Lebih dari') - 0.2, 0.6);
   LINE([['→ B gugur', 'coral']], 1220, 1270, 56, { f: 'CM' }, WD(6, 'B gugur') - 0.1, 0.35);
   row(1, WD(6, 'B gugur'));   // struck on the card too (seen when the camera comes back)
   // both
   LINE([['(1) + (2)', 'coral']], 1220, 1390, 66, {}, LA(7) - 0.3, 0.5);
-  const p14 = pair(1495, '14', '11', WD(7, 'Ani empat belas') - 0.1, false);
-  BLOB(box(p14.x0 - 12, 1440, p14.x1 + 12, 1510), C.mustard, { dx: 9, dy: 7, a: 0.8, amp: 2, sp: 12 }, p14.end + 0.05, 0.25);
-  const c1 = LINE([['cuma 1 kemungkinan → ', 'graph']], 1220, 1590, 60, { f: 'CM' }, WD(7, 'cuma ada') - 0.1, 0.6);
-  LINE([['cukup!', 'coral']], c1.x1 + 10, 1590, 60, { f: 'CM' }, WD(7, 'Cukup') - 0.2, 0.3);
+  const p14 = ani(1495, '14', '11', WD(7, 'empat belas') - 0.1);
+  BLOB(box(p14.at(1) - 12, 1440, p14.at(1) + p14.w(1) + 12, 1510), C.mustard, { dx: 9, dy: 7, a: 0.8, amp: 2, sp: 12 }, p14.end + 0.05, 0.25);
+  const c1 = LINE([['cuma 1 jawaban → ', 'graph']], 1220, 1590, 60, { f: 'CM' }, WD(7, 'Jawabannya satu') - 0.1, 0.5);
+  LINE([['cukup!', 'coral']], c1.x1 + 10, 1590, 60, { f: 'CM' }, WD(7, 'cukup') - 0.15, 0.3);
   // v08 · the answer on the card
   let t = WD(8, 'Jawabannya') + 0.8; CUE.ketemu = t;
   circleStroke(ctrN(OL[2], 0) - 6, OY(2) - 18, 40, { layer: 'coral', w: 5, ry: 36 }, t, 0.25);
@@ -215,7 +211,7 @@ function buildPage() {
   const e1 = LINE([['x + y = 10', 'graph']], 110, RY[0] + 82, 54, { f: 'CM' }, WD(10, 'persamaan yang beda'), 0.4);
   const e2 = LINE([['2x + 2y = 20', 'graph']], e1.x1 + 70, RY[0] + 82, 54, { f: 'CM' }, WD(10, 'Kalau'), 0.45);
   LINE([['×2', 'coral']], (e1.x1 + e2.x0) / 2, RY[0] + 40, 40, { align: 'center', f: 'CM' }, WD(10, 'kelipatan'), 0.2);
-  verd(0, [['kelipatan → ', 'graph'], ['tetap 1 info', 'coral']], WD(10, 'kelipatan') + 0.2);
+  verd(0, [['kelipatan → ', 'graph'], ['jawaban masih banyak', 'coral']], WD(10, 'jawabannya masih') - 0.1);
   // Proyek
   head(1, 'Proyek', 'yang penting: kecepatan tiap orang', 11, 'Proyek', 'kecepatan');
   const hr = LINE([['6 hari & 3 hari:', 'graph']], 110, RY[1] + 92, 46, { f: 'CM' }, WD(11, 'kecepatan') + 0.2, 0.45);
@@ -230,13 +226,13 @@ function buildPage() {
   LINE([['x² > x ?', 'graph']], 110, RY[2] + 82, 54, { f: 'CM' }, WD(12, 'coba') + 0.1, 0.35);
   LINE([['x = 2: ', 'graph'], ['ya', 'coral']], 340, RY[2] + 82, 54, { f: 'CM' }, WD(12, 'pecahan'), 0.4);
   LINE([['x = 0,5: ', 'graph'], ['tidak', 'coral']], 600, RY[2] + 82, 54, { f: 'CM' }, WD(12, 'negatif'), 0.45);
-  verd(2, [['jawaban beda → ', 'graph'], ['tidak cukup', 'coral']], WD(12, 'Kalau') - 0.05);
+  verd(2, [['bisa ya, bisa tidak → ', 'graph'], ['tidak cukup', 'coral']], WD(12, 'Kalau') - 0.05);
   // Perbandingan & persen
   head(3, 'Perbandingan', 'cuma bentuk', 13, 'Perbandingan', 'persen');
-  LINE([['Ani : Budi = 2 : 3', 'graph']], 110, RY[3] + 82, 54, { f: 'CM' }, WD(13, 'persen') + 0.2, 0.5);
+  LINE([['Ani : Budi = 2 : 3', 'graph']], 110, RY[3] + 82, 54, { f: 'CM' }, WD(13, 'dua banding tiga') - 0.1, 0.5);
   LINE([['bisa 2 & 3', 'graph']], 600, RY[3] + 82, 52, { f: 'CM' }, WD(13, 'dua dan tiga') - 0.2, 0.4);
   LINE([['bisa 20 & 30', 'graph']], 600, RY[3] + 150, 52, { f: 'CM' }, WD(13, 'dua puluh') - 0.2, 0.4);
-  verd(3, [['→ butuh 1 nilai asli', 'coral']], WD(13, 'Butuh') - 0.1);
+  verd(3, [['→ butuh 1 nilai asli', 'coral']], WD(13, 'Jawabannya banyak') - 0.1);
   // Rata-rata
   head(4, 'Rata-rata', 'butuh 2 angka', 14, 'Rata-rata', 'butuh');
   const rr = LINE([['rata-rata =', 'graph']], 110, RY[4] + 100, 54, { f: 'CM' }, WD(14, 'butuh') + 0.1, 0.35);
@@ -327,8 +323,8 @@ function buildPage() {
   // ================= host =================
   const BR = [890, 1290], BIG = [890, 1720], SM = [945, 1290, 0.55];
   HOSTK = [[0, ...BIG, 0.8], [LA(2) - 0.4, ...SM], [LA(16) - 0.4, ...BR, 0.72], [CUE.out, ...BR, 0.72], [CUE.whole, 950, 1370, 0.52], [CUE.back1 - 0.1, ...BIG, 0.8]];
-  POSES = [[-1, 'palms'], [LA(2), 'wrong'], [WD(2, 'mengunci'), 'idea'], [LA(3), 'pointer'], [LA(4), 'write'], [WD(4, 'Tidak cukup'), 'shrug'], [LA(5), 'crossed'],
-    [LA(6), 'write'], [WD(6, 'Tidak cukup'), 'shrug'], [LA(7), 'think'], [WD(7, 'Cukup'), 'idea'], [CUE.ketemu - 0.05, 'cheer'], [LA(9), 'present'],
+  POSES = [[-1, 'palms'], [LA(2), 'wrong'], [WD(2, 'cuma satu'), 'idea'], [LA(3), 'pointer'], [LA(4), 'write'], [WD(4, 'tidak cukup'), 'shrug'], [LA(5), 'crossed'],
+    [LA(6), 'write'], [WD(6, 'Lebih dari'), 'shrug'], [LA(7), 'think'], [WD(7, 'cukup'), 'idea'], [CUE.ketemu - 0.05, 'cheer'], [LA(9), 'present'],
     [LA(10), 'pointer'], [LA(11), 'write'], [LA(12), 'pointer'], [WD(12, 'Kalau'), 'wrong'], [LA(13), 'think'], [LA(14), 'idea'],
     [LA(15), 'pointyou'], [LA(16), 'present'], [WD(16, 'Follow'), 'thumbs'], [LA(17), 'present'], [WD(17, 'pakai'), 'pointer'], [CUE.out + 0.4, 'wave'], [CUE.back1 - 0.1, 'palms']];
 }
