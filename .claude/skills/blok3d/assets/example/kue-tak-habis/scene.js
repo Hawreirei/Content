@@ -306,6 +306,7 @@ export async function build(canvas) {
   const START = REG.map((r, k) => { const s = RSPOT[Math.min(k, 9)], a = k * 2.4; return k < 10 ? new THREE.Vector3(OD.x + s[0] * 0.75, 1.25, OD.z + s[1] * 0.75) : new THREE.Vector3(OD.x + Math.sin(a) * 0.35, 1.5, OD.z + Math.cos(a) * 0.35); });
 
   const cap = document.getElementById('cap'), black = document.getElementById('black');
+  window.__CHUNKS = CHUNKS; window.__WORDS = WORDS;          // for scripts/captions.mjs (word width check + SRT)
   const hp = new THREE.Vector3(), hq = new THREE.Vector3(), h2 = new THREE.Vector3();
   const handPos = (fig, side, out) => { fig.userData.arms[side].hand.getWorldPosition(out); return out; };
   const above = (lb, fig, dy = 0.3) => { const p = fig.userData.head.getWorldPosition(hq); lb.position.set(p.x, p.y + dy, p.z); };
@@ -547,15 +548,7 @@ export async function build(canvas) {
 
     scene.updateMatrixWorld();
     for (const o of world.noNormal) o.userData.update?.(t);
-    // caption: word chunks; digits and fractions in yellow; nothing after the twist line
-    const c = CHUNKS.find(c => t >= c.t0 && t < c.t1);
-    if (!c || t >= TWIST_CAP_END) cap.style.opacity = 0;
-    else {
-      const html = c.text.replace(/(\d(?:[\d./]|,\d)*)/g, '<b>$1</b>');
-      if (cap.innerHTML !== html) cap.innerHTML = html;
-      const u = ramp(t, c.t0, c.t0 + 0.09);
-      cap.style.opacity = 1; cap.style.transform = `scale(${0.82 + 0.18 * ease.out(u)})`;
-    }
+    drawCaption(cap, WORDS, t, TWIST_CAP_END);               // one word at a time; nothing after the twist line
     black.style.opacity = t >= END ? 1 : 0;
     world.render(t);
   }

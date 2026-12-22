@@ -83,6 +83,9 @@ for (const [t0, t1, text] of (LANG === 'en' ? LINES_EN : LINES)) {
   let t = t0; groups.forEach((g, i) => { const d = (t1 - t0) * len[i] / tot; CHUNKS.push({ t0: t, t1: i === groups.length - 1 ? t1 : t + d, text: g.join(' ') }); t += d; });
 }
 
+// on screen: one word at a time (src/kit.js captionWords); the cards above make the SRT
+const WORDS = captionWords(CHUNKS);
+
 const Y = PAL.yellow, INK = '#1F2630', BLUE = PAL.blue, RED = PAL.red;
 const OT = new THREE.Vector3(0, 0, 0), OH = new THREE.Vector3(0, 0, 300), OP = new THREE.Vector3(60, 0, 300), OD = new THREE.Vector3(500, 0, 0);
 const v = (o, x, y, z) => [o.x + x, o.y + y, o.z + z];

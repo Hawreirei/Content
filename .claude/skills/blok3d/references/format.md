@@ -39,6 +39,8 @@ and the language formats id `1.024` / `0,999` vs en `1,024` / `0.999`).
 
 ## Beat sheet for ~90–110 s
 
+Shot rhythm for every blok3d film follows `in-this-town`: a cut about every 2 s, 2–3 frames before the key word (STYLE.md §5).
+
 | # | Time | Narration | Shots |
 |---|---|---|---|
 | 1 | 0–4 | The rule | Wide street, host small, the rule as a label |

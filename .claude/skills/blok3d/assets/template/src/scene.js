@@ -84,7 +84,7 @@ export async function build(canvas) {
   const half = L([[{ text: '1/2', color: Y }]], { w: 0.38, h: 0.21 });
 
   const cap = document.getElementById('cap'), black = document.getElementById('black');
-  window.__CHUNKS = CHUNKS;                                   // for scripts/captions.mjs (wrap check + SRT)
+  window.__CHUNKS = CHUNKS; window.__WORDS = WORDS;          // for scripts/captions.mjs (word width check + SRT)
   const hp = new THREE.Vector3(), hq = new THREE.Vector3(), h2 = new THREE.Vector3();
   const handPos = (fig, side, out) => { fig.userData.arms[side].hand.getWorldPosition(out); return out; };
   const above = (lb, fig, dy = 0.3) => { const p = fig.userData.head.getWorldPosition(hq); lb.position.set(p.x, p.y + dy, p.z); };
@@ -140,15 +140,7 @@ export async function build(canvas) {
 
     scene.updateMatrixWorld();
     for (const o of world.noNormal) o.userData.update?.(t);
-    // caption: one whole-phrase card at a time; digits and fractions in yellow (1/1,024 and 1/1.024 stay whole)
-    const c = CHUNKS.find(c => t >= c.t0 && t < c.t1);
-    if (!c) cap.style.opacity = 0;
-    else {
-      const html = c.text.replace(/(\d(?:[\d./]|,\d)*)/g, '<b>$1</b>');
-      if (cap.innerHTML !== html) cap.innerHTML = html;
-      const u = ramp(t, c.t0, c.t0 + 0.09);
-      cap.style.opacity = 1; cap.style.transform = `scale(${0.82 + 0.18 * ease.out(u)})`;
-    }
+    drawCaption(cap, WORDS, t, END);                         // one word at a time (src/kit.js)
     black.style.opacity = t >= END ? 1 : 0;
     world.render(t);
   }

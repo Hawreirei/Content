@@ -283,6 +283,8 @@ export function setCamera(world, t, keys, { sway = 0.012 } = {}) {
   const look = track(keys.map(k => ({ t: k.t, v: k.look, cut: k.cut })), t, sine);
   const fov = track(keys.map(k => ({ t: k.t, v: k.fov ?? 42, cut: k.cut })), t, sine);
   const c = world.camera; c.position.set(...pos); c.fov = fov; c.lookAt(...look);
+  // Dutch angle (radians, + = clockwise on screen). in-this-town: only in act 5, the crisis
+  const roll = track(keys.map(k => ({ t: k.t, v: k.roll ?? 0, cut: k.cut })), t, sine); if (roll) c.rotateZ(-roll);
   c.setViewOffset(W, H, 0, H * SHIFT, W, H); c.updateProjectionMatrix();
   const [kx, ky, kz] = world.keyDir, [fx, fy, fz] = world.fillDir;
   world.sun.target.position.set(look[0], 0, look[2]); world.sun.position.set(look[0] + kx, ky, look[2] + kz);

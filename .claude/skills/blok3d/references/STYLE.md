@@ -73,14 +73,29 @@ The first version had doll-sized houses and roads 1.7 m wide, and it looked wron
 
 ## 5. Camera (9:16)
 
+The cut rhythm, the roll and the colour per act come from the `in-this-town` skill and hold for every blok3d film.
+The Kue example predates this rule: its shots average 2.8 s, not 2.
+
 - The portrait frame is **narrow**: horizontal half-width = 0.216 × distance. At 5 m only ±1.08 m fits across.
   Plan every shot with that number.
-- **Breathing room.** Full bodies in medium shots with headroom. Close-ups stop at the chest, and there is always air
-  around the subject. An earlier cut that was "too close to the characters" was rejected.
+- **Rhythm:** a cut about every **2 s** on average (60–65 shots in 2:15; 45–50 in 100 s). At most two shots may run 4.5–5.5 s:
+  one in the opening act and one for the hardest explanation. Every shot is one slow camera move
+  (two keys, sine ease); `cut: true` starts the next.
+- **Cut 2–3 frames before the key word.** Place cuts on words, not guessed seconds: `cutAt('1/2')`
+  (= `wordAt(WORDS, '1/2') - 0.08`; `wordAt(WORDS, word, n)` for the n-th time a word comes). Cut words differ per language.
+- **About half the shots wide:** figures small in the lower part of the frame, the strange thing about the world filling the top.
+  Close-ups of faces only when an emotion changes (sure → shocked → worried), and the expression changes inside the shot.
+- **Look pattern:** a figure turns its head, the camera follows, then the thing is revealed.
+- **Echo:** repeat one composition from the first act in the crisis or the twist, with the world changed.
+- **Roll (Dutch angle) only in the crisis act:** `roll` on CAM keys, in radians, + tilts the horizon clockwise.
+  Use 0.08–0.2 (5–11°) and alternate the sign between crisis shots. Every other act keeps `roll` at 0.
+- **Breathing room** inside that rhythm: full bodies in medium shots with headroom; close-ups stop at the chest.
 - **Grammar per new place:** an establishing wide or aerial shot first (aerial: fog pushed to 110–420), then medium shots,
-  then close-ups for reactions. For drama, show the **long shot** of the place, the **wide shot** of the crowd, and the
+  then reactions. For drama show the **long shot** of the place, the **wide shot** of the crowd and the
   **faces of the people waiting** (three-quarter angles from the kerb, several faces at once).
-- Every shot is two (or more) keys with a slow drift; `cut: true` starts a new shot. Moves ease with a sine curve.
+- **Colour per act:** every act has one dominant colour, clearly different from the act before. Do it with `SHOTS[].mood`
+  (day, room, dusk, roomDusk, night, roomNight, or a new entry in `MOODS`) and with the set's lights and props.
+  Use at most 8 sets. The crisis version of a set is the same set with other lights and particles.
 - **Top-down** shots for diagrams: camera straight down with `camera.up.set(0, 0, -1)`. Hide the pendant lamp in them.
 - Keep the lens out of heads: hide queue figures within 0.95 m of the camera, and hide figures standing on the line
   between the camera and the subject for that shot only.
@@ -88,14 +103,19 @@ The first version had doll-sized houses and roads 1.7 m wide, and it looked wron
 
 ## 6. Captions and in-scene labels
 
-- **Caption cards are whole phrases.** Write them by hand: `' | '` separates cards and `"\n"` breaks a line inside a card,
-  always between phrases. Never cut a phrase ("Hari ini aku | ulang tahun" is wrong; "Hari ini | aku ulang tahun." is right).
-  Keep a card to at most 2 lines of about 20 characters each (Montserrat 800, 76 px, 940 px wide).
-- `node scripts/captions.mjs <film>` measures every card in the real page. A card the browser wraps by itself, or one
-  longer than 2 lines, fails. Fix it before rendering. It also warns about cards shorter than 0.45 s.
-- Cards are timed by length inside their sentence window `[t0, t1]`. The sentence windows follow the action.
-- Numbers stay digits and turn yellow; the VO file spells them out.
-- Caption bottom at y 1480, watermark HAWREIREI at y 1530 (40 %). Important content sits in y 160–1380.
+- **One word on screen at a time** (in-this-town style): yellow `#E0FC03`, a thick black edge (20 px stroke) and a drop shadow,
+  Montserrat 800 at 104 px, centred on y 1400. Each word pops in with a **6-frame bounce** (0.55 → 1.15 → 1.0).
+  `drawCaption(cap, WORDS, t, tEnd)` in `src/kit.js` draws it; the CSS is `#cap` in `index.html`.
+- **The narration is still written in whole-phrase cards** (`' | '` between cards in `LINES`). The cards become the SRT
+  (one cue per card), and `captionWords(CHUNKS)` splits each card into words timed by length (each word at least 0.22 s).
+  So a card must be one whole phrase: "Hari ini | aku ulang tahun." is right, "Hari ini aku | ulang tahun" is wrong.
+- Trailing `.,;:` are dropped on screen. Numbers stay one token (`1/1.024`, `0,999…`) and stay digits; the VO file spells them out.
+- Pace: Indonesian about 2.3–2.5 words/s, English about 2.7. The sentence windows `[t0, t1]` follow the action, and after
+  the VO is recorded they are moved to the VO.
+- `node scripts/captions.mjs <film>` measures every word in the real page: WIDE (> 960 px; use a shorter word) and FAST
+  (< 0.2 s, shorter than its bounce; widen the sentence window) fail. It prints words per second and writes the SRT.
+- Words in the picture stay readable: not covered, not cut by the frame edge, and **not in the caption band** (y about 1330–1470).
+  Watermark HAWREIREI at y 1530 (40 %). Important content sits in y 160–1330.
 - **Labels** (`label()` + `showLabel()`) pop in with a spring: fractions over heads, the rule sign, the calculator display, equations.
   Keep them off faces and off each other, one or two at a time, and limit each to its moment (`tIn`, `tOut`).
   Labels and signs that carry words are translated per language (`TX`).
@@ -106,7 +126,7 @@ The first version had doll-sized houses and roads 1.7 m wide, and it looked wron
 - Pose changes blend over 0.5 s with smootherstep. Walks ease in and out, with a bob and a side sway. Standing figures
   breathe and shift their weight, each on its own phase.
 - Nothing teleports. Objects fly in eased arcs (`lerp` + `0.2·sin(πu)` lift). Doors swing open with ease-out.
-- Hold the important beat: a reaction face needs ~0.8 s on screen; a label needs ~1 s before the cut.
+- Hold the important beat inside the 2 s rhythm: a reaction face needs ~0.8 s on screen; a label needs ~1 s before the cut.
 
 ## 8. Story: the "In This World" format, with math
 
@@ -121,6 +141,12 @@ Research notes: `references/format.md`. The short version:
 
 Length: a full story is **at least 90 s** (the Kue film runs 104 s). A short is 30–45 s. Give named friends and an
 authority figure (Pak RT) a reason to come back at the end. Every number must be checked with Python and listed in `FACTS.md`.
+
+**"In This Town / Di kota ini…" series:** the story comes from the `in-this-town` skill (six fixed acts and proportions,
+the function menu, `films/in-this-town/KOMBINASI.md`), usually 2:15. blok3d animates it. The host is still the narrator,
+here a resident of that town with one named friend. Acts map onto `SHOTS` (one mood and dominant colour per act), the crisis
+act gets the roll, and the closing line (at most 6 words) cuts straight to black (`END`).
+Audio for both series: −14 LUFS, the music keeps running, sound effects for big events, a short silence before the twist.
 
 ## 9. Languages
 
@@ -170,7 +196,9 @@ handPos(f, 'L', vec)            // world position of a hand (props, plates)
 // labels
 const lb = L([[{ text: '1/2', color: Y }]], { w: 0.38, h: 0.21 }); above(lb, f, 0.3); showLabel(lb, camera, t, tIn, tOut);
 // camera keys
-{ t, pos: v(OD, x, y, z), look: v(OD, x, y, z), fov: 42, cut: true }
+{ t: cutAt('word'), pos: v(OD, x, y, z), look: v(OD, x, y, z), fov: 42, cut: true, roll: 0 }   // roll only in the crisis
+// captions
+const WORDS = captionWords(CHUNKS); drawCaption(cap, WORDS, t, END); window.__WORDS = WORDS;
 // sets
 street(T, { roadZ, x0, x1, seed, skipNear: [[a, b]], lampM, mosqueAt }); traffic(T, roadZ, x0, x1, seed, { cars, bikes, walkers: [[z, n]] }); bake(T);
 ```

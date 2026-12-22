@@ -5,6 +5,43 @@
 // ---------- the neighbourhood, at the scale of the people: a person 1.8 m, a door 2.1 m, a storey 3 m ----------
 // Static pieces are baked (merged by material) so a whole street costs a few dozen draw calls.
 const LIFE = [];                                    // per-frame updates of the moving things: { g, f(t) }
+
+// ---------- captions: one word on screen at a time (in-this-town style) ----------
+// The narration is written as whole-phrase cards (CHUNKS, " | " in LINES): those make the SRT.
+// The screen shows their words one by one, yellow with a thick black edge, each popping in with a 6-frame bounce.
+function captionWords(cards) {
+  const out = [];
+  for (const c of cards) {
+    const ws = c.text.split(/\s+/).filter(Boolean), D = c.t1 - c.t0;
+    // time by length, but every word stays at least 0.22 s (its 6-frame bounce plus a beat)
+    const len = ws.map(w => w.length + 4), d = new Array(ws.length).fill(0), fixed = new Set();
+    for (let pass = 0; pass < ws.length; pass++) {
+      const free = ws.map((_, i) => i).filter(i => !fixed.has(i)), rest = D - fixed.size * 0.22, tot = free.reduce((a, i) => a + len[i], 0);
+      let changed = false;
+      for (const i of free) { d[i] = rest * len[i] / tot; if (d[i] < 0.22) { fixed.add(i); changed = true; } }
+      if (!changed) break;
+    }
+    for (const i of fixed) d[i] = 0.22;
+    if (fixed.size === ws.length) d.fill(D / ws.length);
+    let t = c.t0;
+    ws.forEach((w, i) => { out.push({ t0: t, t1: t + d[i], text: w.replace(/[.,;:]+$/, '') }); t += d[i]; });
+  }
+  return out;
+}
+// When the n-th (from 0) word equal to `text` starts. Cut 2–3 frames before it: { t: wordAt(WORDS, '1/2') - 0.08, cut: true }
+function wordAt(words, text, n = 0) {
+  const k = text.toLowerCase().replace(/[.,;:!?]+$/, ''), hits = words.filter(w => w.text.toLowerCase().replace(/[!?]+$/, '') === k);
+  if (!hits[n]) throw new Error(`wordAt: no word "${text}" #${n}`);
+  return hits[n].t0;
+}
+function drawCaption(cap, words, t, tEnd = Infinity) {
+  const w = t < tEnd ? words.find(w => t >= w.t0 && t < w.t1) : null;
+  if (!w) { cap.style.opacity = 0; return; }
+  if (cap.textContent !== w.text) cap.textContent = w.text;
+  const u = Math.min(1, (t - w.t0) / 0.2);                    // 6 frames at 30 fps
+  const s = u < 0.55 ? 0.55 + 0.6 * ease.out(u / 0.55) : 1.15 - 0.15 * ease.inOut((u - 0.55) / 0.45);
+  cap.style.opacity = 1; cap.style.transform = `translate(-50%, -50%) scale(${s.toFixed(3)})`;
+}
 const box = (w, h, d, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof mat === 'string' ? plastic(mat) : mat); m.castShadow = m.receiveShadow = true; return m; };
 const put = (g, m, x, y, z, ry = 0) => { m.position.set(x, y, z); m.rotation.y = ry; g.add(m); return m; };
 const cyl = (rt, rb, h, mat, seg = 16) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), typeof mat === 'string' ? plastic(mat) : mat); m.castShadow = m.receiveShadow = true; return m; };

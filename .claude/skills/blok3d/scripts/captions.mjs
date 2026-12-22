@@ -1,6 +1,7 @@
-// Check every caption card of a blok3d film in the real page (font, width, stroke) and optionally write the SRT.
+// Check every on-screen caption word of a blok3d film in the real page (font, size, stroke) and optionally write the SRT.
 //   node captions.mjs <filmDir> [--srt out.srt]
-// Reports a card that the browser wraps by itself (a line break the writer did not choose) or that runs past 2 lines.
+// The screen shows one word at a time; the SRT gets the whole-phrase cards.
+// Reports a word wider than the frame allows (WIDE) or on screen shorter than its 6-frame bounce (FAST).
 // Exit code 1 when a card fails, so it can gate a render.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import os from 'node:os';
 const { chromium } = (() => { for (const b of [import.meta.url, '/opt/node22/lib/node_modules/', path.join(os.homedir(), '.toon3d/node_modules/')]) { try { return createRequire(b)('playwright'); } catch {} } throw new Error('playwright not found'); })();
@@ -14,22 +15,22 @@ page.on('pageerror', e => console.error('page error:', e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
 await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
 const res = await page.evaluate(() => {
-  const cap = document.getElementById('cap'), lh = parseFloat(getComputedStyle(cap).lineHeight);
-  return (window.__CHUNKS || []).map(c => { cap.style.transform = 'none'; cap.innerHTML = c.text.replace(/(\d(?:[\d./]|,\d)*)/g, '<b>$1</b>');
-    return { ...c, want: c.text.split('\n').length, got: Math.round(cap.getBoundingClientRect().height / lh) }; });
+  const cap = document.getElementById('cap');
+  const words = (window.__WORDS || []).map(w => { cap.style.transform = 'none'; cap.textContent = w.text; return { ...w, px: Math.round(cap.getBoundingClientRect().width) }; });
+  return { words, cards: window.__CHUNKS || [] };
 });
 await browser.close(); server.close();
-if (!res.length) { console.error('no window.__CHUNKS: set it in scene.js'); process.exit(1); }
+if (!res.words.length) { console.error('no window.__WORDS: set it in scene.js (window.__WORDS = WORDS)'); process.exit(1); }
 let bad = 0;
-for (const c of res) {
-  if (c.got !== c.want) { bad++; console.log(`WRAP  ${c.t0.toFixed(2)}s  breaks into ${c.got} lines, written as ${c.want}: ${JSON.stringify(c.text)}`); }
-  else if (c.got > 2) { bad++; console.log(`LONG  ${c.t0.toFixed(2)}s  ${c.got} lines: ${JSON.stringify(c.text)}`); }
-  if (c.t1 - c.t0 < 0.45) console.log(`FAST  ${c.t0.toFixed(2)}s  on screen ${(c.t1 - c.t0).toFixed(2)} s: ${JSON.stringify(c.text)}`);
+for (const w of res.words) {
+  if (w.px > 960) { bad++; console.log(`WIDE  ${w.t0.toFixed(2)}s  ${w.px}px > 960: ${JSON.stringify(w.text)} (shorter word, or split it)`); }
+  if (w.t1 - w.t0 < 0.2) { bad++; console.log(`FAST  ${w.t0.toFixed(2)}s  on screen ${(w.t1 - w.t0).toFixed(2)} s < 6 frames: ${JSON.stringify(w.text)} (widen its sentence window)`); }
 }
-console.log(`${res.length} cards, ${bad} to fix`);
+const wps = res.words.length / res.cards.reduce((a, c) => a + c.t1 - c.t0, 0);
+console.log(`${res.words.length} words in ${res.cards.length} cards, ${wps.toFixed(2)} words/s, ${bad} to fix`);
 if (srt) {
   const ts = x => { const ms = Math.round(x * 1000), h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`; };
-  fs.writeFileSync(srt, res.map((c, i) => `${i + 1}\n${ts(c.t0)} --> ${ts(c.t1)}\n${c.text}\n`).join('\n'));
+  fs.writeFileSync(srt, res.cards.map((c, i) => `${i + 1}\n${ts(c.t0)} --> ${ts(c.t1)}\n${c.text}\n`).join('\n'));
   console.log('srt:', srt);
 }
 process.exit(bad ? 1 : 0);

@@ -10,15 +10,15 @@
   #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
   #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
   /* caption (mode blok): word chunks, white with a thick dark edge, numbers yellow; bottom edge at 1480 */
+  /* one word at a time (in-this-town): yellow #E0FC03, thick black edge, centred on y 1400 */
   #cap {
-    position: absolute; left: 70px; right: 70px; bottom: calc(1920px - 1480px);
-    text-align: center; white-space: pre-line; color: #fff; transform-origin: 50% 100%;
-    font: 800 76px/1.1 Montserrat, sans-serif; letter-spacing: -0.5px;
-    -webkit-text-stroke: 14px #161A22; paint-order: stroke fill;
-    text-shadow: 0 6px 0 rgba(0,0,0,.35);
+    position: absolute; left: 540px; top: 1400px; transform: translate(-50%, -50%);
+    white-space: nowrap; color: #E0FC03; transform-origin: 50% 50%;
+    font: 800 104px/1 Montserrat, sans-serif; letter-spacing: -0.5px;
+    -webkit-text-stroke: 20px #000; paint-order: stroke fill;
+    text-shadow: 0 8px 0 rgba(0,0,0,.45);
     opacity: 0;
   }
-  #cap b { color: #F2B632; font-weight: 800; }
   #black { position: absolute; inset: 0; background: #000; opacity: 0; }
   /* watermark under the caption (hawreirei-style/STYLE.md §3), 40 % */
   #wm {

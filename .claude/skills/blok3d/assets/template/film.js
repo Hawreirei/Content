@@ -10,9 +10,9 @@ export const DURATION = 12.5;
 const END = 12.0;                                    // hard cut to black
 
 // ---------- narration ----------
-// [t0, t1, text]: one spoken sentence group. " | " separates caption cards; every card is a WHOLE phrase
-// (never cut "Hari ini aku | ulang tahun"). "\n" breaks a line inside a card, again between phrases.
-// Digits stay digits (they turn yellow); the VO file spells them out.
+// [t0, t1, text]: one spoken sentence group. " | " separates the phrase cards of the SRT; every card is a WHOLE phrase
+// (never cut "Hari ini aku | ulang tahun"). The screen shows the words one at a time (in-this-town captions).
+// Digits stay digits; the VO file spells them out. Pace: id ~2.3–2.5 words/s, en ~2.7.
 const LINES = {
   id: [
     [0.3, 3.8, 'Di dunia ini, | kalau kamu berbagi, | kamu wajib memberi\ntepat 1/2.'],
@@ -31,12 +31,14 @@ const TX = {
   en: { rule: ['IN THIS WORLD', 'SHARING = '], banner: "RAKA'S HOUSE" },
 }[LANG];
 
-// cards timed by length inside their sentence window
+// cards timed by length inside their sentence window. The cards make the SRT; the screen shows one word at a time.
 const CHUNKS = [];
 for (const [t0, t1, text] of LINES[LANG]) {
   const cards = text.split(' | '), len = cards.map(c => c.length + 6), tot = len.reduce((a, b) => a + b, 0);
   let t = t0; cards.forEach((c, i) => { const d = (t1 - t0) * len[i] / tot; CHUNKS.push({ t0: t, t1: i === cards.length - 1 ? t1 : t + d, text: c }); t += d; });
 }
+const WORDS = captionWords(CHUNKS);                  // (src/kit.js)
+const cutAt = (word, n = 0) => wordAt(WORDS, word, n) - 0.08;   // cut 2–3 frames before the key word
 
 const Y = PAL.yellow, INK = '#1F2630', BLUE = PAL.blue, RED = PAL.red;
 // sets live far apart and are shown one at a time: T town, D the house (inside)
@@ -53,19 +55,30 @@ const SHOTS = [
 ];
 const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t) s = x; return s; };
 
-// ---------- camera: wide first, people whole in frame, headroom; every shot drifts ----------
+// ---------- camera: in-this-town rhythm, a cut about every 2 s, 2–3 frames before the key word ----------
+// One slow move per shot. About half the shots wide (figures small, the world above them); close-ups only when a face changes.
+// Words differ per language, so the cuts are placed on words of the current language.
+const K = LANG === 'en' ? { s2: ['you', 1], s4: ['I'], s5: ['So'], s6: ['Rules'] }
+                        : { s2: ['kamu', 1], s4: ['Kueku'], s5: ['Jadi'], s6: ['Aturan'] };
+const C2 = cutAt(...K.s2), C4 = cutAt(...K.s4), C5 = cutAt(...K.s5), C6 = cutAt(...K.s6);
 const CAM = [
-  // 1 · the rule, in the street: host small in a living town
+  // 1 · wide street: the host small in a living town
   { t: 0, pos: v(OT, 2.0, 2.3, 10.2), look: v(OT, 0.0, 1.7, -1.5), fov: 42 },
-  { t: 4.2, pos: v(OT, 1.4, 2.1, 8.4), look: v(OT, 0.0, 1.6, -1.2), fov: 42 },
-  // 2 · the room: Raka comes in through the door
+  { t: C2, pos: v(OT, 1.6, 2.2, 9.0), look: v(OT, 0.0, 1.7, -1.3), fov: 42 },
+  // 2 · medium on the host and the rule
+  { t: C2, pos: v(OT, 1.0, 1.95, 4.4), look: v(OT, 0.0, 1.85, 0.0), fov: 42, cut: true },
+  { t: 4.2, pos: v(OT, 0.8, 1.95, 3.9), look: v(OT, 0.0, 1.85, 0.0), fov: 42 },
+  // 3 · the room, wide: Raka comes in through the door
   { t: 4.2, pos: v(OD, 0.6, 1.8, 4.6), look: v(OD, -0.45, 1.2, -0.7), fov: 42, cut: true },
-  { t: 7.8, pos: v(OD, 0.45, 1.76, 4.0), look: v(OD, -0.45, 1.2, -0.6), fov: 42 },
-  // 3 · over the table: half the cake flies to his plate
-  { t: 7.8, pos: v(OD, 1.55, 1.95, 3.7), look: v(OD, -0.45, 1.25, -0.3), fov: 42, cut: true },
-  { t: 9.8, pos: v(OD, 1.35, 1.9, 3.35), look: v(OD, -0.45, 1.25, -0.3), fov: 42 },
-  // 4 · close on the host: rules are rules
-  { t: 9.8, pos: v(OD, 0.3, 1.68, 1.7), look: v(OD, 0.0, 1.5, -0.62), fov: 42, cut: true },
+  { t: C4, pos: v(OD, 0.5, 1.78, 4.25), look: v(OD, -0.45, 1.2, -0.65), fov: 42 },
+  // 4 · the one cake, the host behind it
+  { t: C4, pos: v(OD, 0.5, 1.6, 2.45), look: v(OD, 0.0, 1.25, -0.35), fov: 42, cut: true },
+  { t: C5, pos: v(OD, 0.42, 1.58, 2.2), look: v(OD, 0.0, 1.25, -0.35), fov: 42 },
+  // 5 · over the table: half the cake flies to his plate, the 1/2 pops up; drift toward Raka
+  { t: C5, pos: v(OD, 1.55, 1.95, 3.7), look: v(OD, -0.45, 1.25, -0.3), fov: 42, cut: true },
+  { t: C6, pos: v(OD, 1.25, 1.9, 3.2), look: v(OD, -0.6, 1.3, -0.2), fov: 42 },
+  // 6 · close on the host: rules are rules
+  { t: C6, pos: v(OD, 0.3, 1.68, 1.7), look: v(OD, 0.0, 1.5, -0.62), fov: 42, cut: true },
   { t: END, pos: v(OD, 0.25, 1.66, 1.4), look: v(OD, 0.0, 1.52, -0.62), fov: 42 },
 ];
 // ---------- blok3d kit: the neighbourhood and the rooms, at human scale ----------
@@ -75,6 +88,43 @@ const CAM = [
 // ---------- the neighbourhood, at the scale of the people: a person 1.8 m, a door 2.1 m, a storey 3 m ----------
 // Static pieces are baked (merged by material) so a whole street costs a few dozen draw calls.
 const LIFE = [];                                    // per-frame updates of the moving things: { g, f(t) }
+
+// ---------- captions: one word on screen at a time (in-this-town style) ----------
+// The narration is written as whole-phrase cards (CHUNKS, " | " in LINES): those make the SRT.
+// The screen shows their words one by one, yellow with a thick black edge, each popping in with a 6-frame bounce.
+function captionWords(cards) {
+  const out = [];
+  for (const c of cards) {
+    const ws = c.text.split(/\s+/).filter(Boolean), D = c.t1 - c.t0;
+    // time by length, but every word stays at least 0.22 s (its 6-frame bounce plus a beat)
+    const len = ws.map(w => w.length + 4), d = new Array(ws.length).fill(0), fixed = new Set();
+    for (let pass = 0; pass < ws.length; pass++) {
+      const free = ws.map((_, i) => i).filter(i => !fixed.has(i)), rest = D - fixed.size * 0.22, tot = free.reduce((a, i) => a + len[i], 0);
+      let changed = false;
+      for (const i of free) { d[i] = rest * len[i] / tot; if (d[i] < 0.22) { fixed.add(i); changed = true; } }
+      if (!changed) break;
+    }
+    for (const i of fixed) d[i] = 0.22;
+    if (fixed.size === ws.length) d.fill(D / ws.length);
+    let t = c.t0;
+    ws.forEach((w, i) => { out.push({ t0: t, t1: t + d[i], text: w.replace(/[.,;:]+$/, '') }); t += d[i]; });
+  }
+  return out;
+}
+// When the n-th (from 0) word equal to `text` starts. Cut 2–3 frames before it: { t: wordAt(WORDS, '1/2') - 0.08, cut: true }
+function wordAt(words, text, n = 0) {
+  const k = text.toLowerCase().replace(/[.,;:!?]+$/, ''), hits = words.filter(w => w.text.toLowerCase().replace(/[!?]+$/, '') === k);
+  if (!hits[n]) throw new Error(`wordAt: no word "${text}" #${n}`);
+  return hits[n].t0;
+}
+function drawCaption(cap, words, t, tEnd = Infinity) {
+  const w = t < tEnd ? words.find(w => t >= w.t0 && t < w.t1) : null;
+  if (!w) { cap.style.opacity = 0; return; }
+  if (cap.textContent !== w.text) cap.textContent = w.text;
+  const u = Math.min(1, (t - w.t0) / 0.2);                    // 6 frames at 30 fps
+  const s = u < 0.55 ? 0.55 + 0.6 * ease.out(u / 0.55) : 1.15 - 0.15 * ease.inOut((u - 0.55) / 0.45);
+  cap.style.opacity = 1; cap.style.transform = `translate(-50%, -50%) scale(${s.toFixed(3)})`;
+}
 const box = (w, h, d, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof mat === 'string' ? plastic(mat) : mat); m.castShadow = m.receiveShadow = true; return m; };
 const put = (g, m, x, y, z, ry = 0) => { m.position.set(x, y, z); m.rotation.y = ry; g.add(m); return m; };
 const cyl = (rt, rb, h, mat, seg = 16) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), typeof mat === 'string' ? plastic(mat) : mat); m.castShadow = m.receiveShadow = true; return m; };
@@ -612,7 +662,7 @@ export async function build(canvas) {
   const half = L([[{ text: '1/2', color: Y }]], { w: 0.38, h: 0.21 });
 
   const cap = document.getElementById('cap'), black = document.getElementById('black');
-  window.__CHUNKS = CHUNKS;                                   // for scripts/captions.mjs (wrap check + SRT)
+  window.__CHUNKS = CHUNKS; window.__WORDS = WORDS;          // for scripts/captions.mjs (word width check + SRT)
   const hp = new THREE.Vector3(), hq = new THREE.Vector3(), h2 = new THREE.Vector3();
   const handPos = (fig, side, out) => { fig.userData.arms[side].hand.getWorldPosition(out); return out; };
   const above = (lb, fig, dy = 0.3) => { const p = fig.userData.head.getWorldPosition(hq); lb.position.set(p.x, p.y + dy, p.z); };
@@ -668,15 +718,7 @@ export async function build(canvas) {
 
     scene.updateMatrixWorld();
     for (const o of world.noNormal) o.userData.update?.(t);
-    // caption: one whole-phrase card at a time; digits and fractions in yellow (1/1,024 and 1/1.024 stay whole)
-    const c = CHUNKS.find(c => t >= c.t0 && t < c.t1);
-    if (!c) cap.style.opacity = 0;
-    else {
-      const html = c.text.replace(/(\d(?:[\d./]|,\d)*)/g, '<b>$1</b>');
-      if (cap.innerHTML !== html) cap.innerHTML = html;
-      const u = ramp(t, c.t0, c.t0 + 0.09);
-      cap.style.opacity = 1; cap.style.transform = `scale(${0.82 + 0.18 * ease.out(u)})`;
-    }
+    drawCaption(cap, WORDS, t, END);                         // one word at a time (src/kit.js)
     black.style.opacity = t >= END ? 1 : 0;
     world.render(t);
   }
