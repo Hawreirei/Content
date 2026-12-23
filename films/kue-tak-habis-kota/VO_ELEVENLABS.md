@@ -58,7 +58,7 @@ Then Raka asks, [curious, childlike] "Why isn't your cake gone yet?"
 
 ```
 [determined] We want to know when it ends.
-[serious] Pak RT, the neighborhood chief, brings a small knife.
+[serious] The mayor of our town brings a small knife.
 [hushed] All my friends watch. He tries it himself.
 [focused] Cut it in half.
 [whispers] Still there.
@@ -77,7 +77,7 @@ Then Raka asks, [curious, childlike] "Why isn't your cake gone yet?"
 The other half always stays on my plate.
 However small it gets, half always stays behind.
 [with quiet certainty] So my cake will never be gone.
-[narrating] Pak RT collects all my friends' pieces.
+[narrating] The mayor collects all my friends' pieces.
 [counting slowly] Half, plus a quarter, plus an eighth, and so on.
 [impressed] Put back together, they make one cake.
 [hesitant] Almost whole.

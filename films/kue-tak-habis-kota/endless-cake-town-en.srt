@@ -159,15 +159,15 @@ We want to know
 when it ends.
 
 41
-00:00:54,023 --> 00:00:54,535
-Pak RT,
+00:00:54,023 --> 00:00:54,714
+The mayor
 
 42
-00:00:54,535 --> 00:00:55,678
-the neighborhood chief,
+00:00:54,714 --> 00:00:55,498
+of our town
 
 43
-00:00:55,678 --> 00:00:56,742
+00:00:55,498 --> 00:00:56,742
 brings a small knife.
 
 44
@@ -251,11 +251,11 @@ So my cake
 will never be gone.
 
 64
-00:01:23,270 --> 00:01:24,204
-Pak RT collects
+00:01:23,270 --> 00:01:24,277
+The mayor collects
 
 65
-00:01:24,204 --> 00:01:25,494
+00:01:24,277 --> 00:01:25,494
 all my friends' pieces.
 
 66

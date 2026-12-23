@@ -35,7 +35,7 @@ const SCRIPT = [
   [1, 'I look at my plate.'],
   [1, 'There is still | a tiny piece.'],
   [2, 'We want to know | when it ends.'],
-  [2, 'Pak RT, | the neighborhood chief, | brings a small knife.'],
+  [2, 'The mayor | of our town | brings a small knife.'],
   [2, 'All my friends watch.'],
   [2, 'He tries it himself.'],
   [2, 'Cut it in half.'],
@@ -50,7 +50,7 @@ const SCRIPT = [
   [3, 'The other half | always stays on my plate.'],
   [3, 'However small it gets, | half always stays behind.'],
   [3, 'So my cake | will never be gone.'],
-  [3, 'Pak RT collects | all my friends\' pieces.'],
+  [3, 'The mayor collects | all my friends\' pieces.'],
   [3, 'Half, | plus a quarter, | plus an eighth, | and so on.'],
   [3, 'Put back together, | they make one cake.'],
   [3, 'Almost whole.'],
@@ -123,10 +123,10 @@ const KID = 4, ANGRY = [12, 15, 19, 24];
 const T_CUT = [SW(11, 2), SW(13, 4), SW(14, 3)];                         // friends 1–3 (Raka first)
 for (let k = 4; k <= 9; k++) T_CUT.push(SW(15, 0) + 0.15 + (k - 4) * 0.22);  // 4–9 while "my cake gets smaller"
 T_CUT.push(SW(17, 3));                                                  // 10: the dice-sized piece
-T_CUT.push(SW(26, 3), SW(28, 3), SW(30, 1));                            // 11–13: Pak RT, three times
+T_CUT.push(SW(26, 3), SW(28, 3), SW(30, 1));                            // 11–13: the mayor, three times
 T_CUT.push(SW(56, 7) + 0.2);                                            // 14: the crumb, with shaking hands
 const T_GIVE14 = SW(57, 5);                                             // …and that half goes to the final friend
-const T_RAKA = SW(10, 0) - 0.1, T_GATHER = ACTS[2][0] - 0.2, T_RT = SW(23, 0) - 0.1, T_BACK = SW(38, 2);
+const T_RAKA = SW(10, 0) - 0.1, T_GATHER = ACTS[2][0] - 0.2, T_RT = SW(23, 0) - 0.1, T_BACK = SW(38, 1);
 const TR = [SW(39, 0), SW(39, 3), SW(39, 6)]; for (let k = 4; k <= 13; k++) TR.push(SW(39, 7) + (k - 4) * 0.12);   // pieces come home, to the board
 const T_GIVE_ORANGE = SW(3, 7), T_GIVE_KITE = SW(4, 6), T_GIVE_BALLS = SW(5, 9), T_CAKE = SW(8, 1);
 const T_RET = ACTS[4][0];                                               // act 5: the pieces are back on the plates
@@ -171,23 +171,23 @@ S(CUT(20, 0), 'D', 'party', 'close', 'I look down; the camera tilts with me to t
 S(CUT(21, 0), 'D', 'party', 'insert', 'A tiny glowing piece in the corner of the tray; push in', [[0.62, 1.08, 0.62], CR], [[0.48, 1.0, 0.48], CR]);
 // act 3 · the investigation (dusk: pink and gold)
 S(CUT(22, 0), 'D', 'roomDusk', 'wide', 'Dusk light: me, Raka and all my friends around the table', ...FS([0, 1.15, -0.3], 9.0, 0.05, 0.18, 0.94), { fov: 50 });
-S(CUT(23, 0), 'D', 'roomDusk', 'wide', 'Pak RT comes in through the door with a small knife and walks round the table', [F([-0.4, 1.2, -1.1], 8, 0.25, 0.14)[0], [-0.6, 1.2, -1.2]], [F([-0.4, 1.2, -1.1], 7.5, 0.25, 0.14)[0], [0.6, 1.2, -0.8]], { fov: 48 });
+S(CUT(23, 0), 'D', 'roomDusk', 'wide', 'The mayor comes in through the door with a small knife and walks round the table', [F([-0.4, 1.2, -1.1], 8, 0.25, 0.14)[0], [-0.6, 1.2, -1.2]], [F([-0.4, 1.2, -1.1], 7.5, 0.25, 0.14)[0], [0.6, 1.2, -0.8]], { fov: 48 });
 S(CUT(24, 0), 'D', 'roomDusk', 'wide', 'All my friends watch: their faces, from across the table', ...FS([-1.7, 1.35, 0.2], 4.5, 1.2, 0.12), { fov: 45 });
-S(CUT(25, 0), 'D', 'roomDusk', 'wide', 'From high in front: Pak RT raises the knife over the tray', ...FS([0.6, 1.3, -0.6], 5.5, 0.15, 0.3), { fov: 45 });
+S(CUT(25, 0), 'D', 'roomDusk', 'wide', 'From high in front: the mayor raises the knife over the tray', ...FS([0.6, 1.3, -0.6], 5.5, 0.15, 0.3), { fov: 45 });
 S(CUT(26, 0), 'D', 'roomDusk', 'top', 'From above, close: cut in half', [[0.24, 1.38, 0.24], CR], [[0.24, 1.28, 0.24], CR], { top: true });
 S(CUT(27, 0), 'D', 'roomDusk', 'medium', 'Two friends lean in, surprised: still there', ...FS([-2.15, 1.5, 0.18], 3.6, 1.0, 0.06));
 S(CUT(28, 0), 'D', 'roomDusk', 'insert', 'Low on the tray: cut in half again', [[0.7, 1.04, 0.7], CR], [[0.62, 1.01, 0.62], CR]);
-S(CUT(29, 0), 'D', 'roomDusk', 'close', 'Pak RT, frowning: still there', ...FS([PRT.x, 1.55, PRT.z], 2.6, -0.25, 0.05));
+S(CUT(29, 0), 'D', 'roomDusk', 'close', 'The mayor, frowning: still there', ...FS([PRT.x, 1.55, PRT.z], 2.6, -0.25, 0.05));
 S(CUT(30, 0), 'D', 'roomDusk', 'top', 'From above: a third time', [[0.24, 1.28, 0.24], CR], [[0.24, 1.2, 0.24], CR], { top: true });
 S(CUT(31, 0), 'D', 'roomDusk', 'medium', 'Raka and me, eyes wide', ...FS([-0.75, 1.45, -0.2], 4.0, -0.15, 0.08));
-S(CUT(32, 0), 'D', 'roomDusk', 'wide', 'Pak RT scratches his head; everyone stares at the tray', ...FS([0.2, 1.2, -0.3], 8.0, 0.25, 0.16, 0.93), { fov: 48 });
+S(CUT(32, 0), 'D', 'roomDusk', 'wide', 'The mayor scratches his head; everyone stares at the tray', ...FS([0.2, 1.2, -0.3], 8.0, 0.25, 0.16, 0.93), { fov: 48 });
 // act 4 · the truth (night: deep blue room, gold lamp)
 S(CUT(33, 0), 'D', 'roomNight', 'close', 'Me: it clicks', ...FS(HEAD, 2.6, 0.2, 0.05));
 S(CUT(34, 0), 'D', 'roomNight', 'top', 'Diagram from above: every outline is a half I gave away', [[0.0, 2.05, 0.0], [0.0, 0.9, 0.0]], [[0.02, 1.9, 0.02], [0.02, 0.9, 0.02]], { top: true });
 S(CUT(35, 0), 'D', 'roomNight', 'top', 'Closer on the corner: the half that stays, "stays"', [[0.17, 1.42, 0.17], [0.17, 0.9, 0.17]], [[0.2, 1.3, 0.2], [0.2, 0.9, 0.2]], { top: true });
 S(CUT(36, 0), 'D', 'roomNight', 'insert', 'Macro on the glowing crumb, push in', [[0.6, 1.02, 0.6], CR], [[0.46, 0.96, 0.46], CR]);
 S(CUT(37, 0), 'D', 'roomNight', 'wide', 'I smile; Raka and the friends around the lamp-lit table', ...FS([0, 1.2, -0.2], 8.5, 0.12, 0.16, 0.93), { fov: 50 });
-S(CUT(38, 0), 'D', 'roomNight', 'wide', 'Pak RT waves my friends over with their plates', ...FS([0.4, 1.15, -0.3], 7.5, 0.45, 0.15), { fov: 48 });
+S(CUT(38, 0), 'D', 'roomNight', 'wide', 'The mayor waves my friends over with their plates', ...FS([0.4, 1.15, -0.3], 7.5, 0.45, 0.15), { fov: 48 });
 S(CUT(39, 0), 'D', 'roomNight', 'top', 'From above the board: half, a quarter, an eighth land', [[BOARD_X, 2.5, -0.08], [BOARD_X, 0.9, -0.08]], [[BOARD_X, 2.35, -0.08], [BOARD_X, 0.9, -0.08]], { top: true });
 S(CUT(39, 4), 'D', 'roomNight', 'wide', 'The small pieces fly in from every plate, one after another', ...FS([0.3, 1.05, 0], 6.0, 0.05, 0.3), { fov: 48 });
 S(CUT(40, 0), 'D', 'roomNight', 'wide', 'One cake again on the board; my friends cheer', ...FS([0.3, 1.15, -0.1], 7.5, -0.3, 0.15), { fov: 48 });

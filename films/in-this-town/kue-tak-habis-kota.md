@@ -1,6 +1,6 @@
 # Kue yang Tidak Pernah Habis — versi In This Town (2:15)
 
-Penulisan ulang `films/kue-tak-habis` ke enam babak `in-this-town`, versi sederhana. Narator: host Hawreirei. Sahabat: Raka. Otoritas: Pak RT.
+Penulisan ulang `films/kue-tak-habis` ke enam babak `in-this-town`, versi sederhana. Narator: host Hawreirei. Sahabat: Raka. Otoritas: Pak Wali Kota (the mayor).
 
 Prinsip versi ini: satu benda (kue), satu tempat utama (rumah dan antrean), setiap kalimat menyebut hal yang terlihat di layar, tanpa istilah abstrak.
 
@@ -15,7 +15,7 @@ Prinsip versi ini: satu benda (kue), satu tempat utama (rumah dan antrean), seti
 | 5. Krisis | 5I | Aturan memaksa hal yang hampir mustahil di depan semua orang: membagi remah (fungsi baru) |
 | 6. Twist | 6C | Berhasil, tapi harga kecil baru terlihat: satu teman lagi datang |
 
-**Saling menyebabkan:** aturan "tepat setengah" (1) membuat kue tidak pernah habis (2). Pak RT mengujinya sendiri, dan hasilnya sama (3). Sebabnya: setengah selalu tertinggal di piring, dan semua potongan teman bila disatukan hampir jadi satu kue utuh (4). Karena aturan melarang memberi semuanya, host harus membagi remah di depan antrean (5). Saat semua sudah kebagian, satu teman lagi datang, jadi pemotongan tidak pernah selesai (6).
+**Saling menyebabkan:** aturan "tepat setengah" (1) membuat kue tidak pernah habis (2). Pak Wali Kota mengujinya sendiri, dan hasilnya sama (3). Sebabnya: setengah selalu tertinggal di piring, dan semua potongan teman bila disatukan hampir jadi satu kue utuh (4). Karena aturan melarang memberi semuanya, host harus membagi remah di depan antrean (5). Saat semua sudah kebagian, satu teman lagi datang, jadi pemotongan tidak pernah selesai (6).
 
 **Bahan twist di babak 1:** "aku mengundang semua temanku", ditambah tumpukan undangan di meja dan pintu rumah yang terlihat di shot babak 1.
 
@@ -41,13 +41,13 @@ Dialog langsung: 2 kalimat (Raka di babak 2, teman di babak 5). Kalimat penutup 
 
 | English (52 kata) | Indonesia (41 kata) |
 |---|---|
-| We want to know when it ends. Pak RT, the neighborhood chief, brings a small knife. All my friends watch. He tries it himself. Cut it in half. Still there. Cut it in half again. Still there. A third time. Still there. The piece gets smaller every time, but it never disappears. | Kami ingin tahu, kapan kue ini habis. Pak RT datang membawa pisau kecil. Semua teman ikut menonton. Dia mencoba sendiri. Potong setengah. Masih ada. Potong setengah lagi. Masih ada. Ketiga kalinya. Tetap masih ada. Potongannya makin kecil, tapi tidak pernah hilang. |
+| We want to know when it ends. The mayor of our town brings a small knife. All my friends watch. He tries it himself. Cut it in half. Still there. Cut it in half again. Still there. A third time. Still there. The piece gets smaller every time, but it never disappears. | Kami ingin tahu, kapan kue ini habis. Pak Wali Kota datang membawa pisau kecil. Semua teman ikut menonton. Dia mencoba sendiri. Potong setengah. Masih ada. Potong setengah lagi. Masih ada. Ketiga kalinya. Tetap masih ada. Potongannya makin kecil, tapi tidak pernah hilang. |
 
 ### 4. Kebenaran · 69–97 dtk · 21% · 4H · warna: keemasan senja (`roomDusk`)
 
 | English (85 kata) | Indonesia (71 kata) |
 |---|---|
-| Then I understand. Every time I share, I only give away half. The other half always stays on my plate. However small it gets, half always stays behind. So my cake will never be gone. Pak RT collects all my friends' pieces. Half, plus a quarter, plus an eighth, and so on. Put back together, they make one cake. Almost whole. The only thing missing is the tiny piece on my plate. If I keep sharing forever, their pieces make one whole cake. Exactly one. | Lalu aku paham. Setiap kali berbagi, aku hanya memberi setengah. Setengahnya lagi selalu tinggal di piringku. Sekecil apa pun, selalu ada setengah yang tertinggal. Jadi kueku tidak akan pernah habis. Pak RT mengumpulkan semua potongan teman-teman. Setengah, ditambah seperempat, ditambah seperdelapan, dan seterusnya. Disatukan lagi, jadilah satu kue. Hampir utuh. Kurangnya cuma potongan kecil di piringku. Kalau aku terus membagi tanpa berhenti, potongan mereka akan jadi satu kue utuh. Tepat satu. |
+| Then I understand. Every time I share, I only give away half. The other half always stays on my plate. However small it gets, half always stays behind. So my cake will never be gone. The mayor collects all my friends' pieces. Half, plus a quarter, plus an eighth, and so on. Put back together, they make one cake. Almost whole. The only thing missing is the tiny piece on my plate. If I keep sharing forever, their pieces make one whole cake. Exactly one. | Lalu aku paham. Setiap kali berbagi, aku hanya memberi setengah. Setengahnya lagi selalu tinggal di piringku. Sekecil apa pun, selalu ada setengah yang tertinggal. Jadi kueku tidak akan pernah habis. Pak Wali Kota mengumpulkan semua potongan teman-teman. Setengah, ditambah seperempat, ditambah seperdelapan, dan seterusnya. Disatukan lagi, jadilah satu kue. Hampir utuh. Kurangnya cuma potongan kecil di piringku. Kalau aku terus membagi tanpa berhenti, potongan mereka akan jadi satu kue utuh. Tepat satu. |
 
 ### 5. Krisis · 97–122 dtk · 19% · 5I · warna: ungu-merah malam, horizon miring (`roomNight` + mood krisis)
 
@@ -84,4 +84,4 @@ Aturan In This Town yang dipakai:
 - Roll hanya di babak 5.
 - 3 set: alun-alun, dalam rumah, dan rumah dari luar.
 - Caption satu kata.
-- Perubahan kecil dari rencana: rumah memakai meja panjang dengan talenan di samping nampan. Pak RT menyusun kembali potongan teman-teman di talenan, jadi lubang 1/8.192 terlihat. Remah tetap di nampanku.
+- Perubahan kecil dari rencana: rumah memakai meja panjang dengan talenan di samping nampan. Pak Wali Kota menyusun kembali potongan teman-teman di talenan, jadi lubang 1/8.192 terlihat. Remah tetap di nampanku.

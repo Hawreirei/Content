@@ -71,7 +71,7 @@ export async function build(canvas) {
       put(b, box(1.8, 0.08, 0.5, '#B9774A'), 0, 0.46, 0); put(b, box(1.8, 0.4, 0.06, '#B9774A'), 0, 0.75, -0.22); for (const sx of [-0.8, 0.8]) put(b, box(0.08, 0.46, 0.45, DARK), sx, 0.23, 0); }
     for (const [x, z] of [[-7.5, 10.4], [4.5, 10.4], [-11, 2.5], [11, 2.5]]) { put(T, box(3.0, 0.4, 1.0, '#C9C2B4'), x, 0.3, z); for (let k = 0; k < 6; k++) put(T, part(0.4, 0.35, 0.4, ['#E24B4B', '#F2B632', '#F07FB0', '#FFFFFF'][k % 4], { r: 0.12 }), x - 1.2 + k * 0.48, 0.65, z); }
     const nb = new THREE.Group(); nb.position.set(-11.2, 0.1, 0.4); T.add(nb); for (const sx of [-0.9, 0.9]) put(nb, box(0.1, 2.0, 0.1, DARK), sx, 1.0, 0);
-    signBoard(nb, 'RT 04 / RW 07', 0, 1.75, 0, 2.0, 0.6, '#FFFFFF', '#2F7A4A');
+    signBoard(nb, 'TOWN NOTICES', 0, 1.75, 0, 2.0, 0.6, '#FFFFFF', '#2F7A4A');
     gerobak(T, MEAT.x + 0.5, MEAT.z - 1.05, 0);
     // Mrs. Sari's fruit stall: a table with an awning
     const st = new THREE.Group(); st.position.set(SARI.x, 0.1, SARI.z); T.add(st);
@@ -428,7 +428,7 @@ export async function build(canvas) {
           : exprAt([{ t: 0, e: 'neutral' }, { t: SW(27, 0) - 0.1, e: 'surprise' }, { t: SW(28, 0), e: 'neutral' }, { t: SW(31, 0), e: 'surprise' }, { t: SW(33, 0), e: 'neutral' }, { t: SW(40, 3), e: 'smile' }, { t: ACTS[4][0], e: 'worried' }, { t: SW(57, 0), e: 'smile' }, { t: T_KNOCK[0], e: 'surprise' }], t);
         setFace(f, e, t, 20 + i);
       });
-      // Pak RT: in through the door with a small knife at dusk, then at the table to the end
+      // The mayor: in through the door with a small knife at dusk, then at the table to the end
       const rtOn = t >= T_RT && !top; prt.visible = rtOn;
       if (rtOn) {
         const w0 = T_RT, w1 = T_RT + 2.6, u = ramp(t, w0, w1);
@@ -511,7 +511,7 @@ export async function build(canvas) {
       // the hole in the rebuilt cake
       gapRing.visible = t >= TR[12] + 0.5 && t < T_RET && (top || S.size === 'insert');
       if (gapRing.visible) { gapRing.scale.setScalar(0.016 + 0.003 * Math.sin(t * 6)); gapRing.position.set(OD.x + GAP[0] - 0.002, CAKE.y + CAKE.h + 0.004, OD.z + GAP[2] - 0.004); }
-      // the knife: my cuts in act 2, Pak RT's in act 3, my trembling one in act 5
+      // the knife: my cuts in act 2, the mayor's in act 3, my trembling one in act 5
       knife.visible = false; rtKnife.visible = false;
       const kc = T_CUT.findIndex(tc => t >= tc - 0.4 && t < tc + 0.1);
       const placeKnife = (cx, cz, vertical, u, shake = 0) => { knife.visible = true;

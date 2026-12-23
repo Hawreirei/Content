@@ -4,7 +4,7 @@ Story & script: `films/in-this-town/kue-tak-habis-kota.md` (combination 1I · 2B
 137.6 s of narration, then black (138.4 s). 68 shots, average 2.02 s; the two long shots are #0 (act 1, 4.9 s) and #48 (act 4, 5.0 s).
 Cuts sit 2–3 frames (0.08 s) before the key word (`CUT(sentence, word)` in `src/head.js`). One slow move per shot. Captions one word at a time.
 Sets: T plaza · D inside the house · X the same house outside (yard, queue, street) — 3 sets. Act 1's house shot (#10) returns at night in act 5 (#49).
-Host Hawreirei narrates as the birthday kid; Raka is the named friend; Pak RT the neighborhood chief; Mom made the cake.
+Host Hawreirei narrates as the birthday kid; Raka is the named friend; the mayor of our town; Mom made the cake.
 
 Rebuild: `sh .claude/skills/blok3d/scripts/new_film.sh <dir> en`, copy `src/` and `make.sh` from here over it, `sh make.sh en`, then `bash .claude/skills/blok3d/scripts/render_chunks.sh <dir> out.mp4 30 13`.
 
@@ -49,16 +49,16 @@ Rebuild: `sh .claude/skills/blok3d/scripts/new_film.sh <dir> en`, copy `src/` an
 | # | t (s) | len | set | size | shot | roll |
 |---|---|---|---|---|---|---|
 | 26 | 51.57 | 2.37 | D | wide | Dusk light: me, Raka and all my friends around the table |  |
-| 27 | 53.94 | 2.94 | D | wide | Pak RT comes in through the door with a small knife and walks round the table |  |
+| 27 | 53.94 | 2.94 | D | wide | The mayor comes in through the door with a small knife and walks round the table |  |
 | 28 | 56.88 | 1.52 | D | wide | All my friends watch: their faces, from across the table |  |
-| 29 | 58.41 | 1.52 | D | wide | From high in front: Pak RT raises the knife over the tray |  |
+| 29 | 58.41 | 1.52 | D | wide | From high in front: the mayor raises the knife over the tray |  |
 | 30 | 59.93 | 1.52 | D | top | From above, close: cut in half |  |
 | 31 | 61.45 | 0.96 | D | medium | Two friends lean in, surprised: still there |  |
 | 32 | 62.41 | 1.81 | D | insert | Low on the tray: cut in half again |  |
-| 33 | 64.21 | 0.96 | D | close | Pak RT, frowning: still there |  |
+| 33 | 64.21 | 0.96 | D | close | The mayor, frowning: still there |  |
 | 34 | 65.17 | 1.24 | D | top | From above: a third time |  |
 | 35 | 66.41 | 0.96 | D | medium | Raka and me, eyes wide |  |
-| 36 | 67.37 | 3.60 | D | wide | Pak RT scratches his head; everyone stares at the tray |  |
+| 36 | 67.37 | 3.60 | D | wide | The mayor scratches his head; everyone stares at the tray |  |
 
 ## Act 4 · Truth · 70.8–100.8 s · roomNight — deep-blue room, gold lamp
 
@@ -69,7 +69,7 @@ Rebuild: `sh .claude/skills/blok3d/scripts/new_film.sh <dir> en`, copy `src/` an
 | 39 | 75.27 | 2.74 | D | top | Closer on the corner: the half that stays, "stays" |  |
 | 40 | 78.01 | 2.74 | D | insert | Macro on the glowing crumb, push in |  |
 | 41 | 80.75 | 2.44 | D | wide | I smile; Raka and the friends around the lamp-lit table |  |
-| 42 | 83.19 | 2.44 | D | wide | Pak RT waves my friends over with their plates |  |
+| 42 | 83.19 | 2.44 | D | wide | The mayor waves my friends over with their plates |  |
 | 43 | 85.63 | 1.44 | D | top | From above the board: half, a quarter, an eighth land |  |
 | 44 | 87.07 | 1.88 | D | wide | The small pieces fly in from every plate, one after another |  |
 | 45 | 88.96 | 2.44 | D | wide | One cake again on the board; my friends cheer |  |
