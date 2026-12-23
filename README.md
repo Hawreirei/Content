@@ -40,7 +40,25 @@ Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg (`tools/setup.s
 
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
-Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
+Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Narator: host Hawreirei. Videonya dianimasikan dengan `/blok3d`. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
+
+## `.claude/skills/blok3d/` — gaya Blok 3D ("Di dunia ini…")
+
+Film cerita bergaya figur blok (aset orisinal, terinspirasi format animasi "In This World") dengan host Hawreirei sebagai narator: kota Indonesia berskala nyata yang hidup, figur plastik berwajah 2D, garis tinta tipis, rim light, vibrance, caption per frasa dua bahasa. Dikembangkan lewat film `films/kue-tak-habis`.
+
+| Path | Isi |
+|---|---|
+| `SKILL.md` | Alur `/blok3d`: premis → treatment/fakta → `src/head.js` + `src/scene.js` → cek still dan caption → render per potongan → kirim. Caption per kata, ritme potong ±2 dtk, dan roll babak krisis mengikuti `in-this-town` |
+| `references/STYLE.md` | Tampilan, skala, tokoh, set, kamera 9:16, caption, gerak, bahasa, render, jebakan, API |
+| `references/format.md` | Struktur cerita "In This World" untuk matematika (lengkapnya di `riset/in-this-world-roblox.md`) |
+| `assets/template/` | Film demo "berbagi = 1/2" (12,5 dtk) yang bisa langsung dirender: `engine.js`, `blok.js`, `src/` (lang, head, kit, scene), `make.sh`, `render.mjs`, three.js, font |
+| `assets/example/kue-tak-habis/` | Sumber film penuh 104 dtk sebagai contoh |
+| `scripts/` | `new_film.sh`, `captions.mjs` (cek lebar dan durasi tiap kata + SRT), `render_chunks.sh` (render tahan restart) |
+| `skill-packages/blok3d.skill` (di akar repo) | Paket skill untuk diunggah ke claude.ai (Settings → Capabilities → Skills) |
+
+```
+sh .claude/skills/blok3d/scripts/new_film.sh /tmp/<judul>
+```
 
 Gaya rumah dan CPNS butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 
