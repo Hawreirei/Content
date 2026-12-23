@@ -6,9 +6,9 @@ import { mergeGeometries } from './lib/addons/utils/BufferGeometryUtils.js';
 import { blokLook, skyTexture, part, plastic, blockFigure, setFace, exprAt, poseBlock, label, labelTex, showLabel } from './blok.js';
 
 // ---------- acts: [start, end] in seconds ----------
-const ACTS = [[0, 27.0], [27.0, 51.4], [51.4, 70.8], [70.8, 100.8], [100.8, 126.4], [126.4, 137.6]];
-export const DURATION = 138.4;
-const END = 137.6;                                   // the closing line, then straight to black
+const ACTS = [[0.0, 29.33], [29.33, 50.9], [50.9, 69.69], [69.69, 100.81], [100.81, 123.29], [123.29, 137.84]];                // measured from the voice-over (vo/inthistown1.mp3)
+export const DURATION = 138.6;
+const END = 137.84;                                   // the closing line, then straight to black
 
 // ---------- narration: [act, text, pause before (s)]. " | " splits SRT cards (whole phrases) ----------
 const SCRIPT = [
@@ -71,31 +71,32 @@ const SCRIPT = [
   [4, 'I cut the crumb slowly, | with shaking hands.'],
   [5, 'At last, | the final friend | gets his share.'],
   [5, 'I sigh with relief.'],
-  [5, 'Then, knock, knock.', 0.9],                   // a short silence before the twist
+  [5, 'Then, | knock, | knock.', 0.9],                   // a short silence before the twist
   [5, 'Someone is at the door.'],
   [5, 'One more friend has come.'],
   [5, 'How long | do I keep cutting?', 0.3],
 ];
 
-// sentence windows: inside each act, by word count, with a breath between sentences
-const LINES = [];
+// timing from the voice-over: per SRT card, the start of each word, then the card's end (forced alignment of the VO file)
+const VO = [[0.13, 0.29, 0.51, 1.04], [1.13, 1.35, 1.54, 1.87, 2.31], [2.66, 2.82, 3.0, 3.56], [3.68, 3.86, 4.21, 4.43, 5.07], [5.19, 5.95, 6.26], [6.29, 6.47, 6.64, 6.93, 7.23], [7.5, 7.75, 8.29], [8.43, 8.76, 9.3], [9.65, 10.0, 10.41, 10.67, 11.09, 11.72], [11.84, 12.01, 12.4, 12.69, 13.13], [13.48, 13.97, 14.26, 14.5, 15.1], [15.22, 15.46, 16.03, 16.28, 16.75], [16.97, 17.15, 17.56, 17.91], [17.94, 18.19, 18.5, 18.96], [19.08, 19.33, 19.76, 19.98, 20.07, 20.24, 20.67], [21.02, 21.65, 22.13, 22.27, 22.69], [23.02, 23.51, 23.7, 23.95, 24.61], [24.84, 25.21, 25.53, 25.88, 26.3], [26.4, 26.68, 27.15], [27.24, 27.45, 27.71, 28.25], [28.31, 28.57, 28.81, 29.36], [29.58, 29.95, 30.27, 30.69], [30.84, 31.04, 31.23, 31.44, 31.53, 32.0], [32.14, 32.49, 32.72, 32.91], [32.94, 33.3, 33.56, 33.81], [34.01, 34.16, 34.59, 34.84, 35.03, 35.26], [35.29, 35.43, 35.55, 35.71, 36.18], [36.31, 36.71, 36.84, 36.86, 37.24], [37.55, 37.81, 38.17, 38.55, 39.12], [39.4, 39.55, 39.94, 40.17, 40.52, 40.84, 41.14], [41.36, 41.66, 42.1, 42.31, 42.54, 42.67, 43.0], [43.0, 43.16, 43.47, 43.8, 44.1, 44.3], [44.54, 44.71, 45.13, 45.62], [45.84, 46.12, 46.27, 46.49, 46.79], [46.79, 47.09, 47.39], [47.66, 47.76, 47.98, 48.02, 48.24, 48.7], [49.03, 49.28, 49.51, 49.84], [49.96, 50.28, 50.55, 50.84], [51.15, 51.34, 51.53, 51.65, 51.95], [51.95, 52.17, 52.28, 52.76], [53.0, 53.11, 53.52], [53.52, 53.54, 53.72, 54.12], [54.12, 54.35, 54.57, 54.92, 55.28], [55.56, 55.8, 55.95, 56.31, 56.79], [57.06, 57.21, 57.56, 57.65, 58.3], [58.57, 58.68, 58.82, 59.01, 59.44], [59.7, 60.09, 60.6], [60.81, 60.98, 61.05, 61.22, 61.46, 61.91], [62.22, 62.71, 63.22], [63.45, 63.61, 63.92, 64.34], [64.63, 65.11, 65.62], [65.87, 66.03, 66.39, 66.68, 67.15], [67.17, 67.49, 68.08], [68.2, 68.3, 68.48, 68.86, 69.63], [69.94, 70.19, 70.46, 71.16], [71.47, 71.76, 71.99, 72.18, 72.69], [72.81, 73.0, 73.28, 73.45, 73.76, 74.23], [74.5, 74.64, 74.97, 75.22], [75.27, 75.72, 75.97, 76.09, 76.23, 76.68], [76.9, 77.35, 77.8, 77.99, 78.29], [78.41, 78.87, 79.28, 79.64, 80.24], [80.46, 80.72, 80.87, 81.12], [81.23, 81.35, 81.7, 81.87, 82.32], [82.57, 82.72, 83.04, 83.52], [83.53, 83.76, 83.96, 84.32, 84.9], [85.16, 85.71], [85.81, 86.15, 86.22, 86.72], [86.81, 87.07, 87.23, 87.71], [87.78, 87.97, 88.25, 88.55], [88.73, 88.77, 89.09, 89.72], [89.78, 89.9, 90.18, 90.57, 91.07], [91.24, 91.72, 92.2], [92.41, 92.55, 92.88, 93.07, 93.61], [93.73, 93.86, 94.01, 94.31, 94.65], [94.67, 94.7, 94.95, 95.41], [95.68, 95.82, 95.97, 96.2, 96.57, 97.19], [97.31, 97.57, 97.98, 98.24], [98.26, 98.64, 98.88, 99.32], [99.6, 100.34, 100.74], [101.06, 101.3, 101.45, 101.65], [101.66, 101.79, 101.99, 102.44], [102.69, 102.94, 103.24], [103.33, 103.44, 103.62, 104.14], [104.37, 104.56, 104.89, 105.08, 105.36], [105.36, 105.49, 105.7, 106.05, 106.17, 106.7], [106.9, 106.94, 107.33], [107.33, 107.64, 108.04, 108.46, 108.58], [108.85, 109.01, 109.4], [109.4, 109.57, 109.86, 110.31], [110.52, 110.84, 110.91, 111.16, 111.56], [111.78, 111.96, 112.35, 112.52, 112.71, 113.13], [113.32, 113.43, 113.56, 113.87, 114.17], [114.17, 114.28, 114.47, 114.62, 114.97, 115.41], [115.52, 115.63, 115.9, 116.26, 116.5, 117.04], [117.26, 117.31, 117.68, 117.97, 118.43], [118.64, 118.78, 119.09, 119.27, 119.61, 120.09], [120.24, 120.43, 120.66, 120.78, 121.15, 121.75], [121.87, 122.03, 122.57, 123.19], [123.54, 123.93, 124.57], [124.69, 124.98, 125.46, 125.83], [125.83, 126.07, 126.27, 126.91], [127.26, 127.51, 127.86, 128.11, 128.81], [129.16, 129.91], [130.06, 130.63], [130.75, 131.52], [131.87, 132.41, 132.5, 132.59, 132.75, 133.32], [133.67, 134.01, 134.24, 134.75, 135.11, 135.28], [135.63, 136.01, 136.49], [136.61, 136.77, 136.94, 137.18, 137.69]];
+const LINES = [], CHUNKS = [], WORDS = [];
 {
-  const GAP = 0.22, LEAD = 0.25, TAIL = 0.35;
-  ACTS.forEach(([a0, a1], ai) => {
-    const ss = SCRIPT.filter(s => s[0] === ai), wn = ss.map(s => s[1].replace(/\|/g, ' ').split(/\s+/).filter(Boolean).length + 0.6);
-    const pauses = ss.reduce((p, s) => p + (s[2] || 0), 0), tail = ai === ACTS.length - 1 ? 0.15 : TAIL;
-    const avail = a1 - a0 - LEAD - tail - GAP * (ss.length - 1) - pauses, tot = wn.reduce((a, b) => a + b, 0);
-    let t = a0 + LEAD;
-    ss.forEach((s, i) => { t += s[2] || 0; const d = avail * wn[i] / tot; LINES.push([t, t + d, s[1]]); t += d + GAP; });
-  });
+  let ci = 0;
+  for (const s of SCRIPT) {
+    const cards = s[1].split(' | '), c0 = ci, k0 = CHUNKS.length;
+    for (const text of cards) {
+      const v = VO[ci++], t1 = v[v.length - 1], ws = text.split(/\s+/).filter(Boolean), st = v.slice(0, ws.length);
+      // every word on screen at least 0.22 s (its 6-frame bounce plus a beat), inside the card
+      for (let i = 1; i < st.length; i++) st[i] = Math.max(st[i], st[i - 1] + 0.22);
+      for (let i = st.length - 1; i >= 0; i--) st[i] = Math.min(st[i], (i === st.length - 1 ? t1 : st[i + 1]) - 0.22);
+      CHUNKS.push({ t0: st[0], t1, text });
+      ws.forEach((w, i) => WORDS.push({ t0: st[i], t1: i < ws.length - 1 ? st[i + 1] : t1, text: w.replace(/[.,;:]+$/, '') }));
+    }
+    LINES.push([CHUNKS[k0].t0, VO[ci - 1][VO[ci - 1].length - 1], s[1]]);
+  }
+  // hold a word over a short breath, so the caption does not blink between cards
+  for (let i = 0; i < WORDS.length - 1; i++) if (WORDS[i + 1].t0 - WORDS[i].t1 < 0.45) WORDS[i].t1 = WORDS[i + 1].t0;
 }
-// SRT cards (whole phrases), then the words on screen
-const CHUNKS = [];
-for (const [t0, t1, text] of LINES) {
-  const cards = text.split(' | '), len = cards.map(c => c.length + 6), tot = len.reduce((a, b) => a + b, 0);
-  let t = t0; cards.forEach((c, i) => { const d = (t1 - t0) * len[i] / tot; CHUNKS.push({ t0: t, t1: i === cards.length - 1 ? t1 : t + d, text: c }); t += d; });
-}
-const WORDS = captionWords(CHUNKS);
 // the k-th word (from 0) of sentence s starts at SW(s, k); cut 2–3 frames before it
 const SWORDS = LINES.map(([t0, t1]) => WORDS.filter(w => w.t0 >= t0 - 1e-6 && w.t0 < t1 - 1e-6));
 const SW = (s, k = 0) => SWORDS[s][k].t0, SE = s => LINES[s][1];

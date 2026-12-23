@@ -65,19 +65,19 @@ Dialog langsung: 2 kalimat (Raka di babak 2, teman di babak 5). Kalimat penutup 
 
 Sumber: `films/kue-tak-habis-kota/` (`src/`, `make.sh`, shot list lengkap di `TREATMENT.md`, SRT `endless-cake-town-en.srt`).
 
-Waktu sebenarnya per babak (narasi 137,6 dtk, lalu langsung hitam):
+Waktu sebenarnya per babak, diukur dari VO ElevenLabs (`inthistown1.mp3`, narasi 137,8 dtk, lalu langsung hitam):
 
 | Babak | Waktu | Warna dominan (mood) |
 |---|---|---|
-| 1 Dunia & aturan | 0–27,0 | siang: langit biru, alun-alun hijau, ruang krem (`day`, `room`) |
-| 2 Kejanggalan | 27,0–51,4 | oranye hangat pesta sore (`party`, `afternoon`) |
-| 3 Penyelidikan | 51,4–70,8 | senja merah muda-keemasan (`roomDusk`) |
-| 4 Kebenaran | 70,8–100,8 | ruang biru malam, lampu emas (`roomNight`) |
-| 5 Krisis | 100,8–126,4 | merah-magenta, lampu berkedip, horizon miring 5–11° bergantian (`crisis`, `crisisOut`) |
-| 6 Twist | 126,4–137,6 | biru dingin larut malam, horizon datar, hening sebelum ketukan (`roomLate`) |
+| 1 Dunia & aturan | 0–29,3 | siang: langit biru, alun-alun hijau, ruang krem (`day`, `room`) |
+| 2 Kejanggalan | 29,3–50,9 | oranye hangat pesta sore (`party`, `afternoon`) |
+| 3 Penyelidikan | 50,9–69,7 | senja merah muda-keemasan (`roomDusk`) |
+| 4 Kebenaran | 69,7–100,8 | ruang biru malam, lampu emas (`roomNight`) |
+| 5 Krisis | 100,8–123,3 | merah-magenta, lampu berkedip, horizon miring 5–11° bergantian (`crisis`, `crisisOut`) |
+| 6 Twist | 123,3–137,8 | biru dingin larut malam, horizon datar, hening sebelum ketukan (`roomLate`) |
 
 Aturan In This Town yang dipakai:
-- 68 shot, rata-rata 2,02 dtk. Dua shot panjang: #0 (babak 1, 4,9 dtk) dan #48 (babak 4, persamaan, 5,0 dtk).
+- 68 shot, rata-rata 2,03 dtk. Dua shot panjang: #0 (babak 1, 5,1 dtk) dan #48 (babak 4, persamaan, 5,3 dtk).
 - Potongan 0,08 dtk sebelum kata kunci. Satu gerak kamera pelan per shot. Close-up wajah hanya saat emosi berubah.
 - Pola tatap: Raka menoleh → kamera ikut → nampan; aku menunduk → kamera turun → remah.
 - Shot rumah dari jalan di babak 1 (#10) diulang malam hari di babak 5 (#49).
@@ -85,3 +85,8 @@ Aturan In This Town yang dipakai:
 - 3 set: alun-alun, dalam rumah, dan rumah dari luar.
 - Caption satu kata.
 - Perubahan kecil dari rencana: rumah memakai meja panjang dengan talenan di samping nampan. Pak Wali Kota menyusun kembali potongan teman-teman di talenan, jadi lubang 1/8.192 terlihat. Remah tetap di nampanku.
+
+## Audio
+
+- VO: dibuat di ElevenLabs v3 dari `films/kue-tak-habis-kota/VO_ELEVENLABS.md`. Caption, potongan kamera, dan aksi mengikuti waktu VO. Waktunya diukur dengan `audio/align_vo.py` (forced alignment espeak-ng + DTW).
+- Backsound: musik dari YouTube, diulang dengan crossfade 2 dtk dan diredam (ducking) di bawah suara narator. Lihat `audio/mix.sh`. File audio tidak disimpan di repo.
