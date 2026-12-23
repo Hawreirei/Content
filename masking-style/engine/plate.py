@@ -86,7 +86,8 @@ class Plate:
         self.canvas = np.clip(self.canvas, 0, 1)
         g = self.spec.get("grade", "none")
         lights = g.get("lights") if isinstance(g, dict) else None
-        self.canvas = grade.apply(self.canvas, g, self.alpha(lights) if lights is not None else None)
+        protect, keep = (g.get(k) if isinstance(g, dict) else None for k in ("protect", "nopaint"))
+        self.canvas = grade.apply(self.canvas, g, *(self.alpha(m) if m is not None else None for m in (lights, protect, keep)))
         self._prep_fx()
 
     def alpha(self, spec):
@@ -129,6 +130,15 @@ class Plate:
                 f["bg"] = cv2.inpaint(bg, hole, 7, cv2.INPAINT_TELEA).astype(np.float32) / 255
                 k = cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 1.5)[..., None]
                 f["bg"] = self.canvas * (1 - k) + f["bg"] * k
+            elif t == "spin":  # putar isi elips (label piringan hitam) di bidangnya; pantulan piringan tetap diam
+                h, w = self.src.shape[:2]; th = np.deg2rad(f.get("tilt", 0)); a, b = np.array(f["axes"]) * w * self.scale
+                c = self.M @ [f["center"][0] * w, f["center"][1] * h, 1]
+                E = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]]) @ np.diag([a, b]); r = int(max(a, b) * 1.15) + 3
+                x0, y0 = max(0, int(c[0]) - r), max(0, int(c[1]) - r); x1, y1 = min(self.CW, int(c[0]) + r), min(self.CH, int(c[1]) + r)
+                yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); u = np.stack([xx - c[0], yy - c[1]], -1) @ np.linalg.inv(E).T
+                m = np.clip((1 - np.hypot(u[..., 0], u[..., 1])) * min(a, b) / 1.5, 0, 1)
+                if "except" in f: m = m * (1 - self.alpha(f["except"])[y0:y1, x0:x1])
+                f.update(E=E, c=c, u=u, box=(x0, y0, x1, y1), m=m.astype(np.float32))
             else: raise SystemExit(f"fx tidak dikenal: {t}")
             self._fx.append(f)
 
@@ -169,6 +179,10 @@ class Plate:
                 (xx, yy), (na, nb) = f["grid"], f["turb"]
                 sky = cv2.remap(f["sky"], xx - a * (vx + wob * na), yy - a * (vy + wob * nb), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
                 im = im + (sky - im) * f["m"][..., None]
+            elif t == "spin":
+                x0, y0, x1, y1 = f["box"]; th = np.deg2rad(-f.get("speed", 6) * a); R = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
+                q = (f["u"] @ (f["E"] @ R).T + f["c"]).astype(np.float32); im = im.copy(); v = im[y0:y1, x0:x1]
+                im[y0:y1, x0:x1] = v + (cv2.remap(im, q[..., 0], q[..., 1], cv2.INTER_LINEAR) - v) * f["m"][..., None]
             elif t == "slide":
                 dx, dy = (float(v) * a for v in f["speed"])
                 k = (shift(f["m"], dx, dy, cv2.BORDER_CONSTANT) * f["w"])[..., None]

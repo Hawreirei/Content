@@ -16,7 +16,7 @@ PRESETS = {
     "none":     dict(),
 }
 LUMA = np.array([.299, .587, .114], np.float32)
-smooth = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+smooth = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)).astype(np.float32)
 
 
 def _curve(L, e, g):
@@ -25,9 +25,31 @@ def _curve(L, e, g):
     return np.where(x > k, k + (1 - k) * (1 - np.exp(-(x - k) / (1 - k))), x).astype(np.float32)
 
 
-def apply(rgb, spec, lights=None):
-    """rgb float32 0..1; lights = alpha area yang harus tetap terang."""
+def repaint(rgb, color, out, keep=None):
+    """Cat ulang dinding merah: piksel = putih*m + merah*(R-m); 'merah' diganti color. out = alpha area yang boleh dicat."""
+    R, G, B = rgb[..., 0], rgb[..., 1], rgb[..., 2]; m = np.minimum(G, B)
+    k = max(1., rgb.shape[0] / 640); wt = cv2.GaussianBlur(out, (0, 0), k) + 1e-3   # kroma dihaluskan: blok JPEG tidak ikut tercetak
+    Rb, Gb, Bb = (cv2.GaussianBlur(v * out, (0, 0), k) / wt for v in (R, G, B))
+    sat = np.minimum((R - np.maximum(G, B)) / np.maximum(R, .04) + .05, (Rb - np.maximum(Gb, Bb)) / np.maximum(Rb, .04))
+    w = smooth(.02, .10, sat) * smooth(.34, .16, (G - B) / np.maximum(R, .04)) * smooth(.03, .08, R) * out
+    if keep is not None: w = w * (1 - keep * (1 - smooth(.52, .66, sat) * smooth(.32, .45, R)))   # celah dinding di sela barang tetap tercat
+    c = hexrgb(color); new = m[..., None] * (.5 + .5 * c) + (R - m)[..., None] * c * 1.25
+    return rgb + (new - rgb) * w[..., None]
+
+
+def apply(rgb, spec, lights=None, protect=None, keep=None):
+    """rgb float32 0..1; lights = area yang harus tetap terang; protect = orang: tidak ikut dicat/diredupkan; keep = barang yang tidak dicat."""
     if isinstance(spec, str): spec = {"preset": spec}
+    free = 1 - protect if protect is not None else np.ones(rgb.shape[:2], np.float32)
+    if "paint" in spec: rgb = repaint(rgb, spec["paint"], free, keep)
+    if "dim" in spec or "vignette" in spec:
+        h, w = rgb.shape[:2]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        r = np.hypot((xx / w - .5) / .75, (yy / h - .48) / .62)
+        k = spec.get("dim", 1) * (1 - spec.get("vignette", 0) * smooth(.35, 1.05, r))
+        rgb = rgb * (1 + (k - 1) * free)[..., None]
+    if "gain" in spec or "sat" in spec and spec.get("preset", "none") == "none":
+        rgb = np.clip(rgb * spec.get("gain", 1), 0, 1); L = (rgb @ LUMA)[..., None]; rgb = np.clip(L + (rgb - L) * spec.get("sat", 1), 0, 1)
+    rgb = rgb.astype(np.float32)
     g = {**PRESETS[spec.get("preset", "none")], **{k: v for k, v in spec.items() if k != "preset"}}
     if "shadow" not in g: return rgb
     L = rgb @ LUMA

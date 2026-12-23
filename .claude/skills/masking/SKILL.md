@@ -25,6 +25,8 @@ sh $R/tools/new_edit.sh $R/../edits/<slug> <foto...>
 3. Tentukan urutan: pembuka = foto dengan pintu paling jelas, foto napas (beat 10–16) = langit/pemandangan terindah, warna bersebelahan beda keluarga.
 4. Isi irama 0·2·4·5·6·7·8·10·(12)·16 dengan minimal 3 dari 5 jurus, dan tutup dengan foto pembuka yang pintunya berisi foto terakhir.
 
+**Semua foto berlatar sama (photobooth, tripod)?** Pakai alur panggung di STYLE.md bagian 5b, dengan `edits/kamar-kaset/` sebagai contoh.
+
 `edit.json` draf hanya berisi jurus A dengan masker otomatis. Itu titik awal, **bukan hasil**: tulis ulang masker, fx, grade, dan timeline-nya.
 
 ## 3. Kerjakan bertahap, lihat tiap tahap

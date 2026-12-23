@@ -65,6 +65,16 @@ Mesin mengatur terang dan kontras otomatis ke angka itu, juga dari foto siang ha
 - Susun berselang: gelap ↔ terang, dekat ↔ jauh, dingin ↔ hangat. Benda B harus menutupi bagian yang *tidak* penting dari A, atau membingkainya. Geser dengan `crop`.
 - Foto < 1080 px lebar akan tampak lembek; portrait paling aman. Minta file asli, bukan kiriman WhatsApp.
 
+## 5b. Banyak foto dari satu kamera terkunci (photobooth)
+
+Kalau latar semua fotonya sama persis, fotonya bukan lagi tempat berbeda, tetapi **satu panggung**. Contoh lengkap: `edits/kamar-kaset/` (`prep.py` → `build.py` → render).
+
+1. Buat **kamar kosong**: median piksel yang tidak tertutup orang. Bagian yang tak pernah terlihat diisi, lalu selalu ditutup orang atau diredupkan.
+2. Dari kamar kosong lahir enam trik: **hilang** (orang lenyap di ketukan), **pindah ke layar TV**, **versi mini** berdiri di atas barang, **pose melompat + dinding ganti cat** tiap ketukan, **datang satu-satu**, dan **kerumunan** diri sendiri.
+3. Kunci kamera dan barangnya. Yang berubah hanya orang dan cat: potongan jadi terasa seperti sulap.
+4. Tutup dengan zoom ke layar TV yang berisi frame pembuka.
+5. Kulit dan pakaian tetap warna asli (`protect`), berapa pun warna dindingnya.
+
 ## 6. `edit.json`
 
 ```json
@@ -92,6 +102,11 @@ Mesin mengatur terang dan kontras otomatis ke angka itu, juga dari foto siang ha
 - **layer**: `photo`, `mask` | `hole` | `into {photo, mask, fit: cover|aligned|quad, zoom, focus, glass}`, `id`. `quad` = ikut perspektif (masker `poly` 4 titik: kiri-atas, kanan-atas, kanan-bawah, kiri-bawah). `aligned` = ukuran 1:1. `glass: 0.3` = sisakan pantulan kaca.
 - **event**: `beat`, `clear` (hapus semua layer), `remove: [id]`, `add: [...]` (terakhir = paling depan).
 - **fx**: `light {mask, at, until | spans, gain, tint, glow}`, `flicker {mask, beats, depth}`, `pulse {mask, at, until, period, depth}`, `slide {mask, within, speed, at, until}`, `clouds {mask, speed, wobble}`. Waktu dalam beat video, kecepatan dalam px/frame.
+- **fx `spin`** `{center, axes, tilt, speed, except}`: putar isi elips di bidangnya (label piringan hitam); `axes` = jari-jari ÷ lebar foto, `speed` derajat/frame.
+- **grade cat**: `{paint: "#12b5b0", protect: "orang", nopaint: {...}, dim, vignette}` mengecat ulang dinding **merah** tanpa menyentuh orang; `dim`/`vignette` hanya meredupkan latar.
+- **layer tambahan**: `shadow: 0.55, shadow_px` (bayangan lembut agar potongan menapak); `photo: "@noise"` + `into` = semut TV.
+- **zoom** (tingkat atas): `{photo, mask, on, from, ease}`: kamera masuk ke `mask` (layar TV) yang berisi frame 0, sehingga akhir = awal.
+- **mood**: `dark` (bawaan) atau `retro` (city-pop, ±124 BPM) untuk `music: auto`.
 - **music**: `auto` (musik orisinal bawaan), nama file, atau `null` (bisu, untuk menempel lagu di TikTok/Instagram; pakai BPM lagunya).
 
 ## 7. Alat

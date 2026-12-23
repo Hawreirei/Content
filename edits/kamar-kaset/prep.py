@@ -1,0 +1,85 @@
+"""Foto kamera terkunci -> masks/pXX.png (orang) + photos/kosong.png (kamar tanpa orang). Jalankan sekali sebelum build.py.
+Masker = SAM per orang + model subjek, dikoreksi selisih terhadap kamar kosong. Kamar = median piksel yang tidak tertutup;
+bagian yang tidak pernah terlihat (di balik badan) diisi warna dinding di sekitarnya dan petak lantai tetangga."""
+import glob, os, sys
+from concurrent.futures import ThreadPoolExecutor
+import cv2, numpy as np
+A0=os.path.dirname(os.path.abspath(__file__)); os.chdir(A0); sys.path.insert(0, "../../masking-style/engine")
+from plate import fill_from
+from masks import Sam, guided, subject
+P='';T=os.environ.get("PREP_OUT", "out")+"/"; M=os.environ.get("PREP_OUT", ".")+"/"
+for d in (T, M+"masks", M+"photos"): os.makedirs(d, exist_ok=True)
+fs=sorted(glob.glob("photos/p*.jpg"));I=np.stack([cv2.imread(f)[...,::-1] for f in fs])
+L=[[(460,1000),(420,1330),(520,1480),(540,1700)],[(500,930),(450,1080),(560,1300),(560,1600)],[(570,920),(530,1150),(420,1250),(560,1600)],[(570,920),(530,1150),(420,1250),(560,1600)],[(600,940),(600,1200),(430,1250),(590,1600)],[(510,930),(500,1200),(320,1250),(530,1650)],[(560,1030),(740,1250),(470,1450),(650,1730)],[(420,1010),(400,1200),(420,1480),(500,1720)],[(550,940),(530,1200),(380,1150),(520,1650)],[(440,940),(370,900),(420,1200),(500,1550)],[(500,950),(430,880),(450,1250),(540,1600)],[(430,1030),(420,900),(480,1400),(470,1600)]]
+R=[[(800,980),(740,820),(950,1250),(850,1560),(1130,1650),(1010,1900)],[(630,800),(620,710),(850,1200),(850,1500),(630,950)],[(690,790),(870,1100),(850,1500),(890,680),(1080,900)],[(690,790),(850,1100),(850,1500),(930,700),(1080,950)],[(680,780),(870,1100),(870,1500),(930,660),(1080,890)],[(610,780),(800,1100),(800,1500),(1030,850),(1040,990)],[(730,900),(720,780),(850,1200),(920,1480),(940,1080)],[(680,920),(640,790),(850,1250),(950,1600),(1240,950),(680,1550)],[(660,750),(820,1100),(850,1550),(1110,900),(1090,1080)],[(680,940),(680,850),(740,1300),(450,1650),(950,1650),(620,1250),(860,1250)],[(700,880),(690,780),(880,1150),(850,1600),(680,1250),(930,1180)],[(680,970),(640,820),(900,1120),(870,1560),(640,1320),(950,1230)]]
+def orang(i):   # titik koordinat pada pratinjau 1333x2000: L = orang kiri, R = orang kanan
+    s = Sam(I[i].copy()); n = lambda ps, k: [[x / 1333, y / 2000, k] for x, y in ps]
+    return np.stack([s({"points": n(L[i], 1) + n(R[i][:3], 0)}), s({"points": n(R[i], 1) + n(L[i][:3], 0)})]), subject(I[i].copy())
+with ThreadPoolExecutor(2) as ex: O = list(ex.map(orang, range(12)))   # puncak memori ada di sini
+SM = np.stack([o[0] for o in O]).astype(np.float32); IS = np.stack([o[1] for o in O]).astype(np.float32)
+K=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,)*2)
+def big(m,a=1500):
+    n,l,s,_=cv2.connectedComponentsWithStats(m.astype(np.uint8));return np.isin(l,[i for i in range(1,n) if s[i,4]>a])
+U=[]
+for i in range(12): U.append(np.maximum(SM[i].max(0),IS[i])>.4)
+def plate(U,r):
+    V=np.stack([cv2.dilate(u.astype(np.uint8),K(r))==0 for u in U]);n=V.sum(0)
+    A=np.where(V[...,None],I,0).astype(np.float32);med=np.zeros(I.shape[1:],np.float32)
+    H=I.shape[1]
+    for y in range(0,H,200):   # median bertopeng per pita
+        a=np.where(V[:,y:y+200,:,None],I[:,y:y+200],np.nan).astype(np.float32)
+        with np.errstate(all='ignore'):
+            import warnings; warnings.simplefilter('ignore'); med[y:y+200]=np.nanmedian(a,0)
+    return np.nan_to_num(med),n
+B,n=plate(U,14)
+# selisih warna terhadap kamar kosong -> buang TV/dinding yang ikut, tambah tangan yang hilang
+F=[]
+for i in range(12):
+    d=np.abs(cv2.GaussianBlur(I[i].astype(np.float32),(0,0),1.5)-cv2.GaussianBlur(B,(0,0),1.5)).max(2)
+    known=n>=2; diff=(d>16)&known
+    diffc=cv2.morphologyEx(cv2.morphologyEx(diff.astype(np.uint8),cv2.MORPH_OPEN,K(2)),cv2.MORPH_CLOSE,K(16))>0
+    s=SM[i].max(0)>.45; low=np.arange(I.shape[1])[:,None]>1240; known=known&~low
+    u=(s&(diffc|~known|(cv2.erode(s.astype(np.uint8),K(18))>0)))|((IS[i]>.5)&(diffc|~known))
+    u=cv2.morphologyEx(u.astype(np.uint8),cv2.MORPH_OPEN,K(2));u=cv2.morphologyEx(u,cv2.MORPH_CLOSE,K(5));u=big(u,2500)
+    inv=~u; holes=inv&~big(inv,1200); F.append(u|holes)
+B,n=plate(F,16); B2,n2=plate(F,5); B=np.where((n==0)[...,None]&(n2>0)[...,None],B2,B); n=np.maximum(n,n2)
+H,W=n.shape; hp=lambda q:(np.array(q)*2).astype(np.int32)
+def poly(*q): m=np.zeros((H,W),np.uint8); cv2.fillPoly(m,[hp(q)],1); return m>0
+wall=poly((190,330),(582,330),(572,620),(556,940),(221,940),(181,610)); floor=poly((221,940),(556,940),(700,1176),(60,1176))
+rag=poly((232,512),(352,512),(352,660),(232,660))|poly((454,495),(490,495),(490,565),(454,565))|poly((498,548),(562,548),(562,640),(498,640))|poly((540,660),(585,660),(575,760),(540,760))|poly((290,800),(560,800),(556,940),(290,940))
+un=cv2.dilate(((n<2)|rag).astype(np.uint8),K(6))>0; yy=np.arange(H)[:,None]
+R,G,Bl=[B[...,c] for c in range(3)]; tex=np.abs(R-cv2.GaussianBlur(R,(0,0),6)); smoothw=(R>1.12*np.maximum(G,Bl))&(R>40)&(cv2.blur(tex,(15,15))<9)
+rng=np.random.default_rng(2)
+def rewall(B,reg,fillz,sig,soft):
+    src=cv2.erode((reg&~un&~fillz&smoothw).astype(np.uint8),K(5)).astype(np.float32)
+    w=cv2.GaussianBlur(fill_from(B/255,src)*255,(0,0),sig)
+    f=cv2.GaussianBlur((fillz&reg).astype(np.float32),(0,0),soft)[...,None]*cv2.GaussianBlur(reg.astype(np.float32),(0,0),1.2)[...,None]
+    return B*(1-f)+(w*[.86,.8,.8]+rng.normal(size=(H,W,1))*1.2)*f
+cam=poly((500,505),(560,505),(560,552),(500,552))
+low=wall&(yy>1010)&~cam                      # seluruh dinding belakang di bawah TV, kecuali kamera kecil
+B=rewall(B,wall,(low|(un&wall&(yy>945))),28,14)
+rw=poly((584,578),(626,578),(620,690),(606,762),(580,775),(566,790),(572,620)); B=rewall(B,poly((582,330),(784,120),(784,1100),(640,1000),(556,940),(572,620)),rw,18,8)
+# lantai: luruskan ke bidang, isi lubang dari petak tetangga
+q=np.float32(hp([(221,940),(556,940),(700,1176),(60,1176)])); N=1200; Hm=cv2.getPerspectiveTransform(q,np.float32([[0,0],[N,0],[N,N],[0,N]]))
+rf=cv2.warpPerspective(B.astype(np.float32),Hm,(N,N),flags=cv2.INTER_CUBIC); rh=cv2.warpPerspective((((n<3)|poly((425,930),(575,930),(590,1000),(560,1075),(420,1075)))&floor).astype(np.uint8),Hm,(N,N)); rh=cv2.dilate(rh,K(10))
+lum=cv2.GaussianBlur(rf,(0,0),50); L=rf.mean(2); Ls=cv2.GaussianBlur(L,(0,0),22); ref=np.array([np.percentile(Ls[max(0,y-30):y+30],72) for y in range(N)])[:,None]; dark=(Ls<.8*ref)&(np.arange(N)[:,None]<640)&(abs(np.arange(N)-N/2)<N/2-50); rh=np.maximum(rh,cv2.dilate(dark.astype(np.uint8),K(12))); ok=(1-rh).astype(np.float32); lowf=cv2.GaussianBlur(fill_from(np.clip(rf/255,0,1).astype(np.float32),cv2.erode(ok,K(9)))*255,(0,0),45)
+det=(rf+4)/(lowf+4); hole=rh.astype(bool).copy(); out=det.copy()
+for dx in (260,-260,340,-340,430,-430,520,-520,600,-600):
+    sh=np.roll(det,dx,1); so=np.roll(rh,dx,1).astype(bool); xs=np.arange(N)-dx; so[:,(xs<0)|(xs>=N)]=True
+    t=hole&~so; out[t]=sh[t]; hole&=~t
+for dy in (150,230,320,420,520,620):
+    for dx in (0,200,-200,380,-380):
+        sh=np.roll(det,(-dy,dx),(0,1)); so=np.roll(rh,(-dy,dx),(0,1)).astype(bool); xs=np.arange(N)-dx; so[:,(xs<40)|(xs>=N-40)]=True; so[N-dy:]=True; so[:40]=True
+        t=hole&~so; out[t]=sh[t]; hole&=~t
+print('lantai sisa',hole.mean()); fl=(out*(lowf+4)-4).clip(0,255); k=cv2.GaussianBlur(rh.astype(np.float32),(0,0),6)[...,None]; rf=rf*(1-k)+fl*k
+back=cv2.warpPerspective(rf,np.linalg.inv(Hm),(W,H),flags=cv2.INTER_CUBIC); fm=cv2.GaussianBlur(cv2.warpPerspective(cv2.dilate(rh,K(8)),np.linalg.inv(Hm),(W,H)).astype(np.float32)*floor,(0,0),2)[...,None]
+B=B*(1-fm)+back*fm
+bg=B.clip(0,255);  cv2.imwrite(M+'photos/kosong.png',bg.astype(np.uint8)[...,::-1])
+ims=[]
+for i in range(12):
+    g=cv2.cvtColor(I[i],7).astype(np.float32)/255;m=guided(g,F[i].astype(np.float32),4);m=np.clip((m-.5)/.5+.42,0,1)
+    cv2.imwrite(M+f'masks/p{i+1:02d}.png',m*255)
+    if i==6: cv2.imwrite(M+'masks/p07_a.png',(m*cv2.GaussianBlur((cv2.GaussianBlur(SM[i,0],(0,0),3)>=cv2.GaussianBlur(SM[i,1],(0,0),3)).astype(np.float32),(0,0),1.2)*255).astype(np.uint8))
+    ims.append(cv2.resize((I[i]*m[...,None]+np.array([0,220,120])*(1-m[...,None])).astype(np.uint8),(400,600),interpolation=3))
+cv2.imwrite(T+'cut.jpg',np.vstack([np.hstack(ims[:6]),np.hstack(ims[6:])])[...,::-1])
+cv2.imwrite(T+'bg.jpg',cv2.resize(bg,None,fx=.55,fy=.55,interpolation=3)[...,::-1])

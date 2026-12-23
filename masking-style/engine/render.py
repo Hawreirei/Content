@@ -25,6 +25,9 @@ class Clock:
     def frame(self, beat): return 0 if beat <= 0 else max(0, int(round(beat * self.b + self.off - self.lead)))
 
 
+def used(l): return [p for p in [l["photo"]] + ([l["into"]["photo"]] if "into" in l else []) if p[0] != "@"]
+
+
 class Film:
     def __init__(self, root):
         self.root = root; E = self.E = json.load(open(os.path.join(root, "edit.json")))
@@ -38,13 +41,13 @@ class Film:
             self.events.append((self.clock.frame(ev["beat"]), ev["beat"], stack))
         if self.events[0][0] != 0: raise SystemExit("timeline harus mulai di beat 0")
         for l in (l for e in self.events for l in e[2]):
-            for p in [l["photo"]] + ([l["into"]["photo"]] if "into" in l else []):
+            for p in used(l):
                 if p not in E["photos"]: raise SystemExit(f"foto '{p}' tidak ada di edit.json")
         span = {}
         for i, (f, _, st) in enumerate(self.events):
             end = self.events[i + 1][0] if i + 1 < len(self.events) else self.n
             for l in st:
-                for p in [l["photo"]] + ([l["into"]["photo"]] if "into" in l else []):
+                for p in used(l):
                     a, b = span.get(p, (f, end)); span[p] = (min(a, f), max(b, end))
         def load(it):
             k, (a, b) = it; P = Plate(k, E["photos"][k], self.W, self.H, root, self.clock); P.prepare(a, b); return k, P
@@ -53,8 +56,11 @@ class Film:
         self.noise = [(rng.random((self.H, self.W, 1)) - rng.random((self.H, self.W, 1))).astype(np.float32) * .8 / 255 for _ in range(4)]
 
     def layer(self, out, l, fr):
-        P = self.plates[l["photo"]]
-        if "mask" in l: col, a = P.cut(l["mask"], fr)
+        P = self.plates.get(l["photo"])
+        if l["photo"] == "@noise":  # semut TV
+            g = np.random.default_rng(fr).random((self.H // 40, self.W // 40, 1)).astype(np.float32) * .9
+            col, a = cv2.resize(np.repeat(g, 3, 2) * np.float32([.85, .95, 1.1]), (self.W, self.H), interpolation=cv2.INTER_NEAREST).clip(0, 1), None
+        elif "mask" in l: col, a = P.cut(l["mask"], fr)
         else: col, a = P.frame(fr), None
         if "hole" in l:
             h = 1 - P.matte(l["hole"], fr); a = h if a is None else a * h
@@ -80,14 +86,44 @@ class Film:
                 base = Q.frame(fr); col = 1 - (1 - col) * (1 - base * I["glass"])
             a = clip if a is None else a * clip
         a = a * l["opacity"] if a is not None and "opacity" in l else a
+        if l.get("shadow") and a is not None:  # bayangan lembut agar potongan menapak
+            k = self.H / 1920; r = l.get("shadow_px", 26) * k
+            sh = cv2.GaussianBlur(cv2.resize(a, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), (0, 0), r / 4)
+            sh = cv2.warpAffine(sh, np.float32([[1, 0, 0], [0, 1, r / 8]]), (sh.shape[1], sh.shape[0]))
+            out = out * (1 - l["shadow"] * cv2.resize(sh, (self.W, self.H)))[..., None]
         return col if a is None else out + (col - out) * a[..., None]
 
+    def dive(self, base, fr):
+        """zoom: kamera masuk ke bukaan (layar TV) yang berisi frame 0, sehingga video berputar tanpa sambungan."""
+        z = self.E["zoom"]; Q = self.plates[z["photo"]]; clip = Q.matte(z["mask"], fr); W, H = self.W, self.H
+        if not hasattr(self, "inner"):
+            self.inner = None; f0 = self.stack(0).astype(np.float32); pad = W  # sisi layar di luar 9:16: pantulan kabur
+            w = cv2.copyMakeBorder(f0, 0, 0, pad, pad, cv2.BORDER_REFLECT); s = cv2.GaussianBlur(w, (0, 0), 40) * .45
+            k = np.clip((np.abs(np.arange(w.shape[1]) - w.shape[1] / 2) - W / 2) / 60, 0, 1)[None, :, None].astype(np.float32)
+            self.inner = w * (1 - k) + s * k; self.pad = pad
+        ys, xs = np.where(clip > .5); cx = (xs.min() + xs.max() + 1) / 2; col = clip[:, int(cx) - 20:int(cx) + 20].min(1); yy = np.where(col > .5)[0]
+        y0, y1 = yy.min() + 1.5, yy.max() - .5; s = (y1 - y0) / H; t0 = np.array([cx - s * W / 2, y0]); q = t0 / (1 - s)
+        a, b = self.clock.frame(z["from"]), self.n; e = np.clip((fr - a) / (b - a), 0, 1); p = z.get("ease", 1.6)
+        e = e ** p / (e ** p + (1 - e) ** p); k = (1 / s) ** e; cam = np.float32([[k, 0, q[0] * (1 - k)], [0, k, q[1] * (1 - k)]])
+        out = cv2.warpAffine(base, cam, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        m = np.clip(cv2.warpAffine(clip, cam, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), 0, 1)
+        if k > 1.5: m = np.clip((m - .5) * min(k, 8) * .6 + .5, 0, 1)
+        S = k * s; T = cam[:, :2] @ t0 + cam[:, 2]; M = np.float32([[S, 0, T[0] - S * self.pad], [0, S, T[1]]])
+        src = self.inner if S > .7 else cv2.GaussianBlur(self.inner, (0, 0), .4 / S)
+        c = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+        return out + (c - out) * m[..., None]
+
     def render(self, fr):
+        out = self.stack(fr); z = self.E.get("zoom")
+        if z and fr >= self.clock.frame(z.get("on", z["from"])): out = self.dive(out, fr)
+        return (np.clip(out + self.noise[fr % 4] * (out.max(2, keepdims=True) > 1 / 255), 0, 1) * 255 + .5).astype(np.uint8)
+
+    def stack(self, fr):
         st = [e for e in self.events if e[0] <= fr][-1][2]
         full = [i for i, l in enumerate(st) if not {"mask", "hole", "into", "opacity"} & set(l)]
         out = np.zeros((self.H, self.W, 3), np.float32)
         for l in st[full[-1] if full else 0:]: out = self.layer(out, l, fr)
-        return (np.clip(out + self.noise[fr % 4] * (out.max(2, keepdims=True) > 1 / 255), 0, 1) * 255 + .5).astype(np.uint8)
+        return out
 
 
 FILM = None
@@ -143,7 +179,7 @@ def main():
     wav = F.E.get("music", "auto")
     if wav == "auto":
         import music
-        wav = os.path.join(out, "music.wav"); music.make(wav, F.E["bpm"], F.E["beats"], F.E.get("offset", 0))
+        wav = os.path.join(out, "music.wav"); music.make(wav, F.E["bpm"], F.E["beats"], F.E.get("offset", 0), F.E.get("mood", "dark"))
     elif wav: wav = os.path.join(root, wav)
     dst = os.path.join(out, "video.mp4")
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{F.W}x{F.H}", "-r", str(F.fps), "-i", "-"]

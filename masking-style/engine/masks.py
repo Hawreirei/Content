@@ -14,22 +14,24 @@ mengubah crop tidak merusak masker.
 Tambahan di spec mana pun: "grow": px, "feather": px, "refine": true (tepi ikut foto),
 "keep": 1 (hanya n bagian terbesar), "close": px (sambung celah), "fill": true (tutup lubang).
 """
-import hashlib, json, os
+import hashlib, json, os, threading
 import cv2
 import numpy as np
 
 MODELS = os.environ.get("MASKING_MODELS", os.path.expanduser("~/.cache/masking-style"))
-_sess = {}
+_sess, _lock = {}, threading.Lock()
 
 
 def _session(name):
-    if name not in _sess:
+    with _lock:
+        if name in _sess: return _sess[name]
         import onnxruntime as ort
         p = os.path.join(MODELS, name)
         if not os.path.exists(p):
             raise SystemExit(f"model {name} belum ada: jalankan masking-style/tools/setup.sh")
-        _sess[name] = ort.InferenceSession(p, providers=["CPUExecutionProvider"])
-    return _sess[name]
+        o = ort.SessionOptions(); o.enable_cpu_mem_arena = False  # tanpa ini memori tertahan ±8 GB
+        _sess[name] = ort.InferenceSession(p, o, providers=["CPUExecutionProvider"])
+        return _sess[name]
 
 
 class Sam:
@@ -88,6 +90,11 @@ def hexrgb(h):
     return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.float32) / 255
 
 
+def put(p, im):
+    """Tulis cache secara atomik: beberapa render boleh jalan bersamaan."""
+    t = f"{p[:-4]}.{os.getpid()}.{threading.get_ident()}.png"; cv2.imwrite(t, im); os.replace(t, p)
+
+
 class MaskSet:
     def __init__(self, rgb8, specs, root, cache, key):
         self.rgb8, self.specs, self.root, self.cache, self.key = rgb8, specs or {}, root, cache, key
@@ -116,7 +123,7 @@ class MaskSet:
             else:
                 m = self._make(self.specs[spec] if isinstance(spec, str) else spec)
                 os.makedirs(self.cache, exist_ok=True)
-                cv2.imwrite(p, (m * 255 + .5).astype(np.uint8))
+                put(p, (m * 255 + .5).astype(np.uint8))
                 self._mem[k] = m
         return self._mem[k]
 
