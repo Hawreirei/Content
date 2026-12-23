@@ -69,7 +69,7 @@ Mesin mengatur terang dan kontras otomatis ke angka itu, juga dari foto siang ha
 
 Kalau latar semua fotonya sama persis, fotonya bukan lagi tempat berbeda, tetapi **satu panggung**. Contoh lengkap: `edits/kamar-kaset/` (`prep.py` → `build.py` → render).
 
-1. Buat **kamar kosong**: median piksel yang tidak tertutup orang. Bagian yang tak pernah terlihat diisi, lalu selalu ditutup orang atau diredupkan.
+1. Buat **kamar kosong**. Terbaik: minta user satu foto latar tanpa orang, simpan sebagai `photos/latar.png`; `prep.py` meluruskan dan menyamakan terangnya. Tanpa itu: median piksel yang tidak tertutup orang. Bagian yang tak pernah terlihat diisi, lalu selalu ditutup orang atau diredupkan.
 2. Dari kamar kosong lahir enam trik: **hilang** (orang lenyap di ketukan), **pindah ke layar TV**, **versi mini** berdiri di atas barang, **pose melompat + dinding ganti cat** tiap ketukan, **datang satu-satu**, dan **kerumunan** diri sendiri.
 3. Kunci kamera dan barangnya. Yang berubah hanya orang dan cat: potongan jadi terasa seperti sulap.
 4. Tutup dengan zoom ke layar TV yang berisi frame pembuka.
