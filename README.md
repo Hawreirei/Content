@@ -38,6 +38,18 @@ sh /home/claude/content/toon3d-style/tools/new_film.sh /home/claude/<judul>
 
 Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg (`tools/setup.sh` memasangnya); audio memakai alat gaya rumah. Skill `/toon3d` memandu alur film baru: di Claude Code terbaca otomatis dari `.claude/skills/toon3d/`; untuk chat claude.ai/Cowork unggah `toon3d-style/skill/toon3d.zip` di Settings → Capabilities → Skills.
 
+## `masking-style/` — gaya Masking Beat (foto → video)
+
+Beberapa foto jadi satu video 9:16: benda dari foto berikutnya muncul keras di ketukan, jendela dan layar jadi pintu ke foto lain, warna malam pekat, berputar mulus.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Lima jurus, irama, gerak di dalam foto, warna, format `edit.json`, jebakan |
+| `engine/` | `render.py` (perintah utama), `masks.py` (SAM, benda utama, poligon, kunci warna), `plate.py` (crop + gerak), `grade.py` (7 preset), `music.py` (musik orisinal) |
+| `tools/` | `setup.sh`, `new_edit.sh` (foto → draf + peta koordinat), `beats.py` (lagu sendiri) |
+
+Skill `/masking` memandu alurnya. Proyek disimpan di `edits/<slug>/`; foto dan render tidak ikut commit.
+
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
