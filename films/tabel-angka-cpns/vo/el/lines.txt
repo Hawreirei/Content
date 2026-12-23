@@ -1,0 +1,20 @@
+Lima belas, sembilan, seratus empat puluh empat. Dua puluh satu, sebelas, tiga ratus dua puluh. Delapan belas, tujuh, berapa?
+Kolom dan diagonalnya acak, jadi cek per baris. Coba satu per satu, sampai cocok di dua baris.
+Tambah dan kurang, terlalu kecil. Bagi, tiga ratus dua puluh bagi sebelas tidak bulat. Gagal.
+Coba kali. Lima belas kali sembilan, kurang sembilan. Dua puluh satu kali sebelas, kurang delapan puluh sembilan. Tidak tetap, gagal.
+Coba kuadrat. Seratus empat puluh empat itu dua belas kuadrat, tapi tiga ratus dua puluh bukan. Jebakan!
+Sekarang gabungkan tambah dan kurang. Dua puluh empat kali enam, seratus empat puluh empat. Cocok!
+Tiga puluh dua kali sepuluh, tiga ratus dua puluh. Cocok lagi! Polanya: jumlah kali selisih.
+Baris tiga: dua puluh lima kali sebelas, dua ratus tujuh puluh lima.
+Lebih cepat lagi: delapan belas kuadrat berakhiran empat, tujuh kuadrat sembilan. Jadi jawabannya berakhiran lima.
+A. Seratus dua puluh enam. Berakhiran enam, coret!
+B. Seratus tujuh puluh lima. Itu dua puluh lima kali tujuh, coret!
+C. Dua ratus tujuh puluh lima. Cocok!
+D. Tiga ratus. Berakhiran nol, coret!
+E. Tiga ratus tujuh puluh tiga. Lebih dari delapan belas kuadrat, mustahil. Coret!
+Jawabannya C.
+Ingat: tambah, kurang, kali, bagi, kuadrat, lalu gabungan. Cocok di dua baris, baru dipakai.
+Giliranmu! Soalnya di layar, polanya beda. Tulis hurufnya di komentar.
+Follow, kalau mau trik cepat soal CPNS lainnya!
+Kalau mau belajar persiapan CPNS, pakai SKORIN.
+Sekarang coba lagi, sepuluh detik saja.
