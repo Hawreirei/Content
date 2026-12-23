@@ -364,8 +364,8 @@ function buildPage() {
   go(WD(2, 'Coba') + 0.2, 'wA'); hold(LB(3) + 0.15, 'wA', 1.02, 0.2);
   go(LA(4) - 0.1, 'wB'); hold(LB(5) + 0.2, 'wB', 1.03, -0.2);
   go(LA(6) - 0.15, 'wC'); hold(LB(8) + 0.25, 'wC', 1.02);
-  go(LA(9) - 0.15, 'pin'); hold(LB(9) + 0.7, 'pin', 1.02);
-  [10, 11, 12, 13, 14].forEach((li, k) => { go(k ? LA(li) - 0.15 : LA(li) + 0.35, 'o' + k); hold(LB(li) + 0.1, 'o' + k, 1.02); });
+  go(LA(9) - 0.15, 'pin'); hold(LB(9) + 0.95, 'pin', 1.02);
+  [10, 11, 12, 13, 14].forEach((li, k) => { go(k ? LA(li) - 0.15 : LA(li) + 0.55, 'o' + k); hold(LB(li) + 0.1, 'o' + k, 1.02); });
   go(LA(15) - 0.1, 'card'); hold(CUE.ketemu + 0.05, 'card', 1.0);
   CAM.push(K(CUE.ketemu + 0.2, 'card', 'p', 1.1)); CAM.push(K(CUE.ketemu + 0.9, 'card', 'g', 1.0)); hold(LA(16) + 0.7, 'card', 1.01);
   go(LA(16) + 1.15, 'rec'); hold(LB(16) + 0.45, 'rec', 1.02);
