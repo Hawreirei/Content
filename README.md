@@ -51,6 +51,19 @@ Beberapa foto jadi satu video 9:16 yang berputar mulus. Foto tempat/benda: benda
 
 Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`. Contoh jadi: `edits/kamar-kaset/`. Proyek disimpan di `edits/<slug>/`; foto dan render tidak ikut commit.
 
+## `vlog-style/` — gaya Vlog Masking (klip HP → vlog "day in my life")
+
+±19 detik, setiap perpindahan adegan punya trik: bingkai jari jadi portal, nama kota tersingkap di belakang orang berjalan, piring masuk duluan lalu mejanya menyusul, dunia lain di belakang badan, belanjaan jatuh ke tas, makanan habis stop motion, mundur dari layar laptop. HUD `vlog` + jam terkunci di tengah layar.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Bedah referensi per detik, aturan gaya, **daftar syuting**, format `film.json`, jebakan |
+| `engine/` | `vlog.py` (perintah utama), `klip.py` (video, matting orang, pelacak tangan; masker benda dari `masking-style`), `huruf.py`, `bunyi.py` |
+| `tools/` | `setup.sh`, `siap.py` (klip HP → proyek siap edit) |
+| `template/film.json` | Resep lengkap 19 adegan |
+
+Cara pakai: lampirkan klip, tulis `/vlog`.
+
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
@@ -62,4 +75,4 @@ git clone https://github.com/Hawreirei/Content /home/claude/content
 sh /home/claude/content/hawreirei-style/tools/new_film.sh /home/claude/<judul>
 ```
 
-Lisensi: kode mesin turunan Lemo-Opuscar (MIT); font OFL (lisensi di `template/fonts/`); stiker dan karakter Hawreirei milik kreator, tidak untuk dipakai ulang.
+Lisensi: kode mesin turunan Lemo-Opuscar (MIT); font OFL (lisensi di `template/fonts/` dan `vlog-style/fonts/`); stiker dan karakter Hawreirei milik kreator, tidak untuk dipakai ulang.

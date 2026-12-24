@@ -1,0 +1,44 @@
+{
+ "_": "Resep lengkap, urutan dan panjang adegannya meniru referensi (40,5 beat = 19 dtk di 128 BPM). Hapus adegan yang klipnya tidak ada; ganti nama, jam, kata, dan masker. `turun` = beat saat musik masuk = awal adegan pertama yang ber-HUD.",
+ "ukuran": [1080, 1920], "fps": 30, "bpm": 128, "lagu": "auto", "turun": 10,
+ "hud": {"kiri": "vlog", "kecil": "day in my life ★"},
+ "klip": {
+  "tangan": {"file": "klip/tangan.mp4", "mulai": 0.0, "suara": 1},
+  "kosong": "klip/kosong.mp4",
+  "lewat1": "klip/lewat1.mp4", "lewat2": "klip/lewat2.mp4", "lewat3": "klip/lewat3.mp4", "lewat4": "klip/lewat4.mp4",
+  "sepatu": "klip/sepatu.mp4",
+  "langkah": {"file": "klip/langkah.mp4", "laju": [[0, 2.5], [1.8, 2.5], [2.6, 0.5]]},
+  "sarapan": {"file": "klip/sarapan.mp4", "masker": {"piring": {"sam": {"box": [0, 0.4, 0.66, 0.97]}}, "gelas": {"sam": {"box": [0.63, 0, 0.84, 0.6]}}}},
+  "habis": "klip/habis.mp4",
+  "taman": {"file": "klip/taman.mp4", "masker": {"langit": {"sam": {"points": [[0.4, 0.08, 1], [0.5, 0.5, 0]]}}, "gedung": {"not": "langit"}, "pohon": {"poly": [[0, 0.45], [0.4, 0.6], [1, 0.5], [1, 1], [0, 1]]}}},
+  "peron": "klip/peron.mp4", "tempat1": "klip/tempat1.mp4", "tempat2": "klip/tempat2.mp4", "tempat3": "klip/tempat3.mp4",
+  "toko": "klip/toko.mp4", "jajan": "klip/jajan.mp4", "jajan2": "klip/jajan2.mp4",
+  "tuang": "klip/tuang.mp4", "minum": "klip/minum.mp4",
+  "mal": "klip/mal.mp4", "tas": "klip/tas.jpg", "barang1": "klip/barang1.jpg", "barang2": "klip/barang2.jpg", "barang3": "klip/barang3.jpg",
+  "makan": "klip/makan.mp4", "laptop": "klip/laptop.mp4", "kamar": "klip/kamar.mp4"
+ },
+ "adegan": [
+  {"klip": "tangan", "lama": 5.5, "isi": [
+    {"jenis": "kilat", "kosong": "kosong"},
+    {"jenis": "judul", "teks": "DAY", "beat": [0.1, 1.5]},
+    {"jenis": "judul", "teks": "OFF", "beat": [1.6, 3.3]}]},
+  {"klip": "lewat1", "lama": 1.5, "masuk": {"jenis": "portal"}, "isi": [{"jenis": "kata", "teks": "JOGJA"}]},
+  {"klip": "lewat2", "lama": 1, "isi": [{"jenis": "kata", "teks": "JOGJA"}]},
+  {"klip": "lewat3", "lama": 1, "isi": [{"jenis": "kata", "teks": "JOGJA"}]},
+  {"klip": "lewat4", "lama": 1, "isi": [{"jenis": "kata", "teks": "JOGJA"}]},
+  {"klip": "sepatu", "lama": 1, "hud": ["9:05 AM", "Get Ready"]},
+  {"klip": "langkah", "lama": 3, "hud": ["9:05 AM", "Get Ready"]},
+  {"klip": "sarapan", "lama": 1, "hud": ["9:30 AM", "Breakfast"], "masuk": {"jenis": "benda", "lama": 1.6, "benda": [{"masker": "piring", "dari": "kiri"}, {"masker": "gelas", "dari": "atas", "mulai": 0.8}]}},
+  {"klip": "habis", "lama": 2, "dorong": [1, 1.04], "hud": ["9:30 AM", "Breakfast"]},
+  {"klip": "taman", "lama": 1, "hud": ["10:55 AM", "Exploring 🌳"], "masuk": {"jenis": "benda", "lama": 1.1, "kilat": 0, "benda": [{"masker": "gedung", "dari": "bawah", "mulai": 0.4, "lama": 0.5, "lenting": true}, {"masker": "pohon", "dari": "bawah", "lama": 0.6}]}},
+  {"klip": "peron", "lama": 4, "hud": ["12:05 PM", "Train 🚉"], "masuk": {"jenis": "zoom"}, "isi": [{"jenis": "panel", "klip": ["tempat1", "tempat2", "tempat3"], "beat": [1, 2, 3]}]},
+  {"klip": "toko", "lama": 1, "hud": ["1:35 PM", "Jajan dulu"], "isi": [{"jenis": "orang", "klip": "peron"}]},
+  {"klip": "toko", "lama": 2, "hud": ["1:35 PM", "Jajan dulu"], "masuk": {"jenis": "siluet", "klip": "peron"}, "isi": [{"jenis": "tempel", "lembar": ["jajan", "jajan2"], "tiap": 1, "di": [0.5, 1.02], "tinggi": 0.62}]},
+  {"klip": "tuang", "lama": 1, "hud": ["2:46 PM", "Es lemon 🍋"]},
+  {"klip": "minum", "lama": 1, "hud": ["2:46 PM", "Es lemon 🍋"]},
+  {"klip": "mal", "lama": 4, "hud": ["3:59 PM", "Shop, Shop, Shop"], "masuk": {"jenis": "prop"}, "isi": [{"jenis": "belanja", "tiap": 0.9, "tas": {"klip": "tas", "di": [0.5, 1.02], "tinggi": 0.36}, "barang": [{"klip": "barang1"}, {"klip": "barang2"}, {"klip": "barang3"}]}]},
+  {"klip": "makan", "lama": 3, "hud": ["6:04 PM", "Dinner 🍜"], "stop": [0, 1, 2, 3, 4, 5], "tiap": 0.45},
+  {"klip": "laptop", "lama": 3, "hud": ["8:05 PM", "Editing 🍵"], "masuk": {"jenis": "layar", "lama": 1.8, "layar": [[0.355, 0.41], [0.6, 0.41], [0.6, 0.585], [0.355, 0.585]]}, "isi": [{"jenis": "hantu", "klip": "lewat2", "waktu": [0.1, 0.4], "beat": [2, 3]}]},
+  {"klip": "kamar", "lama": 3.5, "hud": ["11:11 PM", "Pass Out 💤"], "masuk": {"jenis": "stiker"}, "isi": [{"jenis": "gelap", "beat": [1.5, 9]}, {"jenis": "penutup", "beat": [1.5, 9]}]}
+ ]
+}
