@@ -23,7 +23,9 @@ sh $R/tools/setup.sh potret                                   # sekali per mesin
 python3 $R/tools/panggung.py $R/../edits/<slug> <foto...>     # tambah --latar kamar.jpg bila user memberi foto ruangan kosong
 ```
 
-±40 dtk per foto (jalankan di latar belakang, jangan dua sekaligus: 8 GB memori). Perintah ini memotong orangnya, menyusun ruangan kosong, dan menulis `stage.json` + `film.py`. Aman diulang.
+±40 dtk per foto (jalankan di latar belakang, jangan dua sekaligus: 8 GB memori). Perintah ini memotong orangnya, menyiapkan ruangan kosong, dan menulis `stage.json` + `film.py`. Aman diulang.
+
+Ruangannya: foto kosong dari user bila ada; kalau tidak, disusun dari foto-fotonya (kamera terkunci dan hampir semua bagian pernah terlihat); selain itu studio polos dengan rak dan layar. Kalau foto usernya photobooth tetapi jatuh ke studio polos, sebutkan di akhir bahwa satu foto ruangan tanpa orang akan membuat hasilnya jauh lebih khas.
 
 Lalu **lihat keempat lembar di `out/`** dan perbaiki:
 

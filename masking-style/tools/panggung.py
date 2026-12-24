@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Foto orang -> panggung siap edit: potongan bersih, ruangan kosong, stage.json, dan film.py (storyboard 30 detik).
 
-  python3 panggung.py <proyek> [foto...] [--latar kamar.jpg | --latar polos]
+  python3 panggung.py <proyek> [foto...] [--latar kamar.jpg | polos | susun]
   python3 panggung.py <proyek> --zoom "p01,725,1150,80;p04,490,1660,60"    perbesar titik (piksel) -> out/zoom.jpg
 
 Aman diulang: potongan disimpan di .cache, stage.json dan film.py yang sudah ada tidak ditimpa.
-Latar: foto kamar kosong (paling bagus), atau 'polos' = studio buatan. Tanpa --latar: kalau semua foto dari satu kamera
-terkunci, kamar kosongnya disusun dari foto-foto itu; kalau tidak, dipakai studio polos.
+Latar: foto kamar kosong (paling bagus), 'polos' = studio buatan, 'susun' = paksa menyusun kamar dari foto-foto orangnya.
+Tanpa --latar: disusun sendiri kalau kameranya terkunci dan hampir seluruh ruangan pernah terlihat; selain itu studio polos.
 Hasil: kerja/pNN.jpg + masks/pNN.png + kerja/ruang.png, dan lembar periksa di out/:
   potongan.jpg (di atas hijau) · curiga.jpg (kemungkinan sisa latar) · ruang.jpg (garis ruangan) · foto.jpg (kepala dan kaki)
 koreksi.json (opsional, piksel foto kerja): {"p01": {"buang": [{"titik": [[x,y],...], "sisa": 0}], "bingkai": [[[x,y],...]]}}
@@ -145,7 +145,7 @@ def curiga(I, m, R):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("proyek"); ap.add_argument("foto", nargs="*"); ap.add_argument("--latar"); ap.add_argument("--zoom"); a = ap.parse_args()
-    fotos = [os.path.abspath(f) for f in a.foto]; latar = a.latar if a.latar in (None, "polos") else os.path.abspath(a.latar)
+    fotos = [os.path.abspath(f) for f in a.foto]; latar = a.latar if a.latar in (None, "polos", "susun") else os.path.abspath(a.latar)
     for d in ("photos", "kerja", "masks", "out", ".cache"): os.makedirs(os.path.join(a.proyek, d), exist_ok=True)
     os.chdir(a.proyek)
     if a.zoom:
@@ -156,7 +156,7 @@ def main():
     for f in fotos:
         t = os.path.join("photos", os.path.basename(f))
         if not (os.path.exists(t) and os.path.samefile(f, t)): shutil.copy(f, t)
-    if latar and latar != "polos":
+    if latar and latar not in ("polos", "susun"):
         for q in glob.glob("photos/latar.*"):
             if os.path.abspath(q) != latar: os.remove(q)
         t = "photos/latar" + os.path.splitext(latar)[1].lower()
@@ -177,11 +177,12 @@ def main():
         s = [cv2.resize(G(im.astype(np.float32), 6), None, fx=.1, fy=.1) for im in I]; o = [cv2.resize(m, None, fx=.1, fy=.1) < .02 for m in M]
         o = [cv2.erode(x.astype(np.uint8), K(4)) > 0 for x in o]; d = [np.median(np.abs(s[i] - s[j]).max(2)[o[i] & o[j]]) for i in range(len(s)) for j in range(i) if (o[i] & o[j]).sum() > 200]
         kunci = bool(d) and float(np.median(d)) < 14
-    L = glob.glob("photos/latar.*") if a.latar != "polos" else []; R = None; bagian = 1.
+    L = glob.glob("photos/latar.*") if latar not in ("polos", "susun") else []; R = None
     if kunci:
-        B, n = kosongkan(I, M); bagian = float((n > 0).mean())
+        B, n = kosongkan(I, M); buta = float((n == 0).mean())
         if L: R = luruskan(baca(L[0]), B, n, len(I)); print("latar diluruskan ke foto" if R is not None else "PERINGATAN: latar tidak cocok dengan foto; dipakai apa adanya")
-        elif a.latar != "polos": R = np.clip(np.where((n > 0)[..., None], B, G(fill_from(B / 255, (n > 0).astype(np.float32)) * 255, 12)), 0, 255).astype(np.uint8); print(f"kamar kosong disusun dari foto; {1 - bagian:.0%} tidak pernah terlihat (selalu tertutup orang)" + (" -> minta satu foto ruangan tanpa orang" if bagian < .9 else ""))
+        elif latar == "susun" or (latar is None and buta < .03): R = np.clip(np.where((n > 0)[..., None], B, G(fill_from(B / 255, (n > 0).astype(np.float32)) * 255, 12)), 0, 255).astype(np.uint8); print(f"kamar kosong disusun dari foto; {buta:.0%} tidak pernah terlihat, diisi warna sekitarnya")
+        elif latar is None: print(f"{buta:.0%} ruangan selalu tertutup orang -> dipakai studio polos. Punya foto ruangan tanpa orang? Ulangi dengan --latar foto.jpg")
     sama = R is not None   # orang dan ruangan memakai koordinat yang sama
     if R is None: R = baca(L[0]) if L else polos()
     M = [rapikan(m, kor.get(n, {})) for n, m in zip(N, M)] if sama else M
@@ -196,11 +197,13 @@ def main():
     for n, im, m in zip(N, I, M): tulis(f"kerja/{n}.jpg", im); put(f"masks/{n}.png", (m * 255 + .5).astype(np.uint8))
     tulis("kerja/ruang.png", R); T = {n: titik(m) for n, m in zip(N, M)}
     # stage.json
+    asal = "foto" if L else "susun" if sama else "polos"
+    if os.path.exists("stage.json") and json.load(open("stage.json"))["ruang"].get("asal") != asal: os.replace("stage.json", "stage.lama.json"); print("latar berganti: stage.json ditulis ulang, yang lama jadi stage.lama.json")
     if os.path.exists("stage.json"): S = json.load(open("stage.json")); baru = [n for n in N if n not in S["foto"]]; S["foto"].update({n: T[n] for n in baru}); S["foto"] = {n: S["foto"][n] for n in N}
     else:
         std = not sama and not L
         S = {"judul": os.path.basename(os.path.abspath(".")), "bpm": 128, "beats": 64, "musik": "auto",
-             "ruang": {"vp": VP, "back": BACK, "cat": "dinding" if grade.merah(R / 255.) > .2 else "lampu", "layar": LAYAR if std else None, "bingkai_layar": std, "barang": [], "lubang": [], "piringan": [],
+             "ruang": {"asal": asal, "vp": VP, "back": BACK, "cat": "dinding" if grade.merah(R / 255.) > .2 else "lampu", "layar": LAYAR if std else None, "bingkai_layar": std, "barang": [], "lubang": [], "piringan": [],
                        "sorot": [[.32, .43, 2.8], [.50, .27, 2.6], [.68, .43, 2.8], [.32, .58, 2.8], [.68, .58, 2.4]] if std else [],
                        "mini": [[.32, .47, .12], [.44, .235, .11], [.68, .47, .12], [.32, .62, .13], [.68, .62, .13], [.56, .235, .11], [.20, .90, .36], [.80, .90, .36]] if std else []},
              "warna": ["#12b5b0", "#f2a81d", "#8a4be0", "#35b24a", "#ff5fa2", "#2b62f0"], "urutan": N, "foto": T}
