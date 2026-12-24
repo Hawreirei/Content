@@ -6,6 +6,7 @@
   python3 vlog.py <proyek> --at 3.5,12        still ukuran penuh di beat itu
   python3 vlog.py <proyek> --kisi tangan,tas  klip di atas kisi 0..1 untuk membaca koordinat
   python3 vlog.py <proyek> --masker           semua masker di atas hijau
+  python3 vlog.py <proyek> --hanya 0,14-17    render ulang adegan itu saja, sisanya dari render sebelumnya
   python3 vlog.py <proyek> --cepat            setengah ukuran, untuk mengecek gerak
 """
 import argparse, json, multiprocessing as mp, os, subprocess, sys
@@ -109,7 +110,9 @@ class Film:
         for g, gx, gy in L:
             y0, x0 = max(0, Y + gy), max(0, X + gx); g = g[:F.H - y0, :F.W - x0]; r = o[y0:y0 + g.shape[0], x0:x0 + g.shape[1]]; np.maximum(r, g[:r.shape[0], :r.shape[1]], out=r)
         if not e.get("penuh"): o *= (np.arange(F.W) < x) if kn else (np.arange(F.W) > x)
-        return campur(im, np.float32(huruf.KREM), o * (1 - al))
+        o = o * (1 - al)
+        if e.get("bayang"): d = cv2.GaussianBlur(np.roll(o, (F.H // 200, F.H // 260), (0, 1)), (0, 0), F.H / 380) * (1 - al); im = (im * (1 - e["bayang"] * d[..., None])).astype(np.uint8)
+        w = e.get("warna"); return campur(im, np.float32([int(w[i:i + 2], 16) for i in (5, 3, 1)] if w else huruf.KREM), o)
 
     def jejak(F, a, k, m, kn):
         """posisi x orang per frame adegan: belum datang = kata masih tersembunyi, sudah lewat = kata penuh, tidak pernah mundur"""
@@ -193,7 +196,9 @@ class Film:
         if F._kosong: return im
         k = F.klip[lalu["klip"]]; q = k.tangan(F.t(lalu["klip"], f), e.get("titik")); nx = F.pertama(a)
         if q is None: return im
-        q = q.copy(); tebal = F.H * .013
+        q = q.copy(); tebal = F.H * .013; v = (f - lalu["f0"] - F.d(e.get("mulai", 0))) / 6 if "mulai" in e else 1
+        if v < 0: return im
+        if v < 1: c = q.mean(0); q = c + (q - c) * lenting(v + .15)
         for i, j in ((0, 3), (1, 2)):
             if q[j, 1] - q[i, 1] < tebal: c = (q[i] + q[j]) / 2; q[i] = c - [0, tebal / 2]; q[j] = c + [0, tebal / 2]
         if q[1, 0] - q[0, 0] < F.W * .035: return im
@@ -220,23 +225,34 @@ class Film:
     def m_siluet(F, im, e, a, lalu, f, u, sisa):
         """orang di layar meledak jadi siluet putih bercahaya, lalu lenyap"""
         n = e.get("klip"); al = (F.klip[n].alpha(e.get("masker", "orang"), F.t(n, f))) if n else F.klip[lalu["klip"]].alpha(e.get("masker", "orang"), F.t(lalu["klip"], f))
+        o = next((q for q in lalu.get("isi", []) if n and q["jenis"] == "orang" and q["klip"] == n), {})
+        if "skala" in o or "di" in o: d = o.get("di", [.5, 1]); al = geser(im, al, (d[0] - .5) * F.W, (d[1] - 1) * F.H, o.get("skala", 1), (F.W / 2, F.H))[1]
         g = cv2.GaussianBlur(cv2.dilate(al, np.ones((15, 15))), (0, 0), F.H / 60); im = im + (255 - im) * (np.float32(e.get("cahaya", [90, 255, 190])) / 255 * np.clip(g * 1.3, 0, 1)[..., None]); return campur(im, np.float32([255, 255, 255]), np.clip(cv2.GaussianBlur(al, (0, 0), 2) * 1.5, 0, 1))
 
     def m_prop(F, im, e, a, lalu, f, u, sisa):
         """tas/benda naik dari bawah, lalu latar berganti di belakangnya"""
         x = next((q["tas"] for q in a.get("isi", []) if q["jenis"] == "belanja"), e.get("benda")); d = x.get("di", [.5, 1.02]); return F.taruh(im, F.benda(x), [d[0], d[1] + (1 - keluar(u)) * 1.1 * x.get("tinggi", .36)], x.get("tinggi", .36))
 
-    LAMA = {"portal": 99, "benda": 2, "zoom": .15, "stiker": .3, "siluet": .28, "prop": .4}
+    def m_lubang(F, im, e, a, lalu, f, u, sisa):
+        """benda di layar (tutup, piring, papan) jadi lubang ke adegan berikutnya, lalu melebar menelan layar"""
+        K = F.klip[lalu["klip"]]; al = K.alpha(e["masker"], F.t(lalu["klip"], f)); nx = F.pertama(a); y, x = np.where(al > .5)
+        if not len(x): return im
+        c = (float(x.mean()), float(y.mean())); r = max(4, .8 * min(np.ptp(x), np.ptp(y)) / 2); R = max(np.hypot(c[0] - p, c[1] - q) for p in (0, F.W) for q in (0, F.H)); w = mulus((u - .2) / .8) ** 1.5
+        z = np.exp(np.log(R / r) * w); M = cv2.getRotationMatrix2D(c, 0, float(z)); m = cv2.warpAffine(al, M, (F.W, F.H)); return campur(im, nx, m)
+
+    LAMA = {"lubang": 1., "portal": 99, "benda": 2, "zoom": .15, "stiker": .3, "siluet": .28, "prop": .4}
 
     def layar(F, im, e, a, f):
         """mundur dari layar laptop/HP/TV yang masih memutar adegan sebelumnya"""
-        lalu = F.A[a["i"] - 1]; q = np.float32(e["layar"]) * [F.W, F.H]
+        lalu = F.A[a["i"] - 1]; q0 = q = np.float32(e["layar"]) * [F.W, F.H]; K = F.klip[a["klip"]]; T = F.t(a["klip"], f)
+        if e.get("ikut"): m = np.zeros((F.H, F.W), np.uint8); cv2.fillConvexPoly(m, np.int32(q), 1); K.mentah(0); G = K.gerak(m.astype(np.float32), K.indeks(T), 0); q0 = q @ G[:, :2].T + G[:, 2]
         if F._lalu[0] != a["i"]: F._lalu = (a["i"], F.adegan(lalu, a["f0"] - 1))
-        u = mulus((f - a["f0"]) / F.d(e.get("lama", 2))); x0, y0 = q.min(0); x1, y1 = q.max(0); z0 = max(F.W / (x1 - x0), F.H / (y1 - y0)) * 1.03; z = np.exp(np.log(z0) * (1 - u)); c0 = np.float32([(x0 + x1) / 2, (y0 + y1) / 2]); w = (1 - 1 / z) / (1 - 1 / z0 + 1e-9)
+        u = mulus((f - a["f0"]) / F.d(e.get("lama", 2))); x0, y0 = q0.min(0); x1, y1 = q0.max(0); z0 = max(F.W / (x1 - x0), F.H / (y1 - y0)) * 1.03; z = np.exp(np.log(z0) * (1 - u)); c0 = np.float32([(x0 + x1) / 2, (y0 + y1) / 2]); w = (1 - 1 / z) / (1 - 1 / z0 + 1e-9)
         c = c0 * w + np.float32([F.W / 2, F.H / 2]) * (1 - w); M = np.float32([[z, 0, F.W / 2 - z * c[0]], [0, z, F.H / 2 - z * c[1]]]); o = cv2.warpAffine(im, M, (F.W, F.H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        Q = (q * z + M[:, 2]).astype(np.float32); P = cv2.getPerspectiveTransform(np.float32([[0, 0], [F.W, 0], [F.W, F.H], [0, F.H]]), Q); isi = cv2.warpPerspective(F._lalu[1], P, (F.W, F.H), flags=cv2.INTER_AREA)
+        Q = (q0 * z + M[:, 2]).astype(np.float32); P = cv2.getPerspectiveTransform(np.float32([[0, 0], [F.W, 0], [F.W, F.H], [0, F.H]]), Q); isi = cv2.warpPerspective(F._lalu[1], P, (F.W, F.H), flags=cv2.INTER_AREA)
         m = np.zeros((F.H, F.W), np.uint8); cv2.fillConvexPoly(m, np.round(np.clip(Q, -9e3, 9e3) * 16).astype(np.int32), 255, cv2.LINE_AA, 4); m = m.astype(np.float32) / 255
-        for d in e.get("depan", []): m = m * (1 - cv2.warpAffine(F.klip[a["klip"]].alpha(d, 0), M, (F.W, F.H)))
+        if e.get("masker"): m = m * cv2.warpAffine(K.alpha(e["masker"], T), M, (F.W, F.H))
+        for d in e.get("depan", []): m = m * (1 - cv2.warpAffine(K.alpha(d, T), M, (F.W, F.H)))
         return campur(o, isi, m)
 
     # ---- satu frame -----------------------------------------------------
@@ -258,10 +274,11 @@ class Film:
         elif a.get("hud") is not None and a["hud"] is not False: v = a["hud"]; im = huruf.hud(im.copy(), H.get("kiri", "vlog"), H.get("kecil", "day in my life ★"), *(v if isinstance(v, list) else (v.get("jam", ""), v.get("teks", ""))), H.get("y", .49))
         return im
 
-    def siapkan(F):
+    def siapkan(F, hanya=None):
         """hitung semua masker sekali di muka (disimpan di .cache); proses render tinggal membaca"""
         T = []; ada = lambda n, m, t: T.append((n, m, t))
         for a in F.A:
+            if hanya and not {a["i"], a["i"] - 1} & hanya: continue
             n, akh = a["klip"], F.f(a["b1"]) - 1; m = a.get("masuk") or {}; j = m.get("jenis"); lalu = F.A[a["i"] - 1] if a["i"] else None; f0 = F.t(n, a["f0"])
             for e in a.get("isi", []):
                 k = e["jenis"]; o = e.get("masker", "orang")
@@ -275,7 +292,8 @@ class Film:
             if j == "stiker": ada(n, m.get("masker", "orang"), f0)
             if j == "siluet": q = m.get("klip", lalu["klip"]); ada(q, m.get("masker", "orang"), F.t(q, a["f0"]))
             if j == "prop" and "benda" in m: ada(m["benda"]["klip"], m["benda"].get("masker", {"auto": "subject"}), 0)
-            if j == "layar": [ada(n, d, 0) for d in m.get("depan", [])]
+            if j == "layar": [ada(n, d, F.t(n, akh)) for d in m.get("depan", []) + [m["masker"]] * ("masker" in m)]
+            if j == "lubang": ada(lalu["klip"], m["masker"], F.t(lalu["klip"], a["f0"]))
         T.sort(key=lambda x: (x[0], str(x[1]), x[2]))
         for i, (n, m, t) in enumerate(T):
             K = F.klip[n]; print(f"\rmasker {i + 1}/{len(T)} ({n})   ", end="", flush=True)
@@ -292,6 +310,7 @@ class Film:
             if j == "portal": B(b - .55, "whoosh", 1.2)
             if j == "benda": [B(b - L + x.get("mulai", 0) - .1, "pop" if x.get("dari") == "pop" else "whoosh", .8) for x in m["benda"]]; B(b, "jepret", .7)
             if j == "zoom": B(b - .45, "whoosh")
+            if j == "lubang": B(b - L * .6, "whoosh", 1.1)
             if j in ("siluet", "stiker"): B(b - L, "jepret", .8)
             if j == "layar": B(b, "whoosh")
             if j == "prop": B(b - L, "whoosh", .7)
@@ -342,9 +361,12 @@ def _potong(x):
     q.stdin.close(); assert q.wait() == 0; _lepas(); return i
 
 
-def kolam(proyek, skala, F, kerja, tugas):
+def _ukuran(p): r = cv2.VideoCapture(p); return tuple(int(r.get(x)) for x in (cv2.CAP_PROP_FRAME_WIDTH, cv2.CAP_PROP_FRAME_HEIGHT, cv2.CAP_PROP_FRAME_COUNT))
+
+
+def kolam(proyek, skala, F, kerja, tugas, hanya=None):
     """satu tugas per adegan, dikerjakan beberapa proses; ±1,5 GB memori per proses di 1080p"""
-    F.siapkan()
+    F.siapkan(hanya)
     gb = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_AVPHYS_PAGES") / 2 ** 30; n = max(1, min(os.cpu_count() or 1, int(gb / 2.5), len(tugas)))
     with mp.get_context("spawn").Pool(n, _siap, (proyek, skala, n)) as P:
         for k, r in enumerate(P.imap(kerja, tugas, 1)): print(f"\r{k + 1}/{len(tugas)} adegan", end="", flush=True); yield r
@@ -380,7 +402,7 @@ def semua_masker(F, keluar):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("proyek"); ap.add_argument("--at"); ap.add_argument("--kisi")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("proyek"); ap.add_argument("--at"); ap.add_argument("--kisi"); ap.add_argument("--hanya")
     for x in ("lembar", "masker", "cepat"): ap.add_argument("--" + x, action="store_true")
     a = ap.parse_args(); skala = .5 if a.cepat or a.lembar else 1.; F = Film(a.proyek, skala); out = os.path.join(a.proyek, "out"); os.makedirs(out, exist_ok=True)
     if a.kisi: return kisi(F, a.kisi.split(","), out)
@@ -391,7 +413,10 @@ def main():
         return
     wav = os.path.join(out, "suara.wav"); F.suara(wav); mp4 = os.path.join(out, "cepat.mp4" if a.cepat else "video.mp4")
     d = os.path.join(a.proyek, ".cache", "bagian"); os.makedirs(d, exist_ok=True); f = [q["f0"] for q in F.A] + [F.n]
-    T = [(i, f[i], f[i + 1], os.path.join(d, f"{i:03d}.mp4")) for i in range(len(F.A)) if f[i + 1] > f[i]]; list(kolam(a.proyek, skala, F, _potong, T))
+    T = [(i, f[i], f[i + 1], os.path.join(d, f"{i:03d}.mp4")) for i in range(len(F.A)) if f[i + 1] > f[i]]
+    S = {i for x in a.hanya.split(",") for i in range(int(x.split("-")[0]), int(x.split("-")[-1]) + 1)} if a.hanya else None
+    if S: S |= {i for i, m, n, p in T if not os.path.exists(p) or _ukuran(p) != (F.W, F.H, n - m)}  # potongan lama yang tidak cocok ikut dirender
+    list(kolam(a.proyek, skala, F, _potong, [t for t in T if not S or t[0] in S], S))
     daftar = os.path.join(d, "daftar.txt"); open(daftar, "w").writelines(f"file '{os.path.basename(t[3])}'\n" for t in T)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-i", daftar, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", mp4], check=True)
     print(f"{mp4}  {F.n / F.fps:.2f} dtk  {F.W}x{F.H}")

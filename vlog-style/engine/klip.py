@@ -81,8 +81,20 @@ class Klip:
 
     def frame(k, t, warna=True):
         p, v = k.posisi(max(0, t)); k.mentah(0); i = int(p * k.sfps + 1e-6); n = int(min(9, max(1, abs(v) * k.sfps / k.fps * .75)))
-        im = k.mentah(i) if n < 2 or k.foto else np.mean([k.mentah(i + j).astype(np.float32) for j in range(n)], 0).astype(np.uint8)  # laju tinggi → kabur gerak
+        if k.s.get("halus") and v < .95 and not k.foto: im = k._antara(i, p * k.sfps - i)
+        else: im = k.mentah(i) if n < 2 or k.foto else np.mean([k.mentah(i + j).astype(np.float32) for j in range(n)], 0).astype(np.uint8)  # laju tinggi → kabur gerak
         return k.warnai(im) if warna else im
+
+    def _antara(k, i, u):
+        """gerak lambat halus: frame di antara dua frame sumber, dari aliran optiknya"""
+        a, b = k.mentah(i), k.mentah(i + 1)
+        if u < .04 or a is b: return a
+        s = 480 / max(k.W, k.H); q = [cv2.cvtColor(cv2.resize(x, None, fx=s, fy=s, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for x in (a, b)]
+        if getattr(k, "_dis", None) is None: k._dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); k._al = (None, None)
+        if k._al[0] != i: k._al = (i, [cv2.resize(k._dis.calc(x, y, None), (k.W, k.H)) / s for x, y in (q, q[::-1])])
+        X, Y = np.meshgrid(np.arange(k.W, dtype=np.float32), np.arange(k.H, dtype=np.float32)); A, B = k._al[1]
+        o = [cv2.remap(x, X - f[..., 0] * w, Y - f[..., 1] * w, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for x, f, w in ((a, A, u), (b, B, 1 - u))]
+        return cv2.addWeighted(o[0], 1 - u, o[1], u, 0)
 
     def warnai(k, im):
         """Kontras tegas + warna segar seperti referensi (p5 ±.05, p95 ±.90), dihitung sekali per klip agar tidak berdenyut."""
@@ -91,7 +103,7 @@ class Klip:
         if k._warna is None:
             L = cv2.cvtColor(cv2.resize(k.mentah(0), (320, 180)), cv2.COLOR_BGR2GRAY) / 255.; lo, hi = np.percentile(L, (4, 96))
             lo, hi = min(lo, .16) * .75, max(hi, .72) ; x = np.linspace(0, 1, 256); y = np.clip((x - lo * g) / (hi + (1 - hi) * (1 - .55 * g) - lo * g), 0, 1)
-            y = y * (1 - .28 * g) + (.5 - .5 * np.cos(np.pi * y)) * .28 * g; k._warna = (np.clip(y, 0, 1) * 255 + .5).astype(np.uint8)
+            y = y ** (1 / k.s.get("terang", 1)); y = y * (1 - .28 * g) + (.5 - .5 * np.cos(np.pi * y)) * .28 * g; k._warna = (np.clip(y, 0, 1) * 255 + .5).astype(np.uint8)
         o = cv2.LUT(im, k._warna); kecil = cv2.resize(o, (k.W // 8, k.H // 8), interpolation=cv2.INTER_AREA)
         lo = cv2.resize(cv2.GaussianBlur(kecil, (0, 0), k.H / 8 / 45), (k.W, k.H)); o = cv2.addWeighted(o, 1 + .16 * g, lo, -.16 * g, 0)
         h = cv2.cvtColor(o, cv2.COLOR_BGR2HSV); s = h[..., 1].astype(np.float32) / 255; h[..., 1] = (np.clip(s * (1 + .30 * g * (1 - s)), 0, 1) * 255).astype(np.uint8)
@@ -117,13 +129,39 @@ class Klip:
             if n > 2: a = np.where(cv2.dilate((lab == 1 + st[1:, 4].argmax()).astype(np.uint8), np.ones((9, 9))) > 0, a, 0).astype(np.uint8)
         return a.astype(np.float32) / 255
 
+    def _langit(k, i, batas):
+        """alpha semua yang ada DI DEPAN langit (pohon, tiang, gedung, kabel); batas = garis cakrawala, di bawahnya bukan langit"""
+        im = k.mentah(i).astype(np.float32); b, gr, r = cv2.split(im); lo = lambda x, a, c: np.clip((x - a) / (c - a), 0, 1)
+        s = lo(b, 150, 185) * lo(b - r, -14, -4) * lo(gr, 110, 140); y = np.arange(k.H)[:, None] / k.H; s = s * lo(-y, -batas, -batas + .02)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx((s > .5).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((k.H // 200 * 2 + 1,) * 2)))
+        ok = np.r_[False, (st[1:, 4] > k.W * k.H * .004) & (st[1:, 1] < k.H * .08)]; return 1 - s * cv2.dilate(ok[lab].astype(np.float32), np.ones((5, 5)))
+
+    def gerak(k, a, i, i0):
+        """matriks 2x3 gerak kamera di sekitar masker `a` (dari frame i0) sampai frame i, dilacak frame demi frame"""
+        key = hashlib.sha1(a.tobytes()).hexdigest()[:12]; J = k.__dict__.setdefault("_jalur", {}); p = os.path.join(k.cache, f"g{i0}-{key}.npy")
+        if key not in J: J[key] = list(np.load(p)) if os.path.exists(p) else [np.eye(3)]
+        L = J[key]; n0 = len(L); s = 540 / k.W; ab = lambda j: cv2.cvtColor(cv2.resize(k.mentah(j), None, fx=s, fy=s, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+        while len(L) <= i - i0:
+            j = i0 + len(L); x, y = ab(j - 1), ab(j); m = cv2.warpAffine(cv2.dilate(cv2.resize(a, x.shape[::-1]), np.ones((41, 41))), (np.diag([s, s, 1]) @ L[-1] @ np.diag([1 / s, 1 / s, 1]))[:2], x.shape[::-1])
+            q = cv2.goodFeaturesToTrack(x, 300, .01, 5, mask=(m > .2).astype(np.uint8)); M = None
+            if q is not None and len(q) > 7:
+                r, ok, _ = cv2.calcOpticalFlowPyrLK(x, y, q, None, winSize=(31, 31), maxLevel=4); ok = ok.ravel() > 0
+                if ok.sum() > 7: M, _ = cv2.estimateAffinePartial2D(q[ok], r[ok], ransacReprojThreshold=1.5)
+            M = np.eye(3) if M is None else np.vstack([M, [0, 0, 1]]); L.append(np.diag([1 / s, 1 / s, 1]) @ M @ np.diag([s, s, 1]) @ L[-1])
+        if len(L) > n0: os.makedirs(k.cache, exist_ok=True); np.save(p, np.array(L))
+        return L[max(0, i - i0)][:2]
+
     def alpha(k, m, t=0.):
         """m: "orang", nama di `masker`, atau spec masking-style ({"sam":…}, {"poly":…}, {"auto":"subject"}); null = seluruh layar."""
         if m is None: return np.ones((k.H, k.W), np.float32)
         if m == "orang": return k.orang(t)
         sp = k.masker.get(m, m) if isinstance(m, str) else m
         if isinstance(sp, str): return k.alpha(sp, t)
-        sp = dict(sp); hidup = sp.pop("hidup", False); i = k.indeks(t) if hidup else int(sp.pop("pada", 0) * getattr(k, "sfps", k.fps)); k.mentah(i); i = min(i, len(k.buf) - 1)
+        sp = dict(sp); k.mentah(0)
+        if "langit" in sp: i = k.indeks(t); k.mentah(i); return k._langit(min(i, len(k.buf) - 1), sp["langit"])
+        if sp.pop("ikut", False):  # kamera digenggam: masker satu frame, digeser mengikuti kamera
+            i0 = int(sp.get("pada", 0) * k.sfps); i = k.indeks(t); k.mentah(i); a = k.alpha(sp, 0); return cv2.warpAffine(a, k.gerak(a, min(i, len(k.buf) - 1), i0), (k.W, k.H))
+        hidup = sp.pop("hidup", False); i = k.indeks(t) if hidup else int(sp.pop("pada", 0) * getattr(k, "sfps", k.fps)); k.mentah(i); i = min(i, len(k.buf) - 1)
         kk = (i, json.dumps(sp, sort_keys=True))
         if kk not in k._still:
             if len(k._still) > 6: k._still.pop(next(iter(k._still)))
@@ -143,11 +181,11 @@ class Klip:
         i = k.indeks(t); q = k._quad; return None if i >= len(q) and not len(q) else (q[min(i, len(q) - 1)] if np.isfinite(q[min(i, len(q) - 1)]).all() else None)
 
     def _lacak(k):
-        p = os.path.join(k.cache, "tangan.npy")
+        satu = bool(k.s.get("jepit")); p = os.path.join(k.cache, "jepit.npy" if satu else "tangan.npy")
         if os.path.exists(p): return np.load(p) * np.float32([k.W, k.H])
         import mediapipe as mp
         from mediapipe.tasks.python import BaseOptions, vision
-        o = vision.HandLandmarkerOptions(base_options=BaseOptions(model_asset_path=os.path.join(MODELS, "hand_landmarker.task")), num_hands=2, running_mode=vision.RunningMode.VIDEO,
+        o = vision.HandLandmarkerOptions(base_options=BaseOptions(model_asset_path=os.path.join(MODELS, "hand_landmarker.task")), num_hands=1 if satu else 2, running_mode=vision.RunningMode.VIDEO,
                                          min_hand_detection_confidence=.3, min_tracking_confidence=.3, min_hand_presence_confidence=.3)
         Q = []; k.mentah(0); n = int(12 * k.sfps); s = 960 / max(k.W, k.H)
         with vision.HandLandmarker.create_from_options(o) as d:
@@ -156,7 +194,8 @@ class Klip:
                 if i >= len(k.buf): break
                 im = cv2.cvtColor(cv2.resize(k.buf[i], None, fx=s, fy=s, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
                 h = sorted([[(a.x, a.y) for a in q] for q in d.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=im), int(i * 1000 / k.sfps)).hand_landmarks], key=lambda q: q[9][0])
-                Q.append([h[0][8], h[1][8], h[1][4], h[0][4]] if len(h) == 2 else [[np.nan] * 2] * 4)
+                if satu: Q.append([h[0][6], h[0][8], h[0][4], h[0][3]] if h else [[np.nan] * 2] * 4)  # celah telunjuk-jempol satu tangan
+                else: Q.append([h[0][8], h[1][8], h[1][4], h[0][4]] if len(h) == 2 else [[np.nan] * 2] * 4)
         Q = np.array(Q, np.float32); ok = np.isfinite(Q).all((1, 2)); x = np.arange(len(Q))
         if ok.sum() < 5: raise SystemExit(f"klip '{k.nama}': kedua tangan tidak terdeteksi; isi `titik` di adegan itu")
         a, b = x[ok][0], x[ok][-1]

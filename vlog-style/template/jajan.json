@@ -1,0 +1,718 @@
+{
+ "ukuran": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "bpm": 128,
+ "turun": 8,
+ "lagu": "auto",
+ "efek": 1,
+ "klip": {
+  "teman_a": {
+   "file": "klip/teman.mp4",
+   "mulai": 1.35
+  },
+  "teman_b": {
+   "file": "klip/teman.mp4",
+   "mulai": 4.62,
+   "laju": [
+    [
+     0,
+     2.6
+    ],
+    [
+     0.75,
+     2.4
+    ],
+    [
+     1.15,
+     0.62
+    ],
+    [
+     3.5,
+     0.62
+    ]
+   ],
+   "halus": true,
+   "jepit": true
+  },
+  "kota1": {
+   "file": "klip/lokasi.mp4",
+   "mulai": 9.3,
+   "masker": {
+    "depan": {
+     "langit": 0.42
+    }
+   }
+  },
+  "kota2": {
+   "file": "klip/lokasi.mp4",
+   "mulai": 1.3,
+   "masker": {
+    "depan": {
+     "langit": 0.42
+    }
+   }
+  },
+  "kota3": {
+   "file": "klip/lokasi.mp4",
+   "mulai": 12.85,
+   "laju": [
+    [
+     0,
+     1.9
+    ],
+    [
+     1.5,
+     1.5
+    ],
+    [
+     2.4,
+     0.35
+    ],
+    [
+     4,
+     0.3
+    ]
+   ],
+   "halus": true,
+   "masker": {
+    "depan": {
+     "langit": 0.5
+    }
+   }
+  },
+  "gerobak": {
+   "file": "klip/susur.mp4",
+   "mulai": 0.35,
+   "masker": {
+    "tutup": {
+     "sam": {
+      "points": [
+       [
+        0.59,
+        0.62,
+        1
+       ],
+       [
+        0.62,
+        0.72,
+        1
+       ]
+      ],
+      "box": [
+       0.43,
+       0.55,
+       0.76,
+       0.76
+      ]
+     },
+     "pada": 0.55,
+     "ikut": true
+    }
+   }
+  },
+  "sendok": {
+   "file": "klip/racik.mp4",
+   "mulai": 3.3
+  },
+  "meja": {
+   "file": "klip/racik.mp4",
+   "mulai": 12.0,
+   "masker": {
+    "termos": {
+     "sam": {
+      "box": [
+       0.23,
+       0.28,
+       0.83,
+       0.585
+      ]
+     },
+     "feather": 1
+    },
+    "g1": {
+     "sam": {
+      "box": [
+       0.45,
+       0.56,
+       0.69,
+       0.73
+      ]
+     },
+     "feather": 1
+    },
+    "g2": {
+     "sam": {
+      "box": [
+       0.775,
+       0.535,
+       1,
+       0.7
+      ]
+     },
+     "feather": 1
+    },
+    "g3": {
+     "sam": {
+      "box": [
+       0.685,
+       0.635,
+       0.95,
+       0.815
+      ]
+     },
+     "feather": 1
+    },
+    "kaleng": {
+     "sam": {
+      "box": [
+       0,
+       0.56,
+       0.72,
+       1
+      ],
+      "points": [
+       [
+        0.1,
+        0.95,
+        1
+       ],
+       [
+        0.45,
+        0.95,
+        1
+       ],
+       [
+        0.3,
+        0.8,
+        1
+       ],
+       [
+        0.5,
+        0.8,
+        1
+       ]
+      ]
+     },
+     "feather": 1
+    },
+    "toples": {
+     "sam": {
+      "box": [
+       0.71,
+       0.81,
+       1,
+       1
+      ]
+     },
+     "feather": 1
+    }
+   }
+  },
+  "esserut": {
+   "file": "klip/racik.mp4",
+   "mulai": 37.9,
+   "laju": 1.6
+  },
+  "sirup": {
+   "file": "klip/sirup.mp4",
+   "mulai": 0
+  },
+  "susu": {
+   "file": "klip/sirup.mp4",
+   "mulai": 14.0,
+   "laju": 1.3
+  },
+  "merah": {
+   "file": "klip/selai.mp4",
+   "mulai": 3.75,
+   "laju": 1.5
+  },
+  "kacang": {
+   "file": "klip/topping.mp4",
+   "mulai": 0.25,
+   "laju": 1.5
+  },
+  "rapat": {
+   "file": "klip/topping.mp4",
+   "mulai": 6.9,
+   "laju": 2.2
+  },
+  "nunggu": {
+   "file": "klip/teman.mp4",
+   "mulai": 3.05,
+   "laju": 0.48,
+   "halus": true
+  },
+  "p1": {
+   "file": "klip/racik.mp4",
+   "mulai": 16.9
+  },
+  "p2": {
+   "file": "klip/sirup.mp4",
+   "mulai": 0.3
+  },
+  "p3": {
+   "file": "klip/selai.mp4",
+   "mulai": 2.6
+  },
+  "dapat": {
+   "file": "klip/geser.mp4",
+   "mulai": 2.0,
+   "crop": {
+    "center": [
+     0.68,
+     0.35
+    ],
+    "zoom": 1.9
+   },
+   "terang": 1.5
+  },
+  "videotron": {
+   "file": "klip/lokasi.mp4",
+   "mulai": 13.45,
+   "masker": {
+    "layar": {
+     "sam": {
+      "points": [
+       [
+        0.6,
+        0.3,
+        1
+       ],
+       [
+        0.5,
+        0.33,
+        1
+       ],
+       [
+        0.7,
+        0.36,
+        1
+       ],
+       [
+        0.6,
+        0.42,
+        0
+       ],
+       [
+        0.35,
+        0.3,
+        0
+       ]
+      ]
+     },
+     "ikut": true,
+     "feather": 1
+    }
+   }
+  },
+  "pamit": {
+   "file": "klip/teman.mp4",
+   "mulai": 6.32,
+   "laju": 0.85,
+   "halus": true
+  },
+  "p4": {
+   "file": "klip/selai.mp4",
+   "mulai": 2.95
+  }
+ },
+ "adegan": [
+  {
+   "klip": "teman_a",
+   "lama": 4.5,
+   "isi": [
+    {
+     "jenis": "kilat",
+     "beat": [
+      1.0,
+      1.6
+     ],
+     "pola": [
+      1,
+      1,
+      0,
+      0.8,
+      0.4,
+      0
+     ]
+    },
+    {
+     "jenis": "judul",
+     "teks": "PISANG",
+     "beat": [
+      0.75,
+      2.6
+     ],
+     "y": 0.2,
+     "tinggi": 0.17
+    },
+    {
+     "jenis": "judul",
+     "teks": "IJO",
+     "beat": [
+      2.6,
+      4.5
+     ],
+     "y": 0.2,
+     "tinggi": 0.17,
+     "lebar": 0.62
+    }
+   ]
+  },
+  {
+   "klip": "teman_b",
+   "lama": 3.5
+  },
+  {
+   "klip": "kota1",
+   "lama": 1.5,
+   "hud": [
+    "12:00",
+    "jalan-jalan"
+   ],
+   "masuk": {
+    "jenis": "portal",
+    "buka": 7,
+    "mulai": 1.05
+   },
+   "isi": [
+    {
+     "jenis": "kata",
+     "teks": "NAMA",
+     "masker": "depan",
+     "penuh": true,
+     "y": 0.125,
+     "warna": "#FFFAE4",
+     "bayang": 0.75
+    },
+    {
+     "jenis": "kata",
+     "teks": "KOTA",
+     "masker": "depan",
+     "penuh": true,
+     "y": 0.265,
+     "warna": "#FFFAE4",
+     "bayang": 0.75
+    }
+   ]
+  },
+  {
+   "klip": "kota2",
+   "lama": 1,
+   "hud": [
+    "12:00",
+    "jalan-jalan"
+   ],
+   "isi": [
+    {
+     "jenis": "kata",
+     "teks": "NAMA",
+     "masker": "depan",
+     "penuh": true,
+     "y": 0.125,
+     "warna": "#FFFAE4",
+     "bayang": 0.75
+    },
+    {
+     "jenis": "kata",
+     "teks": "KOTA",
+     "masker": "depan",
+     "penuh": true,
+     "y": 0.265,
+     "warna": "#FFFAE4",
+     "bayang": 0.75
+    }
+   ]
+  },
+  {
+   "klip": "kota3",
+   "lama": 4,
+   "hud": [
+    "12:00",
+    "jalan-jalan"
+   ],
+   "isi": [
+    {
+     "jenis": "kata",
+     "teks": "NAMA",
+     "masker": "depan",
+     "penuh": true,
+     "y": 0.125,
+     "warna": "#FFFAE4",
+     "bayang": 0.75
+    },
+    {
+     "jenis": "kata",
+     "teks": "KOTA",
+     "masker": "depan",
+     "penuh": true,
+     "y": 0.265,
+     "warna": "#FFFAE4",
+     "bayang": 0.75
+    }
+   ]
+  },
+  {
+   "klip": "gerobak",
+   "lama": 2.5,
+   "hud": [
+    "12:01",
+    "cari yang seger"
+   ],
+   "masuk": {
+    "jenis": "zoom"
+   }
+  },
+  {
+   "klip": "sendok",
+   "lama": 2.5,
+   "hud": [
+    "12:01",
+    "mulai diracik"
+   ],
+   "masuk": {
+    "jenis": "lubang",
+    "masker": "tutup",
+    "lama": 1.4
+   }
+  },
+  {
+   "klip": "meja",
+   "lama": 1.5,
+   "hud": [
+    "12:01",
+    "mulai diracik"
+   ],
+   "masuk": {
+    "jenis": "benda",
+    "lama": 1.6,
+    "benda": [
+     {
+      "masker": "termos",
+      "dari": "kiri",
+      "mulai": 0
+     },
+     {
+      "masker": "g2",
+      "dari": "atas",
+      "mulai": 0.4
+     },
+     {
+      "masker": "g1",
+      "dari": "atas",
+      "mulai": 0.55
+     },
+     {
+      "masker": "g3",
+      "dari": "atas",
+      "mulai": 0.7
+     },
+     {
+      "masker": "kaleng",
+      "dari": "bawah",
+      "mulai": 0.3
+     },
+     {
+      "masker": "toples",
+      "dari": "kanan",
+      "mulai": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "klip": "esserut",
+   "lama": 1.5,
+   "hud": [
+    "12:02",
+    "es serut"
+   ]
+  },
+  {
+   "klip": "sirup",
+   "lama": 2,
+   "stop": [
+    0.0,
+    1.1,
+    2.75,
+    5.4
+   ],
+   "tiap": 0.5,
+   "hud": [
+    "12:02",
+    "sirup merah"
+   ]
+  },
+  {
+   "klip": "susu",
+   "lama": 1,
+   "hud": [
+    "12:02",
+    "susu kental manis"
+   ]
+  },
+  {
+   "klip": "merah",
+   "lama": 1,
+   "hud": [
+    "12:03",
+    "topping merah"
+   ]
+  },
+  {
+   "klip": "kacang",
+   "lama": 1,
+   "hud": [
+    "12:03",
+    "kacang"
+   ]
+  },
+  {
+   "klip": "rapat",
+   "lama": 1,
+   "hud": [
+    "12:03",
+    "tutup rapat"
+   ]
+  },
+  {
+   "klip": "nunggu",
+   "lama": 3,
+   "hud": [
+    "12:04",
+    "yang nungguin"
+   ],
+   "masuk": {
+    "jenis": "zoom"
+   },
+   "isi": [
+    {
+     "jenis": "panel",
+     "klip": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "beat": [
+      0.75,
+      1.5,
+      2.25
+     ]
+    }
+   ]
+  },
+  {
+   "klip": "p4",
+   "lama": 1.25,
+   "hud": [
+    "12:04",
+    "yang nungguin"
+   ],
+   "isi": [
+    {
+     "jenis": "orang",
+     "klip": "nunggu",
+     "skala": 1.3,
+     "di": [
+      0.5,
+      1.33
+     ]
+    }
+   ]
+  },
+  {
+   "klip": "dapat",
+   "lama": 2.75,
+   "hud": [
+    "12:04",
+    "dapet !!"
+   ],
+   "masuk": {
+    "jenis": "siluet",
+    "klip": "nunggu"
+   }
+  },
+  {
+   "klip": "videotron",
+   "lama": 4.5,
+   "hud": [
+    "12:05",
+    "eh, masuk videotron"
+   ],
+   "masuk": {
+    "jenis": "layar",
+    "layar": [
+     [
+      0.4,
+      0.2
+     ],
+     [
+      0.76,
+      0.255
+     ],
+     [
+      0.755,
+      0.395
+     ],
+     [
+      0.435,
+      0.372
+     ]
+    ],
+    "lama": 1.6,
+    "ikut": true,
+    "masker": "layar"
+   },
+   "isi": [
+    {
+     "jenis": "hantu",
+     "klip": "teman_b",
+     "waktu": [
+      0.95,
+      1.25,
+      1.55
+     ],
+     "beat": [
+      3,
+      4.5
+     ],
+     "sela": 6
+    }
+   ]
+  },
+  {
+   "klip": "pamit",
+   "lama": 5,
+   "hud": [
+    "12:05",
+    "pulang"
+   ],
+   "masuk": {
+    "jenis": "stiker"
+   },
+   "isi": [
+    {
+     "jenis": "gelap",
+     "beat": [
+      1.9,
+      5
+     ]
+    },
+    {
+     "jenis": "penutup",
+     "beat": [
+      2.2,
+      5
+     ],
+     "kiri": "sampai",
+     "tengah": "★ makasih udah nonton !! ★",
+     "kanan": "jumpa"
+    }
+   ]
+  }
+ ]
+}

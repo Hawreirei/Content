@@ -65,6 +65,8 @@ Rekam 5–8 detik per klip, 4K atau 1080p, 30/60 fps, semua dengan arah layar ya
 - **`klip`**: `"nama": "berkas"` atau `{file, mulai (dtk), laju, crop {center, zoom}, warna, suara (0–1, pakai suara aslinya), utama, masker}`.
   - `laju`: angka, atau `[[beat, laju], …]`. Di atas ±1,5 otomatis kabur gerak.
   - `masker`: nama → spec masking-style (`sam`, `poly`, `auto`, `not`, `minus`, …; lihat kepala `masking-style/engine/masks.py`). **Koordinat 0..1 terhadap layar** (baca dari `--kisi`). `pada: dtk` = ambil masker dari detik itu; `hidup: true` = dihitung ulang tiap frame (lambat).
+  - `ikut: true` (+ `pada: dtk`) = masker satu frame yang mengikuti gerak kamera genggam. `{"langit": 0.42}` = semua yang ada di depan langit (pohon, tiang, gedung), dihitung tiap frame; angkanya garis cakrawala.
+  - `halus: true` = gerak lambat dihaluskan (untuk `laju` di bawah 1). `jepit: true` = `portal` dari celah telunjuk-jempol SATU tangan.
   - masker `"orang"` selalu tersedia (matting video, ikut bergerak). `utama: false` bila semua orang harus ikut.
   - Satu berkas boleh jadi beberapa klip dengan `mulai` berbeda.
 - **`adegan`**: `{klip, lama, hud: [jam, kegiatan], masuk, isi, stop + tiap, dorong: [1, 1.04]}`. Tanpa `hud` = HUD tidak tampil. `stop` = daftar detik atau nama klip.
@@ -73,16 +75,17 @@ Rekam 5–8 detik per klip, 4K atau 1080p, 30/60 fps, semua dengan arah layar ya
 | jenis | isi |
 |---|---|
 | `portal` | `buka` (6 frame), `titik: [[dtk, [[x,y]×4]], …]` bila deteksi tangan gagal: telunjuk kiri, telunjuk kanan, jempol kanan, jempol kiri |
+| `lubang` | `masker` benda di adegan SEBELUMNYA (tutup, piring, papan): benda itu jadi lubang ke adegan ini lalu menelan layar; `lama` |
 | `benda` | `lama`, `kilat` (frame), `benda: [{masker, dari: kiri/kanan/atas/bawah/pop, mulai, lama, lenting}]` (terakhir = paling depan) |
 | `zoom` · `stiker` · `siluet` · `prop` | `siluet`: `klip` bila orangnya berasal dari `isi: orang`. `prop`: memakai `tas` dari `belanja`, atau `benda: {klip, masker, di, tinggi}` |
-| `layar` | `layar: [[x,y]×4]` kiri-atas, kanan-atas, kanan-bawah, kiri-bawah; `lama`; `depan: [masker]` yang menutupi layar |
+| `layar` | `layar: [[x,y]×4]` kiri-atas, kanan-atas, kanan-bawah, kiri-bawah; `lama`; `depan: [masker]` yang menutupi layar; `ikut: true` bila kameranya bergerak; `masker` = bagian layar yang tidak tertutup daun/tiang |
 
 - **`isi`** (efek di dalam adegan, `beat: [mulai, selesai]` dihitung dari awal adegan):
 
 | jenis | isi |
 |---|---|
 | `judul` | `teks, lebar, tinggi, y`. Kata pendek terbaik (3–9 huruf) |
-| `kata` | `teks` sama di semua adegan berurutan, `arah: kanan/kiri`, `penuh` |
+| `kata` | `teks` sama di semua adegan berurutan, `arah: kanan/kiri`, `penuh`, `warna: "#rrggbb"`, `bayang` 0–1 (langit terang) |
 | `kilat` | `kosong` (klip ruangan kosong) |
 | `panel` | `klip: […]`, `beat: […]` satu per kotak, `ukuran` |
 | `orang` | `klip`, waktunya melanjutkan adegan sebelumnya; `skala, di` |
@@ -91,6 +94,23 @@ Rekam 5–8 detik per klip, 4K atau 1080p, 30/60 fps, semua dengan arah layar ya
 | `hantu` | `klip`, `waktu: [dtk, …]` |
 | `gelap` · `penutup` | `penutup`: `kiri, tengah, kanan` |
 
+### Kalau rekamannya seadanya
+
+Terbukti dengan 8 klip jajanan (genggam, tanpa tripod, tanpa klip khusus). Cari pengganti di bahan yang ada, jangan memaksakan adegan "di rumah":
+
+| Trik referensi | Pengganti |
+|---|---|
+| bingkai dua tangan | satu tangan mencubit ke arah kamera (`jepit`) |
+| kata di belakang orang berjalan | kata di langit, tersingkap saat kamera menyapu lewat pohon/tiang (`{"langit": …}` + `penuh` + `bayang`) |
+| laptop | videotron, papan kosong, HP, kaca (`layar` + `ikut`) |
+| makanan habis satu per satu | makanan **dirakit** satu per satu (`stop`) |
+| potong pada benda yang sama | benda bundar/berwarna rata jadi `lubang` ke isinya |
+| lampu dimatikan | tangan menutup mata, lalu `gelap` |
+
+Contoh lengkapnya `template/jajan.json` (19 adegan, 45 beat; `mulai`, `sam`, dan `layar` harus disesuaikan dengan klipnya).
+
+Kamera genggam aman untuk `benda`, `judul`, `panel`, `orang`; benda lain beri `ikut`. Orang yang sebagian tertutup meja jangan dipindah ke latar kosong: bagian yang tertutup akan bolong. Besarkan dengan `skala` sampai bolongnya keluar layar.
+
 ## 5. Alat
 
 | Perintah | Guna |
@@ -98,7 +118,7 @@ Rekam 5–8 detik per klip, 4K atau 1080p, 30/60 fps, semua dengan arah layar ya
 | `sh tools/setup.sh` | sekali per mesin (±350 MB) |
 | `python3 tools/siap.py <proyek> klip…` | rotasi, fps, HDR iPhone dibereskan; `out/klip.jpg` + dugaan peran; draf `film.json` |
 | `python3 engine/vlog.py <proyek> --kisi a,b` | klip di atas kisi untuk membaca koordinat |
-| `… --masker` · `--lembar` · `--at 5,12.5` · `--cepat` | semua masker · 3 still per adegan · ukuran penuh · video setengah ukuran |
+| `… --masker` · `--lembar` · `--at 5,12.5` · `--hanya 0,14-17` · `--cepat` | semua masker · 3 still per adegan · ukuran penuh · render ulang adegan itu saja · video setengah ukuran |
 | `python3 engine/vlog.py <proyek>` | `out/video.mp4` H.264, ±−14 LUFS |
 | `python3 ../masking-style/tools/beats.py <proyek> lagu.mp3 --start 42` | lagu sendiri: BPM terdeteksi, mulai tepat di `turun` |
 

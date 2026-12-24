@@ -22,6 +22,8 @@ Lihat `out/klip.jpg`. Untuk tiap klip catat: perannya di resep, detik terbaiknya
 
 Salin adegan dari `$R/template/film.json` ke `film.json` proyek; buang yang klipnya tidak ada, jangan memaksakan klip ke trik yang tidak cocok. Minimal: 1 pembuka, `kata` berjalan, 4 trik `masuk` berbeda, penutup. **Trik yang sama tidak dua kali berturut-turut.** Tidak ada klip tangan → pembukanya `judul` di belakang orang + `kilat`, lalu `zoom` atau potong.
 
+**Klipnya seadanya (genggam, tanpa klip khusus)?** Jangan minta syuting ulang dulu: baca "Kalau rekamannya seadanya" di STYLE.md, mulai dari `$R/template/jajan.json`, dan cari pengganti tiap trik di klip yang ada.
+
 - `judul`: 1–2 kata yang diucapkan atau maksud videonya. `kata`: nama kota/tempat, 4–7 huruf.
 - HUD: jam naik terus sepanjang video dan masuk akal dengan cahayanya; kegiatan 1–3 kata.
 - Klip `kata`: sambungkan posisi orang. Akhir klip 1 di x = 0,25 berarti `mulai` klip 2 saat orangnya di x ≈ 0,25.
@@ -33,6 +35,7 @@ python3 $R/engine/vlog.py <proyek> --masker                      # semua masker 
 python3 $R/engine/vlog.py <proyek> --lembar                      # 3 still per adegan
 python3 $R/engine/vlog.py <proyek> --at 4.8,13.5                 # tepi potongan di ukuran penuh
 python3 $R/engine/vlog.py <proyek>                               # video
+python3 $R/engine/vlog.py <proyek> --hanya 0,14-17               # sesudah perbaikan: adegan yang berubah saja
 ```
 
 Lagu dari user: `python3 $R/../masking-style/tools/beats.py <proyek> lagu.mp3 --start <dtk>` sebelum render.
@@ -45,6 +48,7 @@ Lagu dari user: `python3 $R/../masking-style/tools/beats.py <proyek> lagu.mp3 --
 - [ ] Tidak ada sisa latar lama di tepi orang pada `panel` dan `orang`.
 - [ ] HUD terbaca di semua adegan, jamnya berurutan.
 - [ ] Lihat frame-frame di sekitar tiap transisi (tiap 2 frame), bukan hanya `--lembar`.
+- [ ] Kode QR, nomor telepon, pelat nomor, dan wajah orang lewat tidak jadi pusat perhatian; geser `crop`/`mulai` atau sebutkan ke user.
 - [ ] Orangnya tetap wajar: jangan mengubah wajah, tubuh, atau pakaian. Latar pengganti di `panel`/`orang` memakai tempat dari klip user sendiri.
 
 Kirim `out/video.mp4`, sebutkan trik yang dipakai, klip yang tidak terpakai, dan satu klip tambahan yang paling menaikkan hasilnya.
