@@ -23,6 +23,7 @@ class Room:
         self.S, self.vp = S, np.array(vp) * S
         l, t, r, b = back; self.l, self.r = l * self.w - self.vp[0], r * self.w - self.vp[0]; self.t, self.b = t * self.h - self.vp[1], b * self.h - self.vp[1]
         self.keep = MaskSet((self.base * 255).astype(np.uint8), None, ".", None, [path, os.path.getmtime(path)])._make(nopaint) if nopaint else None
+        if nopaint: self.keep = grade.trim(self.base, self.keep)
         self.tex, self.discs = {}, []
         for c, ax, tilt, speed in discs:
             c = np.array(c, float); th = np.deg2rad(tilt); a, b = ax

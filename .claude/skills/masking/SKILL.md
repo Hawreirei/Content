@@ -12,7 +12,7 @@ Saat user memberi foto, LANGSUNG kerjakan sampai video jadi. Tidak perlu bertany
 Di dalam repo: `R=$(git rev-parse --show-toplevel)/masking-style`. Kalau repo belum ada, tambahkan `Hawreirei/Content` lalu clone.
 
 ```bash
-sh $R/tools/setup.sh
+sh $R/tools/setup.sh   # + argumen `potret` bila fotonya berisi orang yang harus dipotong bersih
 sh $R/tools/new_edit.sh $R/../edits/<slug> <foto...>
 ```
 

@@ -75,6 +75,15 @@ Kalau latar semua fotonya sama persis, fotonya bukan lagi tempat berbeda, tetapi
 4. Tutup dengan zoom ke layar TV yang berisi frame pembuka.
 5. Kulit dan pakaian tetap warna asli (`protect`), berapa pun warna dindingnya.
 
+### Potongan orang yang bersih
+
+SAM + model subjek sering menyisakan latar di sela dua kepala, di bawah lengan, dan di belakang bahu. Untuk orang pakai `masks.portrait(foto, kotak)`; SAM cukup untuk memisahkan siapa kiri/kanan dan menyusun kamar kosong.
+
+1. **Periksa di atas hijau polos**, tiap foto setinggi ±1150 px, bukan di adegan jadi: latar merah di atas merah tidak kelihatan.
+2. Cari sisa dengan angka: piksel di dalam masker yang mirip kamar kosong (selisih < 22) dan piksel setengah tembus yang jauh dari tepi. Lalu perbesar 3-5x dengan bayangan diangkat (`x ** .4`).
+3. Celah yang terlalu gelap untuk model: poligon `BUANG` di `prep.py`. Bagian lensa kacamata yang memperlihatkan latar lama: alpha .2, bukan 0. Bingkai kacamata yang ikut hilang: garis tipis `BINGKAI`.
+4. Memori 8 GB per proses: satu per satu, hasil disimpan di `.cache/potret-XX.png`.
+
 ### Panggung 3D (`engine/stage.py`)
 
 Punya kamar kosong + potongan orang? Pakai `stage.py`, bukan `edit.json`. Kamar dihitung sebagai kotak (dinding belakang, lantai, langit-langit, dua sisi), tiap orang berdiri di kedalaman kakinya, jadi kamera boleh benar-benar bergerak. Contoh lengkap: `edits/kamar-kaset/film30.py` (`python3 film30.py --at 5,16.2` untuk still).
@@ -114,6 +123,7 @@ Punya kamar kosong + potongan orang? Pakai `stage.py`, bukan `edit.json`. Kamar 
 - **event**: `beat`, `clear` (hapus semua layer), `remove: [id]`, `add: [...]` (terakhir = paling depan).
 - **fx**: `light {mask, at, until | spans, gain, tint, glow}`, `flicker {mask, beats, depth}`, `pulse {mask, at, until, period, depth}`, `slide {mask, within, speed, at, until}`, `clouds {mask, speed, wobble}`. Waktu dalam beat video, kecepatan dalam px/frame.
 - **fx `spin`** `{center, axes, tilt, speed, except}`: putar isi elips di bidangnya (label piringan hitam); `axes` = jari-jari ÷ lebar foto, `speed` derajat/frame.
+- **garis barang (`nopaint`) boleh digambar longgar**: `grade.trim` melepas tepi yang warnanya sama dengan dinding di dekatnya. Lubang tembus (tengah piringan, sela gagang) dan kaca yang memantulkan dinding: kurangi dengan `minus`.
 - **grade cat**: `{paint: "#12b5b0", protect: "orang", nopaint: {...}, dim, vignette}` mengecat ulang dinding **merah** tanpa menyentuh orang; `dim`/`vignette` hanya meredupkan latar.
 - **layer tambahan**: `shadow: 0.55, shadow_px` (bayangan lembut agar potongan menapak); `photo: "@noise"` + `into` = semut TV.
 - **zoom** (tingkat atas): `{photo, mask, on, from, ease}`: kamera masuk ke `mask` (layar TV) yang berisi frame 0, sehingga akhir = awal.
@@ -124,7 +134,7 @@ Punya kamar kosong + potongan orang? Pakai `stage.py`, bukan `edit.json`. Kamar 
 
 | Perintah | Guna |
 |---|---|
-| `sh tools/setup.sh` | pasang pustaka + model segmentasi (sekali per mesin) |
+| `sh tools/setup.sh` | pasang pustaka + model segmentasi (sekali per mesin); `setup.sh potret` menambah BiRefNet-portrait (973 MB) untuk memotong orang |
 | `sh tools/new_edit.sh <proyek> foto…` | salin foto, draf `edit.json`, peta koordinat `out/photos.jpg` |
 | `python3 tools/beats.py <proyek> lagu.mp3 --start 42` | potong lagu tepat di ketukan, isi `bpm` |
 | `python3 engine/render.py <proyek> --masks` | semua masker di atas fotonya |

@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 import cv2, numpy as np
 A0=os.path.dirname(os.path.abspath(__file__)); os.chdir(A0); sys.path.insert(0, "../../masking-style/engine")
 from plate import fill_from
-from masks import Sam, guided, subject
+from masks import Sam, portrait, put, subject
 P='';T=os.environ.get("PREP_OUT", "out")+"/"; M=os.environ.get("PREP_OUT", ".")+"/"
 for d in (T, M+"masks", M+"photos"): os.makedirs(d, exist_ok=True)
 fs=sorted(glob.glob("photos/p*.jpg"));I=np.stack([cv2.imread(f)[...,::-1] for f in fs])
@@ -58,10 +58,11 @@ def dari_latar(B, n):
         sf = seen.astype(np.float32); lo = lambda x: cv2.GaussianBlur(x * sf[..., None], (0, 0), 40) / (cv2.GaussianBlur(sf, (0, 0), 40)[..., None] + 1e-4)
         gain = np.clip((lo(B) + 6) / (lo(U) + 6), .6, 1.35); gain = cv2.GaussianBlur(fill_from(gain.astype(np.float32) / 2, sf) * 2, (0, 0), 30)
         sh = (lum(B) + 3 < .84 * (lum(U * gain) + 3)) & (n < 12); seen = seen & (cv2.dilate(sh.astype(np.uint8), K(16)) == 0)
+    seen[952:1050, 425:725] = False   # sela antara dua kepala, tepat di pantulan lampu kilat: tambalannya kelihatan
     floor = np.zeros((H, W), np.uint8); cv2.fillPoly(floor, [np.int32([(425, 1840), (1130, 1840), (1420, 2353), (100, 2353)])], 1)
     seen = seen & ((floor == 0) | (n == 12)); sf = seen.astype(np.float32)
     c = np.clip((U[..., :1] - U[..., 1:].max(2, keepdims=True)) / np.maximum(U[..., :1], 20) / .5, 0, 1); gain = gain[..., 1:2] * (1 - c) + gain * c   # logam/abu-abu tidak ikut bergeser warna
-    f = cv2.GaussianBlur(sf, (0, 0), 7)[..., None] * sf[..., None]
+    f = np.clip(cv2.distanceTransform(sf.astype(np.uint8), cv2.DIST_L2, 5) / 34, 0, 1); f = (f * f * (3 - 2 * f))[..., None]   # membaur habis di tepi: tidak ada garis tambalan
     return np.clip(U * gain, 0, 255) * (1 - f) + B * f
 
 B,n=plate(F,16); B2,n2=plate(F,5); B=np.where((n==0)[...,None]&(n2>0)[...,None],B2,B); n=np.maximum(n,n2)
@@ -108,9 +109,27 @@ if os.path.exists("photos/latar.png"):   # sisa latar di sela badan: mirip kamar
         k, l, st, _ = cv2.connectedComponentsWithStats(c); edge = np.unique(l[cv2.dilate((~F[i]).astype(np.uint8), K(4)) > 0])
         buang = np.isin(l, [j for j in range(1, k) if st[j, 4] > 90 and (j in edge or st[j, 4] > 4000)])
         F[i] = big(F[i] & ~(cv2.dilate(buang.astype(np.uint8), K(2)) > 0), 2500); print(i + 1, int(buang.sum()), end=" | ")
+# potongan akhir: BiRefNet (F di atas hanya dipakai untuk menyusun kamar kosong dan kotak orang). Sisa di sela badan yang
+# terlalu gelap untuk model dibuang tangan: poligon piksel foto; .2 = kaca lensa (latar baru tembus sedikit)
+BUANG = {1: [[(694,1120),(700,1100),(714,1114),(734,1123),(757,1128),(766,1129),(768,1140),(774,1155),(781,1175),(788,1197),(791,1207),(770,1203),(742,1193),(720,1190),(704,1187),(698,1175),(694,1155),(692,1135)], [(775,1127),(790,1131),(793,1153),(780,1148),(774,1138),.2]],
+         4: [[(507,1640),(513,1652),(524,1674),(538,1698),(542,1712),(528,1712),(518,1690),(510,1668),(506,1655)], [(815,1395),(825,1393),(835,1420),(843,1450),(852,1480),(851,1492),(846,1488),(838,1465),(826,1430)]],
+         5: [[(603,1833),(622,1878),(625,1890),(552,1890),(556,1858),(568,1860),(570,1870),(580,1874),(589,1868),(594,1852),(597,1842)]],
+         8: [[(866,1562),(878,1560),(881,1600),(876,1625),(868,1650),(861,1650),(860,1610)], [(738,1660),(747,1665),(745,1700),(744,1740),(738,1745),(728,1745),(728,1725),(731,1690)]],
+         10: [[(1053,1660),(1112,1655),(1112,1742),(1083,1738),(1070,1712),(1058,1706)]],
+         11: [[(692,1756),(697,1758),(702,1790),(710,1830),(714,1870),(718,1900),(706,1912),(692,1895),(676,1880),(673,1830),(678,1800),(688,1780)], [(484,1655),(501,1661),(503,1702),(480,1702)]],
+         12: [[(640,1160),(656,1174),(652,1180),(640,1181)], [(656,1138),(661,1128),(669,1129),(674,1141),(660,1146),.2], [(658,1151),(674,1145),(682,1158),(661,1162),.2]]}
+BINGKAI = {2: [(652,967),(656,976),(664,985),(675,991),(689,994),(702,990)]}   # bingkai kacamata yang ikut terbuang
 ims=[]
 for i in range(12):
-    g=cv2.cvtColor(I[i],7).astype(np.float32)/255;m=guided(g,F[i].astype(np.float32),4);m=np.clip((m-.5)/.5+.42,0,1)
+    c = f".cache/potret-{i+1:02d}.png"
+    if not os.path.exists(c):
+        ys, xs = np.where(F[i]); put(c, (portrait(I[i], (xs.min() - 60, ys.min() - 60, xs.max() + 60, ys.max() + 60)) * 255 + .5).astype(np.uint8))
+    m = cv2.imread(c, 0).astype(np.float32) / 255
+    for q in BUANG.get(i + 1, []):
+        k = q[-1] if np.ndim(q[-1]) == 0 else 0; z = np.zeros(m.shape, np.uint8); cv2.fillPoly(z, [np.int32([v for v in q if np.ndim(v)])], 255)
+        m = np.minimum(m, 1 - (1 - k) * cv2.GaussianBlur(z.astype(np.float32) / 255, (0, 0), .9))
+    if i + 1 in BINGKAI: z = np.zeros(m.shape, np.uint8); cv2.polylines(z, [np.int32(BINGKAI[i + 1])], False, 255, 2, cv2.LINE_AA); m = np.maximum(m, z / 255.).astype(np.float32)
+    m = big(m > .02, 2500) * np.clip((m - .04) / .92, 0, 1)
     cv2.imwrite(M+f'masks/p{i+1:02d}.png',m*255)
     if i==6: cv2.imwrite(M+'masks/p07_a.png',(m*cv2.GaussianBlur((cv2.GaussianBlur(SM[i,0],(0,0),3)>=cv2.GaussianBlur(SM[i,1],(0,0),3)).astype(np.float32),(0,0),1.2)*255).astype(np.uint8))
     ims.append(cv2.resize((I[i]*m[...,None]+np.array([0,220,120])*(1-m[...,None])).astype(np.uint8),(400,600),interpolation=3))

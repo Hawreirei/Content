@@ -32,9 +32,26 @@ def repaint(rgb, color, out, keep=None):
     Rb, Gb, Bb = (cv2.GaussianBlur(v * out, (0, 0), k) / wt for v in (R, G, B))
     sat = np.minimum((R - np.maximum(G, B)) / np.maximum(R, .04) + .05, (Rb - np.maximum(Gb, Bb)) / np.maximum(Rb, .04))
     w = smooth(.02, .10, sat) * smooth(.34, .16, (G - B) / np.maximum(R, .04)) * smooth(.03, .08, R) * out
-    if keep is not None: w = w * (1 - keep * (1 - smooth(.52, .66, sat) * smooth(.32, .45, R)))   # celah dinding di sela barang tetap tercat
+    if keep is not None: w = w * (1 - keep)
     c = hexrgb(color); new = m[..., None] * (.5 + .5 * c) + (R - m)[..., None] * c * 1.25
     return rgb + (new - rgb) * w[..., None]
+
+
+def trim(rgb, keep, reach=.016):
+    """Rapikan garis pelindung barang: tepi yang sebenarnya dinding merah (warna sama dengan dinding di dekatnya, menyambung
+    ke luar garis, paling jauh reach x tinggi) dilepas supaya ikut dicat. Jadi garis barang boleh digambar longgar."""
+    n = max(1, round(rgb.shape[0] * reach)); K = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2)
+    im = cv2.GaussianBlur(rgb, (0, 0), .8); R = np.maximum(im[..., 0], .03); g, b = im[..., 1] / R, im[..., 2] / R; k8 = (keep > .3).astype(np.uint8)
+    wall = (cv2.dilate(k8, K(2)) == 0) & (np.maximum(g, b) < .82) & (R > .08)
+    f = wall.astype(np.float32); wt = cv2.GaussianBlur(f, (0, 0), n) + 1e-4; near = lambda v: cv2.GaussianBlur(v * f, (0, 0), n) / wt
+    same = (np.abs(g - near(g)) < .19) & (np.abs(b - near(b)) < .19) & (np.maximum(g, b) < .82) & (R < near(R) * 1.4 + .04) & (R > .05) & (wt > .02)
+    out = (1 - k8); lim = cv2.dilate(out, K(n)); grow = out.copy(); ok = ((same & (lim > 0)) | (out > 0)).astype(np.uint8)
+    for _ in range(n * 2):
+        new = cv2.dilate(grow, K(1)) & ok
+        if (new == grow).all(): break
+        grow = new
+    cut = cv2.dilate(cv2.morphologyEx(grow, cv2.MORPH_OPEN, K(1)) & k8, K(1)) | (out & cv2.dilate(k8, K(2)))
+    return keep * (1 - cv2.GaussianBlur(cut.astype(np.float32), (0, 0), .7))
 
 
 def apply(rgb, spec, lights=None, protect=None, keep=None):

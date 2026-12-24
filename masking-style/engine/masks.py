@@ -29,7 +29,7 @@ def _session(name):
         p = os.path.join(MODELS, name)
         if not os.path.exists(p):
             raise SystemExit(f"model {name} belum ada: jalankan masking-style/tools/setup.sh")
-        o = ort.SessionOptions(); o.enable_cpu_mem_arena = False  # tanpa ini memori tertahan ±8 GB
+        o = ort.SessionOptions(); o.enable_cpu_mem_arena = o.enable_mem_pattern = False  # tanpa ini memori tertahan ±8 GB
         _sess[name] = ort.InferenceSession(p, o, providers=["CPUExecutionProvider"])
         return _sess[name]
 
@@ -76,6 +76,22 @@ def subject(rgb8):
     o = _session("isnet-general-use.onnx").run(["output_image"], {"input_image": im.transpose(2, 0, 1)[None]})[0][0, 0]
     o = (o - o.min()) / (np.ptp(o) + 1e-6); o = np.clip((o - .5) * 4 + .5, 0, 1)  # tidak ada potongan tembus pandang
     return cv2.resize(o, (rgb8.shape[1], rgb8.shape[0]), interpolation=cv2.INTER_LINEAR)
+
+
+def portrait(rgb8, box):
+    """Orang saja, tepi halus sampai jari dan bingkai kacamata (BiRefNet, 973 MB, ±17 dtk x 2, memori 8 GB: jangan paralel).
+    box = kotak piksel (x0, y0, x1, y1) di sekitar orang. Dua lintasan: badan utuh + persegi atas yang lebih rinci."""
+    x0, y0, x1, y1 = box; H, W = rgb8.shape[:2]; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+    s = _session("BiRefNet-portrait-epoch_150.onnx"); n = s.get_inputs()[0].name
+    def run(im):
+        x = (cv2.resize(im, (1024, 1024), interpolation=cv2.INTER_AREA).astype(np.float32) / 255 - [.485, .456, .406]) / [.229, .224, .225]
+        o = s.run(None, {n: x.transpose(2, 0, 1)[None].astype(np.float32)})[-1][0, 0]
+        if o.min() < -.01 or o.max() > 1.01: o = 1 / (1 + np.exp(-o))
+        return cv2.resize(o, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_CUBIC).clip(0, 1)
+    m = np.zeros((H, W), np.float32); m[y0:y1, x0:x1] = run(rgb8[y0:y1, x0:x1]); e = y0 + x1 - x0
+    if e < y1 - 160:
+        t = np.zeros_like(m); t[y0:e, x0:x1] = run(rgb8[y0:e, x0:x1]); r = np.clip((e - 60 - np.arange(H)) / 160, 0, 1)[:, None].astype(np.float32); m = t * r + m * (1 - r)
+    return m
 
 
 def guided(guide, m, r, eps=1e-4):

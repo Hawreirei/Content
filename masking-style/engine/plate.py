@@ -87,7 +87,8 @@ class Plate:
         g = self.spec.get("grade", "none")
         lights = g.get("lights") if isinstance(g, dict) else None
         protect, keep = (g.get(k) if isinstance(g, dict) else None for k in ("protect", "nopaint"))
-        self.canvas = grade.apply(self.canvas, g, *(self.alpha(m) if m is not None else None for m in (lights, protect, keep)))
+        lights, protect, keep = (self.alpha(m) if m is not None else None for m in (lights, protect, keep))
+        self.canvas = grade.apply(self.canvas, g, lights, protect, grade.trim(self.canvas, keep) if keep is not None else None)
         self._prep_fx()
 
     def alpha(self, spec):
