@@ -75,6 +75,17 @@ Kalau latar semua fotonya sama persis, fotonya bukan lagi tempat berbeda, tetapi
 4. Tutup dengan zoom ke layar TV yang berisi frame pembuka.
 5. Kulit dan pakaian tetap warna asli (`protect`), berapa pun warna dindingnya.
 
+### Panggung 3D (`engine/stage.py`)
+
+Punya kamar kosong + potongan orang? Pakai `stage.py`, bukan `edit.json`. Kamar dihitung sebagai kotak (dinding belakang, lantai, langit-langit, dua sisi), tiap orang berdiri di kedalaman kakinya, jadi kamera boleh benar-benar bergerak. Contoh lengkap: `edits/kamar-kaset/film30.py` (`python3 film30.py --at 5,16.2` untuk still).
+
+- Tentukan sekali per ruangan: `vp` (titik hilang: perpanjang garis lantai dan langit-langit) dan `back` (kotak dinding belakang).
+- Kamera: `zoom`, `roll`, `c` atau `look [x,y,Z]` (bidik orang, tetap di tengah), `t [tx,ty,tz]` (geser di dalam kamar; |tx| ≤ .2, tz ≤ .26).
+- **Kosakata gerak**: sentakan ke wajah tepat di ketukan (`keys`, mengendap ±.5 beat) · terbang antar barang dengan versi mini · masuk TV yang sudah menayangkan adegan berikutnya (`dive`) · mengitari sambil pose+cat berganti · putar 360° satu ketukan · layar terbagi (`panels`) · **vertigo** (`tz` +.26 → −.55, zoom dikompensasi: orang tetap, latar menyerbu) · kerumunan berlapis kedalaman.
+- Satu bagian lagu = satu jenis gerak. Bagian napas hanya punya satu gerak lambat.
+- Kilatan putih hanya di awal drop (maks 2 per video); warna penuh layar berganti paling cepat tiap ketukan.
+- Orang yang kakinya terpotong foto: bingkai di atas batas potongnya, jangan diberi `hop` besar.
+
 ## 6. `edit.json`
 
 ```json
@@ -106,7 +117,7 @@ Kalau latar semua fotonya sama persis, fotonya bukan lagi tempat berbeda, tetapi
 - **grade cat**: `{paint: "#12b5b0", protect: "orang", nopaint: {...}, dim, vignette}` mengecat ulang dinding **merah** tanpa menyentuh orang; `dim`/`vignette` hanya meredupkan latar.
 - **layer tambahan**: `shadow: 0.55, shadow_px` (bayangan lembut agar potongan menapak); `photo: "@noise"` + `into` = semut TV.
 - **zoom** (tingkat atas): `{photo, mask, on, from, ease}`: kamera masuk ke `mask` (layar TV) yang berisi frame 0, sehingga akhir = awal.
-- **mood**: `dark` (bawaan) atau `retro` (city-pop, ±124 BPM) untuk `music: auto`.
+- **mood**: `dark` (bawaan) `retro` (city-pop, ±124 BPM), atau `disco` (disco-house cerah, 128 BPM, 64 beat = tepat 30 dtk) untuk `music: auto`.
 - **music**: `auto` (musik orisinal bawaan), nama file, atau `null` (bisu, untuk menempel lagu di TikTok/Instagram; pakai BPM lagunya).
 
 ## 7. Alat

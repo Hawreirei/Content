@@ -69,5 +69,5 @@ for b, n, c in ((24.5,"r_teal",TEAL),(25,"r_ungu",VIOLET),(25.5,"r_pink",PINK)):
 foto("p01", 1); ev(26, F("p01")); foto("p11b", 11); ev(27, F("p11b"))
 foto("p10z", 10, dim=.6); P["p10z"]["fx"] += [{"type": "light", "mask": "tv", "at": 28, "gain": 1, "tint": "#a8d4ff", "glow": .3}]
 ev(28, F("p10z"))
-json.dump({"bpm": 124, "offset": 0, "lead": 2, "beats": 32, "music": "auto", "mood": "retro", "zoom": {"photo": "p10z", "mask": "tv", "on": 28, "from": 28.5, "ease": 1.7},
+if __name__ == "__main__": json.dump({"bpm": 124, "offset": 0, "lead": 2, "beats": 32, "music": "auto", "mood": "retro", "zoom": {"photo": "p10z", "mask": "tv", "on": 28, "from": 28.5, "ease": 1.7},
            "photos": P, "timeline": T}, open("edit.json", "w"), indent=1)
