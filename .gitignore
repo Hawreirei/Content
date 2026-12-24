@@ -4,3 +4,7 @@
 out/
 review/
 __pycache__/
+edits/*/photos/
+edits/*/masks/
+edits/*/.cache/
+edits/*/kerja/
