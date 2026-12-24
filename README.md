@@ -60,8 +60,9 @@ Orang bicara ke kamera lalu suaranya jalan di atas b-roll; kata besar berdiri di
 | `STYLE.md` | Font, warna, resep gerak per frame, pindah shot, irama, tata letak 16:9 dan 9:16, bentuk naskah, jebakan |
 | `notes/referensi.md` | Peta 30 shot video referensi dan angka ukurnya |
 | `demo/index.html` | Semua gerak dibangun ulang di Canvas dengan tokoh pengganti; bisa dimajukan per frame |
+| `engine/` | Mesin untuk rekaman asli, 9:16 30 fps: `align.py` (waktu tiap kata), `prep.py` (potongan orang + latar biru malam), `engine.js` (teks, garis tepi, coretan, pindah shot), `render.mjs`, `mix.py` (suara, musik, efek) |
 
-Belum ada mesin untuk rekaman asli: yang tersedia baru spesifikasi dan demo geraknya.
+Contoh jadi: `edits/lampu-pohon-natal/` (naskah, waktu kata, dan `film.js`). Rekaman, potongan orang, dan video tidak ikut commit. Langkahnya ada di `STYLE.md` bagian 11.
 
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 

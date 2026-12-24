@@ -93,7 +93,19 @@ Kata bertambah satu per satu. Baris yang sudah lengkap berada di tengah, jadi te
 
 **16:9 (referensi).** Orang di tengah, badan mengisi ±40 % lebar. Kata pembuka di kiri setinggi dahi, hero di kanan setinggi dagu, catatan samping kanan atas, caption bawah tengah. Hero selebar layar (61–72 %) berpusat di belakang orang.
 
-**9:16 (saran, belum diukur).** Ditumpuk: kata sambung y ±15 %, hero selebar 85–92 % di belakang kepala y ±22–32 %, catatan samping kanan atas, caption y ±77 % (1.480 dari 1.920, sama dengan gaya lain di repo ini). Ukuran font dihitung dari lebar, bukan tinggi.
+**9:16 (dipakai di `edits/lampu-pohon-natal`, 1080×1920).** Ukuran font dalam px.
+
+| Bagian | Letak | Ukuran |
+|---|---|---|
+| Kata sambung (serif) | garis dasar y 230–340, kiri x 70–100 | 112–190 |
+| Hero di belakang kepala | garis dasar y 440–700, lebar maks ±1.000 | 280–800 |
+| Kata pendamping | kolom kiri di samping kepala, x 34–400, y 900–1.050 | 120–170 |
+| Caption | garis dasar y 1.476, dan **di bawah dagu** | 78–92 |
+| Isi b-roll | y 480–1.480 | |
+
+- Teks tidak boleh lewat mulut atau dagu. Kepala di rekaman ponsel biasanya sampai y ±1.350, jadi hampir semua teks naik ke atas kepala atau ke kolom samping.
+- Zoom ke atas (`y: 0`, `z` 1,12–1,2) justru menambah ruang di atas kepala.
+- Pohon atau gambar pendukung berdiri di kolom kiri, juga di belakang orangnya.
 
 ## 8. Bentuk naskah
 
@@ -118,3 +130,21 @@ Kata bertambah satu per satu. Baris yang sudah lengkap berada di tengah, jadi te
 - Biru `#0A19CC` tenggelam di latar malam; pakai putih atau kuning.
 - Kilat 157 % cukup satu frame. Jangan beruntun: aman bagi penonton peka cahaya bila ≤3 kilatan per detik.
 - Yang ditiru tata bahasanya. Naskah, rekaman, dan wajah referensi milik pembuatnya dan tidak disimpan di repo.
+
+## 11. Dari rekaman ke video
+
+Butuh: ffmpeg, Node + Playwright, dan `pip install numpy scipy opencv-python-headless onnxruntime`. Model diunduh sendiri saat pertama dipakai (±480 MB, ke `~/.cache/talkinghead`).
+
+1. Buat `edits/<slug>/kerja/`, salin `index.html` dari `edits/lampu-pohon-natal/`.
+2. Cari jeda bicara (`silencedetect`), tulis `ucapan.json` sesuai yang **benar-benar terucap**, lalu `align.py` → waktu tiap kata.
+3. `python3 talkinghead-style/engine/prep.py rekaman.mp4 edits/<slug>/kerja`. ±1 dtk per frame. Untuk mempercepat, jalankan beberapa rentang `--dari/--sampai` sekaligus.
+4. Tulis `film.js`: tiap `shot(mulai, selesai, transisi, 1 bila ada wajah, gambar)` memakai detik rekaman asli. Daftar shot sekaligus menjadi daftar potongan suara, jadi jeda panjang hilang dengan sendirinya.
+5. `node talkinghead-style/engine/render.mjs edits/<slug> --at 12,85,300` untuk still; tanpa `--at` untuk film bisu (34 dtk video ≈ 80 dtk).
+6. `python3 talkinghead-style/engine/mix.py edits/<slug> rekaman.mp4` → `out/<slug>.mp4`, −14 LUFS. `--tanpa-musik` bila lagunya dipasang di aplikasi.
+
+Latar ruangan apa pun dipetakan ke biru malam (`latar()` di `prep.py`), supaya pintu, tirai, dan dinding tidak bertengkar dengan teks. Orangnya tetap warna asli, hanya kontras sedikit.
+
+Yang sudah pernah salah:
+- Tangan yang bergerak cepat jadi tembus pandang di matte → `tangan()` memulihkannya dari warna kulit, hanya di sisi kiri bawah. Bila pembicara memakai tangan kanan layar, sesuaikan batasnya.
+- Filter suara menunda 30 ms → `mix.py` mengukur dan menggeser balik.
+- JPEG dari browser memakai matriks warna BT.601 → `render.mjs` mengubahnya ke BT.709; tanpa itu kuning jadi oranye.
