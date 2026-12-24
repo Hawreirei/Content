@@ -1,0 +1,22 @@
+Lima pelari tiba di garis finis. Dodi tiba kedua. Eka tiba tepat sesudah Bayu. Ani tiba sebelum Bayu. Mana yang pasti benar?
+Gambar lima kotak. Isi dulu syarat yang paling mengikat.
+Dodi kedua: kunci di kotak dua.
+Eka tepat sesudah Bayu: jadi blok Bayu Eka. Cuma muat di kotak tiga-empat, atau empat-lima.
+Blok di tiga-empat: Ani harus sebelum Bayu, jadi Ani pertama, Citra terakhir.
+Blok di empat-lima: Ani dan Citra di kotak satu dan tiga, urutannya bebas.
+Jadi ada tiga susunan sah. Pasti benar artinya benar di ketiganya.
+A. Ani tiba pertama. Susunan ketiga, Ani ketiga. Coret!
+B. Citra tiba terakhir. Cuma di susunan pertama. Coret!
+C. Bayu tiba sebelum Citra. Susunan kedua, Citra duluan. Coret!
+D. Eka tiba sesudah Ani. Ani sebelum Bayu, Bayu sebelum Eka. Cocok!
+E. Bayu tiba keempat. Susunan pertama, Bayu ketiga. Coret!
+Jawabannya D.
+Model tabel: Rani, Sinta, Tono piket Senin sampai Rabu. Rani bukan Senin. Tono bukan Senin, bukan Rabu.
+Silang yang dilarang. Tono tinggal Selasa, Sinta tinggal Senin, Rani Rabu.
+Model meja bundar: enam orang, Fajar berhadapan dengan Gita. Kunci Fajar di kursi satu. Berhadapan artinya loncat tiga kursi.
+Gita di kursi empat. Hana tepat di kanan Fajar, Ilham tepat di kanan Gita. Jadi Hana berhadapan dengan Ilham.
+Ingat: pasti benar harus benar di semua susunan. Mungkin benar cukup di satu susunan.
+Giliranmu! Soalnya di layar, kali ini cari yang mungkin benar. Tulis hurufnya di komentar.
+Follow, kalau mau trik cepat soal CPNS lainnya!
+Kalau mau belajar persiapan CPNS, pakai SKORIN.
+Sekarang coba lagi, sepuluh detik saja.
