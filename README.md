@@ -51,6 +51,18 @@ Beberapa foto jadi satu video 9:16 yang berputar mulus. Foto tempat/benda: benda
 
 Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`. Contoh jadi: `edits/kamar-kaset/`. Proyek disimpan di `edits/<slug>/`; foto dan render tidak ikut commit.
 
+## `talkinghead-style/` — gaya Talking Head (wajah bicara + tipografi gerak)
+
+Orang bicara ke kamera lalu suaranya jalan di atas b-roll; kata besar berdiri di belakang orangnya, huruf kecil datang berserakan, garis tepi dan coretan tangan. Biru, kuning, putih tulang.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Font, warna, resep gerak per frame, pindah shot, irama, tata letak 16:9 dan 9:16, bentuk naskah, jebakan |
+| `notes/referensi.md` | Peta 30 shot video referensi dan angka ukurnya |
+| `demo/index.html` | Semua gerak dibangun ulang di Canvas dengan tokoh pengganti; bisa dimajukan per frame |
+
+Belum ada mesin untuk rekaman asli: yang tersedia baru spesifikasi dan demo geraknya.
+
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
