@@ -38,7 +38,7 @@ function WD(i, needle, frac = 0) {
 }
 // captions: the narration as spoken, display spelling, digits; [text] or [first, second, needle where the second starts]
 const SAY = {
-  2: ['Kalau kamu pilih yang pertama, kemungkinan kamu membacanya tiga koma sepuluh,', 'lalu sepuluh dikira lebih besar dari sembilan.', 'lalu'],
+  2: ['Kalau kamu pilih yang pertama,', 'kemungkinan kamu membacanya tiga koma sepuluh,', 'lalu sepuluh dikira lebih besar dari sembilan.', 'kemungkinan', 'lalu'],
   3: ['Padahal angka di belakang koma dibaca satu per satu:', 'tiga koma satu nol.', 'tiga koma satu'],
   4: ['Bandingkan angka pertama di belakang koma: 1 lawan 9.', 'Jadi yang kedua lebih besar!', 'Jadi'],
   5: ['Aturan kedua: nol di ujung kanan tidak mengubah nilai.', '3,70 sama dengan 3,7.', 'Tiga koma tujuh nol'],
@@ -69,7 +69,9 @@ function buildCaps() {
     const a = LA(i) - 0.1, next = i < NL ? LA(i + 1) - 0.08 : DUR - 0.35, end = Math.min(next, LB(i) + 1.0);
     const both = s.length === 3 ? s[0] + ' ' + s[1] : null;
     if (both && both.length <= 70) CAPS.push([a, end, both]);   // one caption per line (two rows) whenever it fits: longer on screen
-    else if (s.length === 3) { const cut = WD(i, s[2]) - 0.05; CAPS.push([a, cut, s[0]], [cut, end, s[1]]); }
+    else if (s.length >= 3) {   // [text1..textN, needle2..needleN]: cut at each needle
+      const n = Math.ceil(s.length / 2), T = s.slice(0, n), cuts = s.slice(n).map(w => WD(i, w) - 0.05);
+      T.forEach((tx, j) => CAPS.push([j ? cuts[j - 1] : a, j < n - 1 ? cuts[j] : end, tx])); }
     else CAPS.push([a, end, s[0]]);
   }
   window.SUBS = CAPS;
