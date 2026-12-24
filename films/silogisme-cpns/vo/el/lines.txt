@@ -1,12 +1,12 @@
 Semua atlet nasional rutin latihan pagi. Sebagian mahasiswa adalah atlet nasional. Kesimpulan yang tepat?
-Jangan pakai perasaan. Ubah jadi lingkaran.
+Ubah jadi lingkaran.
 Lingkaran atlet masuk ke dalam lingkaran latihan pagi.
 Lingkaran mahasiswa memotong lingkaran atlet.
 Bagian yang terpotong pasti ikut latihan pagi. Jadi, sebagian mahasiswa rutin latihan pagi.
 A. Semua mahasiswa rutin latihan pagi. Sebagian tidak boleh naik jadi semua. Coret!
-B. Semua yang latihan pagi adalah atlet. Arahnya dibalik. Coret!
+B. Semua yang rutin latihan pagi adalah atlet. Arahnya dibalik. Coret!
 C. Sebagian mahasiswa rutin latihan pagi. Cocok!
-D. Sebagian mahasiswa tidak latihan pagi. Belum tentu, bisa saja semuanya latihan. Coret!
+D. Sebagian mahasiswa tidak rutin latihan pagi. Belum tentu, bisa saja semuanya rutin. Coret!
 E. Tidak dapat disimpulkan. Padahal atlet jadi penghubungnya. Coret!
 Jawabannya C.
 Model kedua: semua perawat bersertifikat. Rina tidak bersertifikat.

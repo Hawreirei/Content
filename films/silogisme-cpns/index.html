@@ -38,14 +38,14 @@ function WD(i, needle, frac = 0) {
 }
 // captions: the narration as spoken, display spelling, digits; [text] or [first, second, needle where the second starts]
 const SAY = {
-  2: ['Jangan pakai perasaan. Ubah jadi lingkaran.'],
+  2: ['Ubah jadi lingkaran.'],
   3: ['Lingkaran atlet masuk ke dalam lingkaran latihan pagi.'],
   4: ['Lingkaran mahasiswa memotong lingkaran atlet.'],
   5: ['Bagian yang terpotong pasti ikut latihan pagi.', 'Jadi, sebagian mahasiswa rutin latihan pagi.', 'Jadi'],
   6: ['A. Semua mahasiswa rutin latihan pagi.', 'Sebagian tidak boleh naik jadi semua. Coret!', 'Sebagian tidak'],
-  7: ['B. Semua yang latihan pagi adalah atlet.', 'Arahnya dibalik. Coret!', 'Arahnya'],
+  7: ['B. Semua yang rutin latihan pagi adalah atlet.', 'Arahnya dibalik. Coret!', 'Arahnya'],
   8: ['C. Sebagian mahasiswa rutin latihan pagi. Cocok!'],
-  9: ['D. Sebagian mahasiswa tidak latihan pagi.', 'Belum tentu, bisa saja semuanya latihan. Coret!', 'Belum tentu'],
+  9: ['D. Sebagian mahasiswa tidak rutin latihan pagi.', 'Belum tentu, bisa saja semuanya rutin. Coret!', 'Belum tentu'],
   10: ['E. Tidak dapat disimpulkan.', 'Padahal atlet jadi penghubungnya. Coret!', 'Padahal'],
   11: ['Jawabannya C.'],
   12: ['Model kedua: semua perawat bersertifikat.', 'Rina tidak bersertifikat.', 'Rina'],
@@ -147,22 +147,29 @@ function lens(c1, c2, n = 120) {   // the overlap of two circles, as one closed 
       if (Math.hypot(x - b[0], y - b[1]) <= b[2]) P.push([x, y]); } return P; };
   return [...arc(c1, c2), ...arc(c2, c1)];
 }
+function outside(c1, c2, n = 160) {   // the part of c1 outside c2: arc of c1 outside c2, then arc of c2 inside c1 run backwards
+  const P = [], Q = [], toward = Math.atan2(c2[1] - c1[1], c2[0] - c1[0]), away = Math.atan2(c1[1] - c2[1], c1[0] - c2[0]);
+  for (let i = 0; i <= n; i++) { const t = toward + TAU * i / n, x = c1[0] + c1[2] * Math.cos(t), y = c1[1] + c1[2] * Math.sin(t); if (Math.hypot(x - c2[0], y - c2[1]) > c2[2]) P.push([x, y]); }
+  for (let i = 0; i <= n; i++) { const t = away + TAU * i / n, x = c2[0] + c2[2] * Math.cos(t), y = c2[1] + c2[2] * Math.sin(t); if (Math.hypot(x - c1[0], y - c1[1]) < c1[2]) Q.push([x, y]); }
+  return [...P, ...Q.reverse()];
+}
 function buildPage() {
   R = mulberry(20261224);
   const PRE = -3;
-  const OPT = ['Semua mahasiswa rutin latihan pagi.', 'Semua yang rutin latihan pagi adalah atlet nasional.', 'Sebagian mahasiswa rutin latihan pagi.',
+  const OPT = ['Semua mahasiswa rutin latihan pagi.', 'Semua yang rutin latihan pagi adalah atlet.', 'Sebagian mahasiswa rutin latihan pagi.',
     'Sebagian mahasiswa tidak rutin latihan pagi.', 'Tidak dapat disimpulkan.'];
   const OY = k => 1068 + k * 70;
   const LJ = 1450, bub = k => 300 + k * 92;
   const BANDS = [150, 300, 375, 450, 520, 995, 1105, 1175, 1245, 1315, 1385, 1520];
-  const PS = 46;
+  const PS = 54;
   function cardBand(i, t0, gh) {
     R = mulberry(9600 + i); const o = { ghost: gh }, D = x => gh ? 0.001 : x;
     if (i === 0) PILL('TIU SKD · SILOGISME', 540, 235, 44, C.mustard, t0, o);
     if (i === 1) return LINE([['Semua', 'coral'], [' ', 'graph'], ['atlet nasional', 'graph'], [' rutin ', 'graph'], ['latihan pagi', 'graph'], ['.', 'graph']], 90, 345, PS, o, t0, D(0.6));
     if (i === 2) return LINE([['Sebagian', 'coral'], [' ', 'graph'], ['mahasiswa', 'graph'], [' adalah atlet nasional.', 'graph']], 90, 420, PS, o, t0, D(0.6));
-    if (i === 3) LINE([['Kesimpulan yang tepat adalah ...', 'light']], 90, 490, 42, { f: 'CM', ...o }, t0, D(0.4));
-    if (i >= 5 && i <= 9) { const k = i - 5; return LINE([['ABCDE'[k] + '.  ', 'graph'], [OPT[k], 'graph']], 100, OY(k), 38, { f: 'CM', ...o }, t0, D(0.4)); }
+    if (i === 3) LINE([['Kesimpulan yang tepat adalah ...', 'graph']], 90, 492, 44, { f: 'CM', ...o }, t0, D(0.4));
+    if (i === 4) LINE([['?', 'coral']], BIG[0] + 40, 880, 330, { align: 'center', ...o }, t0, D(0.3));
+    if (i >= 5 && i <= 9) { const k = i - 5; return LINE([['ABCDE'[k] + '.  ', 'graph'], [OPT[k], 'graph']], 100, OY(k), 42, { f: 'CM', ...o }, t0, D(0.4)); }
     if (i === 10) { LINE([['Jawab:', 'graph']], 90, LJ + 14, 50, { f: 'CM', ...o }, t0, D(0.3));
       'ABCDE'.split('').forEach((ch, k) => { circleStroke(bub(k), LJ, 30, { w: 2.2, ry: 30, ghost: gh }, t0, D(0.1)); LINE([[ch, 'light']], bub(k), LJ + 13, 36, { align: 'center', f: 'CM', ...o }, t0, D(0.1)); }); }
   }
@@ -179,6 +186,7 @@ function buildPage() {
 
   // ================= v02–v05 · into circles =================
   const p1 = PL[0], p2 = PL[1];   // the words of the premises that become circles get the circles' colours
+  OCC(box(250, 540, 640, 960), WD(2, 'Ubah') - 0.05, ['light', 'graph', 'coral'], true);
   circleStroke(BIG[0], BIG[1], BIG[2], { w: 3.4, ry: BIG[2] }, WD(2, 'lingkaran') - 0.1, 0.5);
   LINE([['latihan pagi', 'graph']], BIG[0], 600, 40, { align: 'center', f: 'CM' }, LA(3) + 0.1, 0.4);
   BLOB(box(BIG[0] - 112, 568, BIG[0] + 112, 610), C.sage, { dx: 8, dy: 6, a: 0.75, amp: 2, sp: 12 }, WD(3, 'latihan pagi') + 0.1, 0.25);
@@ -208,7 +216,7 @@ function buildPage() {
   // A · sebagian never becomes semua: a mahasiswa outside latihan pagi is allowed
   clearZone(LA(6) - 0.1);
   note(['bisa ada', 'mahasiswa', 'di luar', 'latihan pagi'], WD(6, 'Sebagian tidak') - 0.1);
-  mark(WD(6, 'Sebagian tidak') - 0.2, LB(6) + 0.2, c => { dot(c, 560, 900); });
+  mark(WD(6, 'Sebagian tidak') - 0.2, LB(6) + 0.2, c => { const P = outside(MHS, BIG).map(([x, y]) => toScreen(c, x, y)); ctx.fillStyle = 'rgba(214,90,70,.45)'; ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.fill(); });
   row(0, WD(6, 'Coret'));
   // B · the arrow turned round: someone in latihan pagi who is not an atlet
   clearZone(LA(7) - 0.1);
@@ -233,7 +241,7 @@ function buildPage() {
   // v11 · the answer
   let t = LA(11) + 0.15; CUE.ketemu = t;
   clearZone(LA(11) - 0.15);
-  const cx0 = OL[2].x0 + meas('C', 38, 'CM') / 2;
+  const cx0 = OL[2].x0 + meas('C', 42, 'CM') / 2;
   circleStroke(cx0, OY(2) - 14, 30, { layer: 'coral', w: 5, ry: 28 }, t, 0.25);
   burst(cx0, OY(2) - 14, 44, 70, 6, t + 0.2, -2.9, -0.3);
   BLOB(box(OL[2].at(1) - 8, OY(2) - 38, OL[2].x1 + 8, OY(2) + 8), C.mustard, { dx: 8, dy: 6, a: 0.7, amp: 2, sp: 12 }, t + 0.15, 0.3);
@@ -253,16 +261,17 @@ function buildPage() {
   BLOB(ell(rx, ry, 13, 13, 0, 0, TAU, 24), C.coral, { dx: 2, dy: 2, a: 0.95, sp: 5, amp: 1 }, WD(13, 'Rina'), 0.2);
   LINE([['Rina', 'coral']], rx, ry - 30, 40, { align: 'center', f: 'CM' }, WD(13, 'Rina') + 0.15, 0.25);
   arrow([[rx - 10, ry + 30], [1800, 700], [1745, 760]], { head: 14, w: 3.4, layer: 'light' }, WD(13, 'luar lingkaran besar') - 0.1, 0.3);
-  LINE([['di luar besar →', 'light']], 1680, 900, 38, { f: 'CM' }, WD(13, 'luar lingkaran besar'), 0.4);
-  LINE([['pasti di luar kecil', 'light']], 1680, 945, 38, { f: 'CM' }, WD(13, 'pasti'), 0.4);
-  const r2 = LINE([['Rina ', 'graph'], ['bukan', 'coral'], [' perawat', 'graph']], 1220, 1030, 56, {}, WD(13, 'Rina bukan') - 0.05, 0.5);
-  check(r2.x1 + 40, 1008, 38, r2.end + 0.05);
+  LINE([['di luar besar → ', 'graph'], ['pasti di luar kecil', 'coral']], 1220, 915, 46, { f: 'CM' }, WD(13, 'luar lingkaran besar'), 0.9);
+  const r2 = LINE([['Rina ', 'graph'], ['bukan', 'coral'], [' perawat', 'graph']], 1220, 1010, 56, {}, WD(13, 'Rina bukan') - 0.05, 0.5);
+  check(r2.x1 + 40, 988, 38, r2.end + 0.05);
   // the trap: knowing only "Rina bukan perawat" tells nothing about the certificate
-  const qx = 1645, qy = 585;
+  const qx = 1470, qy = 562;
   BLOB(ell(qx, qy, 12, 12, 0, 0, TAU, 24), C.graphite, { dx: 2, dy: 2, a: 0.6, sp: 5, amp: 1 }, WD(14, 'Rina bukan') - 0.05, 0.2);
-  LINE([['Rina?', 'light']], qx + 50, qy + 8, 36, { f: 'CM' }, WD(14, 'Rina bukan') + 0.1, 0.25);
-  const t2 = LINE([['bukan perawat ', 'graph'], ['=/=', 'coral'], [' tidak bersertifikat', 'graph']], 1220, 1120, 42, { f: 'CM' }, WD(14, 'belum tentu') - 0.1, 0.6);
-  xmark(t2.x1 + 30, 1104, 26, WD(14, 'bersertifikat'));
+  LINE([['Rina?', 'graph']], 1366, qy - 8, 38, { align: 'right', f: 'CM' }, WD(14, 'Rina bukan') + 0.1, 0.25);
+  LINE([['bisa di sini', 'coral']], 1366, qy + 36, 34, { align: 'right', f: 'CM' }, WD(14, 'Rina bukan') + 0.4, 0.3);
+  LINE([['kalau cuma tahu Rina bukan perawat:', 'graph']], 1220, 1095, 46, { f: 'CM' }, WD(14, 'Rina bukan') + 0.2, 0.5);
+  const t2 = LINE([['belum tentu', 'coral'], [' tidak bersertifikat', 'graph']], 1220, 1155, 46, { f: 'CM' }, WD(14, 'belum tentu') - 0.1, 0.6);
+  xmark(t2.x1 + 32, 1138, 28, WD(14, 'bersertifikat'));
 
   // ================= v15–v16 · model 3: tiga premis berantai =================
   PILL('MODEL 3 · TIGA PREMIS', 1640, 1250, 44, C.sage, LA(15) - 0.2, { sp: 1.08 });
@@ -277,7 +286,7 @@ function buildPage() {
   const bw = BK.map(([s, x, w]) => LINE([[s, 'coral']], x, cy2, 42, { f: 'CM' }, WD(16, w) - 0.05, 0.35));
   arrow([[bw[2].x0 - 14, cy2 - 14], [bw[1].x1 + 14, cy2 - 14]], { head: 13, w: 3.4, layer: 'coral' }, WD(16, 'pompa tidak') - 0.2, 0.15);
   arrow([[bw[1].x0 - 14, cy2 - 14], [bw[0].x1 + 14, cy2 - 14]], { head: 13, w: 3.4, layer: 'coral' }, WD(16, 'listrik tidak') - 0.2, 0.15);
-  LINE([['mundur dari ujung', 'light']], 1640, 1770, 38, { align: 'center', f: 'CM' }, WD(16, 'mundur'), 0.4);
+  LINE([['mundur dari ujung', 'coral']], 1640, 1775, 46, { align: 'center', f: 'CM' }, WD(16, 'mundur'), 0.4);
   const r3 = LINE([['listrik ', 'graph'], ['tidak', 'coral'], [' padam', 'graph']], 1220, 1870, 56, {}, WD(16, 'listrik tidak') + 0.1, 0.5);
   check(r3.x1 + 40, 1848, 38, r3.end + 0.05);
 
