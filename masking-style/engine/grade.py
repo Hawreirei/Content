@@ -37,6 +37,17 @@ def repaint(rgb, color, out, keep=None):
     return rgb + (new - rgb) * w[..., None]
 
 
+def gel(rgb, color, k=.86):
+    """Lampu berwarna untuk ruangan yang dindingnya bukan merah: semua ikut warna lampu, terang-gelapnya tetap."""
+    c = hexrgb(color); c = c / max(float(c @ LUMA), .18); L = (rgb @ LUMA)[..., None]; hot = smooth(.75, 1., L)   # yang putih menyala tidak ikut pekat
+    return rgb + (np.clip(L * (c * .92 + .08), 0, 1) - rgb) * k * (1 - .6 * hot)
+
+
+def merah(rgb):
+    """Bagian foto yang berupa dinding merah pekat (0..1): > .2 berarti `paint` bisa dipakai, selain itu `gel`."""
+    R = np.maximum(rgb[..., 0], .03); return float(((np.maximum(rgb[..., 1], rgb[..., 2]) / R < .5) & (R > .12)).mean())
+
+
 def trim(rgb, keep, reach=.016):
     """Rapikan garis pelindung barang: tepi yang sebenarnya dinding merah (warna sama dengan dinding di dekatnya, menyambung
     ke luar garis, paling jauh reach x tinggi) dilepas supaya ikut dicat. Jadi garis barang boleh digambar longgar."""

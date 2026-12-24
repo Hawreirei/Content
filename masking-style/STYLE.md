@@ -67,9 +67,9 @@ Mesin mengatur terang dan kontras otomatis ke angka itu, juga dari foto siang ha
 
 ## 5b. Banyak foto dari satu kamera terkunci (photobooth)
 
-Kalau latar semua fotonya sama persis, fotonya bukan lagi tempat berbeda, tetapi **satu panggung**. Contoh lengkap: `edits/kamar-kaset/` (`prep.py` → `build.py` → render).
+Kalau latar semua fotonya sama persis, fotonya bukan lagi tempat berbeda, tetapi **satu panggung**. Untuk foto baru pakai `tools/panggung.py` (potongan + ruangan + `stage.json` + `film.py`); foto orang dari tempat yang berbeda-beda juga bisa, orangnya disamakan ukurannya dan ditaruh di studio polos. Contoh yang digarap tangan: `edits/kamar-kaset/` (`prep.py` → `build.py` → `film30.py`), khusus untuk 12 foto itu.
 
-1. Buat **kamar kosong**. Terbaik: minta user satu foto latar tanpa orang, simpan sebagai `photos/latar.png`; `prep.py` meluruskan dan menyamakan terangnya. Tanpa itu: median piksel yang tidak tertutup orang. Bagian yang tak pernah terlihat diisi, lalu selalu ditutup orang atau diredupkan.
+1. Buat **kamar kosong**. Terbaik: minta user satu foto latar tanpa orang, beri lewat `--latar`; `panggung.py` meluruskan dan menyamakan terangnya. Tanpa itu: median piksel yang tidak tertutup orang. Bagian yang tak pernah terlihat diisi, lalu selalu ditutup orang atau diredupkan.
 2. Dari kamar kosong lahir enam trik: **hilang** (orang lenyap di ketukan), **pindah ke layar TV**, **versi mini** berdiri di atas barang, **pose melompat + dinding ganti cat** tiap ketukan, **datang satu-satu**, dan **kerumunan** diri sendiri.
 3. Kunci kamera dan barangnya. Yang berubah hanya orang dan cat: potongan jadi terasa seperti sulap.
 4. Tutup dengan zoom ke layar TV yang berisi frame pembuka.
@@ -81,8 +81,8 @@ SAM + model subjek sering menyisakan latar di sela dua kepala, di bawah lengan, 
 
 1. **Periksa di atas hijau polos**, tiap foto setinggi ±1150 px, bukan di adegan jadi: latar merah di atas merah tidak kelihatan.
 2. Cari sisa dengan angka: piksel di dalam masker yang mirip kamar kosong (selisih < 22) dan piksel setengah tembus yang jauh dari tepi. Lalu perbesar 3-5x dengan bayangan diangkat (`x ** .4`).
-3. Celah yang terlalu gelap untuk model: poligon `BUANG` di `prep.py`. Bagian lensa kacamata yang memperlihatkan latar lama: alpha .2, bukan 0. Bingkai kacamata yang ikut hilang: garis tipis `BINGKAI`.
-4. Memori 8 GB per proses: satu per satu, hasil disimpan di `.cache/potret-XX.png`.
+3. Celah yang terlalu gelap untuk model: poligon `buang` di `koreksi.json`. Bagian lensa kacamata yang memperlihatkan latar lama: alpha .2, bukan 0. Bingkai kacamata yang ikut hilang: garis tipis `bingkai`.
+4. Memori 8 GB per proses: satu per satu, hasil disimpan di `.cache/`.
 
 ### Panggung 3D (`engine/stage.py`)
 
@@ -136,6 +136,8 @@ Punya kamar kosong + potongan orang? Pakai `stage.py`, bukan `edit.json`. Kamar 
 |---|---|
 | `sh tools/setup.sh` | pasang pustaka + model segmentasi (sekali per mesin); `setup.sh potret` menambah BiRefNet-portrait (973 MB) untuk memotong orang |
 | `sh tools/new_edit.sh <proyek> foto…` | salin foto, draf `edit.json`, peta koordinat `out/photos.jpg` |
+| `python3 tools/panggung.py <proyek> foto… [--latar kamar.jpg]` | foto orang → potongan bersih, ruangan kosong, `stage.json`, `film.py` |
+| `python3 film.py --lembar` · `--at 5,8` · (kosong) | di folder proyek panggung: 28 still · still ukuran penuh · video 30 dtk |
 | `python3 tools/beats.py <proyek> lagu.mp3 --start 42` | potong lagu tepat di ketukan, isi `bpm` |
 | `python3 engine/render.py <proyek> --masks` | semua masker di atas fotonya |
 | `… --grades p3` · `--sheet` · `--at 5,8` | preset warna · satu still per potongan · still ukuran penuh |

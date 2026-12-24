@@ -40,15 +40,16 @@ Render Toon 3D hanya butuh Node + Playwright (Chromium) + ffmpeg (`tools/setup.s
 
 ## `masking-style/` — gaya Masking Beat (foto → video)
 
-Beberapa foto jadi satu video 9:16: benda dari foto berikutnya muncul keras di ketukan, jendela dan layar jadi pintu ke foto lain, warna malam pekat, berputar mulus.
+Beberapa foto jadi satu video 9:16 yang berputar mulus. Foto tempat/benda: benda dari foto berikutnya muncul keras di ketukan, jendela dan layar jadi pintu ke foto lain. Foto orang: orangnya dipotong bersih lalu ditaruh di ruangan 3D yang dindingnya berganti warna (30 detik, musik disko).
 
 | Path | Isi |
 |---|---|
 | `STYLE.md` | Lima jurus, irama, gerak di dalam foto, warna, format `edit.json`, jebakan |
-| `engine/` | `render.py` (perintah utama), `masks.py` (SAM, benda utama, poligon, kunci warna), `plate.py` (crop + gerak), `grade.py` (7 preset), `music.py` (musik orisinal) |
-| `tools/` | `setup.sh`, `new_edit.sh` (foto → draf + peta koordinat), `beats.py` (lagu sendiri) |
+| `engine/` | `render.py` (perintah utama), `masks.py` (SAM, benda utama, poligon, kunci warna), `plate.py` (crop + gerak), `grade.py` (7 preset), `music.py` (musik orisinal), `stage.py` (ruangan 3D dan kamera) |
+| `tools/` | `setup.sh`, `new_edit.sh` (foto tempat → draf + peta koordinat), `panggung.py` (foto orang → potongan, ruangan, dan film siap render), `beats.py` (lagu sendiri) |
+| `template/film.py` | Storyboard 30 detik untuk foto orang, jalan untuk 3 foto atau lebih |
 
-Skill `/masking` memandu alurnya. Proyek disimpan di `edits/<slug>/`; foto dan render tidak ikut commit.
+Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`. Contoh jadi: `edits/kamar-kaset/`. Proyek disimpan di `edits/<slug>/`; foto dan render tidak ikut commit.
 
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 

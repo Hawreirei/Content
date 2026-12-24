@@ -18,8 +18,9 @@ def rgb(p): return cv2.imread(p)[..., ::-1].astype(np.float32) / 255
 
 class Room:
     """vp = titik hilang; back = (kiri, atas, kanan, bawah) dinding belakang; semuanya 0..1."""
-    def __init__(self, path, vp, back, nopaint=None, discs=()):
-        self.base = rgb(path); self.h, self.w = self.base.shape[:2]; S = np.array([self.w, self.h], float)
+    def __init__(self, path, vp, back, nopaint=None, discs=(), gel=False):
+        """gel=True: `paint` memakai lampu berwarna (dinding bukan merah)"""
+        self.gel = gel; self.base = rgb(path); self.h, self.w = self.base.shape[:2]; S = np.array([self.w, self.h], float)
         self.S, self.vp = S, np.array(vp) * S
         l, t, r, b = back; self.l, self.r = l * self.w - self.vp[0], r * self.w - self.vp[0]; self.t, self.b = t * self.h - self.vp[1], b * self.h - self.vp[1]
         self.keep = MaskSet((self.base * 255).astype(np.uint8), None, ".", None, [path, os.path.getmtime(path)])._make(nopaint) if nopaint else None
@@ -32,8 +33,17 @@ class Room:
             u = np.stack([xx - c[0], yy - c[1]], -1) @ np.linalg.inv(E).T; m = clip((1 - np.hypot(u[..., 0], u[..., 1])) * min(ax) / 1.5, 0, 1)
             self.discs.append((c, E, u, (x0, y0, r), m.astype(np.float32)[..., None], speed))
 
+    def frame(self, poly, edge=.012):
+        """gambar bingkai layar di dinding, untuk ruangan yang tidak punya TV/cermin/pigura"""
+        q = np.array(poly, float) * self.S; c = q.mean(0); r = edge * self.h; big = c + (q - c) * (1 + 2 * r / np.ptp(q, 0))
+        fill = lambda p, v: cv2.fillPoly(v, [np.round(p * 16).astype(np.int32)], 1., cv2.LINE_AA, 4)
+        a = cv2.GaussianBlur(fill(big + [0, r * .8], np.zeros((self.h, self.w), np.float32)), (0, 0), r * .8)[..., None]; self.base = self.base * (1 - .6 * a)
+        for p, col in ((big, [.13, .13, .14]), (c + (q - c) * (1 + .5 * r / np.ptp(q, 0)), [.05, .05, .055]), (q, [.02, .02, .025])):
+            m = fill(p, np.zeros((self.h, self.w), np.float32))[..., None]; self.base = self.base * (1 - m) + np.float32(col) * m
+        self.base = self.base.astype(np.float32)
+
     def paint(self, name, color=None):
-        im = self.base if color is None else grade.apply(self.base, {"paint": color}, None, None, self.keep)
+        im = self.base if color is None else grade.gel(self.base, color) if self.gel else grade.apply(self.base, {"paint": color}, None, None, self.keep)
         self.tex[name] = (im.astype(np.float32).copy(), im)
 
     def texture(self, name, fr):
@@ -50,9 +60,9 @@ class Room:
     def trace(self, px, py, T):
         """arah layar -> titik foto, dengan kamera digeser T"""
         L = self.b  # satuan geser = jarak lantai di dinding belakang
-        tx, ty, tz = T[0] * L, T[1] * L, T[2]; e = 1e-3
-        Z = np.minimum(1, tz + np.where(px > 0, self.r - tx, self.l - tx) / np.where(abs(px) < e, e, px))
-        Z = np.minimum(Z, tz + np.where(py > 0, self.b - ty, self.t - ty) / np.where(abs(py) < e, e, py)); Z = np.maximum(Z, tz + .05)
+        tx, ty, tz = T[0] * L, T[1] * L, T[2]; safe = lambda v: np.where(v > 0, np.maximum(v, 1e-3), np.minimum(v, -1e-3))   # tepat di titik hilang: tandanya harus cocok dengan sisi yang dipilih
+        Z = np.minimum(1, tz + np.where(px > 0, self.r - tx, self.l - tx) / safe(px))
+        Z = np.minimum(Z, tz + np.where(py > 0, self.b - ty, self.t - ty) / safe(py)); Z = np.maximum(Z, tz + .05)
         k = (Z - tz) / Z
         return px * k + tx / Z + self.vp[0], py * k + ty / Z + self.vp[1]
 
@@ -72,8 +82,16 @@ class Cut:
 
 
 class Stage:
-    def __init__(self, room, cuts, tv, rows, W=1080, H=1920):
-        """tv = poligon layar TV; rows = (atas, bawah) baris yang seluruh lebar tengahnya layar"""
+    def __init__(self, room, cuts, tv, rows=None, W=1080, H=1920):
+        """tv = poligon layar TV; rows = (atas, bawah) baris yang seluruh lebar tengahnya layar; kosong = dicari sendiri"""
+        if rows is None:   # kotak 9:16 terbesar di tengah layar
+            q = np.array(tv, np.float32) * np.float32(room.S); cx = (q[:, 0].min() + q[:, 0].max()) / 2; best = (0, 0, 0)
+            for y0 in np.linspace(q[:, 1].min(), q[:, 1].max(), 60):
+                for h in np.linspace(8, q[:, 1].max() - y0, 60) if q[:, 1].max() - y0 > 8 else ():
+                    x = h * W / H / 2
+                    if h > best[0] and all(cv2.pointPolygonTest(q, (float(a), float(b)), False) >= 0 for a, b in ((cx - x, y0), (cx + x, y0), (cx - x, y0 + h), (cx + x, y0 + h))): best = (h, y0, y0 + h)
+            if not best[0]: raise SystemExit("poligon layar terlalu kecil atau titiknya tidak berurutan")
+            rows = (best[1] / room.h, best[2] / room.h)
         self.room, self.cuts, self.W, self.H = room, cuts, W, H; self.k0 = H / room.h; self.tv = np.array(tv, float) * room.S; self.tvy = [r * room.h for r in rows]
         rng = np.random.default_rng(1); self.grain = [cv2.GaussianBlur(rng.normal(size=(H, W, 1)).astype(np.float32), (0, 0), .7)[..., None] * .012 for _ in range(6)]
 
@@ -212,7 +230,7 @@ class Movie:
     def write(self, dst, wav, crf=18):
         global _M
         _M = self; cv2.setNumThreads(1)
-        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.st.W}x{self.st.H}", "-r", str(self.fps), "-i", "-", "-i", wav, "-c:a", "aac", "-b:a", "256k",
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.st.W}x{self.st.H}", "-r", str(self.fps), "-i", "-", *(["-i", wav, "-c:a", "aac", "-b:a", "256k"] if wav else []),
                "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-aq-mode", "3", "-pix_fmt", "yuv420p",
                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-t", f"{self.n / self.fps}", "-movflags", "+faststart", dst]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
