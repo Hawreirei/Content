@@ -235,7 +235,7 @@ function buildPage() {
   // ================= v17 · hafalan: eighths (left column, below card A) =================
   PILL('HAFALAN · KELIPATAN SEPERDELAPAN', 540, 2030, 42, C.mustard, LA(17) - 0.15, { sp: 1.06 });
   const HF = [['12,5%', '1', 'dua belas'], ['37,5%', '3', 'tiga puluh'], ['62,5%', '5', 'enam puluh'], ['87,5%', '7', null]];
-  HF.forEach(([p, n, w], k) => { const y = 2170 + k * 120, t0 = w ? WD(17, w) - 0.1 : WD(17, 'enam puluh') + 0.6;
+  HF.forEach(([p, n, w], k) => { const y = 2170 + k * 120, t0 = w ? WD(17, w) - (k === 2 ? 0.5 : 0.1) : WD(17, 'enam puluh') - 0.25;
     const L = LINE([[p + '  =', 'graph']], 200, y, 66, {}, t0, 0.45);
     FRAC([[n, 'coral']], [['8', 'coral']], L.x1 + 60, y - 18, 60, {}, t0 + 0.35, 0.3); });
 
@@ -305,8 +305,8 @@ function buildPage() {
   go(LA(11) - 0.1, 's2'); hold(LA(17) + 0.3, 's2', 1.03, 0.3);
   CAM.push(K(CUE.ketemu + 0.2, 's2', 'p', 1.08)); CAM.push(K(CUE.ketemu + 0.9, 's2', 'g', 1.03));
   CAM.sort((a, b) => a.t - b.t);
-  go(LA(17) + 0.6, 'haf'); hold(LB(17) + 1.0, 'haf', 1.02);
-  go(LA(18) + 0.6, 'tant'); hold(LB(18) + 0.5, 'tant', 1.02, -0.3);
+  go(LA(17) + 0.6, 'haf'); hold(Math.min(LB(17) + 1.0, LA(18) - 0.1), 'haf', 1.02);
+  go(LA(18) + 0.35, 'tant'); hold(LB(18) + 0.5, 'tant', 1.02, -0.3);
   go(LA(19) + 0.1, 'kom'); hold(LB(19), 'kom', 1.02);
   go(LA(20) - 0.2, 'ad'); hold(CUE.out, 'ad', 1.02);
   const zW = 0.3, yW = 2000;
