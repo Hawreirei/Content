@@ -77,3 +77,11 @@ Diadaptasi dari format iklan bercerita (referensi: iklan aplikasi latihan bicara
 
 ## Penulisan pembagian
 - Pembagian di layar (soal, langkah kerja, tantangan) ditulis sebagai **pecahan bertumpuk**: pembilang, garis, penyebut (helper `FRAC` di films/nilai-mendekati-cpns/index.html), bukan "a : b". Caption tetap memakai ":" karena caption satu baris.
+
+## Pengiriman video final
+- Setiap kali video final (bersuara kreator) dikirim, selalu sertakan sekaligus, tanpa menunggu diminta:
+  1. MP4 + `.srt` (baris pertama SRT = kalimat hook film itu; `subs.mjs` lama menulis teks hook film lain, jadi ganti).
+  2. Tiga caption **TikTok**: hook pertanyaan, edukatif ringkas, ajak komentar (hashtag Indonesia).
+  3. Tiga caption **Reels**: versi lebih panjang dengan baris ajakan simpan/kirim, poin bernomor, ajakan follow @hawreirei; hashtag di akhir (boleh dipindah ke komentar pertama). Kunci tantangan tidak ditulis di caption.
+  4. Teks komentar yang di-pin berisi kunci tantangan dan cara singkatnya.
+- Angka desimal di naskah VO dibaca per digit: 3,10 = "tiga koma satu nol", 3,240 = "tiga koma dua empat nol".
