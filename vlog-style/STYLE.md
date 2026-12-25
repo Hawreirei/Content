@@ -65,33 +65,37 @@ Rekam 5–8 detik per klip, 4K atau 1080p, 30/60 fps, semua dengan arah layar ya
 - **`klip`**: `"nama": "berkas"` atau `{file, mulai (dtk), laju, crop {center, zoom}, warna, suara (0–1, pakai suara aslinya), utama, masker}`.
   - `laju`: angka, atau `[[beat, laju], …]`. Di atas ±1,5 otomatis kabur gerak.
   - `masker`: nama → spec masking-style (`sam`, `poly`, `auto`, `not`, `minus`, …; lihat kepala `masking-style/engine/masks.py`). **Koordinat 0..1 terhadap layar** (baca dari `--kisi`). `pada: dtk` = ambil masker dari detik itu; `hidup: true` = dihitung ulang tiap frame (lambat).
-  - `ikut: true` (+ `pada: dtk`) = masker satu frame yang mengikuti gerak kamera genggam. `{"langit": 0.42}` = semua yang ada di depan langit (pohon, tiang, gedung), dihitung tiap frame; angkanya garis cakrawala.
+  - `ikut: true` (+ `pada: dtk`) = masker satu frame yang mengikuti gerak kamera genggam. `{"langit": 0.42}` = semua yang ada di depan langit (pohon, tiang, gedung), dihitung tiap frame; angkanya garis cakrawala. Langit senja/mendung yang tidak biru: tambah `"luma": [150, 185]` (benda di bawah angka pertama, langit di atas angka kedua).
   - `halus: true` = gerak lambat dihaluskan (untuk `laju` di bawah 1). `jepit: true` = `portal` dari celah telunjuk-jempol SATU tangan.
+  - `kotak: [lebar, tinggi]` (bagian layar) = klip dirender dengan bentuk lain, mis. `[1, 0.3333]` untuk baris `tumpuk`.
   - masker `"orang"` selalu tersedia (matting video, ikut bergerak). `utama: false` bila semua orang harus ikut.
   - Satu berkas boleh jadi beberapa klip dengan `mulai` berbeda.
-- **`adegan`**: `{klip, lama, hud: [jam, kegiatan], masuk, isi, stop + tiap, dorong: [1, 1.04]}`. Tanpa `hud` = HUD tidak tampil. `stop` = daftar detik atau nama klip.
+- **`adegan`**: `{klip, lama, hud: [jam, kegiatan], masuk, isi, stop + tiap, dorong: [1, 1.04], pusat: [x, y], goyang}`. `goyang: 0.004` = getaran tangan halus, wajib untuk foto supaya tidak terasa beku. Tanpa `hud` = HUD tidak tampil. `stop` = daftar detik atau nama klip.
 - **`masuk`** (transisi ke adegan ini, digambar di atas ekor adegan sebelumnya):
 
 | jenis | isi |
 |---|---|
 | `portal` | `buka` (6 frame), `titik: [[dtk, [[x,y]×4]], …]` bila deteksi tangan gagal: telunjuk kiri, telunjuk kanan, jempol kanan, jempol kiri |
-| `lubang` | `masker` benda di adegan SEBELUMNYA (tutup, piring, papan): benda itu jadi lubang ke adegan ini lalu menelan layar; `lama` |
-| `benda` | `lama`, `kilat` (frame), `benda: [{masker, dari: kiri/kanan/atas/bawah/pop, mulai, lama, lenting}]` (terakhir = paling depan) |
+| `lubang` | `masker` benda di adegan SEBELUMNYA (tutup, piring, papan): benda itu jadi lubang ke adegan ini lalu menelan layar; `lama`. `selam: true` = kamera ikut masuk ke lubangnya (lensa kacamata, lubang patung, logo bundar); `juga: [masker]` = lubang tambahan, mis. lensa kedua |
+| `benda` | `lama`, `kilat` (frame), `benda: [{masker, dari: kiri/kanan/atas/bawah/pop, mulai, lama, lenting, kilat: false}]` (terakhir = paling depan) |
 | `zoom` · `stiker` · `siluet` · `prop` | `siluet`: `klip` bila orangnya berasal dari `isi: orang`. `prop`: memakai `tas` dari `belanja`, atau `benda: {klip, masker, di, tinggi}` |
-| `layar` | `layar: [[x,y]×4]` kiri-atas, kanan-atas, kanan-bawah, kiri-bawah; `lama`; `depan: [masker]` yang menutupi layar; `ikut: true` bila kameranya bergerak; `masker` = bagian layar yang tidak tertutup daun/tiang |
+| `layar` | `layar: [[x,y]×4]` kiri-atas, kanan-atas, kanan-bawah, kiri-bawah; `lama`; `depan: [masker]` yang menutupi layar; `ikut: true` bila kameranya bergerak; `masker` = bagian layar yang tidak tertutup daun/tiang. `lain: [{klip, layar, di: [x, y]}]` = layar lain di dinding yang sama, isinya dipotong pas; `sampai: beat` + `tiap` = padam satu per satu, kembali ke tayangan aslinya |
 
 - **`isi`** (efek di dalam adegan, `beat: [mulai, selesai]` dihitung dari awal adegan):
 
 | jenis | isi |
 |---|---|
-| `judul` | `teks, lebar, tinggi, y`. Kata pendek terbaik (3–9 huruf) |
-| `kata` | `teks` sama di semua adegan berurutan, `arah: kanan/kiri`, `penuh`, `warna: "#rrggbb"`, `bayang` 0–1 (langit terang) |
+| `judul` | `teks, lebar, tinggi, y, warna`. Langit putih menelan judul putih: pakai `"#16130F"`. Kata pendek terbaik (3–9 huruf) |
+| `kata` | `teks` sama di semua adegan berurutan, `arah: kanan/kiri`, `penuh`, `warna: "#rrggbb"`, `bayang` 0–1 (langit terang), `sapu: [beat0, beat1, x0, x1]` (tersingkap sendiri, untuk foto tanpa orang lewat), `depan: true` (di depan segalanya) |
 | `kilat` | `kosong` (klip ruangan kosong) |
 | `panel` | `klip: […]`, `beat: […]` satu per kotak, `ukuran` |
 | `orang` | `klip`, waktunya melanjutkan adegan sebelumnya; `skala, di` |
 | `tempel` | `klip` atau `lembar + tiap` (stop motion), `masker`, `di` (tengah-bawah), `tinggi`, `dari: pop/bawah` |
 | `belanja` | `tas {klip, masker, di, tinggi}`, `barang: [{klip, masker, tinggi}]`, `mulai`, `tiap` |
 | `hantu` | `klip`, `waktu: [dtk, …]` |
+| `paralaks` | `masker, skala: [1, 1.08], pusat, geser`: benda depan foto bergerak lebih cepat daripada latarnya |
+| `jalan` | `masker, jalur: [[beat, x, y, skala], …], tambal: [dx, dy], pegang`: benda di foto benar-benar berjalan; bekasnya ditambal dari bagian foto sejauh `tambal`. Awali jalur dengan beat negatif bila adegan masuk lewat `lubang` |
+| `tumpuk` | `klip: […], beat: […]`: foto mendatar masuk satu per satu sebagai baris (klipnya memakai `kotak`) |
 | `gelap` · `penutup` | `penutup`: `kiri, tengah, kanan` |
 
 ### Kalau rekamannya seadanya
@@ -107,7 +111,20 @@ Terbukti dengan 8 klip jajanan (genggam, tanpa tripod, tanpa klip khusus). Cari 
 | potong pada benda yang sama | benda bundar/berwarna rata jadi `lubang` ke isinya |
 | lampu dimatikan | tangan menutup mata, lalu `gelap` |
 
-Contoh lengkapnya `template/jajan.json` (19 adegan, 45 beat; `mulai`, `sam`, dan `layar` harus disesuaikan dengan klipnya).
+Kalau bahannya kebanyakan **foto** (perjalanan, 16 foto + 9 video pendek, sudah terbukti 22,7 dtk):
+
+| Kebutuhan | Cara |
+|---|---|
+| foto terasa beku | `goyang` + `dorong` + `paralaks`, paling lama 3–4 beat per foto |
+| pindah tempat | `lubang` + `selam`: lensa kacamata → bandara, lubang patung → kota berikutnya, logo gelas → pegunungan |
+| orang sedikit | bendanya yang tampil: papan petunjuk, kursi, air terjun, patung, gelas (`benda`) |
+| nama kota | `kata` + `sapu` di langit; bila langitnya sempit, satu kata di belakang gedung dan satu `depan` |
+| foto rombongan mendatar | `tumpuk` tiga baris |
+| penutup | dinding videotron yang memutar ulang semua tempat (`layar` + `lain` + `sampai`), lalu `gelap` |
+
+HUD jatuh tepat di wajah atau tulisan penting: geser `crop` klipnya, jangan HUD-nya. Latar ramai: `"hud": {"bayang": 0.6}` di tingkat film.
+
+Contoh lengkapnya `template/jajan.json` (19 adegan, 45 beat) dan `template/trip.json` (18 adegan, 48,5 beat, kebanyakan foto); `mulai`, `sam`, `poly`, dan `layar` harus disesuaikan dengan klipnya.
 
 Kamera genggam aman untuk `benda`, `judul`, `panel`, `orang`; benda lain beri `ikut`. Orang yang sebagian tertutup meja jangan dipindah ke latar kosong: bagian yang tertutup akan bolong. Besarkan dengan `skala` sampai bolongnya keluar layar.
 
@@ -129,6 +146,8 @@ Render pertama ±2 menit (masker dihitung sekali lalu disimpan di `.cache/`), be
 - **Jendela jari melompat** → jari keluar layar atau kabur. Pakai `titik`, atau geser `mulai`.
 - **Kata langsung penuh** → orangnya tidak pernah masuk layar di adegan itu (mesin memberi peringatan). Geser `crop`/`mulai`.
 - **Lapisan pohon/gedung bercelah saat naik** → masker lapisan belakang jangan dikurangi lapisan depan; biarkan ia memanjang di belakangnya.
+- **Layar nyaris putih saat latar menyusul** → kilat jatuh di benda yang terlalu besar. Sisakan kilat di satu benda utama, sisanya `"kilat": false`.
+- **Foto yang sama di dua adegan melompat** → samakan `dorong` dan `paralaks` awal adegan kedua dengan akhir adegan pertama.
 - **Tas transparan/tali tipis** di tepi orang ikut pudar → wajar untuk 1–4 beat; kalau mengganggu pilih klip dengan latar lebih kontras.
 - **Barang dari `auto: subject` salah ambil** → foto barangnya di latar polos, atau beri `sam` + `box`.
 - Klip mendatar di video tegak: orang dan tangan di pinggir terpotong. Rekam sesuai arah akhirnya.

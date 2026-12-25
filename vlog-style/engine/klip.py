@@ -129,10 +129,10 @@ class Klip:
             if n > 2: a = np.where(cv2.dilate((lab == 1 + st[1:, 4].argmax()).astype(np.uint8), np.ones((9, 9))) > 0, a, 0).astype(np.uint8)
         return a.astype(np.float32) / 255
 
-    def _langit(k, i, batas):
-        """alpha semua yang ada DI DEPAN langit (pohon, tiang, gedung, kabel); batas = garis cakrawala, di bawahnya bukan langit"""
+    def _langit(k, i, batas, luma=None):
+        """alpha semua yang ada DI DEPAN langit (pohon, tiang, gedung, kabel); batas = garis cakrawala, di bawahnya bukan langit. luma [gelap, terang] = langit senja/mendung yang tidak biru"""
         im = k.mentah(i).astype(np.float32); b, gr, r = cv2.split(im); lo = lambda x, a, c: np.clip((x - a) / (c - a), 0, 1)
-        s = lo(b, 150, 185) * lo(b - r, -14, -4) * lo(gr, 110, 140); y = np.arange(k.H)[:, None] / k.H; s = s * lo(-y, -batas, -batas + .02)
+        s = lo(gr, *luma) if luma else lo(b, 150, 185) * lo(b - r, -14, -4) * lo(gr, 110, 140); y = np.arange(k.H)[:, None] / k.H; s = s * lo(-y, -batas, -batas + .02)
         n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx((s > .5).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((k.H // 200 * 2 + 1,) * 2)))
         ok = np.r_[False, (st[1:, 4] > k.W * k.H * .004) & (st[1:, 1] < k.H * .08)]; return 1 - s * cv2.dilate(ok[lab].astype(np.float32), np.ones((5, 5)))
 
@@ -158,7 +158,7 @@ class Klip:
         sp = k.masker.get(m, m) if isinstance(m, str) else m
         if isinstance(sp, str): return k.alpha(sp, t)
         sp = dict(sp); k.mentah(0)
-        if "langit" in sp: i = k.indeks(t); k.mentah(i); return k._langit(min(i, len(k.buf) - 1), sp["langit"])
+        if "langit" in sp: i = k.indeks(t); k.mentah(i); return k._langit(min(i, len(k.buf) - 1), sp["langit"], sp.get("luma"))
         if sp.pop("ikut", False):  # kamera digenggam: masker satu frame, digeser mengikuti kamera
             i0 = int(sp.get("pada", 0) * k.sfps); i = k.indeks(t); k.mentah(i); a = k.alpha(sp, 0); return cv2.warpAffine(a, k.gerak(a, min(i, len(k.buf) - 1), i0), (k.W, k.H))
         hidup = sp.pop("hidup", False); i = k.indeks(t) if hidup else int(sp.pop("pada", 0) * getattr(k, "sfps", k.fps)); k.mentah(i); i = min(i, len(k.buf) - 1)

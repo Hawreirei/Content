@@ -22,7 +22,9 @@ Lihat `out/klip.jpg`. Untuk tiap klip catat: perannya di resep, detik terbaiknya
 
 Salin adegan dari `$R/template/film.json` ke `film.json` proyek; buang yang klipnya tidak ada, jangan memaksakan klip ke trik yang tidak cocok. Minimal: 1 pembuka, `kata` berjalan, 4 trik `masuk` berbeda, penutup. **Trik yang sama tidak dua kali berturut-turut.** Tidak ada klip tangan → pembukanya `judul` di belakang orang + `kilat`, lalu `zoom` atau potong.
 
-**Klipnya seadanya (genggam, tanpa klip khusus)?** Jangan minta syuting ulang dulu: baca "Kalau rekamannya seadanya" di STYLE.md, mulai dari `$R/template/jajan.json`, dan cari pengganti tiap trik di klip yang ada.
+**Klipnya seadanya (genggam, tanpa klip khusus)?** Jangan minta syuting ulang dulu: baca "Kalau rekamannya seadanya" di STYLE.md, mulai dari `$R/template/jajan.json` (kebanyakan video) atau `$R/template/trip.json` (kebanyakan foto, perjalanan), dan cari pengganti tiap trik di klip yang ada.
+
+**Bahannya di Google Drive?** Konektornya hanya mengunduh berkas di bawah 10 MB. Kerjakan dulu dengan yang bisa diambil, lalu sebutkan berkas yang tidak terambil dan minta dilampirkan di chat.
 
 - `judul`: 1–2 kata yang diucapkan atau maksud videonya. `kata`: nama kota/tempat, 4–7 huruf.
 - HUD: jam naik terus sepanjang video dan masuk akal dengan cahayanya; kegiatan 1–3 kata.
@@ -46,7 +48,7 @@ Lagu dari user: `python3 $R/../masking-style/tools/beats.py <proyek> lagu.mp3 --
 - [ ] Huruf `kata` tersingkap tepat di belakang badan, dan lengkap di adegan terakhirnya.
 - [ ] Benda `masuk` tidak bergeser saat latarnya menyusul; tidak ada celah antar lapisan.
 - [ ] Tidak ada sisa latar lama di tepi orang pada `panel` dan `orang`.
-- [ ] HUD terbaca di semua adegan, jamnya berurutan.
+- [ ] HUD terbaca di semua adegan, jamnya berurutan, dan tidak menutupi wajah.
 - [ ] Lihat frame-frame di sekitar tiap transisi (tiap 2 frame), bukan hanya `--lembar`.
 - [ ] Kode QR, nomor telepon, pelat nomor, dan wajah orang lewat tidak jadi pusat perhatian; geser `crop`/`mulai` atau sebutkan ke user.
 - [ ] Orangnya tetap wajar: jangan mengubah wajah, tubuh, atau pakaian. Latar pengganti di `panel`/`orang` memakai tempat dari klip user sendiri.

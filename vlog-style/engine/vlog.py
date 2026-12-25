@@ -50,14 +50,14 @@ class Film:
     def __init__(F, akar, skala=1.):
         F.akar = akar; F.j = j = json.load(open(os.path.join(akar, "film.json"))); F.fps = j.get("fps", 30); F.bpm = j["bpm"]; F.lead = j.get("lead", 1)
         W, H = j.get("ukuran", [1920, 1080]); F.W, F.H = int(W * skala) // 2 * 2, int(H * skala) // 2 * 2
-        F.klip = {n: Klip(akar, n, s, F.W, F.H, F.fps, F.bpm) for n, s in j["klip"].items()}; F.A = j["adegan"]; b = 0.
+        uk = lambda s: [int(x * y) // 2 * 2 for x, y in zip((F.W, F.H), s.get("kotak", (1, 1)) if isinstance(s, dict) else (1, 1))]; F.klip = {n: Klip(akar, n, s, *uk(s), F.fps, F.bpm) for n, s in j["klip"].items()}; F.A = j["adegan"]; b = 0.
         for i, a in enumerate(F.A): a["i"], a["b0"] = i, b; b += a["lama"]; a["b1"] = b
         F.beat = b; F.n = round(b * 60 / bpm_(F) * F.fps); F.lahir = {}
         for a in F.A:
             a["f0"] = 0 if not a["i"] else F.f(a["b0"])
             for n in F.dipakai(a): F.lahir.setdefault(n, a["f0"])
             if isinstance(a.get("klip"), str) and not a.get("lanjut"): F.lahir[a["klip"]] = min(F.lahir[a["klip"]], a["f0"])
-        F.acara = []; F.rencana_bunyi(); F._nx = F._lalu = F._jejak = (None, None)
+        F.acara = []; F.rencana_bunyi(); F._nx = F._lalu = F._jejak = F._tambal = (None, None)
 
     def dipakai(F, a):
         o = [a["klip"]] + [x for x in a.get("stop", []) if isinstance(x, str)]
@@ -88,11 +88,26 @@ class Film:
 
     def adegan(F, a, f):
         im, k, t = F.dasar(a, f); lb = (f - a["f0"]) / F.d(1)
-        z0, z1 = a.get("dorong", (1, 1)); z = z0 + (z1 - z0) * lb / a["lama"]
         for e in a.get("isi", []):
-            b0, b1 = (e["beat"] if isinstance(e.get("beat"), list) and e["jenis"] != "panel" else (0, 99))[:2]
+            b0, b1 = (e["beat"] if isinstance(e.get("beat"), list) and e["jenis"] not in F.BANYAK else (0, 99))[:2]
             if b0 <= lb + 1e-6 < b1: im = getattr(F, "isi_" + e["jenis"])(im, e, a, k, t, lb - b0, f)
-        return im if z == 1 else cv2.warpAffine(im, cv2.getRotationMatrix2D((F.W / 2, F.H / 2), 0, z), (F.W, F.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        M = F.kamera(a, lb); return im if M is None else cv2.warpAffine(im, M, (F.W, F.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+    BANYAK = ("panel", "tumpuk")  # `beat`-nya satu angka per klip, bukan [mulai, selesai]
+
+    def kamera(F, a, lb):
+        """dorong (zoom pelan) + goyang (getaran tangan, supaya foto tidak terasa beku). Di frame pertama selalu diam"""
+        z0, z1 = a.get("dorong", (1, 1)); z = z0 + (z1 - z0) * lb / a["lama"]; g = a.get("goyang", 0); g = .004 if g is True else g
+        if z == 1 and not g: return None
+        px, py = a.get("pusat", (.5, .5)); M = cv2.getRotationMatrix2D((px * F.W, py * F.H), 0, z)
+        if g:
+            t = lb * 60 / F.bpm; r = a["i"] * 1.7; n = lambda *w: sum(np.sin(2 * np.pi * v * t + r * v) - np.sin(r * v) for v in w) / len(w)
+            M = cv2.getRotationMatrix2D((px * F.W, py * F.H), 70 * g * n(.9, 1.7), z * (1 + g * 1.5 * min(1, lb * 2))); M[:, 2] += (n(1.1, 2.3) * g * F.W, n(.8, 1.9) * g * F.W)
+        return M
+
+    def maskerkini(F, a, m, f, t=None):
+        """alpha masker adegan `a` di frame f, sudah mengikuti kameranya"""
+        al = F.klip[a["klip"]].alpha(m, F.t(a["klip"], f) if t is None else t); M = F.kamera(a, (f - a["f0"]) / F.d(1)); return al if M is None else cv2.warpAffine(al, M, (F.W, F.H))
 
     # isi: efek di dalam adegan ------------------------------------------
     def isi_judul(F, im, e, a, k, t, b, f):
@@ -101,15 +116,16 @@ class Film:
         g = huruf.glitch(g, p[n] if n < len(p) else 0, n * 7 + len(e["teks"])) * (.35 if n == 0 else 1); o = np.zeros((F.H, F.W, 3), np.float32); y = int(F.H * e.get("y", .47) - g.shape[0] / 2); x = (F.W - g.shape[1]) // 2
         y0, x0 = max(0, y), max(0, x); s = g[y0 - y:, x0 - x:][:F.H - y0, :F.W - x0]; o[y0:y0 + s.shape[0], x0:x0 + s.shape[1]] = s
         if e.get("belakang", True): o *= 1 - k.alpha(e.get("masker", "orang"), t)[..., None]
-        return (im * (1 - o) + 252 * o).astype(np.uint8)
+        w = e.get("warna"); return (im * (1 - o) + (np.float32([int(w[i:i + 2], 16) for i in (5, 3, 1)]) if w else 252) * o).astype(np.uint8)
 
     def isi_kata(F, im, e, a, k, t, b, f):
         """kata tersingkap di belakang orang yang berjalan; adegan berikutnya melanjutkan kata yang sama"""
-        lb = e.get("lebar", .76 if F.W > F.H else .88); L, cap, _ = huruf.kata(e["teks"], int(F.W * lb)); al = k.alpha(e.get("masker", "orang"), t); kn = e.get("arah", "kanan") == "kanan"
-        x = F.jejak(a, k, e.get("masker", "orang"), kn)[min(f - a["f0"], F.f(a["b1"]) - a["f0"] - 1)]; o = np.zeros((F.H, F.W), np.float32); X = int(F.W * (1 - lb) / 2); Y = int(F.H * e.get("y", .49) - max(g.shape[0] + y for g, _, y in L) / 2)
+        lb = e.get("lebar", .76 if F.W > F.H else .88); L, cap, _ = huruf.kata(e["teks"], int(F.W * lb)); al = 0. if e.get("depan") else k.alpha(e.get("masker", "orang"), t); kn = e.get("arah", "kanan") == "kanan"
+        s = e.get("sapu"); x = F.W * 2 if e.get("penuh") else F.W * (s[2] + (s[3] - s[2]) * mulus((b - s[0]) / (s[1] - s[0]))) if s else F.jejak(a, k, e.get("masker", "orang"), kn)[min(f - a["f0"], F.f(a["b1"]) - a["f0"] - 1)]; o = np.zeros((F.H, F.W), np.float32); X = int(F.W * (1 - lb) / 2); Y = int(F.H * e.get("y", .49) - max(g.shape[0] + y for g, _, y in L) / 2)
         for g, gx, gy in L:
             y0, x0 = max(0, Y + gy), max(0, X + gx); g = g[:F.H - y0, :F.W - x0]; r = o[y0:y0 + g.shape[0], x0:x0 + g.shape[1]]; np.maximum(r, g[:r.shape[0], :r.shape[1]], out=r)
-        if not e.get("penuh"): o *= (np.arange(F.W) < x) if kn else (np.arange(F.W) > x)
+        if s: o *= np.clip((x - np.arange(F.W)) * (1 if kn else -1) / (F.W * .02), 0, 1).astype(np.float32)
+        elif not e.get("penuh"): o *= (np.arange(F.W) < x) if kn else (np.arange(F.W) > x)
         o = o * (1 - al)
         if e.get("bayang"): d = cv2.GaussianBlur(np.roll(o, (F.H // 200, F.H // 260), (0, 1)), (0, 0), F.H / 380) * (1 - al); im = (im * (1 - e["bayang"] * d[..., None])).astype(np.uint8)
         w = e.get("warna"); return campur(im, np.float32([int(w[i:i + 2], 16) for i in (5, 3, 1)] if w else huruf.KREM), o)
@@ -183,6 +199,29 @@ class Film:
         g = max(0, 1 - abs((b - m0) % tp - tp * .9) / .12) if b < ak + .1 and b > m0 else 0  # tas berkedut saat barang masuk
         return F.taruh(im, F.benda(T), di, h, (1 + 1.3 * keluar(q)) * (1 + .03 * g), 0, 1 - mulus(q * 1.15)) if q < 1 else im
 
+    def isi_paralaks(F, im, e, a, k, t, b, f):
+        """foto terasa punya kedalaman: benda depan membesar/bergeser lebih cepat daripada latarnya"""
+        u = b / (e["beat"][1] - e["beat"][0] if "beat" in e else a["lama"]); al = k.alpha(e.get("masker", "orang"), t); z0, z1 = e.get("skala", (1, 1.1)); dx, dy = e.get("geser", (0, 0)); px, py = e.get("pusat", (.5, 1))
+        p, al = geser(inti(im, al), al, dx * u * F.W, dy * u * F.H, z0 + (z1 - z0) * u, (px * F.W, py * F.H)); return campur(im, p, al)
+
+    def isi_jalan(F, im, e, a, k, t, b, f):
+        """benda di foto benar-benar berjalan: dipotong, bekasnya ditambal dari bagian foto lain, lalu digerakkan sepanjang jalur [[beat, x, y, skala], …]"""
+        al = k.alpha(e["masker"], t); y, x = np.where(al > .4); p = inti(im, al); key = (a["i"], e["masker"])
+        if F._tambal[0] != key:
+            m = cv2.dilate(al, np.ones((9, 9))); m = cv2.GaussianBlur(cv2.dilate(m, np.ones((F.W // 90,) * 2)), (0, 0), F.W / 200); dx, dy = e["tambal"]; F._tambal = (key, campur(im, geser(im, al, -dx * F.W, -dy * F.H)[0], np.clip(m * 1.5, 0, 1)))
+        J = np.array(e["jalur"], np.float32); X, Y, z = (np.interp(b, J[:, 0], J[:, i]) for i in (1, 2, 3)); px, py = e.get("pegang", [(x.min() + x.max()) / 2 / F.W, y.min() / F.H])  # titik pegang = tempat ia menggantung
+        p, al = geser(p, al, (X - px) * F.W, (Y - py) * F.H, z, (px * F.W, py * F.H)); return campur(F._tambal[1], p, al)
+
+    def isi_tumpuk(F, im, e, a, k, t, b, f):
+        """foto-foto mendatar masuk satu per satu sebagai baris yang memenuhi layar tegak (pakai `kotak` di klipnya)"""
+        n = len(e["klip"]); im = im.copy()
+        for i, (q, b0) in enumerate(zip(e["klip"], e["beat"])):
+            if b < b0 - 1e-6: continue
+            u = F.d(b - b0); K = F.klip[q]; p = K.frame(u / F.fps); z = 1 + .035 * min(1, u / F.d(4)); p = cv2.warpAffine(p, cv2.getRotationMatrix2D((K.W / 2, K.H / 2), 0, z), (K.W, K.H), flags=cv2.INTER_LINEAR); p = campur(p, np.float32([255, 255, 255]), np.full(p.shape[:2], (.75, .35, .1)[int(u)] if u < 3 else 0., np.float32))
+            y0, y1 = round(F.H * i / n), round(F.H * (i + 1) / n); p = cv2.resize(p, (F.W, y1 - y0), interpolation=cv2.INTER_LINEAR) if p.shape[:2] != (y1 - y0, F.W) else p; dx = int(F.W * (1 - keluar((u + 1) / 6))) * (-1) ** i; L = F.W - abs(dx)
+            if L > 0: im[y0:y1, max(0, dx):max(0, dx) + L] = p[:, max(0, -dx):max(0, -dx) + L]
+        return im
+
     def isi_gelap(F, im, e, a, k, t, b, f): u = F.d(b); return (im * (1 if u < 1 else .25 * (1 - clamp((u - 1) / 6)) ** 1.5 + .015)).astype(np.uint8)
     def isi_penutup(F, im, e, a, k, t, b, f): return im
 
@@ -224,7 +263,7 @@ class Film:
 
     def m_siluet(F, im, e, a, lalu, f, u, sisa):
         """orang di layar meledak jadi siluet putih bercahaya, lalu lenyap"""
-        n = e.get("klip"); al = (F.klip[n].alpha(e.get("masker", "orang"), F.t(n, f))) if n else F.klip[lalu["klip"]].alpha(e.get("masker", "orang"), F.t(lalu["klip"], f))
+        n = e.get("klip"); al = (F.klip[n].alpha(e.get("masker", "orang"), F.t(n, f))) if n else F.maskerkini(lalu, e.get("masker", "orang"), f)
         o = next((q for q in lalu.get("isi", []) if n and q["jenis"] == "orang" and q["klip"] == n), {})
         if "skala" in o or "di" in o: d = o.get("di", [.5, 1]); al = geser(im, al, (d[0] - .5) * F.W, (d[1] - 1) * F.H, o.get("skala", 1), (F.W / 2, F.H))[1]
         g = cv2.GaussianBlur(cv2.dilate(al, np.ones((15, 15))), (0, 0), F.H / 60); im = im + (255 - im) * (np.float32(e.get("cahaya", [90, 255, 190])) / 255 * np.clip(g * 1.3, 0, 1)[..., None]); return campur(im, np.float32([255, 255, 255]), np.clip(cv2.GaussianBlur(al, (0, 0), 2) * 1.5, 0, 1))
@@ -235,10 +274,25 @@ class Film:
 
     def m_lubang(F, im, e, a, lalu, f, u, sisa):
         """benda di layar (tutup, piring, papan) jadi lubang ke adegan berikutnya, lalu melebar menelan layar"""
-        K = F.klip[lalu["klip"]]; al = K.alpha(e["masker"], F.t(lalu["klip"], f)); nx = F.pertama(a); y, x = np.where(al > .5)
+        al = F.maskerkini(lalu, e["masker"], f); nx = F.pertama(a); y, x = np.where(al > .5)
         if not len(x): return im
-        c = (float(x.mean()), float(y.mean())); r = max(4, .8 * min(np.ptp(x), np.ptp(y)) / 2); R = max(np.hypot(c[0] - p, c[1] - q) for p in (0, F.W) for q in (0, F.H)); w = mulus((u - .2) / .8) ** 1.5
-        z = np.exp(np.log(R / r) * w); M = cv2.getRotationMatrix2D(c, 0, float(z)); m = cv2.warpAffine(al, M, (F.W, F.H)); return campur(im, nx, m)
+        c = np.float32([x.mean(), y.mean()])
+        if e.get("selam"): return F.selam(im, nx, [al] + [F.maskerkini(lalu, m, f) for m in e.get("juga", [])], u)
+        r = max(4, .8 * min(np.ptp(x), np.ptp(y)) / 2); R = max(np.hypot(c[0] - p, c[1] - q) for p in (0, F.W) for q in (0, F.H)); w = mulus((u - .2) / .8) ** 1.5
+        z = np.exp(np.log(R / r) * w); M = cv2.getRotationMatrix2D([float(v) for v in c], 0, float(z)); m = cv2.warpAffine(al, M, (F.W, F.H)); return campur(im, nx, m)
+
+    def selam(F, im, nx, A, u):
+        """kamera menyelam masuk ke lubang (lensa, mulut gelas): adegan berikutnya tampak kecil utuh di dalamnya, lalu memenuhi layar"""
+        w = mulus((u - .25) / .75) ** 1.4; o = None; tengah = np.float32([F.W / 2, F.H / 2])
+        for i, al in enumerate(A):
+            y, x = np.where(al > .5)
+            if not len(x): continue
+            c = np.float32([(x.min() + x.max()) / 2, (y.min() + y.max()) / 2]); s = 1.25 * max(np.ptp(x) / F.W, np.ptp(y) / F.H)
+            if o is None: z = np.exp(-np.log(s) * w); g = (1 - 1 / z) / (1 - s) if s < 1 else w; C = c * (1 - g) + tengah * g; M = np.float32([[z, 0, C[0] - z * c[0]], [0, z, C[1] - z * c[1]]]); o = cv2.warpAffine(im, M, (F.W, F.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            q = z * c + M[:, 2]; b = s * z; N = np.float32([[b, 0, q[0] - b * F.W / 2], [0, b, q[1] - b * F.H / 2]]); e = z * (1 + 1.6 * w ** 1.5 if not i else 1)
+            m = cv2.warpAffine(al, np.float32([[e, 0, q[0] - e * c[0]], [0, e, q[1] - e * c[1]]]), (F.W, F.H), flags=cv2.INTER_CUBIC); v = clamp(u / .2) * .92 + .08 * w
+            o = campur(o, cv2.warpAffine(nx, N, (F.W, F.H), flags=cv2.INTER_AREA if b < .5 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101), np.clip(m, 0, 1) * v)
+        return im if o is None else o
 
     LAMA = {"lubang": 1., "portal": 99, "benda": 2, "zoom": .15, "stiker": .3, "siluet": .28, "prop": .4}
 
@@ -247,13 +301,20 @@ class Film:
         lalu = F.A[a["i"] - 1]; q0 = q = np.float32(e["layar"]) * [F.W, F.H]; K = F.klip[a["klip"]]; T = F.t(a["klip"], f)
         if e.get("ikut"): m = np.zeros((F.H, F.W), np.uint8); cv2.fillConvexPoly(m, np.int32(q), 1); K.mentah(0); G = K.gerak(m.astype(np.float32), K.indeks(T), 0); q0 = q @ G[:, :2].T + G[:, 2]
         if F._lalu[0] != a["i"]: F._lalu = (a["i"], F.adegan(lalu, a["f0"] - 1))
-        u = mulus((f - a["f0"]) / F.d(e.get("lama", 2))); x0, y0 = q0.min(0); x1, y1 = q0.max(0); z0 = max(F.W / (x1 - x0), F.H / (y1 - y0)) * 1.03; z = np.exp(np.log(z0) * (1 - u)); c0 = np.float32([(x0 + x1) / 2, (y0 + y1) / 2]); w = (1 - 1 / z) / (1 - 1 / z0 + 1e-9)
-        c = c0 * w + np.float32([F.W / 2, F.H / 2]) * (1 - w); M = np.float32([[z, 0, F.W / 2 - z * c[0]], [0, z, F.H / 2 - z * c[1]]]); o = cv2.warpAffine(im, M, (F.W, F.H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        Q = (q0 * z + M[:, 2]).astype(np.float32); P = cv2.getPerspectiveTransform(np.float32([[0, 0], [F.W, 0], [F.W, F.H], [0, F.H]]), Q); isi = cv2.warpPerspective(F._lalu[1], P, (F.W, F.H), flags=cv2.INTER_AREA)
-        m = np.zeros((F.H, F.W), np.uint8); cv2.fillConvexPoly(m, np.round(np.clip(Q, -9e3, 9e3) * 16).astype(np.int32), 255, cv2.LINE_AA, 4); m = m.astype(np.float32) / 255
-        if e.get("masker"): m = m * cv2.warpAffine(K.alpha(e["masker"], T), M, (F.W, F.H))
-        for d in e.get("depan", []): m = m * (1 - cv2.warpAffine(K.alpha(d, T), M, (F.W, F.H)))
-        return campur(o, isi, m)
+        lb = (f - a["f0"]) / F.d(1); u = mulus(lb / e.get("lama", 2)); c0 = q0.mean(0); R = np.float32([[0, 0], [F.W, 0], [F.W, F.H], [0, F.H]]); tengah = np.float32([F.W / 2, F.H / 2])
+        z0 = max(F.W / np.ptp(q0[:, 0]), F.H / np.ptp(q0[:, 1])); z = np.exp(np.log(z0) * (1 - u)); w = (1 - 1 / z) / (1 - 1 / z0 + 1e-9)  # frame pertama = adegan lama persis, lalu miring perlahan mengikuti layarnya
+        Q = (c0 * (1 - w) + tengah * w + z * ((q0 - c0) * u + (R - tengah) / z0 * (1 - u))).astype(np.float32); M = cv2.getPerspectiveTransform(q0.astype(np.float32), Q); uk = (F.W, F.H)
+        o = cv2.warpPerspective(im, M, uk, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) if u < 1 else im; kikis = [cv2.warpPerspective(K.alpha(d, T), M, uk) if u < 1 else K.alpha(d, T) for d in e.get("depan", [])]; led = (cv2.warpPerspective(K.alpha(e["masker"], T), M, uk) if u < 1 else K.alpha(e["masker"], T)) if e.get("masker") else 1.
+        X = [(F._lalu[1], q0, R)]
+        for x in e.get("lain", []):  # layar lain di dinding yang sama, isinya dipotong pas, tidak digepengkan
+            v = np.float32(x["layar"]) * [F.W, F.H]; v = v @ G[:, :2].T + G[:, 2] if e.get("ikut") else v; r = np.linalg.norm(v[1] - v[0]) / np.linalg.norm(v[3] - v[0]) * F.H / F.W; p, h = (F.W, F.H / r) if r > 1 else (F.W * r, F.H); cx, cy = x.get("di", (.5, .5)); x0 = (F.W - p) * cx; y0 = (F.H - h) * cy
+            X.append((F.klip[x["klip"]].frame(F.t(x["klip"], f)), v, np.float32([[x0, y0], [x0 + p, y0], [x0 + p, y0 + h], [x0, y0 + h]])))
+        for i, (isi, v, r) in enumerate(X):
+            if "sampai" in e and lb >= e["sampai"] + ((len(X) - i) % len(X)) * e.get("tiap", .25): continue  # padam satu per satu, tinggal layar aslinya
+            v = cv2.perspectiveTransform(v.astype(np.float32)[None], M)[0] if u < 1 else v.astype(np.float32); m = np.zeros((F.H, F.W), np.uint8); cv2.fillConvexPoly(m, np.round(np.clip(v, -9e3, 9e3) * 16).astype(np.int32), 255, cv2.LINE_AA, 4); m = m.astype(np.float32) / 255 * (led if u > .02 else 1)
+            for d in kikis: m = m * (1 - d)
+            o = campur(o, cv2.warpPerspective(isi, cv2.getPerspectiveTransform(r, v), uk, flags=cv2.INTER_AREA), m)
+        return o
 
     # ---- satu frame -----------------------------------------------------
     def di(F, f): return next(a for a in reversed(F.A) if f >= a["f0"])
@@ -271,7 +332,7 @@ class Film:
                 if sisa <= L: im = getattr(F, "m_" + j)(im, m, b, a, f, 1 - (sisa - 1) / max(1, L), sisa - 1)
         H = {**F.j.get("hud", {}), **(a["hud"] if isinstance(a.get("hud"), dict) else {})}; lb = (f - a["f0"]) / F.d(1); p = next((e for e in a.get("isi", []) if e["jenis"] == "penutup" and lb >= e["beat"][0]), None)
         if p: im = huruf.penutup(im.copy(), p.get("kiri", "good"), p.get("tengah", "★ thank you for watching !! ★"), p.get("kanan", "night"), int((lb - p["beat"][0]) * 60 / F.bpm * p.get("ketik", 44)), H.get("y", .49))
-        elif a.get("hud") is not None and a["hud"] is not False: v = a["hud"]; im = huruf.hud(im.copy(), H.get("kiri", "vlog"), H.get("kecil", "day in my life ★"), *(v if isinstance(v, list) else (v.get("jam", ""), v.get("teks", ""))), H.get("y", .49))
+        elif a.get("hud") is not None and a["hud"] is not False: v = a["hud"]; im = huruf.hud(im.copy(), H.get("kiri", "vlog"), H.get("kecil", "day in my life ★"), *(v if isinstance(v, list) else (v.get("jam", ""), v.get("teks", ""))), H.get("y", .49), H.get("bayang", .3))
         return im
 
     def siapkan(F, hanya=None):
@@ -282,8 +343,8 @@ class Film:
             n, akh = a["klip"], F.f(a["b1"]) - 1; m = a.get("masuk") or {}; j = m.get("jenis"); lalu = F.A[a["i"] - 1] if a["i"] else None; f0 = F.t(n, a["f0"])
             for e in a.get("isi", []):
                 k = e["jenis"]; o = e.get("masker", "orang")
-                b1 = min(akh, a["f0"] + int(F.d(e["beat"][1]))) if isinstance(e.get("beat"), list) and k != "panel" else akh
-                if k in ("judul", "kata", "kilat", "panel"): ada(n, o, F.t(n, b1))
+                b1 = min(akh, a["f0"] + int(F.d(e["beat"][1]))) if isinstance(e.get("beat"), list) and k not in F.BANYAK else akh
+                if k in ("judul", "kata", "kilat", "panel", "paralaks", "jalan"): ada(n, o, F.t(n, b1))
                 if k == "orang": ada(e["klip"], o, F.t(e["klip"], b1) if e.get("lanjut", True) else (b1 - a["f0"]) / F.fps)
                 if k == "hantu": [ada(e["klip"], o, t) for t in e["waktu"]]
                 for x in [e] if k == "tempel" else [e["tas"], *e["barang"]] if k == "belanja" else []: [ada(q, x.get("masker", {"auto": "subject"}), x.get("pada", 0)) for q in x.get("lembar", [x.get("klip")])]
@@ -293,7 +354,7 @@ class Film:
             if j == "siluet": q = m.get("klip", lalu["klip"]); ada(q, m.get("masker", "orang"), F.t(q, a["f0"]))
             if j == "prop" and "benda" in m: ada(m["benda"]["klip"], m["benda"].get("masker", {"auto": "subject"}), 0)
             if j == "layar": [ada(n, d, F.t(n, akh)) for d in m.get("depan", []) + [m["masker"]] * ("masker" in m)]
-            if j == "lubang": ada(lalu["klip"], m["masker"], F.t(lalu["klip"], a["f0"]))
+            if j == "lubang": [ada(lalu["klip"], q, F.t(lalu["klip"], a["f0"])) for q in [m["masker"], *m.get("juga", [])]]
         T.sort(key=lambda x: (x[0], str(x[1]), x[2]))
         for i, (n, m, t) in enumerate(T):
             K = F.klip[n]; print(f"\rmasker {i + 1}/{len(T)} ({n})   ", end="", flush=True)
@@ -312,13 +373,13 @@ class Film:
             if j == "zoom": B(b - .45, "whoosh")
             if j == "lubang": B(b - L * .6, "whoosh", 1.1)
             if j in ("siluet", "stiker"): B(b - L, "jepret", .8)
-            if j == "layar": B(b, "whoosh")
+            if j == "layar": B(b, "whoosh"); [B(b + m["sampai"] + i * m.get("tiap", .25), "klik", .8) for i in range(len(m.get("lain", [])) + 1) if "sampai" in m]
             if j == "prop": B(b - L, "whoosh", .7)
             if a.get("stop"): [B(b + a.get("stop_mulai", 0) + i * a.get("tiap", .5), "pop", .8) for i in range(1, len(a["stop"]))]
             for e in a.get("isi", []):
                 s = e["beat"][0] if isinstance(e.get("beat"), list) else 0; k = e["jenis"]
                 if k == "judul": B(b + s, "glitch", .8)
-                if k == "panel": [B(b + s_, "jepret", .8) for s_ in e["beat"]]
+                if k in F.BANYAK: [B(b + s_, "jepret", .8) for s_ in e["beat"]]
                 if k == "tempel": [B(b + s + i * e.get("tiap", .5), "pop") for i in range(len(e.get("lembar", [0])))]
                 if k == "belanja": [B(b + s + e.get("mulai", .5) + (i + .85) * e.get("tiap", 1.), "pop") for i in range(len(e["barang"]))]; B(b + s + e.get("mulai", .5) + len(e["barang"]) * e.get("tiap", 1.), "whoosh", .7)
                 if k == "hantu": [B(b + s + i * e.get("sela", 6) / F.d(1), "jepret", .5) for i in range(len(e["waktu"]))]
@@ -346,7 +407,7 @@ def _siap(proyek, skala, n):
 
 def _lepas():
     for k in _F.klip.values(): k.lupakan(); k._still = {}; k._set = {}
-    _F._nx = _F._lalu = _F._jejak = (None, None)
+    _F._nx = _F._lalu = _F._jejak = _F._tambal = (None, None)
 
 
 def _still(x):

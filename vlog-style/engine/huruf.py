@@ -96,12 +96,12 @@ def baris(s, px, berat=500, rapat=-.055, stroke=0, lebar=1.):
     return im.resize((max(1, int(im.width * lebar)), h), Image.LANCZOS) if lebar != 1 else im
 
 
-def tempel(dst, im, x, y):
+def tempel(dst, im, x, y, gelap=.30):
     """RGBA PIL di atas BGR; bayangan sangat tipis supaya terbaca di latar putih"""
     a = np.array(im); H, W = dst.shape[:2]; p = 12; a = cv2.copyMakeBorder(a, p, p, p, p, cv2.BORDER_CONSTANT); x, y = int(x) - p, int(y) - p
     x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + a.shape[1]), min(H, y + a.shape[0])
     if x1 <= x0 or y1 <= y0: return dst
-    a = a.astype(np.float32); al = a[..., 3:] / 255; sh = cv2.GaussianBlur(al[..., 0], (0, 0), 5)[..., None] * .30; s = np.s_[y0 - y:y1 - y, x0 - x:x1 - x]
+    a = a.astype(np.float32); al = a[..., 3:] / 255; sh = cv2.GaussianBlur(al[..., 0], (0, 0), 5)[..., None] * gelap; s = np.s_[y0 - y:y1 - y, x0 - x:x1 - x]
     d = dst[y0:y1, x0:x1].astype(np.float32) * (1 - sh[s]); dst[y0:y1, x0:x1] = (d * (1 - al[s]) + a[..., 2::-1][s] * al[s]).astype(np.uint8); return dst
 
 
@@ -109,13 +109,13 @@ def tempel(dst, im, x, y):
 def _b(*a, **k): return baris(*a, **dict(k))
 
 
-def hud(im, kiri, kecil, atas, bawah, y=.49):
+def hud(im, kiri, kecil, atas, bawah, y=.49, gelap=.3):
     """`vlog / day in my life ★` di kiri, jam + kegiatan rata kanan, semuanya di garis tengah layar"""
     H, W = im.shape[:2]; u = min(W, H * 1.35) * 1.2 * (1 if W > H else 1.18); Y = y * H
-    if kiri: b = _b(kiri, int(u * .083), 700, -.085, int(u * .0032)); tempel(im, b, W * .076, Y - b.height * .62)
-    if kecil: b = _b(kecil, int(u * .024), 500, -.06); tempel(im, b, W * .053, Y + u * .030)
-    if atas: b = _b(atas, int(u * .029), 500, -.075, 0, .92); tempel(im, b, W * .936 - b.width, Y - u * .034)
-    if bawah: b = _b(bawah, int(u * .029), 500, -.075, 0, .92); tempel(im, b, W * .936 - b.width, Y - u * .010)
+    if kiri: b = _b(kiri, int(u * .083), 700, -.085, int(u * .0032)); tempel(im, b, W * .076, Y - b.height * .62, gelap)
+    if kecil: b = _b(kecil, int(u * .024), 500, -.06); tempel(im, b, W * .053, Y + u * .030, gelap)
+    if atas: b = _b(atas, int(u * .029), 500, -.075, 0, .92); tempel(im, b, W * .936 - b.width, Y - u * .034, gelap)
+    if bawah: b = _b(bawah, int(u * .029), 500, -.075, 0, .92); tempel(im, b, W * .936 - b.width, Y - u * .010, gelap)
     return im
 
 
