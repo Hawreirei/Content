@@ -51,6 +51,10 @@ Beberapa foto jadi satu video 9:16 yang berputar mulus. Foto tempat/benda: benda
 
 Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`. Contoh jadi: `edits/kamar-kaset/`. Proyek disimpan di `edits/<slug>/`; foto dan render tidak ikut commit.
 
+## `library-instagram/` — library konten Instagram
+
+Katalog 21 reel dengan tayangan, susunan waktu, dan catatan perbaikan; panduan algoritma, jadwal uji, dan bank ide. Mulai dari `library-instagram/README.md`; hitung ulang dengan `python3 library-instagram/alat/bangun.py`.
+
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.

@@ -1,0 +1,61 @@
+{
+ "sinyal": [
+  {"nama":"Waktu tonton","status":"Kepala Instagram, Jan 2025","isi":"Satu dari tiga sinyal terpenting menurut Adam Mosseri. Penjelasan resmi 2023 juga menyebut peluang reel ditonton sampai habis.","artinya":"Median videomu 90 detik, dan penonton menunggu sekitar 40 detik untuk jawaban. Yang paling banyak ditonton (43 × 11) menjawab di detik 14.","url":"https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-for-2025/738034/","situs":"Social Media Today"},
+  {"nama":"Kiriman per jangkauan","status":"Kepala Instagram, Jan 2025","isi":"Berapa orang mengirim reel lewat DM dibanding yang melihat. Sedikit lebih penting untuk menjangkau orang yang belum mengikutimu.","artinya":"Tidak satu pun dari 21 naskah mengajak penonton mengirim videonya ke teman.","url":"https://emplifi.io/?p=8986","situs":"Emplifi"},
+  {"nama":"Suka per jangkauan","status":"Kepala Instagram, Jan 2025","isi":"Sedikit lebih penting untuk pengikut yang sudah ada.","artinya":"Bandingkan rasionya antarvideo, bukan jumlah mentahnya.","url":"https://buffer.com/resources//instagram-algorithms/","situs":"Buffer"},
+  {"nama":"Uji bertahap","status":"Blog resmi kreator Instagram","isi":"Reel ditunjukkan dulu ke sedikit orang yang mungkin suka. Yang responsnya terbaik diperluas ke lingkaran berikutnya.","artinya":"Ini cocok dengan sebaran angkamu: sebagian besar berhenti di 2–7 ribu, beberapa melompat ke 17–139 ribu.","url":"https://creators.instagram.com/blog/helping-creators-of-all-sizes-break-through","situs":"Instagram for Creators"},
+  {"nama":"Label AI","status":"Aturan resmi Meta, 2 Des 2026","isi":"Konten AI yang realistis, termasuk suara, tidak direkomendasikan ke orang baru kalau tidak diberi label. Labelnya sendiri tidak mengurangi distribusi. Gambar bergaya kartun dikecualikan.","artinya":"Gambarmu kartun, jadi termasuk yang dikecualikan. Suaramu perlu dicek: kalau dibuat dengan klon suara ElevenLabs, pasang label AI.","url":"https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/","situs":"Meta Transparency Center"},
+  {"nama":"Durasi dan watermark","status":"Panduan resmi kreator","isi":"Reel harus 3 menit atau kurang supaya bisa direkomendasikan, tidak buram, dan tanpa watermark aplikasi lain.","artinya":"Semua videomu di bawah 2 menit. Unggah berkas asli, jangan unduhan dari TikTok.","url":"https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators","situs":"Instagram for Creators"},
+  {"nama":"Hashtag dan kata kunci","status":"Laporan media, Des 2025","isi":"Hashtag dibatasi lima per unggahan. Kata kunci di caption dilaporkan makin berpengaruh.","artinya":"Pakai 3–5 hashtag yang spesifik, dan tulis topiknya di baris pertama caption.","url":"https://www.businesstoday.in/technology/news/story/no-more-hashtag-stuffing-instagram-limits-hashtag-usage-to-just-5-per-reel-and-post-507444-2025-12-19","situs":"Business Today"}
+ ],
+ "perbaikan": [
+  {"judul":"Cek kelayakan rekomendasi hari ini","kapan":"Hari ini, 5 menit","yakin":"Aturan resmi","kenapa":"Sejak 2 Desember 2026, suara AI yang realistis tanpa label bisa membuat reel, bahkan seluruh akun, tidak direkomendasikan. Kalau ini terjadi, perbaikan lain tidak akan terasa.","langkah":["Buka Pengaturan, lalu Status Akun, dan lihat apakah kontenmu bisa direkomendasikan.","Kalau narasi dibuat dengan klon suara, nyalakan label AI saat mengunggah.","Pasang juga label di reel lama yang memakai suara yang sama, mulai dari yang tayangannya masih naik."]},
+  {"judul":"Hidupkan lagi Trik 2 Detik","kapan":"Unggahan berikutnya","yakin":"Kuat dari datamu","kenapa":"Format ini membawa 88% tayangan, tetapi enam unggahan terakhir semuanya soal CPNS.","langkah":["Jadikan minimal separuh jadwal.","Mulai dari lanjutan juaranya: 342 × 11.","Pertahankan kartu pembukanya persis: satu soal angka dan 'bisa dalam 2 detik?'."]},
+  {"judul":"Bungkus soal CPNS dengan format yang sama","kapan":"Sampai SKD, 2–21 Februari 2027","yakin":"Perlu diuji","kenapa":"SKD tinggal sekitar lima minggu, jadi topiknya tepat. Yang membatasi kemungkinan kemasannya: label TIU SKD dan lima pilihan jawaban di layar pertama menyaring penonton umum.","langkah":["Buka dengan satu hitungan: '12,5% × 640 = ?'.","Sebut SKD di tengah video, setelah triknya terbukti.","Simpan soal lengkap A–E untuk carousel atau SKORIN."]},
+  {"judul":"Satu video, satu trik, jawab sebelum detik 15","kapan":"Setiap naskah baru","yakin":"Dugaan yang masuk akal","kenapa":"43 × 11 menjawab di detik 14. Video lain rata-rata menunggu 40 detik, dan silogisme memuat tiga model soal sekaligus.","langkah":["Jawab soal di kartu pembuka dulu, baru contoh lain.","Lewati adegan 'Budi menghitung lama' atau pindahkan ke belakang.","Targetkan 45–60 detik."]},
+  {"judul":"Minta penonton mengirim, bukan hanya berkomentar","kapan":"Setiap naskah baru","yakin":"Sinyal resmi, belum diuji di akunmu","kenapa":"Kiriman adalah sinyal untuk menjangkau orang baru, dan belum pernah diminta di narasi.","langkah":["Ganti satu kalimat penutup, jangan ditambah.","Trik umum: 'Kirim ke temanmu, suruh jawab dalam dua detik.'","CPNS: 'Kirim ke temanmu yang ikut SKD Februari.'"]},
+  {"judul":"Pendekkan penutup CPNS","kapan":"Setiap video CPNS","yakin":"Dugaan yang masuk akal","kenapa":"Dari tantangan sampai akhir, video CPNS memakan 16 detik; Trik 2 Detik 12 detik. Isinya tantangan, follow, SKORIN, lalu ajakan mengulang.","langkah":["Pakai satu ajakan per video.","Tampilkan SKORIN di satu dari tiga video, atau cukup sebagai tulisan di layar.","Taruh tautannya di bio dan komentar yang disematkan."]},
+  {"judul":"Kosongkan kartu pembuka","kapan":"Template CPNS","yakin":"Dugaan yang masuk akal","kenapa":"Kartu CPNS memuat sekitar 48 kata dan angka, Trik 2 Detik 11. Di grid, teksnya terlalu kecil dan label dua video terpotong.","langkah":["Paling banyak 12 kata di frame pertama.","Munculkan pilihan A–E setelah detik 3.","Turunkan label sekitar 40 piksel supaya utuh di grid."]},
+  {"judul":"Rapikan caption","kapan":"Setiap unggahan","yakin":"Laporan media","kenapa":"Kata kunci membantu pencarian, dan hashtag dibatasi lima.","langkah":["Baris pertama: topik yang dicari orang, misalnya 'Cara cepat perkalian 11'.","3–5 hashtag, tidak perlu dipindah ke komentar.","Sematkan komentar berisi kunci tantangan setelah 24 jam."]}
+ ],
+ "jadwal": [
+  {"tgl":"2026-12-28","hari":"Senin 28 Des","konten":"342 × 11","uji":"Apakah lanjutan juara mengulang hasilnya?"},
+  {"tgl":"2026-12-30","hari":"Rabu 30 Des","konten":"12,5% × 640","uji":"Apakah soal SKD hidup dalam format Trik 2 Detik?"},
+  {"tgl":"2027-01-01","hari":"Jumat 1 Jan","konten":"98 × 97","uji":"Naskah 45 detik, jawaban sebelum detik 15"},
+  {"tgl":"2027-01-03","hari":"Minggu 3 Jan","konten":"3,10 atau 3,9 (potongan 26 detik)","uji":"Trial Reel tanpa label CPNS, dibandingkan versi 113 detik"},
+  {"tgl":"2027-01-05","hari":"Selasa 5 Jan","konten":"47²","uji":"Ajakan kirim menggantikan ajakan komentar"},
+  {"tgl":"2027-01-07","hari":"Kamis 7 Jan","konten":"26 × 36 dan 24 × 39: sama?","uji":"Satu pasangan, bukan lima"},
+  {"tgl":"2027-01-09","hari":"Sabtu 9 Jan","konten":"36 × 25","uji":"Pembanding: format lama tanpa perubahan"},
+  {"tgl":"2027-01-11","hari":"Senin 11 Jan","konten":"Evaluasi","uji":"Bandingkan semua di umur 72 jam, lalu pilih dua format untuk Februari"}
+ ],
+ "naskah": {
+  "judul":"12,5% × 640","total":"±42 detik","baris":[
+   ["0–4","Dua belas koma lima persen dari enam ratus empat puluh. Bisa jawab dalam dua detik?","Kartu pembuka: 12,5% × 640 = ?"],
+   ["4–8","Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja.","12,5% berubah menjadi 1/8"],
+   ["8–12","Enam ratus empat puluh dibagi delapan... delapan puluh!","Cap jawaban 80 di detik 12"],
+   ["12–18","Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh!","Kartu kedua"],
+   ["18–24","Hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen.","Cap merah di 1/4"],
+   ["24–32","Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima.","Batang dibelah tiga kali"],
+   ["32–38","Soal seperti ini sering muncul di TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh.","Kartu tantangan, kunci 90"],
+   ["38–42","Kirim ke temanmu yang ikut SKD Februari!","Satu ajakan saja"]
+  ]},
+ "ide": [
+  {"soal":"342 × 11","jalur":"Umum","dari":"43 × 11 (139 ribu)","trik":"Angka ujung tetap, tengahnya jumlah tetangga: 3 | 3+4 | 4+2 | 2.","jawab":"3.762","jebakan":"Lupa menyimpan saat jumlahnya 10 atau lebih.","tantangan":"528 × 11","kunci":"5.808"},
+  {"soal":"12,5% × 640","jalur":"SKD","dari":"Desimal + Trik 2 Detik","trik":"12,5% = 1/8, jadi bagi delapan.","jawab":"80","jebakan":"Dibagi empat, padahal itu 25%.","tantangan":"37,5% × 240","kunci":"90"},
+  {"soal":"98 × 97","jalur":"Umum","dari":"73 × 77 (49,6 ribu)","trik":"Kurang 2 dan kurang 3 dari 100. Depan: 98 − 3 = 95. Belakang: 2 × 3 = 06.","jawab":"9.506","jebakan":"Menulis 956. Bagian belakang harus dua angka.","tantangan":"96 × 97","kunci":"9.312"},
+  {"soal":"47²","jalur":"Umum","dari":"35² (24,6 ribu)","trik":"Kurang 3 dari 50. Depan: 25 − 3 = 22. Belakang: 3² = 09.","jawab":"2.209","jebakan":"Menulis 229.","tantangan":"46²","kunci":"2.116"},
+  {"soal":"26 × 36 dan 24 × 39: sama?","jalur":"SKD","dari":"Pasangan sama","trik":"Coret 13 di 26 dan 39: 2 × 36 dan 24 × 3, sama-sama 72.","jawab":"Sama (936)","jebakan":"Langsung menghitung keduanya.","tantangan":"22 × 15 dan 33 × 10","kunci":"Sama (330)"},
+  {"soal":"36 × 25","jalur":"SKD","dari":"4628 × 5 (17 ribu)","trik":"Bagi empat, lalu kali seratus.","jawab":"900","jebakan":"37 × 25: sisa satu berarti tambah 25, jadi 925.","tantangan":"84 × 25","kunci":"2.100"},
+  {"soal":"1000 − 487","jalur":"Umum","dari":"Trik baru","trik":"Semua dari 9, yang terakhir dari 10.","jawab":"513","jebakan":"Memakai 10 untuk semua angka.","tantangan":"1000 − 268","kunci":"732"},
+  {"soal":"16% × 25","jalur":"SKD","dari":"Trik baru","trik":"Tukar: 25% dari 16.","jawab":"4","jebakan":"Menghitung 16 × 25 dulu.","tantangan":"48% × 50","kunci":"24"},
+  {"soal":"104 × 107","jalur":"Umum","dari":"73 × 77 (49,6 ribu)","trik":"Depan: 104 + 7 = 111. Belakang: 4 × 7 = 28.","jawab":"11.128","jebakan":"Hasil belakang satu angka harus diberi nol.","tantangan":"108 × 109","kunci":"11.772"},
+  {"soal":"234 : 5","jalur":"Umum","dari":"4628 × 5 (17 ribu)","trik":"Kali dua, lalu geser koma satu langkah.","jawab":"46,8","jebakan":"Lupa menggeser koma.","tantangan":"413 : 5","kunci":"82,6"},
+  {"soal":"0,45 atau 4/9?","jalur":"SKD","dari":"3,10 atau 3,9","trik":"4/9 = 0,444…, jadi 0,45 sedikit lebih besar.","jawab":"0,45","jebakan":"Mengira 4/9 sama dengan 0,49.","tantangan":"5/8 atau 0,62?","kunci":"5/8"},
+  {"soal":"18 × 35","jalur":"SKD","dari":"4628 × 5 (17 ribu)","trik":"Separuh kali dua kali lipat: 9 × 70.","jawab":"630","jebakan":"Menggandakan keduanya.","tantangan":"16 × 45","kunci":"720"}
+ ],
+ "stok": [
+  {"film":"nilai-mendekati-cpns","isi":"Nilai paling mendekati, 95 detik. Punya satu trik yang jelas (bulatkan, lalu cek arah). Potong pembahasan A–E sebelum direkam."},
+  {"film":"penalaran-analitis-cpns","isi":"Penalaran analitis, hampir 2 menit, tiga model. Pecah jadi tiga reel."},
+  {"film":"digital-root-3d","isi":"Kenapa digital root bekerja, 2 menit lebih. Lebih cocok untuk YouTube atau carousel daripada reel."}
+ ]
+}

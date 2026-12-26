@@ -1,0 +1,2426 @@
+{
+ "ringkasan": {
+  "diambil": "2026-12-26T15:31:00+07:00",
+  "sumber": "Dua tangkapan layar profil @hawreirei. Angka 'K' adalah pembulatan dari Instagram.",
+  "total": 422030,
+  "jumlah": 21,
+  "kelompok": {
+   "trik": {
+    "nama": "Trik 2 Detik",
+    "n": 7,
+    "total": 371295,
+    "porsi": 88.0,
+    "median": 24600,
+    "min": 4595,
+    "maks": 139000,
+    "durasi": 84.5,
+    "jawab": 38.9,
+    "kata": 11,
+    "ekor": 11.6
+   },
+   "konsep": {
+    "nama": "Soal & konsep",
+    "n": 8,
+    "total": 29300,
+    "porsi": 6.9,
+    "median": 2965.5,
+    "min": 2516,
+    "maks": 7252,
+    "durasi": 92.6,
+    "jawab": 42.65,
+    "kata": 14.5,
+    "ekor": 12.85
+   },
+   "cpns": {
+    "nama": "TIU CPNS",
+    "n": 6,
+    "total": 21435,
+    "porsi": 5.1,
+    "median": 2458.0,
+    "min": 2081,
+    "maks": 6505,
+    "durasi": 102.25,
+    "jawab": 50.599999999999994,
+    "kata": 47.5,
+    "ekor": 16.0
+   }
+  },
+  "uji": {
+   "n": 7,
+   "durasi": -0.21,
+   "jawab": -0.39
+  }
+ },
+ "konten": [
+  {
+   "slug": "silogisme-cpns",
+   "urut": 1,
+   "judul": "Semua atlet nasional rutin latihan pagi…",
+   "label": "TIU SKD · SILOGISME",
+   "kelompok": "cpns",
+   "tayang": 2148,
+   "bulat": false,
+   "durasi": 107.0,
+   "hook": 7.1,
+   "cara": 7.5,
+   "jawab": 21.9,
+   "tantangan": 89.5,
+   "tutup": 97.0,
+   "iklan": 2.9,
+   "kata": 50,
+   "kirim": false,
+   "kunci": "D. Sebagian pelamar bukan pilot.",
+   "kuat": "Jawaban soal utama keluar di detik 22, paling cepat di antara video CPNS. Dua lingkaran mudah diikuti tanpa suara.",
+   "perbaiki": "Tiga model soal dalam satu video. Setelah jawaban ketemu masih ada 85 detik lagi. Pecah jadi tiga reel: lingkaran, 'bukan perawat', dan rantai sebab-akibat.",
+   "naskah": [
+    [
+     0.3,
+     7.1,
+     "Semua atlet nasional rutin latihan pagi. Sebagian mahasiswa adalah atlet nasional. Kesimpulan yang tepat?"
+    ],
+    [
+     7.5,
+     8.6,
+     "Ubah jadi lingkaran."
+    ],
+    [
+     8.9,
+     12.1,
+     "Lingkaran atlet masuk ke dalam lingkaran latihan pagi."
+    ],
+    [
+     12.4,
+     15.0,
+     "Lingkaran mahasiswa memotong lingkaran atlet."
+    ],
+    [
+     15.4,
+     21.9,
+     "Bagian yang terpotong pasti ikut latihan pagi. Jadi, sebagian mahasiswa rutin latihan pagi."
+    ],
+    [
+     22.3,
+     28.0,
+     "A. Semua mahasiswa rutin latihan pagi. Sebagian tidak boleh naik jadi semua. Coret!"
+    ],
+    [
+     28.3,
+     33.2,
+     "B. Semua yang rutin latihan pagi adalah atlet. Arahnya dibalik. Coret!"
+    ],
+    [
+     33.4,
+     36.5,
+     "C. Sebagian mahasiswa rutin latihan pagi. Cocok!"
+    ],
+    [
+     36.8,
+     43.2,
+     "D. Sebagian mahasiswa tidak rutin latihan pagi. Belum tentu, bisa saja semuanya rutin. Coret!"
+    ],
+    [
+     43.5,
+     48.0,
+     "E. Tidak dapat disimpulkan. Padahal atlet jadi penghubungnya. Coret!"
+    ],
+    [
+     48.3,
+     49.4,
+     "Jawabannya C."
+    ],
+    [
+     49.7,
+     54.5,
+     "Model kedua: semua perawat bersertifikat. Rina tidak bersertifikat."
+    ],
+    [
+     54.8,
+     60.2,
+     "Rina di luar lingkaran besar, jadi pasti di luar lingkaran kecil. Rina bukan perawat."
+    ],
+    [
+     60.5,
+     64.3,
+     "Tapi kalau Rina bukan perawat, belum tentu dia tidak bersertifikat."
+    ],
+    [
+     64.6,
+     71.7,
+     "Model tiga premis: jika listrik padam, pompa mati. Jika pompa mati, sawah kering. Sawah tidak kering."
+    ],
+    [
+     72.0,
+     78.9,
+     "Rangkai jadi rantai, lalu mundur dari ujung. Sawah tidak kering, pompa tidak mati, listrik tidak padam."
+    ],
+    [
+     79.1,
+     86.3,
+     "Ingat: ada sebagian, kesimpulannya sebagian. Ada tidak, kesimpulannya negatif. Arah tidak bisa dibalik."
+    ],
+    [
+     86.5,
+     89.3,
+     "Dua premis sebagian? Tidak dapat disimpulkan."
+    ],
+    [
+     89.5,
+     96.8,
+     "Giliranmu! Semua pilot lulus tes kesehatan. Sebagian pelamar tidak lulus tes kesehatan. Tulis hurufnya di komentar."
+    ],
+    [
+     97.0,
+     100.0,
+     "Follow, kalau mau trik cepat soal CPNS lainnya!"
+    ],
+    [
+     100.2,
+     103.1,
+     "Kalau mau belajar persiapan CPNS, pakai SKORIN."
+    ],
+    [
+     103.3,
+     105.5,
+     "Sekarang coba lagi, sepuluh detik saja."
+    ]
+   ],
+   "umurMaks": 15.5
+  },
+  {
+   "slug": "desimal-cpns",
+   "urut": 2,
+   "judul": "3,10 atau 3,9: mana yang lebih besar?",
+   "label": "TIU SKD · DESIMAL",
+   "kelompok": "cpns",
+   "tayang": 2081,
+   "bulat": false,
+   "durasi": 112.6,
+   "hook": 7.4,
+   "cara": 15.5,
+   "jawab": 26.4,
+   "tantangan": 94.0,
+   "tutup": 97.6,
+   "iklan": 7.5,
+   "kata": 14,
+   "kirim": false,
+   "kunci": "D. 2,8",
+   "kuat": "Hook-nya paling dekat dengan resep Trik 2 Detik: dua angka, satu pertanyaan, semua orang punya tebakan.",
+   "perbaiki": "Label TIU SKD memberi tahu orang umum bahwa ini bukan untuk mereka. Potong di detik 26 menjadi reel sendiri tanpa label CPNS, lalu jadikan soal seperdelapan video kedua.",
+   "naskah": [
+    [
+     0.4,
+     7.4,
+     "Dua angka ini, mana yang lebih besar: yang pertama, atau yang kedua? Lagi ramai, dan banyak yang ragu."
+    ],
+    [
+     7.8,
+     15.2,
+     "Kalau kamu pilih yang pertama, kemungkinan kamu membacanya tiga koma sepuluh, lalu sepuluh dikira lebih besar dari sembilan."
+    ],
+    [
+     15.5,
+     20.8,
+     "Padahal angka di belakang koma dibaca satu per satu: tiga koma satu nol."
+    ],
+    [
+     21.0,
+     26.4,
+     "Bandingkan angka pertama di belakang koma: satu lawan sembilan. Jadi yang kedua lebih besar!"
+    ],
+    [
+     26.7,
+     33.6,
+     "Aturan kedua: nol di ujung kanan tidak mengubah nilai. Tiga koma tujuh nol sama dengan tiga koma tujuh."
+    ],
+    [
+     33.9,
+     43.0,
+     "Sekarang soal TIU-nya. Tiga koma tujuh nol kali dua belas koma lima persen, tambah tiga koma satu nol kali tiga puluh tujuh koma lima persen."
+    ],
+    [
+     43.3,
+     48.5,
+     "Langkah satu: buang nol di ujung. Jadi tiga koma tujuh dan tiga koma satu."
+    ],
+    [
+     48.8,
+     55.5,
+     "Langkah dua: dua belas koma lima persen itu seperdelapan. Tiga puluh tujuh koma lima persen, tiga perdelapan."
+    ],
+    [
+     55.8,
+     62.0,
+     "Penyebutnya sama, satukan: tiga koma tujuh tambah tiga kali tiga koma satu, tiga belas."
+    ],
+    [
+     62.2,
+     65.1,
+     "Tiga belas per delapan, satu koma enam dua lima."
+    ],
+    [
+     65.5,
+     68.8,
+     "A. Nol koma satu enam dua lima. Komanya geser. Coret!"
+    ],
+    [
+     69.0,
+     71.6,
+     "B. Satu koma enam dua lima. Cocok!"
+    ],
+    [
+     71.8,
+     77.0,
+     "C. Tiga koma dua lima. Dua belas koma lima persen dianggap seperempat. Coret!"
+    ],
+    [
+     77.2,
+     80.8,
+     "D. Enam belas koma dua lima. Komanya geser lagi. Coret!"
+    ],
+    [
+     81.0,
+     85.4,
+     "E. Seratus enam puluh dua koma lima. Lupa persennya. Coret!"
+    ],
+    [
+     85.7,
+     86.8,
+     "Jawabannya B."
+    ],
+    [
+     87.0,
+     93.7,
+     "Hafalkan kelipatan seperdelapan: dua belas koma lima, tiga puluh tujuh koma lima, enam puluh dua koma lima persen."
+    ],
+    [
+     94.0,
+     97.4,
+     "Giliranmu! Soalnya di layar. Tulis hurufnya di komentar."
+    ],
+    [
+     97.6,
+     100.7,
+     "Follow, kalau mau trik cepat soal CPNS lainnya!"
+    ],
+    [
+     101.0,
+     105.7,
+     "Trik seperdelapan ini ada di Tips dan Trik TIU SKORIN, lengkap dengan Drill Kilat."
+    ],
+    [
+     106.0,
+     108.8,
+     "Kalau mau belajar persiapan CPNS, pakai SKORIN."
+    ],
+    [
+     109.1,
+     111.5,
+     "Sekarang coba lagi, sepuluh detik saja."
+    ]
+   ],
+   "umurMaks": 30.9
+  },
+  {
+   "slug": "tabel-angka-cpns",
+   "urut": 3,
+   "judul": "Tabel 3 × 3: angka pengganti tanda tanya",
+   "label": "TIU SKD · TABEL ANGKA",
+   "kelompok": "cpns",
+   "tayang": 2660,
+   "bulat": false,
+   "durasi": 104.0,
+   "hook": 8.5,
+   "cara": 8.7,
+   "jawab": 55.4,
+   "tantangan": 89.5,
+   "tutup": 94.0,
+   "iklan": 3.0,
+   "kata": 26,
+   "kirim": false,
+   "kunci": "D. 205 (14² + 3²)",
+   "kuat": "Tabelnya langsung terbaca sebagai teka-teki. Penonton bisa mencoba sendiri tanpa tahu CPNS.",
+   "perbaiki": "Tiga percobaan gagal dibacakan sebelum pola ketemu di detik 45. Tunjukkan satu jebakan saja (12²), lalu langsung ke jumlah × selisih.",
+   "naskah": [
+    [
+     0.4,
+     8.5,
+     "Lima belas, sembilan, seratus empat puluh empat. Dua puluh satu, sebelas, tiga ratus dua puluh. Delapan belas, tujuh, berapa?"
+    ],
+    [
+     8.7,
+     14.8,
+     "Kolom dan diagonalnya acak, jadi cek per baris. Coba satu per satu, sampai cocok di dua baris."
+    ],
+    [
+     15.0,
+     22.1,
+     "Tambah dan kurang, terlalu kecil. Bagi, tiga ratus dua puluh bagi sebelas tidak bulat. Gagal."
+    ],
+    [
+     22.4,
+     31.0,
+     "Coba kali. Lima belas kali sembilan, kurang sembilan. Dua puluh satu kali sebelas, kurang delapan puluh sembilan. Tidak tetap, gagal."
+    ],
+    [
+     31.3,
+     38.0,
+     "Coba kuadrat. Seratus empat puluh empat itu dua belas kuadrat, tapi tiga ratus dua puluh bukan. Jebakan!"
+    ],
+    [
+     38.2,
+     44.8,
+     "Sekarang gabungkan tambah dan kurang. Dua puluh empat kali enam, seratus empat puluh empat. Cocok!"
+    ],
+    [
+     45.0,
+     51.1,
+     "Tiga puluh dua kali sepuluh, tiga ratus dua puluh. Cocok lagi! Polanya: jumlah kali selisih."
+    ],
+    [
+     51.3,
+     55.4,
+     "Baris tiga: dua puluh lima kali sebelas, dua ratus tujuh puluh lima."
+    ],
+    [
+     55.6,
+     62.5,
+     "Lebih cepat lagi: delapan belas kuadrat berakhiran empat, tujuh kuadrat sembilan. Jadi jawabannya berakhiran lima."
+    ],
+    [
+     62.7,
+     65.7,
+     "A. Seratus dua puluh enam. Berakhiran enam, coret!"
+    ],
+    [
+     66.0,
+     70.1,
+     "B. Seratus tujuh puluh lima. Itu dua puluh lima kali tujuh, coret!"
+    ],
+    [
+     70.4,
+     72.8,
+     "C. Dua ratus tujuh puluh lima. Cocok!"
+    ],
+    [
+     73.0,
+     75.5,
+     "D. Tiga ratus. Berakhiran nol, coret!"
+    ],
+    [
+     75.8,
+     80.6,
+     "E. Tiga ratus tujuh puluh tiga. Lebih dari delapan belas kuadrat, mustahil. Coret!"
+    ],
+    [
+     80.8,
+     82.0,
+     "Jawabannya C."
+    ],
+    [
+     82.2,
+     89.3,
+     "Ingat: tambah, kurang, kali, bagi, kuadrat, lalu gabungan. Cocok di dua baris, baru dipakai."
+    ],
+    [
+     89.5,
+     93.7,
+     "Giliranmu! Soalnya di layar, polanya beda. Tulis hurufnya di komentar."
+    ],
+    [
+     94.0,
+     96.9,
+     "Follow, kalau mau trik cepat soal CPNS lainnya!"
+    ],
+    [
+     97.1,
+     100.1,
+     "Kalau mau belajar persiapan CPNS, pakai SKORIN."
+    ],
+    [
+     100.3,
+     102.6,
+     "Sekarang coba lagi, sepuluh detik saja."
+    ]
+   ],
+   "umurMaks": 56.5
+  },
+  {
+   "slug": "kecukupan-data-cpns",
+   "urut": 4,
+   "judul": "Berapa umur Ani?",
+   "label": "TIU SKD · KECUKUPAN DATA",
+   "kelompok": "cpns",
+   "tayang": 5785,
+   "bulat": false,
+   "durasi": 100.5,
+   "hook": 7.8,
+   "cara": 8.1,
+   "jawab": 45.8,
+   "tantangan": 82.6,
+   "tutup": 90.5,
+   "iklan": 3.0,
+   "kata": 48,
+   "kirim": false,
+   "kunci": "B. Pernyataan (2) saja cukup.",
+   "kuat": "Pertanyaannya tiga kata dan terdengar mudah. 'Jangan dihitung!' membalik dugaan penonton di detik 8.",
+   "perbaiki": "Lima jenis soal dibahas dalam 36 detik setelah jawaban. Masing-masing layak jadi reel sendiri dengan hook 'Cukup atau tidak?'.",
+   "naskah": [
+    [
+     0.4,
+     7.8,
+     "Berapa umur Ani? Satu: Ani tiga tahun lebih tua dari Budi. Dua: jumlah umur mereka dua puluh lima."
+    ],
+    [
+     8.1,
+     14.8,
+     "Jangan dihitung! Kecukupan data cuma tanya satu hal: jawabannya bisa dipastikan cuma satu, atau tidak?"
+    ],
+    [
+     15.2,
+     21.3,
+     "Kuncinya: kalau jawabannya cuma satu, cukup. Kalau jawabannya bisa lebih dari satu, tidak cukup."
+    ],
+    [
+     21.7,
+     27.9,
+     "Pernyataan satu: Ani bisa delapan, bisa juga sepuluh. Jawabannya lebih dari satu, tidak cukup."
+    ],
+    [
+     28.2,
+     32.4,
+     "Jadi A dan D gugur, karena keduanya butuh pernyataan satu cukup."
+    ],
+    [
+     32.7,
+     38.9,
+     "Pernyataan dua: Ani bisa dua belas, bisa juga lima belas. Lebih dari satu jawaban, B gugur."
+    ],
+    [
+     39.1,
+     43.0,
+     "Digabung, Ani cuma bisa empat belas. Jawabannya satu, cukup!"
+    ],
+    [
+     43.3,
+     45.8,
+     "Jawabannya C, keduanya bersama cukup."
+    ],
+    [
+     46.1,
+     50.6,
+     "Cara ini berlaku di semua jenis soal: cek, jawabannya satu atau lebih?"
+    ],
+    [
+     50.9,
+     56.9,
+     "SPL: dua variabel butuh dua persamaan yang beda. Kalau cuma kelipatan, jawabannya masih banyak."
+    ],
+    [
+     57.1,
+     62.2,
+     "Proyek: yang penting kecepatan kerja tiap orang. Besar pekerjaannya biasanya tidak perlu."
+    ],
+    [
+     62.4,
+     69.8,
+     "Lebih besar atau lebih kecil: coba pecahan atau negatif. Kalau jawabannya bisa ya, bisa tidak, berarti tidak cukup."
+    ],
+    [
+     70.0,
+     79.3,
+     "Perbandingan dan persen: dua banding tiga bisa dua dan tiga, bisa dua puluh dan tiga puluh. Jawabannya banyak, butuh satu nilai asli."
+    ],
+    [
+     79.5,
+     82.4,
+     "Rata-rata: butuh jumlah dan banyak datanya."
+    ],
+    [
+     82.6,
+     90.2,
+     "Giliranmu! Apakah x lebih dari satu? Satu: x kuadrat lebih dari x. Dua: x lebih dari dua. Tulis hurufnya di komentar."
+    ],
+    [
+     90.5,
+     93.4,
+     "Follow, kalau mau trik cepat soal CPNS lainnya!"
+    ],
+    [
+     93.6,
+     96.6,
+     "Kalau mau belajar persiapan CPNS, pakai SKORIN."
+    ],
+    [
+     96.8,
+     99.2,
+     "Sekarang coba lagi, sepuluh detik saja."
+    ]
+   ],
+   "umurMaks": 88.6
+  },
+  {
+   "slug": "pasangan-pembagian-cpns",
+   "urut": 5,
+   "judul": "Pasangan pembagian mana yang hasilnya sama?",
+   "label": "TIU SKD · PASANGAN PEMBAGIAN",
+   "kelompok": "cpns",
+   "tayang": 6505,
+   "bulat": false,
+   "durasi": 90.8,
+   "hook": 4.8,
+   "cara": 10.2,
+   "jawab": 72.6,
+   "tantangan": 77.0,
+   "tutup": 80.8,
+   "iklan": 2.9,
+   "kata": 47,
+   "kirim": false,
+   "kunci": "B. 1.188 : 27 = 1.320 : 30 = 44",
+   "kuat": "Digital root terasa baru bagi banyak orang dan bisa dipakai di banyak soal. Tayangan tertinggi di kelompok CPNS.",
+   "perbaiki": "Jawaban baru keluar di detik 73. Buat versi satu trik: 'Cek 1.176 : 28 = 42 tanpa membagi'. Label di grid terpotong di tepi atas.",
+   "naskah": [
+    [
+     0.4,
+     4.8,
+     "Buku disusun ke rak. Pasangan pembagian mana yang isi tiap raknya sama?"
+    ],
+    [
+     5.3,
+     9.8,
+     "Membagi sepuluh angka ribuan? Kelamaan. Pakai dua cek."
+    ],
+    [
+     10.2,
+     19.2,
+     "Cek satu: digital root. Jumlahkan digitnya sampai satu angka. Seribu seratus tujuh puluh enam, lima belas, jadi enam."
+    ],
+    [
+     19.4,
+     24.7,
+     "Lalu kalikan: jauh kali jauh, dekat kali dekat. Hasilnya harus sama."
+    ],
+    [
+     25.0,
+     33.1,
+     "A. Jauh: enam kali lima, tiga puluh. Tiga tambah nol, tiga. Dekat: satu kali tiga, tiga. Sama, lolos."
+    ],
+    [
+     33.3,
+     43.1,
+     "B. Jauh: enam kali delapan, empat puluh delapan, jadi tiga. Dekat: tiga kali sembilan, dua puluh tujuh, jadi sembilan. Beda, coret!"
+    ],
+    [
+     43.5,
+     46.7,
+     "C. Jauh sembilan, dekat sembilan. Lolos."
+    ],
+    [
+     46.9,
+     49.6,
+     "D. Jauh dua, dekat enam. Coret!"
+    ],
+    [
+     49.9,
+     52.5,
+     "E. Jauh sembilan, dekat enam. Coret!"
+    ],
+    [
+     52.9,
+     58.1,
+     "Tinggal A dan C. Tapi sembilan kali apa pun jadi sembilan, belum pasti."
+    ],
+    [
+     58.5,
+     63.8,
+     "Cek dua: selisih. Selisih atas dibagi selisih bawah, lalu kalikan pembagi kiri."
+    ],
+    [
+     64.2,
+     72.6,
+     "A. Seratus enam puluh delapan bagi empat, empat puluh dua. Kali dua puluh delapan, seribu seratus tujuh puluh enam. Pas! Jawabannya A."
+    ],
+    [
+     72.9,
+     76.8,
+     "Ingat: digital root untuk menyaring, selisih untuk memastikan."
+    ],
+    [
+     77.0,
+     80.6,
+     "Giliranmu! Pasangan mana yang sama? Tulis hurufnya di komentar."
+    ],
+    [
+     80.8,
+     83.9,
+     "Follow, kalau mau trik cepat soal CPNS lainnya!"
+    ],
+    [
+     84.2,
+     87.1,
+     "Kalau mau belajar persiapan CPNS, pakai SKORIN."
+    ],
+    [
+     87.3,
+     89.4,
+     "Sekarang coba lagi, sepuluh detik saja."
+    ]
+   ],
+   "umurMaks": 412.6
+  },
+  {
+   "slug": "pasangan-sama-cpns",
+   "urut": 6,
+   "judul": "Pasangan perkalian mana yang hasilnya sama?",
+   "label": "TIU SKD · PASANGAN SAMA",
+   "kelompok": "cpns",
+   "tayang": 2256,
+   "bulat": false,
+   "durasi": 86.2,
+   "hook": 6.5,
+   "cara": 11.2,
+   "jawab": 72.8,
+   "tantangan": 77.1,
+   "tutup": 80.7,
+   "iklan": 0,
+   "kata": 48,
+   "kirim": false,
+   "kunci": "B. 22 × 15 = 33 × 10 = 330",
+   "kuat": "Dua cek singkat dan bisa langsung dipakai di soal asli.",
+   "perbaiki": "Layar pertama berisi sepuluh perkalian sekaligus. Mulai dari satu pasangan (26 × 36 dan 24 × 39: sama atau beda?). Label di grid terpotong di tepi atas.",
+   "naskah": [
+    [
+     0.4,
+     6.5,
+     "Jumlah bibit sama dengan jumlah petak kali bibit per petak. Pasangan mana yang hasilnya sama?"
+    ],
+    [
+     6.8,
+     10.8,
+     "Menghitung sepuluh perkalian? Kelamaan. Pakai dua cek cepat."
+    ],
+    [
+     11.2,
+     15.1,
+     "Cek satu: angka satuan. Kalikan satuannya saja."
+    ],
+    [
+     15.5,
+     21.7,
+     "A. Empat kali enam, ujungnya empat. Delapan kali enam, ujungnya delapan. Beda, coret!"
+    ],
+    [
+     22.0,
+     27.7,
+     "B. Lima kali delapan, ujungnya nol. Nol kali enam, nol. Sama, lolos dulu."
+    ],
+    [
+     28.1,
+     32.6,
+     "C. Dua kali delapan, enam. Delapan kali tiga, empat. Coret!"
+    ],
+    [
+     33.0,
+     37.0,
+     "D. Tujuh kali empat, delapan. Nol kali dua, nol. Coret!"
+    ],
+    [
+     37.1,
+     43.6,
+     "E. Enam kali enam, ujungnya enam. Empat kali sembilan, ujungnya enam. Lolos juga."
+    ],
+    [
+     43.9,
+     47.0,
+     "Tapi satuan sama belum tentu hasilnya sama."
+    ],
+    [
+     47.3,
+     52.1,
+     "Cek dua: faktor prima. Ada faktor prima di satu sisi saja? Pasti beda."
+    ],
+    [
+     52.4,
+     58.0,
+     "B. Tiga puluh delapan, dua kali sembilan belas. Kanan tidak punya sembilan belas. Coret!"
+    ],
+    [
+     58.2,
+     64.5,
+     "E. Dua puluh enam, dua kali tiga belas. Tiga puluh sembilan, tiga kali tiga belas. Sama-sama punya tiga belas."
+    ],
+    [
+     64.8,
+     72.8,
+     "Coret tiga belasnya. Dua kali tiga puluh enam, tujuh puluh dua. Dua puluh empat kali tiga, tujuh puluh dua. Sama! Jawabannya E."
+    ],
+    [
+     73.0,
+     76.9,
+     "Ingat: satuan untuk menyaring, faktor prima untuk memastikan."
+    ],
+    [
+     77.1,
+     80.5,
+     "Giliranmu! Pasangan mana yang sama? Tulis hurufnya di komentar."
+    ],
+    [
+     80.7,
+     83.2,
+     "Mau dibahas soal apa lagi? Tulis di komentar, ya!"
+    ],
+    [
+     83.4,
+     85.6,
+     "Sekarang coba lagi, sepuluh detik saja."
+    ]
+   ]
+  },
+  {
+   "slug": "trik-kali5",
+   "urut": 7,
+   "judul": "4628 × 5",
+   "label": "TRIK 2 DETIK",
+   "kelompok": "trik",
+   "tayang": 17000,
+   "bulat": true,
+   "durasi": 99.0,
+   "hook": 7.3,
+   "cara": 13.8,
+   "jawab": 30.8,
+   "tantangan": 86.7,
+   "tutup": 94.3,
+   "iklan": 0,
+   "kata": 11,
+   "kirim": false,
+   "kunci": "3.695",
+   "kuat": "Angka besar terlihat sulit, caranya cuma bagi dua lalu tempel nol.",
+   "perbaiki": "Membacakan 4628 × 5 butuh 7 detik di pembuka. Lanjutkan dengan versi ringkas: 234 : 5, kebalikan trik ini.",
+   "naskah": [
+    [
+     0.4,
+     7.3,
+     "Empat ribu enam ratus dua puluh delapan kali lima. Bisa jawab dalam dua detik?"
+    ],
+    [
+     7.9,
+     13.6,
+     "Budi mulai menghitung bersusun. Delapan kali lima, empat puluh, simpan empat... lama sekali."
+    ],
+    [
+     13.8,
+     17.9,
+     "Ani tertawa. Kali lima itu gampang. Cukup dua langkah."
+    ],
+    [
+     18.2,
+     25.0,
+     "Pertama, bagi dua. Empat ribu enam ratus dua puluh delapan dibagi dua, dua ribu tiga ratus empat belas."
+    ],
+    [
+     25.4,
+     30.8,
+     "Kedua, tempel nol. Dua puluh tiga ribu seratus empat puluh! Simpan dulu, biar nggak lupa."
+    ],
+    [
+     31.1,
+     38.2,
+     "Coba lagi. Enam puluh delapan kali lima. Dibagi dua, tiga puluh empat. Tempel nol, tiga ratus empat puluh!"
+    ],
+    [
+     38.5,
+     47.8,
+     "Budi coba sendiri: empat puluh tujuh kali lima. Dibagi dua... dua puluh tiga, sisa satu. Tempel nol... dua ratus tiga puluh?"
+    ],
+    [
+     48.1,
+     62.7,
+     "Tunggu! Tujuh kali lima, tiga puluh lima. Ujungnya pasti lima, bukan nol. Salah! Kalau angkanya ganjil, kurangi satu dulu. Empat puluh enam dibagi dua, dua puluh tiga. Lalu tempel lima. Dua ratus tiga puluh lima!"
+    ],
+    [
+     63.0,
+     71.2,
+     "Kenapa bisa? Kali lima sama dengan kali sepuluh, lalu dibagi dua. Empat ratus tujuh puluh dibagi dua, dua ratus tiga puluh lima."
+    ],
+    [
+     71.5,
+     86.3,
+     "Dan sekarang, Budi juga bisa. Tiga ratus delapan puluh tujuh kali lima. Ganjil, kurangi satu, tiga ratus delapan puluh enam. Bagi dua, seratus sembilan puluh tiga. Tempel lima, seribu sembilan ratus tiga puluh lima! Dalam dua detik."
+    ],
+    [
+     86.7,
+     94.0,
+     "Sekarang giliranmu. Tujuh ratus tiga puluh sembilan kali lima. Hati-hati, ganjil atau genap? Tulis angkanya saja di komentar!"
+    ],
+    [
+     94.3,
+     96.3,
+     "Follow untuk trik hitung cepat lainnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "trik-73x77",
+   "urut": 8,
+   "judul": "73 × 77",
+   "label": "TRIK 2 DETIK",
+   "kelompok": "trik",
+   "tayang": 49600,
+   "bulat": true,
+   "durasi": 99.0,
+   "hook": 4.9,
+   "cara": 13.2,
+   "jawab": 38.9,
+   "tantangan": 86.9,
+   "tutup": 94.4,
+   "iklan": 0,
+   "kata": 11,
+   "kirim": false,
+   "kunci": "4.209",
+   "kuat": "Jebakan 91 × 99 (9009, bukan 909) memberi alasan untuk menonton sampai akhir dan berkomentar.",
+   "perbaiki": "Buat lanjutannya: 104 × 107 dengan pola yang mirip.",
+   "naskah": [
+    [
+     0.4,
+     4.9,
+     "Tujuh puluh tiga kali tujuh puluh tujuh. Bisa jawab dalam dua detik?"
+    ],
+    [
+     5.2,
+     12.9,
+     "Budi langsung menebak: kira-kira lima ribu lah! Tapi berapa tepatnya? Budi mulai menghitung bersusun."
+    ],
+    [
+     13.2,
+     23.9,
+     "Ani tersenyum. Lihat dulu angkanya. Puluhannya sama, tujuh dan tujuh. Satuannya, tiga tambah tujuh, pas sepuluh. Kalau begitu, ada caranya."
+    ],
+    [
+     24.2,
+     29.9,
+     "Pertama, angka puluhan dikali angka sesudahnya. Tujuh kali delapan, lima puluh enam."
+    ],
+    [
+     30.1,
+     34.2,
+     "Kedua, kalikan satuannya. Tiga kali tujuh, dua puluh satu."
+    ],
+    [
+     34.4,
+     38.9,
+     "Tempel: lima ribu enam ratus dua puluh satu! Simpan dulu, biar nggak lupa."
+    ],
+    [
+     39.2,
+     48.6,
+     "Coba lagi. Enam puluh empat kali enam puluh enam. Enam kali tujuh, empat puluh dua. Empat kali enam, dua puluh empat. Empat ribu dua ratus dua puluh empat!"
+    ],
+    [
+     48.9,
+     59.1,
+     "Budi coba sendiri: sembilan puluh satu kali sembilan puluh sembilan. Sembilan kali sepuluh, sembilan puluh. Satu kali sembilan, sembilan. Tempel... sembilan ratus sembilan?"
+    ],
+    [
+     59.3,
+     70.1,
+     "Sembilan puluh kali seratus saja sudah sembilan ribu! Salah! Bagian belakang harus dua angka. Sembilan ditulis nol sembilan. Sembilan ribu sembilan!"
+    ],
+    [
+     70.3,
+     83.5,
+     "Kenapa bisa? Bayangkan tujuh puluh tiga kali tujuh puluh tujuh sebagai kotak-kotak. Potong pita tiga kali tujuh puluh, pindahkan ke samping. Jadilah tujuh puluh kali delapan puluh, ditambah kotak kecil tiga kali tujuh."
+    ],
+    [
+     83.7,
+     86.7,
+     "Dan sekarang, Budi juga bisa, dalam dua detik."
+    ],
+    [
+     86.9,
+     94.2,
+     "Sekarang giliranmu. Enam puluh satu kali enam puluh sembilan. Hati-hati, ingat jebakan tadi! Tulis angkanya saja di komentar!"
+    ],
+    [
+     94.4,
+     96.6,
+     "Follow untuk trik hitung cepat lainnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "trik-jari",
+   "urut": 9,
+   "judul": "7 × 8 pakai jari",
+   "label": "TRIK JARI",
+   "kelompok": "konsep",
+   "tayang": 7252,
+   "bulat": false,
+   "durasi": 88.2,
+   "hook": 5.3,
+   "cara": 13.6,
+   "jawab": 42.0,
+   "tantangan": 76.4,
+   "tutup": 83.7,
+   "iklan": 0,
+   "kata": 10,
+   "kirim": false,
+   "kunci": "42",
+   "kuat": "Tertinggi di luar Trik 2 Detik. Bisa ditiru langsung dengan tangan sendiri dan cocok dikirim ke orang tua murid.",
+   "perbaiki": "Hook berupa janji ('ada di jarimu'), bukan tantangan. Coba 'Anakmu lupa 7 × 8? Suruh angkat 5 jari'.",
+   "naskah": [
+    [
+     0.4,
+     5.3,
+     "Lupa tujuh kali delapan? Tenang, jawabannya ada di jarimu."
+    ],
+    [
+     5.7,
+     13.2,
+     "Budi sedang mengerjakan PR. Tujuh kali delapan... lima puluh empat? Atau lima puluh enam? Dia ragu."
+    ],
+    [
+     13.6,
+     18.4,
+     "Ani mengangkat kedua tangannya. Caranya: kurangi lima dari setiap angka."
+    ],
+    [
+     18.8,
+     26.7,
+     "Tujuh kurang lima, dua. Angkat dua jari di tangan kiri. Delapan kurang lima, tiga. Angkat tiga jari di tangan kanan."
+    ],
+    [
+     27.1,
+     32.6,
+     "Hitung jari yang berdiri. Dua, tambah tiga, lima. Itu puluhan: lima puluh."
+    ],
+    [
+     33.0,
+     37.4,
+     "Sekarang jari yang terlipat. Tiga, dan dua. Kalikan: enam."
+    ],
+    [
+     37.8,
+     42.0,
+     "Lima puluh tambah enam... lima puluh enam! Simpan dulu, biar nggak lupa."
+    ],
+    [
+     42.2,
+     53.3,
+     "Budi langsung coba enam kali enam. Jari berdiri, satu tambah satu, dua puluh. Jari terlipat, empat kali empat, enam belas. Tempel... dua ribu enam belas?"
+    ],
+    [
+     53.4,
+     62.1,
+     "Enam kali enam kok dua ribu? Salah! Dijumlahkan, bukan ditempel. Dua puluh tambah enam belas: tiga puluh enam."
+    ],
+    [
+     62.4,
+     73.1,
+     "Sekarang yang paling besar. Sembilan kali sembilan. Jari berdiri, empat tambah empat, delapan puluh. Jari terlipat, satu kali satu, satu. Delapan puluh satu!"
+    ],
+    [
+     73.3,
+     76.1,
+     "Dan sekarang, Budi tidak pernah ragu lagi."
+    ],
+    [
+     76.4,
+     83.5,
+     "Sekarang giliranmu. Tujuh kali enam, pakai jari. Hati-hati, ingat jebakan tadi! Tulis angkanya saja di komentar!"
+    ],
+    [
+     83.7,
+     85.8,
+     "Follow untuk trik hitung cepat lainnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "mana-lebih-besar-pangkat",
+   "urut": 10,
+   "judul": "9⁸ atau 8⁹: mana yang lebih besar?",
+   "label": "MANA LEBIH BESAR?",
+   "kelompok": "konsep",
+   "tayang": 3112,
+   "bulat": false,
+   "durasi": 100.0,
+   "hook": 5.1,
+   "cara": 14.0,
+   "jawab": 43.3,
+   "tantangan": 88.2,
+   "tutup": 96.1,
+   "iklan": 0,
+   "kata": 12,
+   "kirim": false,
+   "kunci": "100¹⁰¹ (tulis: seratus)",
+   "kuat": "Pilihan dua arah, penonton pasti punya tebakan.",
+   "perbaiki": "Tidak ada trik yang bisa dibawa pulang, dan bagian aturannya penuh pengecualian. Pakai format dua pilihan untuk desimal dan pecahan yang sering salah.",
+   "naskah": [
+    [
+     0.3,
+     5.1,
+     "Sembilan pangkat delapan, atau delapan pangkat sembilan. Mana yang lebih besar?"
+    ],
+    [
+     5.5,
+     13.7,
+     "Budi dan Ani main tebak-tebakan. Yang tebakannya salah, traktir es krim! Budi pilih sembilan pangkat delapan. Sembilan kan lebih besar dari delapan!"
+    ],
+    [
+     14.0,
+     20.2,
+     "Ani pilih delapan pangkat sembilan. Kita adu seperti balapan. Setiap langkah, kalikan dengan angkanya sendiri."
+    ],
+    [
+     20.6,
+     27.7,
+     "Langkah pertama: sembilan lawan delapan. Langkah kedua: delapan puluh satu lawan enam puluh empat. Tim sembilan memimpin!"
+    ],
+    [
+     27.9,
+     34.7,
+     "Sampai langkah kedelapan, sembilan terus di depan. Empat puluh tiga juta, lawan enam belas juta. Budi sudah senyum-senyum."
+    ],
+    [
+     35.0,
+     43.3,
+     "Tapi tim delapan masih punya satu langkah lagi. Enam belas juta, kali delapan... seratus tiga puluh empat juta! Ani menang, tiga kali lipat!"
+    ],
+    [
+     43.5,
+     51.2,
+     "Kenapa bisa? Selama delapan langkah, keunggulan sembilan cuma sekitar dua setengah kali lipat. Satu langkah tambahan, langsung kali delapan."
+    ],
+    [
+     51.4,
+     55.6,
+     "Jadi, apakah pangkat yang lebih besar selalu menang? Kita cek dari angka kecil."
+    ],
+    [
+     55.8,
+     64.9,
+     "Dua pangkat tiga, delapan. Tiga pangkat dua, sembilan. Pangkat besar kalah! Dua pangkat empat dan empat pangkat dua, sama-sama enam belas. Seri!"
+    ],
+    [
+     65.1,
+     72.6,
+     "Tapi tiga pangkat empat, delapan puluh satu, mengalahkan empat pangkat tiga, enam puluh empat. Dan setelah itu, pangkat besar terus menang."
+    ],
+    [
+     72.8,
+     82.2,
+     "Kesimpulannya: tidak selalu. Angka dua itu pengecualian. Tapi kalau kedua angkanya tiga atau lebih, angka kecil yang dipangkatkan angka besar, pasti menang."
+    ],
+    [
+     82.5,
+     88.0,
+     "Budi traktir Ani es krim. Tapi dia punya tebak-tebakan balasan, dan angkanya jauh lebih besar."
+    ],
+    [
+     88.2,
+     95.8,
+     "Seratus pangkat seratus satu, atau seratus satu pangkat seratus? Pakai aturan tadi. Tulis seratus, atau seratus satu, di komentar!"
+    ],
+    [
+     96.1,
+     98.0,
+     "Follow untuk matematika seru lainnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "trik-belasan",
+   "urut": 11,
+   "judul": "17 × 18",
+   "label": "TRIK 2 DETIK",
+   "kelompok": "trik",
+   "tayang": 22500,
+   "bulat": true,
+   "durasi": 77.5,
+   "hook": 4.1,
+   "cara": 10.3,
+   "jawab": 49.7,
+   "tantangan": 66.3,
+   "tutup": 72.7,
+   "iklan": 0,
+   "kata": 11,
+   "kirim": false,
+   "kunci": "304",
+   "kuat": "Angka belasan ada di kehidupan sehari-hari. Kesalahan Budi (2.556) mudah dibantah dengan akal sehat.",
+   "perbaiki": "Soal pembuka baru terjawab di detik 50 karena contoh 13 × 14 didahulukan. Jawab soal hook dulu.",
+   "naskah": [
+    [
+     0.4,
+     4.1,
+     "Tujuh belas kali delapan belas. Bisa jawab dalam dua detik?"
+    ],
+    [
+     4.5,
+     10.0,
+     "Budi garuk-garuk kepala. Tabel perkalian yang dia hafal, cuma sampai sepuluh kali sepuluh."
+    ],
+    [
+     10.3,
+     17.2,
+     "Ani tersenyum. Untuk angka belasan, ada caranya. Kita coba yang mudah dulu: tiga belas kali empat belas."
+    ],
+    [
+     17.6,
+     22.0,
+     "Tiga belas, tambah satuan angka kedua, empat. Jadi tujuh belas."
+    ],
+    [
+     22.3,
+     28.2,
+     "Lalu kalikan satuannya. Tiga kali empat, dua belas. Tempel: seratus delapan puluh dua!"
+    ],
+    [
+     28.5,
+     38.0,
+     "Budi langsung coba soal tadi. Tujuh belas tambah delapan, dua puluh lima. Tujuh kali delapan, lima puluh enam. Tempel... dua ribu lima ratus lima puluh enam!"
+    ],
+    [
+     38.4,
+     43.0,
+     "Tunggu. Dua puluh kali dua puluh saja cuma empat ratus. Salah!"
+    ],
+    [
+     43.3,
+     49.7,
+     "Dua puluh lima itu puluhan. Jadi dua ratus lima puluh, tambah lima puluh enam... tiga ratus enam!"
+    ],
+    [
+     49.9,
+     62.8,
+     "Kenapa bisa? Bayangkan tiga belas kali empat belas sebagai kotak-kotak. Potong empat baris terbawah, putar, tempel di samping. Jadilah sepuluh baris berisi tujuh belas, ditambah kotak kecil tiga kali empat."
+    ],
+    [
+     63.0,
+     66.0,
+     "Dan sekarang, Budi juga bisa, dalam dua detik."
+    ],
+    [
+     66.3,
+     72.4,
+     "Sekarang giliranmu. Enam belas kali sembilan belas. Hati-hati simpanannya! Tulis angkanya saja di komentar!"
+    ],
+    [
+     72.7,
+     75.0,
+     "Follow untuk trik hitung cepat lainnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "pecahan-senilai",
+   "urut": 12,
+   "judul": "1/2 atau 4/8: mana yang lebih banyak?",
+   "label": "PECAHAN SENILAI",
+   "kelompok": "konsep",
+   "tayang": 2516,
+   "bulat": false,
+   "durasi": 97.0,
+   "hook": 5.0,
+   "cara": 21.1,
+   "jawab": 26.9,
+   "tantangan": 86.0,
+   "tutup": 91.9,
+   "iklan": 0,
+   "kata": 9,
+   "kirim": false,
+   "kunci": "9",
+   "kuat": "Cokelat yang ditumpuk menjelaskan tanpa kata-kata.",
+   "perbaiki": "Orang dewasa sudah tahu jawabannya, jadi tidak ada rasa penasaran. Lebih cocok untuk carousel bagi guru dan orang tua.",
+   "naskah": [
+    [
+     0.4,
+     5.0,
+     "Satu per dua, atau empat per delapan. Mana yang lebih banyak?"
+    ],
+    [
+     5.7,
+     15.5,
+     "Ani dan Budi berbagi cokelat batang yang sama besar. Budi dapat satu per dua: satu potong besar. Ani dapat empat per delapan: empat potong kecil."
+    ],
+    [
+     15.8,
+     20.7,
+     "Budi protes. Ani dapat empat potong, aku cuma satu! Nggak adil!"
+    ],
+    [
+     21.1,
+     26.9,
+     "Coba kita tumpuk. Empat potong Ani... pas menutup satu potong Budi. Sama banyak!"
+    ],
+    [
+     27.2,
+     32.8,
+     "Jadi, pecahan senilai artinya: jumlahnya sama, cara memotongnya yang berbeda."
+    ],
+    [
+     33.1,
+     43.3,
+     "Kenapa angkanya bisa berubah? Kita belah setiap potongan jadi dua. Potongan Budi jadi dua, seluruh cokelat jadi empat. Satu per dua, sama dengan dua per empat."
+    ],
+    [
+     43.6,
+     48.6,
+     "Belah dua lagi. Budi punya empat, seluruhnya delapan. Empat per delapan."
+    ],
+    [
+     48.9,
+     55.9,
+     "Lihat: setiap kali dibelah, angka atas dan bawah sama-sama dikali dua. Karena keduanya menghitung potongan yang sama."
+    ],
+    [
+     56.1,
+     64.7,
+     "Di garis bilangan, satu per dua, dua per empat, dan empat per delapan, jatuh di titik yang sama. Satu bilangan, banyak nama."
+    ],
+    [
+     64.9,
+     72.9,
+     "Budi punya ide: kalau dikali boleh, ditambah juga boleh dong? Satu per dua, tambah satu di atas dan bawah: dua per tiga."
+    ],
+    [
+     73.1,
+     81.3,
+     "Ani mengecek pakai cokelat. Dua per tiga ternyata lebih banyak dari satu per dua! Salah! Yang boleh hanya dikali, atau dibagi."
+    ],
+    [
+     81.6,
+     85.8,
+     "Budi tertawa. Dari awal, cokelatnya memang sama banyak."
+    ],
+    [
+     86.0,
+     91.6,
+     "Sekarang giliranmu. Tiga per empat, sama dengan berapa per dua belas? Tulis angkanya saja di komentar!"
+    ],
+    [
+     91.9,
+     94.4,
+     "Follow untuk matematika sehari-hari lainnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "trik-apit",
+   "urut": 13,
+   "judul": "47 × 53",
+   "label": "TRIK 2 DETIK",
+   "kelompok": "trik",
+   "tayang": 4595,
+   "bulat": false,
+   "durasi": 84.5,
+   "hook": 4.4,
+   "cara": 11.8,
+   "jawab": 41.4,
+   "tantangan": 75.0,
+   "tutup": 80.1,
+   "iklan": 0,
+   "kata": 11,
+   "kirim": false,
+   "kunci": "1.596",
+   "kuat": "Hasilnya cantik: 2.500 kurang 9.",
+   "perbaiki": "Terendah di Trik 2 Detik. Triknya bersyarat (jarak ke tengah harus sama) dan memakai ide yang sama dengan 67² − 33². Uji ulang sebagai Trial Reel dengan 98 × 102, yang selisihnya cuma 4.",
+   "naskah": [
+    [
+     0.4,
+     4.4,
+     "Empat puluh tujuh kali lima puluh tiga. Bisa jawab dalam dua detik?"
+    ],
+    [
+     4.8,
+     11.4,
+     "Budi langsung menulis perkalian bersusun. Tujuh kali tiga, dua puluh satu, simpan dua... Lama sekali!"
+    ],
+    [
+     11.8,
+     15.6,
+     "Ani cuma melirik, lalu bilang: lihat dulu angka tengahnya."
+    ],
+    [
+     16.0,
+     26.7,
+     "Empat puluh tujuh dan lima puluh tiga sama-sama berjarak tiga dari lima puluh. Lima puluh ada tepat di tengah. Syaratnya, jaraknya harus sama."
+    ],
+    [
+     27.0,
+     35.3,
+     "Triknya: kuadratkan angka tengahnya, lalu kurangi kuadrat jaraknya. Lima puluh kuadrat, dua ribu lima ratus. Tiga kuadrat, sembilan."
+    ],
+    [
+     35.5,
+     41.4,
+     "Dua ribu lima ratus kurang sembilan... dua ribu empat ratus sembilan puluh satu! Simpan dulu, biar nggak lupa."
+    ],
+    [
+     41.7,
+     50.8,
+     "Coba lagi. Sembilan puluh delapan kali seratus dua. Tengahnya seratus, jaraknya dua. Sepuluh ribu kurang empat: sembilan ribu sembilan ratus sembilan puluh enam!"
+    ],
+    [
+     51.1,
+     59.0,
+     "Tapi hati-hati. Jaraknya harus dikuadratkan. Dua ribu lima ratus kurang tiga? Salah! Kurangnya sembilan, bukan tiga."
+    ],
+    [
+     59.3,
+     71.6,
+     "Kenapa bisa? Potong pita selebar tiga dari persegi panjang empat puluh tujuh kali lima puluh tiga. Pindahkan ke bawah... jadilah persegi lima puluh kali lima puluh, kurang satu kotak kecil tiga kali tiga."
+    ],
+    [
+     71.8,
+     74.7,
+     "Dan sekarang, Budi juga bisa, dalam dua detik."
+    ],
+    [
+     75.0,
+     79.9,
+     "Sekarang giliranmu. Tiga puluh delapan kali empat puluh dua. Tulis angkanya saja di komentar!"
+    ],
+    [
+     80.1,
+     82.3,
+     "Follow untuk trik hitung cepat lainnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "photo-finish-en",
+   "urut": 14,
+   "judul": "Amy vs Chloe: how far ahead?",
+   "label": "PHOTO FINISH",
+   "kelompok": "konsep",
+   "tayang": 2801,
+   "bulat": false,
+   "durasi": 79.5,
+   "hook": 10.1,
+   "cara": 19.6,
+   "jawab": 32.0,
+   "tantangan": 66.4,
+   "tutup": 74.5,
+   "iklan": 0,
+   "kata": 25,
+   "kirim": false,
+   "kunci": "28 m",
+   "kuat": "Teka-teki dengan jawaban yang melawan intuisi (19, bukan 20).",
+   "perbaiki": "Satu-satunya video berbahasa Inggris di akun berbahasa Indonesia. Buat versi Indonesia, atau coba versi Inggris lewat Trial Reel saja.",
+   "naskah": [
+    [
+     0.4,
+     10.1,
+     "Two races, two photo finishes. Amy beats Ben by ten metres. Ben beats Chloe by ten metres. So if Amy races Chloe, how far ahead is Amy?"
+    ],
+    [
+     10.3,
+     14.8,
+     "Most people say twenty. Ten plus ten. Sounds obvious."
+    ],
+    [
+     14.9,
+     19.2,
+     "Before I show you, make your guess. You've got three seconds."
+    ],
+    [
+     19.6,
+     26.0,
+     "Let's take the third photo. All three run together... and the camera clicks the moment Amy crosses the line."
+    ],
+    [
+     26.4,
+     32.0,
+     "Ben is at ninety. And Chloe? Eighty-one. Amy wins by nineteen, not twenty!"
+    ],
+    [
+     32.3,
+     44.4,
+     "So where did one metre go? Chloe ends ten metres behind Ben only when Ben reaches the line. In this photo, Ben is still ten metres short. Over his ninety metres, Chloe drops back just nine."
+    ],
+    [
+     44.8,
+     56.8,
+     "Picture a hundred squares for Amy's run. Ben loses one row of ten. Chloe loses a column, but only nine squares are left in it. Ten plus nine: nineteen. Twenty counts this corner square twice."
+    ],
+    [
+     57.1,
+     59.9,
+     "This assumes everyone runs at a steady pace."
+    ],
+    [
+     60.0,
+     66.1,
+     "This one appeared in India's SSC MTS exam in 2022. The answer: nineteen metres."
+    ],
+    [
+     66.4,
+     74.2,
+     "Now you try. Amy beats Ben by twenty metres, Ben beats Chloe by ten. How far ahead is Amy? Drop just the number below!"
+    ],
+    [
+     74.5,
+     76.1,
+     "Follow for more puzzles like this!"
+    ]
+   ]
+  },
+  {
+   "slug": "selisih-kuadrat",
+   "urut": 15,
+   "judul": "67² − 33²",
+   "label": "TRIK 2 DETIK",
+   "kelompok": "trik",
+   "tayang": 114000,
+   "bulat": true,
+   "durasi": 84.5,
+   "hook": 5.6,
+   "cara": 14.3,
+   "jawab": 39.5,
+   "tantangan": 72.9,
+   "tutup": 79.4,
+   "iklan": 0,
+   "kata": 11,
+   "kirim": false,
+   "kunci": "1.600",
+   "kuat": "Terlihat mustahil, selesai dengan jumlah dan selisih. Menghidupkan rumus SMP yang pernah dihafal semua orang.",
+   "perbaiki": "Ulangi pola 'rumus sekolah yang ternyata jalan pintas'.",
+   "naskah": [
+    [
+     0.4,
+     5.6,
+     "Enam puluh tujuh kuadrat, dikurangi tiga puluh tiga kuadrat. Bisa jawab dalam dua detik?"
+    ],
+    [
+     6.0,
+     14.0,
+     "Budi pakai cara biasa: kuadratkan satu per satu, lalu dikurangkan. Tiga puluh detik, belum selesai juga!"
+    ],
+    [
+     14.3,
+     24.2,
+     "Padahal ada rumus SMP yang bisa jadi jalan pintas: a kuadrat dikurangi b kuadrat, sama dengan a tambah b, dikali a kurang b."
+    ],
+    [
+     24.5,
+     33.4,
+     "Artinya, cukup jumlahkan dan kurangkan. Enam puluh tujuh tambah tiga puluh tiga, seratus. Enam puluh tujuh kurang tiga puluh tiga, tiga puluh empat."
+    ],
+    [
+     33.9,
+     39.5,
+     "Seratus kali tiga puluh empat... tiga ribu empat ratus! Simpan dulu, biar nggak lupa."
+    ],
+    [
+     39.8,
+     49.2,
+     "Coba lagi. Tujuh puluh lima kuadrat, dikurangi dua puluh lima kuadrat. Jumlahnya seratus, selisihnya lima puluh. Seratus kali lima puluh, lima ribu!"
+    ],
+    [
+     49.4,
+     59.7,
+     "Tapi hati-hati. Jangan dikurangkan dulu, lalu dikuadratkan. Tiga puluh empat kuadrat, seribu seratus lima puluh enam. Salah! Yang benar tetap tiga ribu empat ratus."
+    ],
+    [
+     59.9,
+     69.7,
+     "Kenapa bisa? Dari persegi sisi enam puluh tujuh, potong persegi sisi tiga puluh tiga. Sisanya dipindah... jadi persegi panjang, seratus kali tiga puluh empat."
+    ],
+    [
+     69.9,
+     72.6,
+     "Dan kini, Budi juga bisa, dalam dua detik."
+    ],
+    [
+     72.9,
+     79.2,
+     "Sekarang giliranmu. Lima puluh delapan kuadrat, dikurangi empat puluh dua kuadrat. Tulis angkanya saja di komentar!"
+    ],
+    [
+     79.4,
+     81.4,
+     "Follow untuk trik hitung cepat lainnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "fpb-bazar",
+   "urut": 16,
+   "judul": "24 donat, 36 kue: berapa kantong?",
+   "label": "FAKTOR",
+   "kelompok": "konsep",
+   "tayang": 2763,
+   "bulat": false,
+   "durasi": 98.0,
+   "hook": 8.1,
+   "cara": 26.3,
+   "jawab": 63.0,
+   "tantangan": 83.1,
+   "tutup": 93.3,
+   "iklan": 0,
+   "kata": 13,
+   "kirim": false,
+   "kunci": "6",
+   "kuat": "Ceritanya jelas dari gambar, cocok untuk kelas.",
+   "perbaiki": "Jawaban keluar di detik 63 setelah dua daftar faktor dibacakan. Ubah hook jadi angka: 'FPB 24 dan 36 dalam 2 detik' (selisihnya 12).",
+   "naskah": [
+    [
+     0.4,
+     8.1,
+     "Dua puluh empat donat, tiga puluh enam kue. Dibagi rata ke kantong, tanpa sisa. Paling banyak, berapa kantong?"
+    ],
+    [
+     8.3,
+     19.3,
+     "Ani dan Budi mau jualan di bazar sekolah, dan ingin kantong sebanyak mungkin. Budi langsung coba sepuluh kantong. Donatnya dua per kantong, tapi sisa empat. Gagal!"
+    ],
+    [
+     19.3,
+     26.0,
+     "Coba delapan kantong. Donatnya pas, tiga per kantong. Tapi kuenya sisa empat. Gagal lagi!"
+    ],
+    [
+     26.3,
+     35.5,
+     "Ani tersenyum. Jumlah kantongnya harus bisa membagi habis dua puluh empat, dan juga tiga puluh enam. Itulah faktor persekutuan."
+    ],
+    [
+     35.8,
+     44.5,
+     "Kita tulis faktornya. Dua puluh empat: satu, dua, tiga, empat, enam, delapan, dua belas, dua puluh empat."
+    ],
+    [
+     44.9,
+     52.4,
+     "Tiga puluh enam: satu, dua, tiga, empat, enam, sembilan, dua belas, delapan belas, tiga puluh enam."
+    ],
+    [
+     52.6,
+     63.0,
+     "Yang ada di keduanya: satu, dua, tiga, empat, enam, dua belas. Yang terbesar, dua belas! Inilah FPB: Faktor Persekutuan Terbesar."
+    ],
+    [
+     63.0,
+     70.4,
+     "Jadi, dua belas kantong. Tiap kantong berisi dua donat dan tiga kue. Pas, tidak ada sisa!"
+    ],
+    [
+     70.5,
+     79.8,
+     "Tapi jangan tertukar dengan KPK. Kalau membagi rata ke kelompok sebanyak-banyaknya, pakai FPB. Kalau mencari kapan bertemu lagi, pakai KPK."
+    ],
+    [
+     80.1,
+     82.8,
+     "Dua belas kantong itu pun ludes terjual di bazar."
+    ],
+    [
+     83.1,
+     93.1,
+     "Sekarang giliranmu. Delapan belas pensil dan tiga puluh penghapus, dibagi rata ke beberapa anak, tanpa sisa. Paling banyak berapa anak? Tulis angkanya saja di komentar!"
+    ],
+    [
+     93.3,
+     95.8,
+     "Follow untuk matematika sehari-hari lainnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "kuadrat-5",
+   "urut": 17,
+   "judul": "35²",
+   "label": "TRIK 2 DETIK",
+   "kelompok": "trik",
+   "tayang": 24600,
+   "bulat": true,
+   "durasi": 88.0,
+   "hook": 3.4,
+   "cara": 11.5,
+   "jawab": 11.1,
+   "tantangan": 75.9,
+   "tutup": 81.4,
+   "iklan": 0,
+   "kata": 10,
+   "kirim": false,
+   "kunci": "9.025",
+   "kuat": "Soal paling pendek di seluruh akun: dua digit dan satu pangkat.",
+   "perbaiki": "Jawaban sudah dibocorkan di detik 11 sebelum caranya. Lanjutkan ke 47² yang belum banyak orang tahu.",
+   "naskah": [
+    [
+     0.4,
+     3.4,
+     "Tiga puluh lima kuadrat. Bisa jawab dalam dua detik?"
+    ],
+    [
+     3.9,
+     11.1,
+     "Di lomba hitung cepat, Budi masih sibuk mencoret-coret. Tapi Ani langsung angkat tangan: seribu dua ratus dua puluh lima!"
+    ],
+    [
+     11.5,
+     20.0,
+     "Rahasianya begini. Ambil angka depannya: tiga. Kalikan dengan angka sesudahnya: empat. Tiga kali empat, dua belas."
+    ],
+    [
+     20.2,
+     24.8,
+     "Lalu tempelkan dua puluh lima di belakangnya... seribu dua ratus dua puluh lima!"
+    ],
+    [
+     25.2,
+     33.6,
+     "Coba lagi. Enam puluh lima kuadrat: enam kali tujuh, empat puluh dua. Tempel dua puluh lima: empat ribu dua ratus dua puluh lima!"
+    ],
+    [
+     33.9,
+     43.0,
+     "Tapi hati-hati. Jangan dikali dirinya sendiri. Tiga kali tiga, sembilan ratus dua puluh lima? Salah! Harus dengan angka sesudahnya."
+    ],
+    [
+     43.4,
+     53.0,
+     "Kenapa bisa? Bayangkan persegi tiga puluh lima kali tiga puluh lima. Potong jadi persegi tiga puluh, dua pita, dan satu kotak kecil lima kali lima."
+    ],
+    [
+     53.4,
+     62.3,
+     "Pindahkan satu pita ke samping... jadilah persegi panjang tiga puluh kali empat puluh: seribu dua ratus. Ditambah kotak kecilnya: dua puluh lima."
+    ],
+    [
+     62.6,
+     72.6,
+     "Itulah tiga kali empat, lalu dua puluh lima. Angka besar juga bisa: seratus lima kuadrat, sepuluh kali sebelas, seratus sepuluh. Sebelas ribu dua puluh lima!"
+    ],
+    [
+     73.0,
+     75.5,
+     "Dan begitulah Ani menang, dalam dua detik."
+    ],
+    [
+     75.9,
+     81.1,
+     "Sekarang giliranmu. Sembilan puluh lima kuadrat. Jawab di komentar, maksimal dua detik!"
+    ],
+    [
+     81.4,
+     83.7,
+     "Mau trik apa lagi? Tulis di komentar, ya!"
+    ],
+    [
+     84.0,
+     85.9,
+     "Sampai jumpa di trik berikutnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "kali-45",
+   "urut": 18,
+   "judul": "4 × 5: PR Budi dicoret merah",
+   "label": "PR MATEMATIKA",
+   "kelompok": "konsep",
+   "tayang": 4744,
+   "bulat": false,
+   "durasi": 115.5,
+   "hook": 11.2,
+   "cara": 31.7,
+   "jawab": 45.7,
+   "tantangan": 96.1,
+   "tutup": 111.1,
+   "iklan": 0,
+   "kata": 16,
+   "kirim": false,
+   "kunci": "3 × 6",
+   "kuat": "Topik yang memancing pendapat orang tua dan guru. Tertinggi kedua di kelompok soal dan konsep.",
+   "perbaiki": "Hampir dua menit. Potong jadi 45 detik, lalu akhiri dengan 'kirim ke guru anakmu, setuju atau tidak?'.",
+   "naskah": [
+    [
+     0.4,
+     11.2,
+     "PR Budi dicoret merah. Soalnya: tulis empat kali lima sebagai penjumlahan berulang. Budi menulis empat tambah empat tambah empat tambah empat tambah empat."
+    ],
+    [
+     11.6,
+     16.3,
+     "Kalau dihitung, hasilnya dua puluh. Benar! Lalu... kenapa disalahkan?"
+    ],
+    [
+     16.7,
+     25.2,
+     "Ternyata Budi tidak sendirian. Tahun dua ribu empat belas, kasus serupa viral di media sosial. Bahkan dua profesor ikut berbeda pendapat."
+    ],
+    [
+     25.6,
+     31.4,
+     "Jadi, empat kali lima itu yang mana? Empat diulang lima kali, atau lima diulang empat kali?"
+    ],
+    [
+     31.7,
+     45.7,
+     "Lihat simbolnya. Di buku kelas dua dari Kemendikbud, angka di depan adalah banyaknya kelompok, angka di belakang adalah isinya. Jadi empat kali lima: empat kotak, tiap kotak lima kue. Lima tambah lima tambah lima tambah lima."
+    ],
+    [
+     46.0,
+     52.8,
+     "Kalau dibalik, lima kali empat: lima kotak, tiap kotak empat kue. Hasilnya sama, gambarnya beda."
+    ],
+    [
+     53.0,
+     58.2,
+     "Di soal cerita, cari kata \"tiap\". Angka setelah \"tiap\" itu isinya, taruh di belakang."
+    ],
+    [
+     58.5,
+     65.4,
+     "Apakah ini aturan mutlak? Ternyata bukan. Ini kesepakatan. Di Jepang, urutan artinya justru kebalikannya."
+    ],
+    [
+     65.7,
+     74.4,
+     "Kabar baiknya, hasilnya tidak pernah berubah. Susun kuenya empat baris isi lima, lalu putar... jadi lima baris isi empat. Tetap dua puluh."
+    ],
+    [
+     74.6,
+     81.6,
+     "Jadi untuk soal cerita, gambar, atau penjumlahan berulang, ingat ini: depan itu kelompok, belakang itu isi."
+    ],
+    [
+     81.9,
+     88.5,
+     "Kesepakatan ini terpakai sampai SMP. Di aljabar, tiga a artinya a tambah a tambah a."
+    ],
+    [
+     88.8,
+     95.8,
+     "Jadi coretan merahnya ada dasarnya. Budi tidak salah hitung, dia hanya belum memakai arti simbol yang sama dengan bukunya."
+    ],
+    [
+     96.1,
+     101.6,
+     "Sekarang giliranmu. Ada tiga piring, tiap piring berisi enam kue. Tulis perkaliannya di komentar!"
+    ],
+    [
+     101.8,
+     110.9,
+     "Dan dulu kamu diajari yang mana: empat tambah empat tambah empat tambah empat tambah empat, atau lima tambah lima tambah lima tambah lima? Tulis juga, ya!"
+    ],
+    [
+     111.1,
+     112.8,
+     "Sampai jumpa di soal berikutnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "kali-11",
+   "urut": 19,
+   "judul": "43 × 11",
+   "label": "TRIK 2 DETIK",
+   "kelompok": "trik",
+   "tayang": 139000,
+   "bulat": true,
+   "durasi": 61.5,
+   "hook": 3.8,
+   "cara": 4.2,
+   "jawab": 14.2,
+   "tantangan": 50.0,
+   "tutup": 55.5,
+   "iklan": 0,
+   "kata": 11,
+   "kirim": false,
+   "kunci": "748",
+   "kuat": "Terpendek di antara 21 video ini. Cara dimulai di detik 4, jawaban di detik 14, tanpa cerita pembuka.",
+   "perbaiki": "Buat lanjutannya: 342 × 11, dan pakai kembali susunan naskah ini sebagai cetakan.",
+   "naskah": [
+    [
+     0.4,
+     3.8,
+     "Empat puluh tiga kali sebelas. Bisa jawab dalam dua detik?"
+    ],
+    [
+     4.2,
+     8.1,
+     "Caranya begini. Pisahkan dua angkanya: empat... dan tiga."
+    ],
+    [
+     8.4,
+     14.2,
+     "Jumlahkan: empat tambah tiga, tujuh. Selipkan di tengah... empat ratus tujuh puluh tiga!"
+    ],
+    [
+     14.5,
+     21.0,
+     "Coba sekali lagi. Lima puluh dua kali sebelas: lima tambah dua, tujuh. Lima ratus tujuh puluh dua!"
+    ],
+    [
+     21.4,
+     29.9,
+     "Kenapa bisa? Karena sebelas itu sepuluh tambah satu. Empat puluh tiga kali sepuluh, empat ratus tiga puluh. Ditambah empat puluh tiga."
+    ],
+    [
+     30.2,
+     34.8,
+     "Lihat kolom tengahnya: tiga tambah empat. Itulah tujuh yang tadi kita selipkan."
+    ],
+    [
+     35.1,
+     40.3,
+     "Tapi hati-hati. Delapan puluh tujuh kali sebelas: delapan tambah tujuh, lima belas."
+    ],
+    [
+     40.5,
+     49.7,
+     "Jangan ditulis delapan, lima belas, tujuh. Lima di tengah, satunya naik ke depan: delapan tambah satu, sembilan. Jadi, sembilan ratus lima puluh tujuh!"
+    ],
+    [
+     50.0,
+     55.2,
+     "Sekarang giliranmu. Enam puluh delapan kali sebelas. Jawab di komentar, maksimal dua detik!"
+    ],
+    [
+     55.5,
+     57.8,
+     "Mau trik apa lagi? Tulis di komentar, ya!"
+    ],
+    [
+     58.0,
+     59.7,
+     "Sampai jumpa di trik berikutnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "pecahan-sisa-pizza",
+   "urut": 20,
+   "judul": "1/2 + 1/3 sisa pizza",
+   "label": "PECAHAN",
+   "kelompok": "konsep",
+   "tayang": 3293,
+   "bulat": false,
+   "durasi": 73.5,
+   "hook": 9.7,
+   "cara": 17.4,
+   "jawab": 49.5,
+   "tantangan": 57.9,
+   "tutup": 67.2,
+   "iklan": 0,
+   "kata": 21,
+   "kirim": false,
+   "kunci": "7/12",
+   "kuat": "Bantahan 'dua per lima itu kurang dari setengah' adalah momen terbaiknya.",
+   "perbaiki": "Kartu hook berisi lima baris. Mulai dari '1/2 + 1/3 = 2/5. Salah di mana?'.",
+   "naskah": [
+    [
+     0.4,
+     9.7,
+     "Sisa pizza Ani tinggal setengah. Sisa pizza Budi tinggal sepertiga. Dua sisa itu digabung ke satu kotak. Kotaknya terisi berapa bagian?"
+    ],
+    [
+     10.0,
+     17.0,
+     "Jangan jawab dulu. Banyak yang langsung menjumlahkan: satu tambah satu, dua tambah tiga... dua per lima."
+    ],
+    [
+     17.4,
+     26.6,
+     "Coba lihat. Dua per lima itu kurang dari setengah kotak. Padahal sisa pizza Ani saja sudah mengisi setengah kotak. Jadi, tidak mungkin."
+    ],
+    [
+     26.9,
+     34.2,
+     "Kita masukkan dua-duanya. Muat... tapi potongannya beda ukuran. Yang beda ukuran tidak bisa langsung dihitung."
+    ],
+    [
+     34.5,
+     37.2,
+     "Jadi kotaknya kita bagi enam, sama besar."
+    ],
+    [
+     37.5,
+     43.7,
+     "Sisa Ani mengisi tiga bagian: tiga per enam. Sisa Budi mengisi dua bagian: dua per enam."
+    ],
+    [
+     43.9,
+     49.5,
+     "Tiga tambah dua... lima! Kotaknya terisi lima per enam. Tinggal satu bagian yang kosong."
+    ],
+    [
+     49.8,
+     57.7,
+     "Kenapa enam? Karena enam adalah ka-pé-ka dari dua dan tiga. Samakan dulu penyebutnya, baru jumlahkan pembilangnya."
+    ],
+    [
+     57.9,
+     66.9,
+     "Sekarang giliranmu. Sisa pizza Ani sepertiga, sisa pizza Cici seperempat. Digabung ke satu kotak, terisi berapa bagian? Jawab di komentar."
+    ],
+    [
+     67.2,
+     69.9,
+     "Mau dibahas soal apa lagi? Tulis di komentar, ya!"
+    ],
+    [
+     70.1,
+     72.2,
+     "Sampai jumpa di soal berikutnya!"
+    ]
+   ]
+  },
+  {
+   "slug": "perpus-kpk",
+   "urut": 21,
+   "judul": "Ani dan Budi ke perpustakaan",
+   "label": "KELIPATAN",
+   "kelompok": "konsep",
+   "tayang": 2819,
+   "bulat": false,
+   "durasi": 63.0,
+   "hook": 10.0,
+   "cara": 10.3,
+   "jawab": 24.3,
+   "tantangan": 50.4,
+   "tutup": 57.2,
+   "iklan": 0,
+   "kata": 26,
+   "kirim": false,
+   "kunci": "Tanggal 13",
+   "kuat": "Jebakan tanggal 13, bukan 12, bagus untuk komentar.",
+   "perbaiki": "Kartu hook penuh teks dan soalnya terasa seperti PR. Pakai ulang untuk carousel guru.",
+   "naskah": [
+    [
+     0.4,
+     10.0,
+     "Ani ke perpustakaan setiap tiga hari sekali. Budi setiap empat hari sekali. Tanggal satu, mereka bertemu di sana. Tanggal berapa mereka bertemu lagi?"
+    ],
+    [
+     10.3,
+     11.6,
+     "Kita ikuti kalendernya."
+    ],
+    [
+     11.9,
+     21.0,
+     "Tanggal empat, Ani datang. Tanggal lima, Budi. Tanggal tujuh, Ani lagi. Tanggal sembilan, Budi. Tanggal sepuluh, Ani..."
+    ],
+    [
+     21.2,
+     24.3,
+     "Dan tanggal tiga belas... mereka bertemu lagi!"
+    ],
+    [
+     24.6,
+     29.4,
+     "Jaraknya dua belas hari. Dua belas itu ka-pé-ka dari tiga dan empat."
+    ],
+    [
+     29.8,
+     38.9,
+     "Cara cepatnya: tulis kelipatannya. Kelipatan tiga: tiga, enam, sembilan, dua belas. Kelipatan empat: empat, delapan, dua belas."
+    ],
+    [
+     39.1,
+     50.2,
+     "Ka-pé-ka-nya dua belas. Tapi hati-hati! Mereka bertemu dua belas hari setelah tanggal satu. Jadi tanggal satu tambah dua belas... tanggal tiga belas. Bukan dua belas!"
+    ],
+    [
+     50.4,
+     57.0,
+     "Sekarang giliranmu. Cici datang setiap enam hari sekali. Tanggal berapa ketiganya bertemu lagi? Jawab di komentar!"
+    ],
+    [
+     57.2,
+     59.7,
+     "Mau dibahas soal apa lagi? Tulis di komentar, ya!"
+    ],
+    [
+     59.9,
+     61.7,
+     "Sampai jumpa di soal berikutnya!"
+    ]
+   ]
+  }
+ ],
+ "panduan": {
+  "sinyal": [
+   {
+    "nama": "Waktu tonton",
+    "status": "Kepala Instagram, Jan 2025",
+    "isi": "Satu dari tiga sinyal terpenting menurut Adam Mosseri. Penjelasan resmi 2023 juga menyebut peluang reel ditonton sampai habis.",
+    "artinya": "Median videomu 90 detik, dan penonton menunggu sekitar 40 detik untuk jawaban. Yang paling banyak ditonton (43 × 11) menjawab di detik 14.",
+    "url": "https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-for-2025/738034/",
+    "situs": "Social Media Today"
+   },
+   {
+    "nama": "Kiriman per jangkauan",
+    "status": "Kepala Instagram, Jan 2025",
+    "isi": "Berapa orang mengirim reel lewat DM dibanding yang melihat. Sedikit lebih penting untuk menjangkau orang yang belum mengikutimu.",
+    "artinya": "Tidak satu pun dari 21 naskah mengajak penonton mengirim videonya ke teman.",
+    "url": "https://emplifi.io/?p=8986",
+    "situs": "Emplifi"
+   },
+   {
+    "nama": "Suka per jangkauan",
+    "status": "Kepala Instagram, Jan 2025",
+    "isi": "Sedikit lebih penting untuk pengikut yang sudah ada.",
+    "artinya": "Bandingkan rasionya antarvideo, bukan jumlah mentahnya.",
+    "url": "https://buffer.com/resources//instagram-algorithms/",
+    "situs": "Buffer"
+   },
+   {
+    "nama": "Uji bertahap",
+    "status": "Blog resmi kreator Instagram",
+    "isi": "Reel ditunjukkan dulu ke sedikit orang yang mungkin suka. Yang responsnya terbaik diperluas ke lingkaran berikutnya.",
+    "artinya": "Ini cocok dengan sebaran angkamu: sebagian besar berhenti di 2–7 ribu, beberapa melompat ke 17–139 ribu.",
+    "url": "https://creators.instagram.com/blog/helping-creators-of-all-sizes-break-through",
+    "situs": "Instagram for Creators"
+   },
+   {
+    "nama": "Label AI",
+    "status": "Aturan resmi Meta, 2 Des 2026",
+    "isi": "Konten AI yang realistis, termasuk suara, tidak direkomendasikan ke orang baru kalau tidak diberi label. Labelnya sendiri tidak mengurangi distribusi. Gambar bergaya kartun dikecualikan.",
+    "artinya": "Gambarmu kartun, jadi termasuk yang dikecualikan. Suaramu perlu dicek: kalau dibuat dengan klon suara ElevenLabs, pasang label AI.",
+    "url": "https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/",
+    "situs": "Meta Transparency Center"
+   },
+   {
+    "nama": "Durasi dan watermark",
+    "status": "Panduan resmi kreator",
+    "isi": "Reel harus 3 menit atau kurang supaya bisa direkomendasikan, tidak buram, dan tanpa watermark aplikasi lain.",
+    "artinya": "Semua videomu di bawah 2 menit. Unggah berkas asli, jangan unduhan dari TikTok.",
+    "url": "https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators",
+    "situs": "Instagram for Creators"
+   },
+   {
+    "nama": "Hashtag dan kata kunci",
+    "status": "Laporan media, Des 2025",
+    "isi": "Hashtag dibatasi lima per unggahan. Kata kunci di caption dilaporkan makin berpengaruh.",
+    "artinya": "Pakai 3–5 hashtag yang spesifik, dan tulis topiknya di baris pertama caption.",
+    "url": "https://www.businesstoday.in/technology/news/story/no-more-hashtag-stuffing-instagram-limits-hashtag-usage-to-just-5-per-reel-and-post-507444-2025-12-19",
+    "situs": "Business Today"
+   }
+  ],
+  "perbaikan": [
+   {
+    "judul": "Cek kelayakan rekomendasi hari ini",
+    "kapan": "Hari ini, 5 menit",
+    "yakin": "Aturan resmi",
+    "kenapa": "Sejak 2 Desember 2026, suara AI yang realistis tanpa label bisa membuat reel, bahkan seluruh akun, tidak direkomendasikan. Kalau ini terjadi, perbaikan lain tidak akan terasa.",
+    "langkah": [
+     "Buka Pengaturan, lalu Status Akun, dan lihat apakah kontenmu bisa direkomendasikan.",
+     "Kalau narasi dibuat dengan klon suara, nyalakan label AI saat mengunggah.",
+     "Pasang juga label di reel lama yang memakai suara yang sama, mulai dari yang tayangannya masih naik."
+    ]
+   },
+   {
+    "judul": "Hidupkan lagi Trik 2 Detik",
+    "kapan": "Unggahan berikutnya",
+    "yakin": "Kuat dari datamu",
+    "kenapa": "Format ini membawa 88% tayangan, tetapi enam unggahan terakhir semuanya soal CPNS.",
+    "langkah": [
+     "Jadikan minimal separuh jadwal.",
+     "Mulai dari lanjutan juaranya: 342 × 11.",
+     "Pertahankan kartu pembukanya persis: satu soal angka dan 'bisa dalam 2 detik?'."
+    ]
+   },
+   {
+    "judul": "Bungkus soal CPNS dengan format yang sama",
+    "kapan": "Sampai SKD, 2–21 Februari 2027",
+    "yakin": "Perlu diuji",
+    "kenapa": "SKD tinggal sekitar lima minggu, jadi topiknya tepat. Yang membatasi kemungkinan kemasannya: label TIU SKD dan lima pilihan jawaban di layar pertama menyaring penonton umum.",
+    "langkah": [
+     "Buka dengan satu hitungan: '12,5% × 640 = ?'.",
+     "Sebut SKD di tengah video, setelah triknya terbukti.",
+     "Simpan soal lengkap A–E untuk carousel atau SKORIN."
+    ]
+   },
+   {
+    "judul": "Satu video, satu trik, jawab sebelum detik 15",
+    "kapan": "Setiap naskah baru",
+    "yakin": "Dugaan yang masuk akal",
+    "kenapa": "43 × 11 menjawab di detik 14. Video lain rata-rata menunggu 40 detik, dan silogisme memuat tiga model soal sekaligus.",
+    "langkah": [
+     "Jawab soal di kartu pembuka dulu, baru contoh lain.",
+     "Lewati adegan 'Budi menghitung lama' atau pindahkan ke belakang.",
+     "Targetkan 45–60 detik."
+    ]
+   },
+   {
+    "judul": "Minta penonton mengirim, bukan hanya berkomentar",
+    "kapan": "Setiap naskah baru",
+    "yakin": "Sinyal resmi, belum diuji di akunmu",
+    "kenapa": "Kiriman adalah sinyal untuk menjangkau orang baru, dan belum pernah diminta di narasi.",
+    "langkah": [
+     "Ganti satu kalimat penutup, jangan ditambah.",
+     "Trik umum: 'Kirim ke temanmu, suruh jawab dalam dua detik.'",
+     "CPNS: 'Kirim ke temanmu yang ikut SKD Februari.'"
+    ]
+   },
+   {
+    "judul": "Pendekkan penutup CPNS",
+    "kapan": "Setiap video CPNS",
+    "yakin": "Dugaan yang masuk akal",
+    "kenapa": "Dari tantangan sampai akhir, video CPNS memakan 16 detik; Trik 2 Detik 12 detik. Isinya tantangan, follow, SKORIN, lalu ajakan mengulang.",
+    "langkah": [
+     "Pakai satu ajakan per video.",
+     "Tampilkan SKORIN di satu dari tiga video, atau cukup sebagai tulisan di layar.",
+     "Taruh tautannya di bio dan komentar yang disematkan."
+    ]
+   },
+   {
+    "judul": "Kosongkan kartu pembuka",
+    "kapan": "Template CPNS",
+    "yakin": "Dugaan yang masuk akal",
+    "kenapa": "Kartu CPNS memuat sekitar 48 kata dan angka, Trik 2 Detik 11. Di grid, teksnya terlalu kecil dan label dua video terpotong.",
+    "langkah": [
+     "Paling banyak 12 kata di frame pertama.",
+     "Munculkan pilihan A–E setelah detik 3.",
+     "Turunkan label sekitar 40 piksel supaya utuh di grid."
+    ]
+   },
+   {
+    "judul": "Rapikan caption",
+    "kapan": "Setiap unggahan",
+    "yakin": "Laporan media",
+    "kenapa": "Kata kunci membantu pencarian, dan hashtag dibatasi lima.",
+    "langkah": [
+     "Baris pertama: topik yang dicari orang, misalnya 'Cara cepat perkalian 11'.",
+     "3–5 hashtag, tidak perlu dipindah ke komentar.",
+     "Sematkan komentar berisi kunci tantangan setelah 24 jam."
+    ]
+   }
+  ],
+  "jadwal": [
+   {
+    "tgl": "2026-12-28",
+    "hari": "Senin 28 Des",
+    "konten": "342 × 11",
+    "uji": "Apakah lanjutan juara mengulang hasilnya?"
+   },
+   {
+    "tgl": "2026-12-30",
+    "hari": "Rabu 30 Des",
+    "konten": "12,5% × 640",
+    "uji": "Apakah soal SKD hidup dalam format Trik 2 Detik?"
+   },
+   {
+    "tgl": "2027-01-01",
+    "hari": "Jumat 1 Jan",
+    "konten": "98 × 97",
+    "uji": "Naskah 45 detik, jawaban sebelum detik 15"
+   },
+   {
+    "tgl": "2027-01-03",
+    "hari": "Minggu 3 Jan",
+    "konten": "3,10 atau 3,9 (potongan 26 detik)",
+    "uji": "Trial Reel tanpa label CPNS, dibandingkan versi 113 detik"
+   },
+   {
+    "tgl": "2027-01-05",
+    "hari": "Selasa 5 Jan",
+    "konten": "47²",
+    "uji": "Ajakan kirim menggantikan ajakan komentar"
+   },
+   {
+    "tgl": "2027-01-07",
+    "hari": "Kamis 7 Jan",
+    "konten": "26 × 36 dan 24 × 39: sama?",
+    "uji": "Satu pasangan, bukan lima"
+   },
+   {
+    "tgl": "2027-01-09",
+    "hari": "Sabtu 9 Jan",
+    "konten": "36 × 25",
+    "uji": "Pembanding: format lama tanpa perubahan"
+   },
+   {
+    "tgl": "2027-01-11",
+    "hari": "Senin 11 Jan",
+    "konten": "Evaluasi",
+    "uji": "Bandingkan semua di umur 72 jam, lalu pilih dua format untuk Februari"
+   }
+  ],
+  "naskah": {
+   "judul": "12,5% × 640",
+   "total": "±42 detik",
+   "baris": [
+    [
+     "0–4",
+     "Dua belas koma lima persen dari enam ratus empat puluh. Bisa jawab dalam dua detik?",
+     "Kartu pembuka: 12,5% × 640 = ?"
+    ],
+    [
+     "4–8",
+     "Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja.",
+     "12,5% berubah menjadi 1/8"
+    ],
+    [
+     "8–12",
+     "Enam ratus empat puluh dibagi delapan... delapan puluh!",
+     "Cap jawaban 80 di detik 12"
+    ],
+    [
+     "12–18",
+     "Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh!",
+     "Kartu kedua"
+    ],
+    [
+     "18–24",
+     "Hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen.",
+     "Cap merah di 1/4"
+    ],
+    [
+     "24–32",
+     "Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima.",
+     "Batang dibelah tiga kali"
+    ],
+    [
+     "32–38",
+     "Soal seperti ini sering muncul di TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh.",
+     "Kartu tantangan, kunci 90"
+    ],
+    [
+     "38–42",
+     "Kirim ke temanmu yang ikut SKD Februari!",
+     "Satu ajakan saja"
+    ]
+   ]
+  },
+  "ide": [
+   {
+    "soal": "342 × 11",
+    "jalur": "Umum",
+    "dari": "43 × 11 (139 ribu)",
+    "trik": "Angka ujung tetap, tengahnya jumlah tetangga: 3 | 3+4 | 4+2 | 2.",
+    "jawab": "3.762",
+    "jebakan": "Lupa menyimpan saat jumlahnya 10 atau lebih.",
+    "tantangan": "528 × 11",
+    "kunci": "5.808"
+   },
+   {
+    "soal": "12,5% × 640",
+    "jalur": "SKD",
+    "dari": "Desimal + Trik 2 Detik",
+    "trik": "12,5% = 1/8, jadi bagi delapan.",
+    "jawab": "80",
+    "jebakan": "Dibagi empat, padahal itu 25%.",
+    "tantangan": "37,5% × 240",
+    "kunci": "90"
+   },
+   {
+    "soal": "98 × 97",
+    "jalur": "Umum",
+    "dari": "73 × 77 (49,6 ribu)",
+    "trik": "Kurang 2 dan kurang 3 dari 100. Depan: 98 − 3 = 95. Belakang: 2 × 3 = 06.",
+    "jawab": "9.506",
+    "jebakan": "Menulis 956. Bagian belakang harus dua angka.",
+    "tantangan": "96 × 97",
+    "kunci": "9.312"
+   },
+   {
+    "soal": "47²",
+    "jalur": "Umum",
+    "dari": "35² (24,6 ribu)",
+    "trik": "Kurang 3 dari 50. Depan: 25 − 3 = 22. Belakang: 3² = 09.",
+    "jawab": "2.209",
+    "jebakan": "Menulis 229.",
+    "tantangan": "46²",
+    "kunci": "2.116"
+   },
+   {
+    "soal": "26 × 36 dan 24 × 39: sama?",
+    "jalur": "SKD",
+    "dari": "Pasangan sama",
+    "trik": "Coret 13 di 26 dan 39: 2 × 36 dan 24 × 3, sama-sama 72.",
+    "jawab": "Sama (936)",
+    "jebakan": "Langsung menghitung keduanya.",
+    "tantangan": "22 × 15 dan 33 × 10",
+    "kunci": "Sama (330)"
+   },
+   {
+    "soal": "36 × 25",
+    "jalur": "SKD",
+    "dari": "4628 × 5 (17 ribu)",
+    "trik": "Bagi empat, lalu kali seratus.",
+    "jawab": "900",
+    "jebakan": "37 × 25: sisa satu berarti tambah 25, jadi 925.",
+    "tantangan": "84 × 25",
+    "kunci": "2.100"
+   },
+   {
+    "soal": "1000 − 487",
+    "jalur": "Umum",
+    "dari": "Trik baru",
+    "trik": "Semua dari 9, yang terakhir dari 10.",
+    "jawab": "513",
+    "jebakan": "Memakai 10 untuk semua angka.",
+    "tantangan": "1000 − 268",
+    "kunci": "732"
+   },
+   {
+    "soal": "16% × 25",
+    "jalur": "SKD",
+    "dari": "Trik baru",
+    "trik": "Tukar: 25% dari 16.",
+    "jawab": "4",
+    "jebakan": "Menghitung 16 × 25 dulu.",
+    "tantangan": "48% × 50",
+    "kunci": "24"
+   },
+   {
+    "soal": "104 × 107",
+    "jalur": "Umum",
+    "dari": "73 × 77 (49,6 ribu)",
+    "trik": "Depan: 104 + 7 = 111. Belakang: 4 × 7 = 28.",
+    "jawab": "11.128",
+    "jebakan": "Hasil belakang satu angka harus diberi nol.",
+    "tantangan": "108 × 109",
+    "kunci": "11.772"
+   },
+   {
+    "soal": "234 : 5",
+    "jalur": "Umum",
+    "dari": "4628 × 5 (17 ribu)",
+    "trik": "Kali dua, lalu geser koma satu langkah.",
+    "jawab": "46,8",
+    "jebakan": "Lupa menggeser koma.",
+    "tantangan": "413 : 5",
+    "kunci": "82,6"
+   },
+   {
+    "soal": "0,45 atau 4/9?",
+    "jalur": "SKD",
+    "dari": "3,10 atau 3,9",
+    "trik": "4/9 = 0,444…, jadi 0,45 sedikit lebih besar.",
+    "jawab": "0,45",
+    "jebakan": "Mengira 4/9 sama dengan 0,49.",
+    "tantangan": "5/8 atau 0,62?",
+    "kunci": "5/8"
+   },
+   {
+    "soal": "18 × 35",
+    "jalur": "SKD",
+    "dari": "4628 × 5 (17 ribu)",
+    "trik": "Separuh kali dua kali lipat: 9 × 70.",
+    "jawab": "630",
+    "jebakan": "Menggandakan keduanya.",
+    "tantangan": "16 × 45",
+    "kunci": "720"
+   }
+  ],
+  "stok": [
+   {
+    "film": "nilai-mendekati-cpns",
+    "isi": "Nilai paling mendekati, 95 detik. Punya satu trik yang jelas (bulatkan, lalu cek arah). Potong pembahasan A–E sebelum direkam."
+   },
+   {
+    "film": "penalaran-analitis-cpns",
+    "isi": "Penalaran analitis, hampir 2 menit, tiga model. Pecah jadi tiga reel."
+   },
+   {
+    "film": "digital-root-3d",
+    "isi": "Kenapa digital root bekerja, 2 menit lebih. Lebih cocok untuk YouTube atau carousel daripada reel."
+   }
+  ]
+ }
+}
