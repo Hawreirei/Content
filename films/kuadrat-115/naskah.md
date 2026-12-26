@@ -1,6 +1,6 @@
 # 115² dalam 2 detik
 
-Trik 2 Detik, jadwal tayang Senin 28 Desember 2026. Perkiraan ±50 detik, jawaban di detik ±15. Laju bicara dihitung dari 43 × 11.
+Trik 2 Detik, jadwal tayang Senin 28 Desember 2026. Perkiraan saat menulis: ±50 detik, jawaban di detik ±15. Hasil akhirnya ada di bawah.
 
 ## Naskah rekaman
 
@@ -32,16 +32,23 @@ Trik 2 Detik, jadwal tayang Senin 28 Desember 2026. Perkiraan ±50 detik, jawaba
 | 42–45 | Sekarang giliranmu. Seratus dua puluh lima kuadrat. | Kartu TANTANGAN: 125² = ? |
 | 45–48 | Kirim ke temanmu, suruh jawab dalam dua detik! | Pesawat kertas terbang ke Budi, lalu stopwatch 2 detik berjalan. Tidak ada kartu KOMENTAR atau Follow. |
 
-## Draf visual
+## Video akhir
 
-`film.js` menggambar seluruh video. Setiap gerakan menempel pada satu kata, jadi begitu `vo/el/align.json` dari rekaman asli ada, waktunya ikut menyesuaikan. Tanpa rekaman, laju bicara memakai 6,42 suku kata per detik dari 35². Draf ini 51 detik: kartu jawaban jatuh di detik 12, dan ucapannya selesai sebelum detik 15.
+49,3 detik. Kartu 13.225 jatuh di detik 11,5 dan ucapannya selesai di detik 13,5; 990.025 di detik 28,5.
+
+`film.js` menggambar seluruh video. Setiap gerakan menempel pada satu kata: `at('v03', 3)` = saat kata keempat baris v03 mulai diucapkan. Waktunya dibaca dari `vo/align.json`, yang berisi satu potongan suara per klausa. Kalau berkas itu tidak ada, dipakai laju 6,42 suku kata per detik.
+
+Rekaman asli 46,3 detik. Dua hening disisipkan: 0,45 detik sesudah "Kenapa bisa?" (detik 31,98 rekaman) supaya persegi 115 × 115 sempat terlihat, dan 0,90 detik sesudah "dua puluh lima" (detik 40,17) supaya jumlah akhirnya sempat dibaca. Rekaman tidak masuk repo.
 
 ```
-B=<folder rakitan>; cp -r hawreirei-style/template/. $B; rm -rf $B/vo; cp films/kuadrat-115/{film.js,index.html} films/kali-11/mathtext.js $B; cp -r hawreirei-style/kids-sticker $B
-node films/kuadrat-115/render_draf.mjs $B out --cek     # teks terpotong atau bertumpuk
-node films/kuadrat-115/render_draf.mjs $B out           # out/video.mp4
-python3 films/kuadrat-115/suara_draf.py out             # out/suara.wav (musik dan efek sementara)
+B=<folder rakitan>; cp -r hawreirei-style/template/. $B; rm -rf $B/vo; mkdir -p $B/vo/el; cp films/kuadrat-115/{film.js,index.html} films/kali-11/mathtext.js $B; cp films/kuadrat-115/vo/*.json $B/vo/el; cp -r hawreirei-style/kids-sticker $B
+node films/kuadrat-115/render_draf.mjs $B out --cek                 # teks terpotong atau bertumpuk
+node films/kuadrat-115/render_draf.mjs $B out                       # out/video.mp4, out/events.json
+LIB=<lemo-opuscar> python3 films/kuadrat-115/mix.py out suara.wav   # out/mix.wav (paket vcsl, vsco2ce, freepats)
+ffmpeg -i out/video.mp4 -i out/mix.wav -af loudnorm=I=-14:TP=-1.2 -ar 48000 -c:v copy -c:a aac -b:a 192k -movflags +faststart 115-kuadrat.mp4
 ```
+
+Tanpa rekaman dan tanpa Lemo-Opuscar, `suara_draf.py out` membuat musik sementara.
 
 ## Kunci
 

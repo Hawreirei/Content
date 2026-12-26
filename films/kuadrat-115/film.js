@@ -40,10 +40,11 @@ function draftAlign() {   // one segment per clause at the creator's own pace
   return out;
 }
 let WT = {};
-function wordTimes() {   // words spread over the voiced time of their line, weighted by syllables (pauses are skipped)
+function wordTimes() {   // words spread over the voiced time of their clause, weighted by syllables (align.json holds one segment per clause)
   for (const v of ALIGN) {
-    const ws = wordsOf(v.id), tot = ws.reduce((s, w) => s + syl(w), 0), voiced = v.segs.reduce((s, [a, b]) => s + b - a, 0); let acc = 0;
-    WT[v.id] = ws.map(w => { let q = acc / tot * voiced + 1e-4; acc += syl(w); for (const [a, b] of v.segs) { if (q <= b - a) return a + q + VO_OFF; q -= b - a; } return v.b + VO_OFF; });
+    const cl = [[]]; wordsOf(v.id).forEach(w => { cl[cl.length - 1].push(w); if (/[.,:?!]$/.test(w)) cl.push([]); }); cl.pop();
+    if (cl.length !== v.segs.length) throw new Error(`${v.id}: ${cl.length} clauses, ${v.segs.length} segments`);
+    WT[v.id] = cl.flatMap((ws, i) => { const [a, b] = v.segs[i], tot = ws.reduce((s, w) => s + syl(w), 0); let acc = 0; return ws.map(w => { const t = a + (b - a) * acc / tot + VO_OFF; acc += syl(w); return t; }); });
     WT[v.id].push(v.b + VO_OFF);
   }
 }
@@ -54,8 +55,8 @@ function buildTimes() {
     pull: e('v01') + .02, cover: at('v02', 2), lift: at('v02', 3), mul: at('v03', 0), next: at('v03', 3), eq: at('v03', 5), paste: at('v04', 1), res: at('v04', 4),
     toTrap: e('v04') + .3, tpA: at('v05', 0) + .25, tpB: at('v05', 3), wrong: at('v05', 6), fix: at('v05', 8),
     toBig: e('v05') + .05, bigCard: at('v06', 0) + .15, bCover: at('v06', 7) + .1, bLift: at('v06', 10), bMul: at('v06', 13), bEq: at('v06', 15), bPaste: at('v07', 1), bRes: at('v07', 4),
-    toWhy: e('v07') + .45, sq: at('v08', 0) + .5, strip: at('v08', 2) - .1, move: at('v08', 3), rect: at('v08', 7), r110: at('v08', 8), rest: at('v08', 14), c25: at('v08', 17), eqn: at('v08', 20),
-    toBonus: e('v08') + .15, bonus: at('v09', 0) + .3, bonusQ: at('v09', 2), send: at('v10', 0), land: at('v10', 3), two: at('v10', 6),
+    toWhy: e('v07') + .1, sq: at('v08', 0) + .5, strip: at('v08', 2) - .1, move: at('v08', 4) - .1, rect: at('v08', 7), r110: at('v08', 8), rest: at('v08', 14), c25: at('v08', 17), eqn: at('v08', 20),
+    toBonus: Math.max(e('v08') + .15, at('v09') - .4), bonus: at('v09', 0) + .3, bonusQ: at('v09', 2), send: at('v10', 0), land: at('v10', 3), two: at('v10', 6),
   };
   DUR = Math.ceil((e('v10') + 1.6) * 24) / 24; window.DUR = DUR;
   CAPS = []; const ids = Object.keys(SAY);
