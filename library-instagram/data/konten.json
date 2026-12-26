@@ -1,18 +1,18 @@
 {
  "ringkasan": {
-  "diambil": "2026-12-26T15:31:00+07:00",
-  "sumber": "Dua tangkapan layar profil @hawreirei. Angka 'K' adalah pembulatan dari Instagram.",
-  "total": 422030,
+  "diambil": "2026-12-26T18:09+07:00",
+  "sumber": "API resmi Instagram, akun @hawreirei.",
+  "total": 423452,
   "jumlah": 21,
   "kelompok": {
    "trik": {
     "nama": "Trik 2 Detik",
     "n": 7,
-    "total": 371295,
+    "total": 372598,
     "porsi": 88.0,
-    "median": 24600,
-    "min": 4595,
-    "maks": 139000,
+    "median": 24625,
+    "min": 4596,
+    "maks": 139571,
     "durasi": 84.5,
     "jawab": 38.9,
     "kata": 11,
@@ -34,10 +34,10 @@
    "cpns": {
     "nama": "TIU CPNS",
     "n": 6,
-    "total": 21435,
+    "total": 21554,
     "porsi": 5.1,
-    "median": 2458.0,
-    "min": 2081,
+    "median": 2460.0,
+    "min": 2083,
     "maks": 6505,
     "durasi": 102.25,
     "jawab": 50.599999999999994,
@@ -58,7 +58,7 @@
    "judul": "Semua atlet nasional rutin latihan pagi…",
    "label": "TIU SKD · SILOGISME",
    "kelompok": "cpns",
-   "tayang": 2148,
+   "tayang": 2253,
    "bulat": false,
    "durasi": 107.0,
    "hook": 7.1,
@@ -184,7 +184,8 @@
      "Sekarang coba lagi, sepuluh detik saja."
     ]
    ],
-   "umurMaks": 15.5
+   "terbit": "2026-12-26T05:57:49+07:00",
+   "umur": 12.2
   },
   {
    "slug": "desimal-cpns",
@@ -192,7 +193,7 @@
    "judul": "3,10 atau 3,9: mana yang lebih besar?",
    "label": "TIU SKD · DESIMAL",
    "kelompok": "cpns",
-   "tayang": 2081,
+   "tayang": 2083,
    "bulat": false,
    "durasi": 112.6,
    "hook": 7.4,
@@ -318,7 +319,8 @@
      "Sekarang coba lagi, sepuluh detik saja."
     ]
    ],
-   "umurMaks": 30.9
+   "terbit": "2026-12-25T08:54:26+07:00",
+   "umur": 33.2
   },
   {
    "slug": "tabel-angka-cpns",
@@ -326,7 +328,7 @@
    "judul": "Tabel 3 × 3: angka pengganti tanda tanya",
    "label": "TIU SKD · TABEL ANGKA",
    "kelompok": "cpns",
-   "tayang": 2660,
+   "tayang": 2664,
    "bulat": false,
    "durasi": 104.0,
    "hook": 8.5,
@@ -442,7 +444,8 @@
      "Sekarang coba lagi, sepuluh detik saja."
     ]
    ],
-   "umurMaks": 56.5
+   "terbit": "2026-12-24T07:05:17+07:00",
+   "umur": 59.1
   },
   {
    "slug": "kecukupan-data-cpns",
@@ -450,7 +453,7 @@
    "judul": "Berapa umur Ani?",
    "label": "TIU SKD · KECUKUPAN DATA",
    "kelompok": "cpns",
-   "tayang": 5785,
+   "tayang": 5793,
    "bulat": false,
    "durasi": 100.5,
    "hook": 7.8,
@@ -556,7 +559,8 @@
      "Sekarang coba lagi, sepuluh detik saja."
     ]
    ],
-   "umurMaks": 88.6
+   "terbit": "2026-12-23T06:21:08+07:00",
+   "umur": 83.8
   },
   {
    "slug": "pasangan-pembagian-cpns",
@@ -665,7 +669,8 @@
      "Sekarang coba lagi, sepuluh detik saja."
     ]
    ],
-   "umurMaks": 412.6
+   "terbit": "2026-12-09T11:14:17+07:00",
+   "umur": 414.9
   },
   {
    "slug": "pasangan-sama-cpns",
@@ -773,7 +778,9 @@
      85.6,
      "Sekarang coba lagi, sepuluh detik saja."
     ]
-   ]
+   ],
+   "terbit": "2026-12-07T18:58:49+07:00",
+   "umur": 455.2
   },
   {
    "slug": "trik-kali5",
@@ -781,8 +788,8 @@
    "judul": "4628 × 5",
    "label": "TRIK 2 DETIK",
    "kelompok": "trik",
-   "tayang": 17000,
-   "bulat": true,
+   "tayang": 17049,
+   "bulat": false,
    "durasi": 99.0,
    "hook": 7.3,
    "cara": 13.8,
@@ -856,7 +863,9 @@
      96.3,
      "Follow untuk trik hitung cepat lainnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-12-07T06:12:58+07:00",
+   "umur": 467.9
   },
   {
    "slug": "trik-73x77",
@@ -864,8 +873,8 @@
    "judul": "73 × 77",
    "label": "TRIK 2 DETIK",
    "kelompok": "trik",
-   "tayang": 49600,
-   "bulat": true,
+   "tayang": 49711,
+   "bulat": false,
    "durasi": 99.0,
    "hook": 4.9,
    "cara": 13.2,
@@ -944,7 +953,9 @@
      96.6,
      "Follow untuk trik hitung cepat lainnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-12-06T06:28:09+07:00",
+   "umur": 491.7
   },
   {
    "slug": "trik-jari",
@@ -1032,7 +1043,9 @@
      85.8,
      "Follow untuk trik hitung cepat lainnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-12-04T19:12:43+07:00",
+   "umur": 526.9
   },
   {
    "slug": "mana-lebih-besar-pangkat",
@@ -1125,7 +1138,9 @@
      98.0,
      "Follow untuk matematika seru lainnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-12-03T22:04:57+07:00",
+   "umur": 548.1
   },
   {
    "slug": "trik-belasan",
@@ -1133,8 +1148,8 @@
    "judul": "17 × 18",
    "label": "TRIK 2 DETIK",
    "kelompok": "trik",
-   "tayang": 22500,
-   "bulat": true,
+   "tayang": 22591,
+   "bulat": false,
    "durasi": 77.5,
    "hook": 4.1,
    "cara": 10.3,
@@ -1208,7 +1223,9 @@
      75.0,
      "Follow untuk trik hitung cepat lainnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-12-02T18:43:10+07:00",
+   "umur": 575.4
   },
   {
    "slug": "pecahan-senilai",
@@ -1301,7 +1318,9 @@
      94.4,
      "Follow untuk matematika sehari-hari lainnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-12-01T17:59:20+07:00",
+   "umur": 600.2
   },
   {
    "slug": "trik-apit",
@@ -1309,7 +1328,7 @@
    "judul": "47 × 53",
    "label": "TRIK 2 DETIK",
    "kelompok": "trik",
-   "tayang": 4595,
+   "tayang": 4596,
    "bulat": false,
    "durasi": 84.5,
    "hook": 4.4,
@@ -1384,7 +1403,9 @@
      82.3,
      "Follow untuk trik hitung cepat lainnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-11-30T15:00:39+07:00",
+   "umur": 627.1
   },
   {
    "slug": "photo-finish-en",
@@ -1462,7 +1483,9 @@
      76.1,
      "Follow for more puzzles like this!"
     ]
-   ]
+   ],
+   "terbit": "2026-11-29T08:12:38+07:00",
+   "umur": 657.9
   },
   {
    "slug": "selisih-kuadrat",
@@ -1470,8 +1493,8 @@
    "judul": "67² − 33²",
    "label": "TRIK 2 DETIK",
    "kelompok": "trik",
-   "tayang": 114000,
-   "bulat": true,
+   "tayang": 114455,
+   "bulat": false,
    "durasi": 84.5,
    "hook": 5.6,
    "cara": 14.3,
@@ -1540,7 +1563,9 @@
      81.4,
      "Follow untuk trik hitung cepat lainnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-11-28T19:43:38+07:00",
+   "umur": 670.4
   },
   {
    "slug": "fpb-bazar",
@@ -1623,7 +1648,9 @@
      95.8,
      "Follow untuk matematika sehari-hari lainnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-11-27T18:31:10+07:00",
+   "umur": 695.6
   },
   {
    "slug": "kuadrat-5",
@@ -1631,8 +1658,8 @@
    "judul": "35²",
    "label": "TRIK 2 DETIK",
    "kelompok": "trik",
-   "tayang": 24600,
-   "bulat": true,
+   "tayang": 24625,
+   "bulat": false,
    "durasi": 88.0,
    "hook": 3.4,
    "cara": 11.5,
@@ -1711,7 +1738,9 @@
      85.9,
      "Sampai jumpa di trik berikutnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-11-26T19:13:26+07:00",
+   "umur": 718.9
   },
   {
    "slug": "kali-45",
@@ -1809,7 +1838,9 @@
      112.8,
      "Sampai jumpa di soal berikutnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-11-25T19:54:54+07:00",
+   "umur": 742.2
   },
   {
    "slug": "kali-11",
@@ -1817,8 +1848,8 @@
    "judul": "43 × 11",
    "label": "TRIK 2 DETIK",
    "kelompok": "trik",
-   "tayang": 139000,
-   "bulat": true,
+   "tayang": 139571,
+   "bulat": false,
    "durasi": 61.5,
    "hook": 3.8,
    "cara": 4.2,
@@ -1887,7 +1918,9 @@
      59.7,
      "Sampai jumpa di trik berikutnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-11-24T20:10:05+07:00",
+   "umur": 766.0
   },
   {
    "slug": "pecahan-sisa-pizza",
@@ -1965,7 +1998,9 @@
      72.2,
      "Sampai jumpa di soal berikutnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-11-23T19:44:16+07:00",
+   "umur": 790.4
   },
   {
    "slug": "perpus-kpk",
@@ -2038,7 +2073,9 @@
      61.7,
      "Sampai jumpa di soal berikutnya!"
     ]
-   ]
+   ],
+   "terbit": "2026-11-22T23:32:09+07:00",
+   "umur": 810.6
   }
  ],
  "panduan": {
@@ -2119,19 +2156,19 @@
     "kenapa": "Format ini membawa 88% tayangan, tetapi enam unggahan terakhir semuanya soal CPNS.",
     "langkah": [
      "Jadikan minimal separuh jadwal.",
-     "Mulai dari lanjutan juaranya: 342 × 11.",
+     "Mulai dari keluarga 35², yang sinyalnya paling kuat: 115². Lalu lanjutan juaranya: 342 × 11.",
      "Pertahankan kartu pembukanya persis: satu soal angka dan 'bisa dalam 2 detik?'."
     ]
    },
    {
     "judul": "Bungkus soal CPNS dengan format yang sama",
     "kapan": "Sampai SKD, 2–21 Februari 2027",
-    "yakin": "Perlu diuji",
-    "kenapa": "SKD tinggal sekitar lima minggu, jadi topiknya tepat. Yang membatasi kemungkinan kemasannya: label TIU SKD dan lima pilihan jawaban di layar pertama menyaring penonton umum.",
+    "yakin": "Didukung Insights",
+    "kenapa": "SKD tinggal sekitar lima minggu, dan dua soal CPNS masuk tiga besar untuk kiriman per jangkauan. Yang membatasi adalah pembukaannya: video CPNS paling banyak digeser di tiga detik pertama.",
     "langkah": [
      "Buka dengan satu hitungan: '12,5% × 640 = ?'.",
      "Sebut SKD di tengah video, setelah triknya terbukti.",
-     "Simpan soal lengkap A–E untuk carousel atau SKORIN."
+     "Simpan soal lengkap A–E untuk SKORIN. Carousel hampir tidak menjangkau orang baru di akun ini."
     ]
    },
    {
@@ -2148,7 +2185,7 @@
    {
     "judul": "Minta penonton mengirim, bukan hanya berkomentar",
     "kapan": "Setiap naskah baru",
-    "yakin": "Sinyal resmi, belum diuji di akunmu",
+    "yakin": "Sinyal resmi, ajakannya belum diuji",
     "kenapa": "Kiriman adalah sinyal untuk menjangkau orang baru, dan belum pernah diminta di narasi.",
     "langkah": [
      "Ganti satu kalimat penutup, jangan ditambah.",
@@ -2170,8 +2207,8 @@
    {
     "judul": "Kosongkan kartu pembuka",
     "kapan": "Template CPNS",
-    "yakin": "Dugaan yang masuk akal",
-    "kenapa": "Kartu CPNS memuat sekitar 48 kata dan angka, Trik 2 Detik 11. Di grid, teksnya terlalu kecil dan label dua video terpotong.",
+    "yakin": "Didukung Insights",
+    "kenapa": "Di antara video CPNS, 3,10 atau 3,9 yang soalnya paling pendek juga paling jarang digeser. Kartu CPNS memuat sekitar 48 kata dan angka, Trik 2 Detik 11. Di grid, teksnya terlalu kecil dan label dua video terpotong.",
     "langkah": [
      "Paling banyak 12 kata di frame pertama.",
      "Munculkan pilihan A–E setelah detik 3.",
@@ -2194,8 +2231,8 @@
    {
     "tgl": "2026-12-28",
     "hari": "Senin 28 Des",
-    "konten": "342 × 11",
-    "uji": "Apakah lanjutan juara mengulang hasilnya?"
+    "konten": "115²",
+    "uji": "Apakah keluarga 35², yang sinyalnya paling kuat, bisa meledak?"
    },
    {
     "tgl": "2026-12-30",
@@ -2218,8 +2255,8 @@
    {
     "tgl": "2027-01-05",
     "hari": "Selasa 5 Jan",
-    "konten": "47²",
-    "uji": "Ajakan kirim menggantikan ajakan komentar"
+    "konten": "342 × 11",
+    "uji": "Lanjutan juara, dengan ajakan kirim menggantikan ajakan komentar"
    },
    {
     "tgl": "2027-01-07",
@@ -2287,6 +2324,16 @@
    ]
   },
   "ide": [
+   {
+    "soal": "115²",
+    "jalur": "Umum",
+    "dari": "35² (24,6 ribu)",
+    "trik": "Angka sebelum 5 adalah 11. Kalikan dengan angka sesudahnya: 11 × 12 = 132. Tempel 25.",
+    "jawab": "13.225",
+    "jebakan": "Mengalikan 11 dengan 11.",
+    "tantangan": "125²",
+    "kunci": "15.625"
+   },
    {
     "soal": "342 × 11",
     "jalur": "Umum",

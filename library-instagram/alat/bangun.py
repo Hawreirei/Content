@@ -58,8 +58,9 @@ for i, c in enumerate(cat["konten"], 1):
              iklan=round(sum(B[k][1] - B[k][0] for k in iklan), 1), kata=layar[s]["kata"],
              kirim=any(re.search(r"\b(kirim|bagikan|share|send)\b", t, re.I) for t in L),
              kunci=c["kunci"], kuat=c["kuat"], perbaiki=c["perbaiki"], naskah=B)
-    if c["selesai"]:
-        d["umurMaks"] = round((ambil - datetime.fromisoformat(c["selesai"])).total_seconds() / 3600, 1)
+    if c.get("terbit"):
+        d["terbit"] = c["terbit"]
+        d["umur"] = round((ambil - datetime.fromisoformat(c["terbit"])).total_seconds() / 3600, 1)
     out.append(d)
 
 G = {k: [d for d in out if d["kelompok"] == k] for k in NAMA}
@@ -79,7 +80,7 @@ hasil = json.dumps(dict(ringkasan=ring, konten=out, panduan=pan), ensure_ascii=F
 
 rb = lambda n: f"{n:,}".replace(",", ".")
 km = lambda n: f"{n:g}".replace(".", ",")
-md = ["# Katalog konten", "", f"Dibuat oleh `alat/bangun.py` dari tangkapan layar {ambil:%d-%m-%Y %H:%M} WIB. Jangan disunting langsung; ubah `data/catatan.json`.", "",
+md = ["# Katalog konten", "", f"Dibuat oleh `alat/bangun.py` dari {cat['sumber'].rstrip('.')}, {ambil:%d-%m-%Y %H:%M} WIB. Jangan disunting langsung; ubah `data/catatan.json`.", "",
       "Diurutkan dari yang terbaru. Waktu dalam detik, dihitung dari berkas sinkronisasi suara.", "",
       "| # | Konten | Kelompok | Tayangan | Durasi | Cara mulai | Jawaban | Kata di layar 1 | Kunci tantangan |", "|--:|---|---|--:|--:|--:|--:|--:|---|"]
 md += [f"| {d['urut']} | [{d['judul']}](../{'hawreirei-style/examples/perpus-kpk' if d['slug']=='perpus-kpk' else 'films/'+d['slug']}) | {NAMA[d['kelompok']]} | {rb(d['tayang'])}{' (dibulatkan)' if d['bulat'] else ''} | {km(d['durasi'])} | {km(d['cara'])} | {km(d['jawab'])} | {d['kata']} | {d['kunci']} |" for d in out]
@@ -105,4 +106,4 @@ pd += ["", "## Stok di repo yang belum tayang", ""] + [f"- [`{x['film']}`](../fi
 (LIB / "PANDUAN.md").write_text("\n".join(pd))
 print(json.dumps(ring, ensure_ascii=False, indent=1))
 for d in out:
-    print(f"{d['slug']:26}{d['tayang']:>7} dur{d['durasi']:6} hook{d['hook']:5} cara{d['cara']:5} jawab{d['jawab']:5} sisa{d['durasi']-d['jawab']:6.1f} ekor{d['durasi']-d['tantangan']:5.1f} iklan{d['iklan']:4} kata{d['kata']:3} kirim={d['kirim']} umur={d.get('umurMaks')}")
+    print(f"{d['slug']:26}{d['tayang']:>7} dur{d['durasi']:6} hook{d['hook']:5} cara{d['cara']:5} jawab{d['jawab']:5} sisa{d['durasi']-d['jawab']:6.1f} ekor{d['durasi']-d['tantangan']:5.1f} iklan{d['iklan']:4} kata{d['kata']:3} kirim={d['kirim']} umur={d.get('umur')}")

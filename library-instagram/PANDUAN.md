@@ -67,18 +67,18 @@ Sejak 2 Desember 2026, suara AI yang realistis tanpa label bisa membuat reel, ba
 Format ini membawa 88% tayangan, tetapi enam unggahan terakhir semuanya soal CPNS.
 
 - [ ] Jadikan minimal separuh jadwal.
-- [ ] Mulai dari lanjutan juaranya: 342 × 11.
+- [ ] Mulai dari keluarga 35², yang sinyalnya paling kuat: 115². Lalu lanjutan juaranya: 342 × 11.
 - [ ] Pertahankan kartu pembukanya persis: satu soal angka dan 'bisa dalam 2 detik?'.
 
 ### 3. Bungkus soal CPNS dengan format yang sama
 
-*Sampai SKD, 2–21 Februari 2027 · Perlu diuji*
+*Sampai SKD, 2–21 Februari 2027 · Didukung Insights*
 
-SKD tinggal sekitar lima minggu, jadi topiknya tepat. Yang membatasi kemungkinan kemasannya: label TIU SKD dan lima pilihan jawaban di layar pertama menyaring penonton umum.
+SKD tinggal sekitar lima minggu, dan dua soal CPNS masuk tiga besar untuk kiriman per jangkauan. Yang membatasi adalah pembukaannya: video CPNS paling banyak digeser di tiga detik pertama.
 
 - [ ] Buka dengan satu hitungan: '12,5% × 640 = ?'.
 - [ ] Sebut SKD di tengah video, setelah triknya terbukti.
-- [ ] Simpan soal lengkap A–E untuk carousel atau SKORIN.
+- [ ] Simpan soal lengkap A–E untuk SKORIN. Carousel hampir tidak menjangkau orang baru di akun ini.
 
 ### 4. Satu video, satu trik, jawab sebelum detik 15
 
@@ -92,7 +92,7 @@ SKD tinggal sekitar lima minggu, jadi topiknya tepat. Yang membatasi kemungkinan
 
 ### 5. Minta penonton mengirim, bukan hanya berkomentar
 
-*Setiap naskah baru · Sinyal resmi, belum diuji di akunmu*
+*Setiap naskah baru · Sinyal resmi, ajakannya belum diuji*
 
 Kiriman adalah sinyal untuk menjangkau orang baru, dan belum pernah diminta di narasi.
 
@@ -112,9 +112,9 @@ Dari tantangan sampai akhir, video CPNS memakan 16 detik; Trik 2 Detik 12 detik.
 
 ### 7. Kosongkan kartu pembuka
 
-*Template CPNS · Dugaan yang masuk akal*
+*Template CPNS · Didukung Insights*
 
-Kartu CPNS memuat sekitar 48 kata dan angka, Trik 2 Detik 11. Di grid, teksnya terlalu kecil dan label dua video terpotong.
+Di antara video CPNS, 3,10 atau 3,9 yang soalnya paling pendek juga paling jarang digeser. Kartu CPNS memuat sekitar 48 kata dan angka, Trik 2 Detik 11. Di grid, teksnya terlalu kecil dan label dua video terpotong.
 
 - [ ] Paling banyak 12 kata di frame pertama.
 - [ ] Munculkan pilihan A–E setelah detik 3.
@@ -136,11 +136,11 @@ Bandingkan semua video pada umur yang sama: 72 jam setelah tayang.
 
 | Tanggal | Konten | Yang diuji |
 |---|---|---|
-| Senin 28 Des | 342 × 11 | Apakah lanjutan juara mengulang hasilnya? |
+| Senin 28 Des | 115² | Apakah keluarga 35², yang sinyalnya paling kuat, bisa meledak? |
 | Rabu 30 Des | 12,5% × 640 | Apakah soal SKD hidup dalam format Trik 2 Detik? |
 | Jumat 1 Jan | 98 × 97 | Naskah 45 detik, jawaban sebelum detik 15 |
 | Minggu 3 Jan | 3,10 atau 3,9 (potongan 26 detik) | Trial Reel tanpa label CPNS, dibandingkan versi 113 detik |
-| Selasa 5 Jan | 47² | Ajakan kirim menggantikan ajakan komentar |
+| Selasa 5 Jan | 342 × 11 | Lanjutan juara, dengan ajakan kirim menggantikan ajakan komentar |
 | Kamis 7 Jan | 26 × 36 dan 24 × 39: sama? | Satu pasangan, bukan lima |
 | Sabtu 9 Jan | 36 × 25 | Pembanding: format lama tanpa perubahan |
 | Senin 11 Jan | Evaluasi | Bandingkan semua di umur 72 jam, lalu pilih dua format untuk Februari |
@@ -164,6 +164,7 @@ Semua hasil hitung sudah diperiksa.
 
 | Soal | Jalur | Trik | Jawaban | Jebakan | Tantangan | Kunci | Turunan dari |
 |---|---|---|--:|---|---|--:|---|
+| 115² | Umum | Angka sebelum 5 adalah 11. Kalikan dengan angka sesudahnya: 11 × 12 = 132. Tempel 25. | 13.225 | Mengalikan 11 dengan 11. | 125² | 15.625 | 35² (24,6 ribu) |
 | 342 × 11 | Umum | Angka ujung tetap, tengahnya jumlah tetangga: 3 \| 3+4 \| 4+2 \| 2. | 3.762 | Lupa menyimpan saat jumlahnya 10 atau lebih. | 528 × 11 | 5.808 | 43 × 11 (139 ribu) |
 | 12,5% × 640 | SKD | 12,5% = 1/8, jadi bagi delapan. | 80 | Dibagi empat, padahal itu 25%. | 37,5% × 240 | 90 | Desimal + Trik 2 Detik |
 | 98 × 97 | Umum | Kurang 2 dan kurang 3 dari 100. Depan: 98 − 3 = 95. Belakang: 2 × 3 = 06. | 9.506 | Menulis 956. Bagian belakang harus dua angka. | 96 × 97 | 9.312 | 73 × 77 (49,6 ribu) |

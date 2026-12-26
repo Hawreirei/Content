@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Library konten Instagram</title>
-<meta name="claude:search" content="Library konten Instagram berbahasa Indonesia untuk akun video matematika: analisis tayangan 21 reel, cara algoritma menilai reel, daftar perbaikan, katalog video dengan naskah, bank ide, dan formulir mencatat angka Insights. Bergaya kertas berpetak dengan huruf tebal kuning, biru, dan merah. Sebutan lain: content library, content tracker, audit Instagram.">
+<meta name="claude:search" content="Library konten Instagram berbahasa Indonesia untuk akun video matematika: analisis tayangan 21 reel, cara algoritma menilai reel, daftar perbaikan, katalog video dengan naskah, hasil Insights, bank ide, dan formulir mencatat angka. Bergaya kertas berpetak dengan huruf tebal kuning, biru, dan merah. Sebutan lain: content library, content tracker, audit Instagram.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F4ECD9,#1D1812);--grid:light-dark(#E6DABF,#2A231A);--card:light-dark(#FFFBF1,#2A231B);--ink:light-dark(#2B2219,#F4EAD5);--soft:light-dark(#6A5B49,#BBAB92);--line:light-dark(#D8C9A9,#463B2D);--trik:light-dark(#D9930F,#C98A12);--konsep:light-dark(#2F6EA5,#4A86BF);--cpns:light-dark(#C8463A,#D9594A);--red:light-dark(#B93A2F,#E8776A);--blue:light-dark(#2D5F8A,#8DBDE6);--mus:light-dark(#F2C860,#8A6414)}
+:root{color-scheme:light dark;--bg:light-dark(#F4ECD9,#1D1812);--grid:light-dark(#E6DABF,#2A231A);--card:light-dark(#FFFBF1,#2A231B);--ink:light-dark(#2B2219,#F4EAD5);--soft:light-dark(#6A5B49,#BBAB92);--line:light-dark(#D8C9A9,#463B2D);--trik:light-dark(#D9930F,#C98A12);--konsep:light-dark(#2F6EA5,#4A86BF);--cpns:light-dark(#C8463A,#D9594A);--pucat:light-dark(#B9A88C,#7A6B57);--red:light-dark(#B93A2F,#E8776A);--blue:light-dark(#2D5F8A,#8DBDE6);--mus:light-dark(#F2C860,#8A6414)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}img{height:auto}
 html{scroll-padding-top:76px}
@@ -29,7 +29,7 @@ button,select,input{font:inherit;color:inherit}
 .ket i{width:14px;height:14px;border-radius:4px}.ket span{grid-column:2;color:var(--soft);font-size:14px}
 .kol{display:flex;align-items:flex-end;gap:3px;height:clamp(230px,38vw,340px);border-bottom:3px solid var(--ink);padding-top:26px}
 .kol button{flex:1;height:100%;background:none;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer}
-.kol i{display:block;width:100%;max-width:34px;border-radius:4px 4px 0 0;min-height:4px}
+.kol i{flex:none;display:block;width:100%;max-width:34px;border-radius:4px 4px 0 0;min-height:4px}
 .kol b{font-size:13px;line-height:1.3;white-space:nowrap}
 .kol button:hover i,.kol button:focus-visible i{outline:2px solid var(--ink)}
 .sumbu{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
@@ -60,12 +60,18 @@ dialog{border:0;padding:0;border-radius:12px;background:var(--card);color:var(--
 form{display:grid;gap:16px}form .kotak{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}form label{display:grid;gap:5px;font-weight:800;align-content:end}form label small{font-weight:400;color:var(--soft)}
 [role=status]{min-height:1.6em;font-weight:800}
 footer{font-size:14px;color:var(--soft)}
+.ukur{display:grid;gap:26px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.ukur h3{font-size:18px}.ukur p{font-size:14px;color:var(--soft)}.ukur>div{display:grid;gap:8px;align-content:start}
+.bar{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:center;font-size:14px}.bar span{display:flex;align-items:center;gap:8px}.bar i{display:block;height:16px;border-radius:0 4px 4px 0;min-width:2px;flex:none}.bar b{font-size:15px;white-space:nowrap}
+.hari{height:clamp(180px,28vw,260px)}.hari i{background:var(--pucat);max-width:22px}.hari button.on i{background:var(--ink)}
+.padat th:first-child,.padat td:first-child{position:sticky;left:0;background:var(--bg);min-width:132px;max-width:320px;padding-right:12px}.padat td:first-child .soft{font-size:13px}.padat th.n,.padat td.n{padding-left:6px}
+.pas{display:grid;gap:12px}.pas>div{display:grid;gap:3px}
+[id^=n-][hidden]{display:none}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}.stack td:empty{display:none}.kol{gap:2px}.kepala{grid-template-columns:104px 1fr}}
 @media(prefers-reduced-motion:no-preference){.kol i{transition:height .4s}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
-<nav aria-label="Bagian library"><a href="#analisis">Analisis</a><a href="#algoritma">Algoritma</a><a href="#perbaikan">Perbaikan</a><a href="#konten">Konten</a><a href="#ide">Ide</a><a href="#catat">Catat angka</a></nav>
+<nav aria-label="Bagian library"><a href="#analisis">Analisis</a><a href="#insight" id="n-insight" hidden>Insights</a><a href="#algoritma">Algoritma</a><a href="#perbaikan">Perbaikan</a><a href="#konten">Konten</a><a href="#ide">Ide</a><a href="#catat">Catat angka</a></nav>
 <main>
 <section id="v-analisis">
  <div class="band kertas"><div class="tumpuk">
@@ -87,15 +93,28 @@ footer{font-size:14px;color:var(--soft)}
  </div></div>
  <div class="band kertas"><div class="dua">
   <div class="tumpuk"><h2>CPNS belum bisa disebut gagal</h2>
-   <p>Tiga video terbaru baru berumur beberapa jam sampai dua hari saat tangkapan layar diambil. Umur dihitung dari kapan suaranya selesai disinkronkan, jadi umur tayang sebenarnya lebih pendek.</p>
-   <table><thead><tr><th>Video CPNS</th><th class="n">Tayangan</th><th class="n">Umur paling lama</th></tr></thead><tbody id="umur"></tbody></table>
+   <p>Tiga video terbaru baru berumur setengah hari sampai dua setengah hari saat angkanya diambil, jadi belum adil dibandingkan dengan video bulan November.</p>
+   <table><thead><tr><th>Video CPNS</th><th class="n">Tayangan</th><th class="n">Umur</th></tr></thead><tbody id="umur"></tbody></table>
    <p>Topiknya juga sedang tepat waktu: SKD dijadwalkan 2–21 Februari 2027 (<a href="https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2026/11/1-S.Peng-Pengumuman-Tentang-Pengadaan-Calon-Pegawai-Negeri-Sipil-Pada-Pelaksana-Badan-Pemeriksa-Keuangan-TA-2026.pdf">pengumuman BPK</a>, masih tentatif). Yang perlu diganti kemasannya, bukan topiknya.</p></div>
-  <div class="tumpuk"><h2>Yang belum bisa dilihat dari sini</h2>
-   <p>Profil mencatat 34 postingan. Yang dianalisis di sini 21 reel yang angkanya terlihat di dua tangkapan layar; 13 lainnya belum masuk. Halaman publik Instagram tidak menampilkan tayangan per reel tanpa login. Isi video dibaca dari naskah aslinya.</p>
-   <p>Waktu tonton, kiriman, simpanan, dan pertambahan pengikut hanya ada di Insights milikmu. Karena itu, penyebab yang disebut di sini adalah dugaan terbaik, bukan bukti.</p>
-   <p>Reel “Keliling Bumi” dan carousel yang lebih lama belum masuk karena angkanya tidak terlihat.</p>
-   <p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#catat">Catat angka Insights</a></p></div>
+  <div class="tumpuk"><h2>Dari mana angkanya</h2>
+   <p>Tayangan diambil langsung dari API resmi Instagram. Susunan waktu dan isi video dibaca dari naskah aslinya.</p>
+   <p>Halaman ini membahas 21 reel terbaru yang naskahnya ada di repo. Postingan lain, termasuk carousel dan tiga reel matematika tanpa naskah, ada di tabel Insights.</p>
+   <p id="ke-insight" hidden><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#insight">Buka Insights</a></p></div>
  </div></div>
+</section>
+<section id="v-insight" hidden>
+ <div class="band kertas"><div class="tumpuk"><h1 id="i-jud"></h1><p id="i-isi"></p>
+  <div class="ukur" id="i-ukur" style="padding-top:10px"></div>
+  <p class="soft">Nilai tengah tiap kelompok. Tiga video CPNS terbaru belum berumur 72 jam, jadi angkanya masih bisa bergerak.</p></div></div>
+ <div class="band lembar"><div class="ide" id="i-temuan"></div></div>
+ <div class="band kertas"><div class="tumpuk"><h2>Jangkauan jatuh saat unggahan berhenti</h2><p>Jumlah akun yang dijangkau per hari.</p><div class="ket"><div><i style="background:var(--ink)"></i><b>Ada unggahan</b></div><div><i style="background:var(--pucat)"></i><b>Tidak ada unggahan</b></div></div>
+  <div><div class="kol hari" id="i-hari" role="group" aria-label="Akun yang dijangkau per hari"></div><div class="sumbu" id="i-sumbu"></div></div><p id="i-baca" class="soft" role="status">Ketuk satu batang untuk melihat angkanya.</p></div></div>
+ <div class="band lembar"><div class="dua">
+  <div class="tumpuk"><h2>Yang aktif lebih muda dari pengikutmu</h2><p id="i-uisi"></p><div class="ket"><div><i style="background:var(--ink)"></i><b>Yang berinteraksi</b></div><div><i style="background:var(--pucat)"></i><b>Pengikut</b></div></div><div class="pas" id="i-usia"></div></div>
+  <div class="tumpuk"><h2>Pengikut paling ramai menjelang malam</h2><p id="i-jisi"></p><div><div class="kol hari" id="i-jam" role="group" aria-label="Rata-rata pengikut aktif per jam, WIB"></div><div class="sumbu"><span>00.00</span><span>12.00</span><span>23.00 WIB</span></div></div><p id="i-jbaca" class="soft" role="status">Ketuk satu batang untuk melihat angkanya.</p></div>
+ </div></div>
+ <div class="band kertas"><div class="tumpuk"><h2>Semua postingan sejak November</h2><div class="alat" style="max-width:320px"><select id="i-urut" aria-label="Urutkan tabel"><option value="kirimR">Kiriman per 1.000</option><option value="simpanR">Simpanan per 1.000</option><option value="sukaR">Suka per 1.000</option><option value="geser">Paling jarang digeser</option><option value="persen">Durasi yang ditonton</option><option value="tayang">Tayangan</option><option value="terbit">Terbaru</option></select></div><div class="scroll" id="i-tabel"></div>
+  <p class="soft">Kiriman, simpanan, dan suka dihitung per 1.000 akun yang dijangkau. Digeser berarti penonton pergi dalam tiga detik pertama.</p></div></div>
 </section>
 <section id="v-algoritma" hidden>
  <div class="band kertas"><div class="tumpuk"><h1>Tiga angka paling menentukan jangkauan</h1><p>Waktu tonton, kiriman per jangkauan, dan suka per jangkauan. Tayangan yang kamu lihat di profil adalah hasilnya, bukan penyebabnya.</p></div></div>
@@ -112,13 +131,13 @@ footer{font-size:14px;color:var(--soft)}
   <p id="hit" class="soft" aria-live="polite"></p><div class="rak" id="rak"></div></div></div>
 </section>
 <section id="v-ide" hidden>
- <div class="band kertas"><div class="tumpuk"><h1>Dua belas soal berikutnya</h1><p>Semua mengikuti format Trik 2 Detik, dan semua hasil hitungnya sudah diperiksa. Jalur SKD memakai hitungan yang juga berguna untuk TIU.</p></div></div>
+ <div class="band kertas"><div class="tumpuk"><h1>Tiga belas soal berikutnya</h1><p>Semua mengikuti format Trik 2 Detik, dan semua hasil hitungnya sudah diperiksa. Jalur SKD memakai hitungan yang juga berguna untuk TIU.</p></div></div>
  <div class="band lembar"><div class="ide" id="ide"></div></div>
  <div class="band kertas"><div class="tumpuk"><h2>Cetakan naskah: <span id="njud"></span></h2><p>Susunannya mengikuti 43 × 11: langsung ke cara, jawaban sebelum detik 15, satu jebakan, satu ajakan.</p><table class="stack"><thead><tr><th>Detik</th><th>Narasi</th><th>Layar</th></tr></thead><tbody id="cetak"></tbody></table><p><button class="btn" id="salin" type="button">Salin narasi</button> <span role="status" id="sst"></span></p></div></div>
  <div class="band lembar"><div class="tumpuk"><h2>Sudah ada di repo, belum tayang</h2><table class="stack"><thead><tr><th>Film</th><th>Saran</th></tr></thead><tbody id="stok"></tbody></table></div></div>
 </section>
 <section id="v-catat" hidden>
- <div class="band kertas"><div class="tumpuk"><h1>Catat angka Insights</h1><p>Buka reel di Instagram, ketuk Lihat insight, lalu salin angkanya ke sini. Isi pada umur 72 jam supaya semua video bisa dibandingkan dengan adil.</p>
+ <div class="band kertas"><div class="tumpuk"><h1>Catat angka Insights</h1><p>Angka 26 Desember sudah terisi otomatis. Untuk video baru, buka reel di Instagram, ketuk Lihat insight, lalu salin angkanya ke sini pada umur 72 jam supaya perbandingannya adil.</p>
   <form id="f" novalidate>
    <div class="kotak"><label for="f-id">Konten<select id="f-id"></select></label><label for="f-tgl">Tanggal tayang<input id="f-tgl" type="date"></label></div>
    <div class="kotak" id="baru" hidden><label for="f-jud">Judul<input id="f-jud" maxlength="90"></label><label for="f-kel">Kelompok<select id="f-kel"><option value="trik">Trik 2 Detik</option><option value="konsep">Soal &amp; konsep</option><option value="cpns">TIU CPNS</option></select></label><label for="f-dur">Durasi (detik)<input id="f-dur" inputmode="decimal"></label></div>
@@ -128,17 +147,18 @@ footer{font-size:14px;color:var(--soft)}
  <div class="band lembar"><div class="tumpuk"><h2>Peringkat menurut sinyal algoritma</h2><p id="kosong">Belum ada angka tercatat. Mulai dari 43 × 11, 47 × 53, dan satu video CPNS, supaya terlihat apa yang membedakan yang naik dan yang berhenti.</p><div id="hasil" class="scroll"></div></div></div>
 </section>
 </main>
-<footer class="band kertas" style="padding-block:24px">Tayangan per 26 Desember 2026, 15.31 WIB. Enam angka di atas 15 ribu sudah dibulatkan oleh Instagram.</footer>
+<footer class="band kertas" style="padding-block:24px" id="kaki"></footer>
 <dialog id="dlg" aria-labelledby="d-jud"><div class="tutup"><button class="btn lite" id="d-tutup" type="button">Tutup</button></div><div class="isi" id="d-isi"></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const NM={trik:'Trik 2 Detik',konsep:'Soal & konsep',cpns:'TIU CPNS'},W=k=>`var(--${k in NM?k:'konsep'})`;
 const rb=n=>Number(n).toLocaleString('id-ID',{maximumFractionDigits:0}),ds=n=>Number(n).toLocaleString('id-ID',{maximumFractionDigits:1});
+const tglID=s=>new Date(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Jakarta'});
 const pendek=n=>n>=1e5?rb(n/1e3)+' rb':n>=1e4?ds(n/1e3)+' rb':rb(n);
-const VIEW=['analisis','algoritma','perbaikan','konten','ide','catat'];
-let D={konten:[],panduan:{},ringkasan:{}},db=null,catat={},centang={},siap=false;
-const buka=()=>{const h=VIEW.includes(location.hash.slice(1))?location.hash.slice(1):'analisis';VIEW.forEach(v=>$('v-'+v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.scrollIntoView({block:'nearest',inline:'center'})});scrollTo(0,0)};
+const VIEW=['analisis','insight','algoritma','perbaikan','konten','ide','catat'];
+let D={konten:[],panduan:{},ringkasan:{}},INS=null,db=null,catat={},centang={},siap=false;
+const buka=()=>{let h=location.hash.slice(1);if(!VIEW.includes(h)||(h==='insight'&&!INS))h='analisis';VIEW.forEach(v=>$('v-'+v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.scrollIntoView({block:'nearest',inline:'center'})});scrollTo(0,0)};
 addEventListener('hashchange',buka);buka();
 const akhir=id=>{const r=catat[id]?.riwayat;return r?.length?r[r.length-1]:null};
 const tv=d=>akhir(d.slug)?.tayang??d.tayang;
@@ -151,7 +171,29 @@ function analisis(){
  $('kol').addEventListener('pointerover',lihat);$('kol').addEventListener('focusin',lihat);
  const k11=D.konten.find(d=>d.slug==='kali-11'),R=[['43 × 11',k11.jawab,k11.durasi,'trik'],...Object.keys(NM).map(k=>['Median '+NM[k],G[k].jawab,G[k].durasi,k])];
  $('tunggu').innerHTML=R.map(([n,j,u,k])=>`<div><div class="t"><span>${esc(n)}</span><span>detik ${rb(j)}</span></div><div class="rel" style="width:${u/105*100}%"><i style="width:${j/u*100}%;background:${W(k)}"></i></div></div>`).join('');
- $('umur').innerHTML=D.konten.filter(d=>d.kelompok==='cpns').map(d=>`<tr><td>${esc(d.label.split('·')[1].trim().toLowerCase().replace(/^./,c=>c.toUpperCase()))}</td><td class="n">${rb(d.tayang)}</td><td class="n">${d.umurMaks==null?'tidak tercatat':d.umurMaks<48?rb(d.umurMaks)+' jam':ds(d.umurMaks/24)+' hari'}</td></tr>`).join('');
+ $('umur').innerHTML=D.konten.filter(d=>d.kelompok==='cpns').map(d=>`<tr><td>${esc(d.label.split('·')[1].trim().toLowerCase().replace(/^./,c=>c.toUpperCase()))}</td><td class="n">${rb(d.tayang)}</td><td class="n">${d.umur<48?rb(d.umur)+' jam':ds(d.umur/24)+' hari'}</td></tr>`).join('');
+}
+function insight(){
+ const I=INS,G=I.kelompok,[a,...L]=I.temuan,PD={trik:'Trik',konsep:'Konsep',cpns:'CPNS'};
+ $('i-jud').textContent=a?.judul??'Insights';$('i-isi').textContent=a?.isi??'';
+ $('i-ukur').innerHTML=[['geser','Digeser dalam tiga detik','Makin kecil makin baik','%'],['persen','Durasi yang ditonton','Makin besar makin baik','%'],['kirimR','Kiriman per 1.000','Makin besar makin baik',''],['simpanR','Simpanan per 1.000','Makin besar makin baik',''],['sukaR','Suka per 1.000','Makin besar makin baik','']].map(([k,n,c,u])=>{const m=Math.max(...Object.keys(NM).map(g=>G[g][k]));return `<div><h3>${n}</h3><p>${c}</p>${Object.keys(NM).map(g=>`<div class="bar"><span>${PD[g]}</span><span><i style="width:${G[g][k]/m*72}%;background:${W(g)}"></i><b>${ds(G[g][k])}${u}</b></span></div>`).join('')}</div>`}).join('');
+ $('i-temuan').innerHTML=L.map(t=>`<article><h3>${esc(t.judul)}</h3><p>${esc(t.isi)}</p></article>`).join('');
+ const hr=s=>new Date(s+'T12:00:00+07:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',timeZone:'Asia/Jakarta'});
+ // Hari Meta berganti pukul 15.00 WIB, yaitu 08.00 UTC.
+ const up=new Set(I.media.map(m=>new Date(Date.parse(m.terbit)-8*36e5).toISOString().slice(0,10))),H=I.harian,mx=Math.max(...H.map(x=>x.jangkau)),pk=H.reduce((a,b)=>b.jangkau>a.jangkau?b:a),mn=H.reduce((a,b)=>b.jangkau<a.jangkau?b:a);
+ $('i-hari').innerHTML=H.map(x=>{const t=`${hr(x.tgl)}: ${rb(x.jangkau)} akun${up.has(x.tgl)?', ada unggahan':''}`;return `<button type="button" class="${up.has(x.tgl)?'on':''}" data-t="${esc(t)}" aria-label="${esc(t)}">${x===pk||x===mn?`<b>${rb(x.jangkau)}</b>`:''}<i style="height:${x.jangkau/mx*100}%"></i></button>`}).join('');
+ $('i-sumbu').innerHTML=`<span>${hr(H[0].tgl)}</span><span>${hr(H[H.length-1].tgl)}</span>`;
+ const U=I.usia,tot=o=>Object.values(o).reduce((a,b)=>a+b,0),ta=tot(U.aktif),tp=tot(U.pengikut),ps=(o,t,k)=>(o[k]||0)/t*100,um=Object.keys(U.aktif),mu=Math.max(...um.flatMap(k=>[ps(U.aktif,ta,k),ps(U.pengikut,tp,k)])),muda=(o,t)=>rb(ps(o,t,'13-17')+ps(o,t,'18-24'));
+ $('i-uisi').textContent=`${muda(U.aktif,ta)}% yang menyukai, menyimpan, atau mengirim berusia 13–24 tahun. Di antara pengikut hanya ${muda(U.pengikut,tp)}%.`;
+ $('i-usia').innerHTML=um.map(k=>`<div><b style="font-size:14px">${esc(k.replace('-','–'))} tahun</b>${[[U.aktif,ta,'--ink','Berinteraksi'],[U.pengikut,tp,'--pucat','Pengikut']].map(([o,t,c,n])=>`<span class="bar" style="display:flex" title="${n}"><i style="width:${ps(o,t,k)/mu*80}%;height:11px;background:var(${c})"></i><b style="font-size:13px">${rb(ps(o,t,k))}%</b></span>`).join('')}</div>`).join('');
+ const J=I.jam,mj=Math.max(...J),jp=J.indexOf(mj),jj=h=>String(h).padStart(2,'0')+'.00';
+ $('i-jisi').textContent=`Puncaknya sekitar pukul ${jj(jp)} WIB. Pengaruhnya kecil: hanya ${ds(I.bulan.pengikut/(I.bulan.pengikut+I.bulan.orangBaru)*100)}% orang yang kamu jangkau adalah pengikut.`;
+ $('i-jam').innerHTML=J.map((n,h)=>{const t=`Pukul ${jj(h)}: rata-rata ${rb(n)} pengikut aktif`;return `<button type="button" class="${n>=mj*.95?'on':''}" data-t="${t}" aria-label="${t}">${h===jp?`<b>${rb(n)}</b>`:''}<i style="height:${n/mj*100}%"></i></button>`}).join('');
+ for(const[x,y]of[['i-hari','i-baca'],['i-jam','i-jbaca']])for(const e of['click','pointerover','focusin'])$(x).addEventListener(e,v=>{const b=v.target.closest('[data-t]');if(b){$(y).textContent=b.dataset.t;$(y).classList.remove('soft')}});
+ const tabel=()=>{const k=$('i-urut').value,R=I.media.filter(m=>m.terbit>'2026-11'&&m.jangkau).sort((a,b)=>k==='terbit'?b.terbit.localeCompare(a.terbit):k==='geser'?(a.geser??999)-(b.geser??999):(b[k]??-1)-(a[k]??-1)),o=(v,u='')=>v==null?'–':ds(v)+u;
+  $('i-tabel').innerHTML=`<table class="padat"><thead><tr><th>Postingan</th><th class="n">Kiriman</th><th class="n">Simpanan</th><th class="n">Digeser</th><th class="n">Ditonton</th><th class="n">Suka</th><th class="n">Tayangan</th></tr></thead><tbody>${R.map(m=>`<tr><td><b>${esc(m.judul)}</b><br><span class="soft">${m.kelompok?`<i class="tit" style="background:${W(m.kelompok)}"></i> ${esc(NM[m.kelompok])}`:m.jenis==='carousel'?'Carousel':'Reel lain'}, <span style="white-space:nowrap">${hr(m.terbit.slice(0,10))}</span>${m.digrid?'':', tidak tampil di grid'}</span></td><td class="n">${o(m.kirimR)}</td><td class="n">${o(m.simpanR)}</td><td class="n">${o(m.geser,'%')}</td><td class="n">${m.persen!=null?o(m.persen,'%'):m.tonton?o(m.tonton,' dtk'):'–'}</td><td class="n">${o(m.sukaR)}</td><td class="n">${rb(m.tayang)}</td></tr>`).join('')}</tbody></table>`};
+ $('i-urut').addEventListener('change',tabel);tabel();
+ $('n-insight').hidden=$('ke-insight').hidden=false;
 }
 function panduan(){
  const P=D.panduan;
@@ -174,8 +216,8 @@ function rak(){
 function detail(id){
  const d=semua().find(x=>x.slug===id);if(!d)return;const a=akhir(id);
  const S=d.baru?[]:[['Hook',0,d.hook,'var(--ink)'],['Menunggu jawaban',d.hook,d.jawab,'var(--cpns)'],['Pembahasan',d.jawab,d.tantangan,'var(--trik)'],['Tantangan',d.tantangan,d.tutup,'var(--konsep)'],['Penutup',d.tutup,d.durasi,'var(--soft)']];
- $('d-isi').innerHTML=`<div class="kepala">${d.baru?'<span></span>':`<img src="img/${d.slug}.jpg" alt="Kartu pembuka">`}<div><h2 id="d-jud">${esc(d.judul)}</h2><span class="soft">${esc(NM[d.kelompok]||'')}</span><span class="big" style="font-size:30px">${rb(tv(d))} tayangan</span><span class="soft">${a?'dicatat '+esc(a.tgl):d.bulat?'dibulatkan Instagram, 26 Des 2026':'26 Des 2026'}</span></div></div>`+
- (d.baru?'':`<div class="tumpuk" style="gap:10px"><h3>Susunan ${ds(d.durasi)} detik</h3><div class="rel" style="height:26px">${S.map(s=>`<i title="${s[0]}" style="width:${(s[2]-s[1])/d.durasi*100}%;background:${s[3]}"></i>`).join('')}</div><div class="ket">${S.map(s=>`<div><i style="background:${s[3]}"></i><b>${s[0]}</b><span>detik ${rb(s[1])}–${rb(s[2])}</span></div>`).join('')}</div></div><div class="dua" style="gap:18px"><div><h3>Yang kuat</h3><p>${esc(d.kuat)}</p></div><div><h3>Yang diperbaiki</h3><p>${esc(d.perbaiki)}</p></div></div><p><b>Kunci tantangan:</b> ${esc(d.kunci)}</p>`)+
+ $('d-isi').innerHTML=`<div class="kepala">${d.baru?'<span></span>':`<img src="img/${d.slug}.jpg" alt="Kartu pembuka">`}<div><h2 id="d-jud">${esc(d.judul)}</h2><span class="soft">${esc(NM[d.kelompok]||'')}</span><span class="big" style="font-size:30px">${rb(tv(d))} tayangan</span><span class="soft">${a?'dicatat '+esc(a.tgl):tglID(D.ringkasan.diambil)}</span></div></div>`+
+ (d.baru?'':`<div class="tumpuk" style="gap:10px"><h3>Susunan ${ds(d.durasi)} detik</h3><div class="rel" style="height:26px">${S.map(s=>`<i title="${s[0]}" style="width:${(s[2]-s[1])/d.durasi*100}%;background:${s[3]}"></i>`).join('')}</div><div class="ket">${S.map(s=>`<div><i style="background:${s[3]}"></i><b>${s[0]}</b><span>detik ${rb(s[1])}–${rb(s[2])}</span></div>`).join('')}</div></div><div class="dua" style="gap:18px"><div><h3>Yang kuat</h3><p>${esc(d.kuat)}</p></div><div><h3>Yang diperbaiki</h3><p>${esc(d.perbaiki)}</p></div></div><p><b>Kunci tantangan:</b> ${esc(d.kunci)}</p>`)+(m=>m?`<div><h3>Insights</h3><div class="ket" style="padding-top:8px">${[['Digeser',ds(m.geser)+'%'],['Ditonton',ds(m.persen)+'%'],['Kiriman per 1.000',ds(m.kirimR)],['Simpanan per 1.000',ds(m.simpanR)],['Suka per 1.000',ds(m.sukaR)]].map(([n,v])=>`<div style="display:block"><b>${v}</b><br><span class="soft">${n}</span></div>`).join('')}</div></div>`:'')(INS?.media.find(x=>x.slug===id))+
  `<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-catat="${esc(id)}">Catat angka</button>${d.baru?'':'<button class="btn lite" type="button" data-salin="1">Salin naskah</button>'}<span role="status"></span></p>`+
  (d.baru?'':`<div><h3>Naskah</h3><ol class="naskah">${d.naskah.map(n=>`<li><span>${rb(n[0])} dtk</span><span style="color:inherit">${esc(n[2])}</span></li>`).join('')}</ol></div>`);
  $('d-isi').onclick=async e=>{const c=e.target.closest('[data-catat]');if(c){$('dlg').close();location.hash='catat';$('f-id').value=id;pilih();return}
@@ -216,7 +258,7 @@ $('hasil').addEventListener('click',async e=>{const b=e.target.closest('[data-ha
 $('baik').addEventListener('change',async e=>{const k=e.target.dataset.k;if(!k)return;const lama=!!centang[k];centang={...centang,[k]:e.target.checked};maju();if(!db){$('maju').textContent+=' Centang ini belum tersimpan.';return}try{await db.doc('papan/langkah').set({c:centang})}catch{centang={...centang,[k]:lama};maju();$('maju').textContent+=' Centang terakhir gagal disimpan.'}});
 function segar(){opsi();rak();hasil()}
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({f:Object.fromEntries([...document.querySelectorAll('#f input,#f select,.alat input,.alat select')].map(x=>[x.id,x.value]))}));
-fetch('konten.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async j=>{D=j;analisis();panduan();maju();segar();pilih();
+Promise.all([fetch('konten.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('insight.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(async([j,i])=>{D=j;INS=i;$('kaki').textContent=`Angka per ${new Date(D.ringkasan.diambil).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short',timeZone:'Asia/Jakarta'})} WIB, dari API resmi Instagram.`;if(INS)try{insight();buka()}catch(e){console.error(e)}analisis();panduan();maju();segar();pilih();
  const pulih=d=>{for(const[i,v]of Object.entries(d?.f||{}))if($(i))$(i).value=v;$('baru').hidden=$('f-id').value!=='+';rak()};hot?.ready?hot.ready(pulih):pulih(hot?.data);
  db=await self.claude?.use?.('db').catch(()=>null)??null;if(!db)return;
  db.collection('angka').onSnapshot(s=>{if(!s.metadata?.fromCache)siap=true;catat=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));segar()},()=>st('Catatan lama tidak bisa dimuat. Muat ulang halaman untuk mencoba lagi.'));

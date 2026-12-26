@@ -1,30 +1,30 @@
 # Katalog konten
 
-Dibuat oleh `alat/bangun.py` dari tangkapan layar 26-12-2026 15:31 WIB. Jangan disunting langsung; ubah `data/catatan.json`.
+Dibuat oleh `alat/bangun.py` dari API resmi Instagram, akun @hawreirei, 26-12-2026 18:09 WIB. Jangan disunting langsung; ubah `data/catatan.json`.
 
 Diurutkan dari yang terbaru. Waktu dalam detik, dihitung dari berkas sinkronisasi suara.
 
 | # | Konten | Kelompok | Tayangan | Durasi | Cara mulai | Jawaban | Kata di layar 1 | Kunci tantangan |
 |--:|---|---|--:|--:|--:|--:|--:|---|
-| 1 | [Semua atlet nasional rutin latihan pagi…](../films/silogisme-cpns) | TIU CPNS | 2.148 | 107 | 7,5 | 21,9 | 50 | D. Sebagian pelamar bukan pilot. |
-| 2 | [3,10 atau 3,9: mana yang lebih besar?](../films/desimal-cpns) | TIU CPNS | 2.081 | 112,6 | 15,5 | 26,4 | 14 | D. 2,8 |
-| 3 | [Tabel 3 × 3: angka pengganti tanda tanya](../films/tabel-angka-cpns) | TIU CPNS | 2.660 | 104 | 8,7 | 55,4 | 26 | D. 205 (14² + 3²) |
-| 4 | [Berapa umur Ani?](../films/kecukupan-data-cpns) | TIU CPNS | 5.785 | 100,5 | 8,1 | 45,8 | 48 | B. Pernyataan (2) saja cukup. |
+| 1 | [Semua atlet nasional rutin latihan pagi…](../films/silogisme-cpns) | TIU CPNS | 2.253 | 107 | 7,5 | 21,9 | 50 | D. Sebagian pelamar bukan pilot. |
+| 2 | [3,10 atau 3,9: mana yang lebih besar?](../films/desimal-cpns) | TIU CPNS | 2.083 | 112,6 | 15,5 | 26,4 | 14 | D. 2,8 |
+| 3 | [Tabel 3 × 3: angka pengganti tanda tanya](../films/tabel-angka-cpns) | TIU CPNS | 2.664 | 104 | 8,7 | 55,4 | 26 | D. 205 (14² + 3²) |
+| 4 | [Berapa umur Ani?](../films/kecukupan-data-cpns) | TIU CPNS | 5.793 | 100,5 | 8,1 | 45,8 | 48 | B. Pernyataan (2) saja cukup. |
 | 5 | [Pasangan pembagian mana yang hasilnya sama?](../films/pasangan-pembagian-cpns) | TIU CPNS | 6.505 | 90,8 | 10,2 | 72,6 | 47 | B. 1.188 : 27 = 1.320 : 30 = 44 |
 | 6 | [Pasangan perkalian mana yang hasilnya sama?](../films/pasangan-sama-cpns) | TIU CPNS | 2.256 | 86,2 | 11,2 | 72,8 | 48 | B. 22 × 15 = 33 × 10 = 330 |
-| 7 | [4628 × 5](../films/trik-kali5) | Trik 2 Detik | 17.000 (dibulatkan) | 99 | 13,8 | 30,8 | 11 | 3.695 |
-| 8 | [73 × 77](../films/trik-73x77) | Trik 2 Detik | 49.600 (dibulatkan) | 99 | 13,2 | 38,9 | 11 | 4.209 |
+| 7 | [4628 × 5](../films/trik-kali5) | Trik 2 Detik | 17.049 | 99 | 13,8 | 30,8 | 11 | 3.695 |
+| 8 | [73 × 77](../films/trik-73x77) | Trik 2 Detik | 49.711 | 99 | 13,2 | 38,9 | 11 | 4.209 |
 | 9 | [7 × 8 pakai jari](../films/trik-jari) | Soal & konsep | 7.252 | 88,2 | 13,6 | 42 | 10 | 42 |
 | 10 | [9⁸ atau 8⁹: mana yang lebih besar?](../films/mana-lebih-besar-pangkat) | Soal & konsep | 3.112 | 100 | 14 | 43,3 | 12 | 100¹⁰¹ (tulis: seratus) |
-| 11 | [17 × 18](../films/trik-belasan) | Trik 2 Detik | 22.500 (dibulatkan) | 77,5 | 10,3 | 49,7 | 11 | 304 |
+| 11 | [17 × 18](../films/trik-belasan) | Trik 2 Detik | 22.591 | 77,5 | 10,3 | 49,7 | 11 | 304 |
 | 12 | [1/2 atau 4/8: mana yang lebih banyak?](../films/pecahan-senilai) | Soal & konsep | 2.516 | 97 | 21,1 | 26,9 | 9 | 9 |
-| 13 | [47 × 53](../films/trik-apit) | Trik 2 Detik | 4.595 | 84,5 | 11,8 | 41,4 | 11 | 1.596 |
+| 13 | [47 × 53](../films/trik-apit) | Trik 2 Detik | 4.596 | 84,5 | 11,8 | 41,4 | 11 | 1.596 |
 | 14 | [Amy vs Chloe: how far ahead?](../films/photo-finish-en) | Soal & konsep | 2.801 | 79,5 | 19,6 | 32 | 25 | 28 m |
-| 15 | [67² − 33²](../films/selisih-kuadrat) | Trik 2 Detik | 114.000 (dibulatkan) | 84,5 | 14,3 | 39,5 | 11 | 1.600 |
+| 15 | [67² − 33²](../films/selisih-kuadrat) | Trik 2 Detik | 114.455 | 84,5 | 14,3 | 39,5 | 11 | 1.600 |
 | 16 | [24 donat, 36 kue: berapa kantong?](../films/fpb-bazar) | Soal & konsep | 2.763 | 98 | 26,3 | 63 | 13 | 6 |
-| 17 | [35²](../films/kuadrat-5) | Trik 2 Detik | 24.600 (dibulatkan) | 88 | 11,5 | 11,1 | 10 | 9.025 |
+| 17 | [35²](../films/kuadrat-5) | Trik 2 Detik | 24.625 | 88 | 11,5 | 11,1 | 10 | 9.025 |
 | 18 | [4 × 5: PR Budi dicoret merah](../films/kali-45) | Soal & konsep | 4.744 | 115,5 | 31,7 | 45,7 | 16 | 3 × 6 |
-| 19 | [43 × 11](../films/kali-11) | Trik 2 Detik | 139.000 (dibulatkan) | 61,5 | 4,2 | 14,2 | 11 | 748 |
+| 19 | [43 × 11](../films/kali-11) | Trik 2 Detik | 139.571 | 61,5 | 4,2 | 14,2 | 11 | 748 |
 | 20 | [1/2 + 1/3 sisa pizza](../films/pecahan-sisa-pizza) | Soal & konsep | 3.293 | 73,5 | 17,4 | 49,5 | 21 | 7/12 |
 | 21 | [Ani dan Budi ke perpustakaan](../hawreirei-style/examples/perpus-kpk) | Soal & konsep | 2.819 | 63 | 10,3 | 24,3 | 26 | Tanggal 13 |
 
