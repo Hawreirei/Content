@@ -23,7 +23,8 @@ Katalog dan analisis reel @hawreirei. Versi yang enak dibaca di ponsel ada di ha
 ## Batas data
 
 - Tayangan berasal dari dua tangkapan layar profil. Waktu tonton, kiriman, simpanan, dan pengikut baru belum ada.
-- Reel "Keliling Bumi" dan carousel lama tidak masuk karena angkanya tidak terlihat.
+- Profil mencatat 34 postingan (26 Desember 2026); yang masuk katalog 21 reel. Reel "Keliling Bumi", carousel lama, dan postingan lain yang angkanya tidak terlihat di tangkapan layar belum masuk.
+- Halaman publik Instagram tidak menampilkan tayangan per reel tanpa login. Data lengkapnya perlu API resmi dengan token pemilik akun.
 - Umur video dihitung dari commit sinkronisasi suara, jadi hanya batas atas.
 - Hubungan durasi dan kecepatan jawaban dengan tayangan di dalam Trik 2 Detik lemah (Spearman −0,21 dan −0,39, n = 7).
 
