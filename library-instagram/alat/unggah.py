@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Unggah satu reel ke @hawreirei lewat API resmi, dalam dua langkah terpisah.
 
-    python3 library-instagram/alat/unggah.py siapkan NASKAH.md URL_VIDEO [--label-ai]   # belum tayang; mencetak id wadah
+    python3 library-instagram/alat/unggah.py siapkan NASKAH.md URL_VIDEO [--biasa] [--label-ai]   # belum tayang; mencetak id wadah
     python3 library-instagram/alat/unggah.py tayangkan NASKAH.md ID_WADAH               # TAYANG, tidak bisa dibatalkan lewat API
 
 Jalankan "tayangkan" hanya setelah kreator menyetujui video itu. Caption diambil dari blok kode di bawah "## Caption".
 URL_VIDEO harus bisa dibuka siapa pun, karena Meta yang mengunduhnya. Label AI hanya bisa dipasang saat "siapkan".
+Bawaannya Trial Reel: hanya ditunjukkan ke bukan pengikut dan tidak tampil di grid, sampai kreator menekan "Bagikan ke semua orang"
+di aplikasi Instagram (tidak bisa lewat API). Dipilih MANUAL, bukan otomatis, supaya angka 72 jam tidak tercampur pengikut.
+Pakai --biasa untuk reel biasa. Jenisnya tidak bisa diubah menjadi trial setelah tayang.
 Token tidak ada di sini: proxy sesi cloud menambahkannya dari environment "Content".
 """
 import json
@@ -54,7 +57,9 @@ mode, naskah, x = sys.argv[1:4]
 ig, c = akun(), caption(naskah)
 belum_tayang(ig, c)
 if mode == "siapkan":
-    p = {"media_type": "REELS", "video_url": x, "caption": c, "share_to_feed": "true", "thumb_offset": "0"}
+    p = {"media_type": "REELS", "video_url": x, "caption": c, "thumb_offset": "0"}
+    p.update({"share_to_feed": "true"} if "--biasa" in sys.argv else {"trial_params": json.dumps({"graduation_strategy": "MANUAL"})})
+    print("jenis:", "reel biasa" if "--biasa" in sys.argv else "Trial Reel", "| label AI:", "ya" if "--label-ai" in sys.argv else "tidak")
     if "--label-ai" in sys.argv: p["is_ai_generated"] = "true"
     w = panggil(f"{ig}/media", post=p)["id"]
     print("wadah", w, flush=True)

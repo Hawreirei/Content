@@ -133,7 +133,7 @@ Kata kunci membantu pencarian, dan hashtag dibatasi lima.
 
 ## Jadwal harian dan ujinya
 
-Satu video per hari, 27 Desember sampai 8 Januari, pukul 18.00 WIB (115² pukul 05.13). Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari enam video, putuskan Selasa 12 Januari dari tiga belas video.
+Satu video per hari, 27 Desember sampai 8 Januari, pukul 18.00 WIB (115² pukul 05.13, sebagai reel biasa). Mulai 342 × 11 semuanya Trial Reel. Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari enam video, putuskan Selasa 12 Januari dari tiga belas video.
 
 | Tanggal | Konten | Jalur | Ajakan |
 |---|---|---|---|

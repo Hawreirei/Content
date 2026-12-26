@@ -96,7 +96,7 @@ for x in pan["sinyal"]:
 pd += ["## Yang diperbaiki, urut prioritas", ""]
 for n, x in enumerate(pan["perbaikan"], 1):
     pd += [f"### {n}. {x['judul']}", "", f"*{x['kapan']} · {x['yakin']}*", "", x["kenapa"], ""] + [f"- [ ] {l}" for l in x["langkah"]] + [""]
-pd += ["## Jadwal harian dan ujinya", "", "Satu video per hari, 27 Desember sampai 8 Januari, pukul 18.00 WIB (115² pukul 05.13). Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari enam video, putuskan Selasa 12 Januari dari tiga belas video.", "", "| Tanggal | Konten | Jalur | Ajakan |", "|---|---|---|---|"]
+pd += ["## Jadwal harian dan ujinya", "", "Satu video per hari, 27 Desember sampai 8 Januari, pukul 18.00 WIB (115² pukul 05.13, sebagai reel biasa). Mulai 342 × 11 semuanya Trial Reel. Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari enam video, putuskan Selasa 12 Januari dari tiga belas video.", "", "| Tanggal | Konten | Jalur | Ajakan |", "|---|---|---|---|"]
 pd += [f"| {x['hari']}{' (sudah tayang)' if x.get('tayang') else ''} | {x['konten']} | {x['jalur']} | {x['ajakan']} |" for x in pan["jadwal"]]
 pd += ["", f"## Cetakan naskah: {pan['naskah']['judul']} ({pan['naskah']['total']})", "", "| Detik | Narasi | Layar |", "|---|---|---|"]
 pd += [f"| {a} | {b} | {c} |" for a, b, c in pan["naskah"]["baris"]]
