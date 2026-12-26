@@ -20,6 +20,7 @@ for e in D['ev']:
     if k == 'slap': put(fx, t, slap(1.3), .5, p)
     elif k == 'slapS': put(fx, t, slap(.6), .3, p)
     elif k == 'tick': put(fx, t, slap(.3), .16, p)
+    elif k == 'note': put(fx, t, mar(e['m'], .6), .3, p)
     elif k in ('pop', 'hop'): put(fx, t, pop(), .2 if k == 'pop' else .12, p)
     elif k == 'swish': put(fx, t, swish(max(.15, e['d'])), .13, p)
     elif k == 'stamp': put(fx, t, stamp(), .75); put(fx, t, slap(1.4), .5)

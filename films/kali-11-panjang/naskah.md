@@ -67,4 +67,16 @@ Sematkan komentar "Kunci: 5.808" setelah 24 jam.
 - Jebakan ditaruh tepat sebelum tantangan, karena 528 × 11 memakainya.
 - Satu ajakan saja: mengirim, menggantikan "Jawab di komentar" dan "Mau trik apa lagi?".
 
+## Membangun
+
+`film.js` memakai mesin `films/kuadrat-115`. Salin `template/`, `films/kali-11/mathtext.js`, `kids-sticker/` (Ani), lalu berkas folder ini ke satu folder rakitan, kemudian:
+
+```
+node films/kuadrat-115/render_draf.mjs RAKITAN KELUARAN --cek   # cek teks
+node films/kuadrat-115/render_draf.mjs RAKITAN KELUARAN
+python3 films/kuadrat-115/suara_draf.py KELUARAN
+```
+
+Tanpa rekaman, waktunya memakai laju bicara dari 115² (6,6 suku kata per detik). Kalau `vo/el/align.json` ada, semua gerakan mengikuti suara.
+
 Hasil 72 jam dari 115² (30 Desember) bisa mengubah baris pertama dan terakhir.
