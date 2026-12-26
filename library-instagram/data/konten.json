@@ -2190,7 +2190,8 @@
     "langkah": [
      "Ganti satu kalimat penutup, jangan ditambah.",
      "Trik umum: 'Kirim ke temanmu, suruh jawab dalam dua detik.'",
-     "CPNS: 'Kirim ke temanmu yang ikut SKD Februari.'"
+     "CPNS: 'Kirim ke temanmu yang ikut SKD Februari.'",
+     "Sampai 8 Januari, selang-seling dengan 'Tulis jawabanmu di komentar', supaya terbukti mana yang lebih baik."
     ]
    },
    {
@@ -2229,52 +2230,96 @@
   ],
   "jadwal": [
    {
+    "tgl": "2026-12-27",
+    "hari": "Minggu 27 Des",
+    "konten": "115²",
+    "jalur": "Umum",
+    "ajakan": "kirim",
+    "tayang": true
+   },
+   {
     "tgl": "2026-12-28",
     "hari": "Senin 28 Des",
-    "konten": "115²",
-    "uji": "Apakah keluarga 35², yang sinyalnya paling kuat, bisa meledak?"
+    "konten": "342 × 11",
+    "jalur": "Umum",
+    "ajakan": "kirim"
+   },
+   {
+    "tgl": "2026-12-29",
+    "hari": "Selasa 29 Des",
+    "konten": "12,5% × 640",
+    "jalur": "SKD",
+    "ajakan": "komentar"
    },
    {
     "tgl": "2026-12-30",
     "hari": "Rabu 30 Des",
-    "konten": "12,5% × 640",
-    "uji": "Apakah soal SKD hidup dalam format Trik 2 Detik?"
+    "konten": "98 × 97",
+    "jalur": "Umum",
+    "ajakan": "komentar"
+   },
+   {
+    "tgl": "2026-12-31",
+    "hari": "Kamis 31 Des",
+    "konten": "16% × 25",
+    "jalur": "SKD",
+    "ajakan": "kirim"
    },
    {
     "tgl": "2027-01-01",
     "hari": "Jumat 1 Jan",
-    "konten": "98 × 97",
-    "uji": "Naskah 45 detik, jawaban sebelum detik 15"
+    "konten": "47²",
+    "jalur": "Umum",
+    "ajakan": "komentar"
+   },
+   {
+    "tgl": "2027-01-02",
+    "hari": "Sabtu 2 Jan",
+    "konten": "36 × 25",
+    "jalur": "SKD",
+    "ajakan": "komentar"
    },
    {
     "tgl": "2027-01-03",
     "hari": "Minggu 3 Jan",
-    "konten": "3,10 atau 3,9 (potongan 26 detik)",
-    "uji": "Trial Reel tanpa label CPNS, dibandingkan versi 113 detik"
+    "konten": "1000 − 487",
+    "jalur": "Umum",
+    "ajakan": "kirim"
+   },
+   {
+    "tgl": "2027-01-04",
+    "hari": "Senin 4 Jan",
+    "konten": "18 × 35",
+    "jalur": "SKD",
+    "ajakan": "kirim"
    },
    {
     "tgl": "2027-01-05",
     "hari": "Selasa 5 Jan",
-    "konten": "342 × 11",
-    "uji": "Lanjutan juara, dengan ajakan kirim menggantikan ajakan komentar"
+    "konten": "104 × 107",
+    "jalur": "Umum",
+    "ajakan": "kirim"
+   },
+   {
+    "tgl": "2027-01-06",
+    "hari": "Rabu 6 Jan",
+    "konten": "0,45 atau 4/9?",
+    "jalur": "SKD",
+    "ajakan": "komentar"
    },
    {
     "tgl": "2027-01-07",
     "hari": "Kamis 7 Jan",
+    "konten": "234 : 5",
+    "jalur": "Umum",
+    "ajakan": "komentar"
+   },
+   {
+    "tgl": "2027-01-08",
+    "hari": "Jumat 8 Jan",
     "konten": "26 × 36 dan 24 × 39: sama?",
-    "uji": "Satu pasangan, bukan lima"
-   },
-   {
-    "tgl": "2027-01-09",
-    "hari": "Sabtu 9 Jan",
-    "konten": "36 × 25",
-    "uji": "Pembanding: format lama tanpa perubahan"
-   },
-   {
-    "tgl": "2027-01-11",
-    "hari": "Senin 11 Jan",
-    "konten": "Evaluasi",
-    "uji": "Bandingkan semua di umur 72 jam, lalu pilih dua format untuk Februari"
+    "jalur": "SKD",
+    "ajakan": "kirim"
    }
   ],
   "naskah": {
@@ -2282,44 +2327,44 @@
    "total": "±42 detik",
    "baris": [
     [
-     "0–4",
-     "Dua belas koma lima persen dari enam ratus empat puluh. Bisa jawab dalam dua detik?",
-     "Kartu pembuka: 12,5% × 640 = ?"
+     "0–5",
+     "Dua belas koma lima persen dari enam ratus empat puluh. Bisa dalam dua detik?",
+     "Kartu pembuka utuh: TRIK 2 DETIK, 12,5% × 640 = ?"
     ],
     [
-     "4–8",
+     "5–10",
      "Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja.",
-     "12,5% berubah menjadi 1/8"
+     "12,5% membalik menjadi 1/8, lalu menjadi : 8"
     ],
     [
-     "8–12",
+     "10–13",
      "Enam ratus empat puluh dibagi delapan... delapan puluh!",
-     "Cap jawaban 80 di detik 12"
+     "Kartu hijau 80"
     ],
     [
-     "12–18",
+     "13–18",
      "Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh!",
-     "Kartu kedua"
+     "Kartu kedua, 240 : 8 = 30"
     ],
     [
-     "18–24",
-     "Hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen.",
-     "Cap merah di 1/4"
+     "18–28",
+     "Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. Jadinya delapan bagian!",
+     "Pita 100% dilipat tiga kali: 50, 25, 12,5; lalu dibuka, terlihat 8 kotak"
     ],
     [
-     "24–32",
-     "Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima.",
-     "Batang dibelah tiga kali"
+     "28–32",
+     "Tapi hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen.",
+     "640 : 4 disilang merah, 1/4 = 25%"
     ],
     [
-     "32–38",
-     "Soal seperti ini sering muncul di TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh.",
-     "Kartu tantangan, kunci 90"
+     "33–39",
+     "Ini berguna untuk TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh.",
+     "Kartu TANTANGAN: 37,5% × 240 = ?"
     ],
     [
-     "38–42",
-     "Kirim ke temanmu yang ikut SKD Februari!",
-     "Satu ajakan saja"
+     "39–40",
+     "Tulis jawabanmu di komentar!",
+     "Balon komentar kosong berkedip, lalu stopwatch 2 detik"
     ]
    ]
   },
@@ -2411,8 +2456,8 @@
     "trik": "Tukar: 25% dari 16.",
     "jawab": "4",
     "jebakan": "Menghitung 16 × 25 dulu.",
-    "tantangan": "48% × 50",
-    "kunci": "24"
+    "tantangan": "12% × 75",
+    "kunci": "9"
    },
    {
     "soal": "104 × 107",

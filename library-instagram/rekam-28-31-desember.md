@@ -1,0 +1,59 @@
+# Naskah rekaman 28–31 Desember
+
+Empat naskah untuk satu kali rekam. Simpan satu mp3 per naskah.
+
+## 1. 342 × 11 (Senin 28 Desember)
+
+```
+[curious] Tiga ratus empat puluh dua kali sebelas. Bisa dalam dua detik?
+[confident] Tulis dulu ujungnya: tiga... dan dua.
+[confident] Tengahnya, jumlahkan tetangganya. Tiga tambah empat, tujuh. Empat tambah dua, enam.
+[excited] Tiga ribu tujuh ratus enam puluh dua!
+[playful] Angka panjang juga bisa. Dua belas ribu tiga ratus empat puluh lima kali sebelas: satu, tiga, lima, tujuh, sembilan, lima.
+[excited] Seratus tiga puluh lima ribu tujuh ratus sembilan puluh lima!
+[warmly] Kenapa bisa? Sebelas itu sepuluh tambah satu. Susun ke bawah, dan tiap angka bertemu tetangganya.
+[serious] Tapi hati-hati. Dua ratus enam puluh empat kali sebelas: tengahnya delapan, lalu sepuluh. Jangan ditulis sepuluh! Tulis nol, satunya naik ke delapan. Dua ribu sembilan ratus empat!
+[curious] Sekarang giliranmu. Lima ratus dua puluh delapan kali sebelas.
+[warmly] Kirim ke temanmu, suruh jawab dalam dua detik!
+```
+
+## 2. 12,5% × 640 (Selasa 29 Desember)
+
+```
+[curious] Dua belas koma lima persen dari enam ratus empat puluh. Bisa dalam dua detik?
+[confident] Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja.
+[excited] Enam ratus empat puluh dibagi delapan... delapan puluh!
+[playful] Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh!
+[warmly] Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. Jadinya delapan bagian!
+[serious] Tapi hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen.
+[curious] Ini berguna untuk TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh.
+[warmly] Tulis jawabanmu di komentar!
+```
+
+## 3. 98 × 97 (Rabu 30 Desember)
+
+```
+[curious] Sembilan puluh delapan kali sembilan puluh tujuh. Bisa dalam dua detik?
+[confident] Lihat jaraknya ke seratus: kurang dua, kurang tiga.
+[confident] Depannya, sembilan puluh delapan kurang tiga. Belakangnya, dua kali tiga.
+[excited] Sembilan ribu lima ratus enam!
+[playful] Coba lagi. Sembilan puluh tiga kali sembilan puluh enam: kurang tujuh, kurang empat. Depannya delapan puluh sembilan, belakangnya dua puluh delapan. Delapan ribu sembilan ratus dua puluh delapan!
+[warmly] Kenapa bisa? Bayangkan persegi seratus kali seratus. Potong tiga baris dan dua kolom: sisa sembilan ribu lima ratus. Pojoknya terpotong dua kali, jadi kembalikan enam.
+[serious] Tapi hati-hati. Dua kali tiga itu enam, tapi tulisnya nol enam. Belakangnya harus dua angka!
+[curious] Sekarang giliranmu. Sembilan puluh enam kali sembilan puluh tujuh.
+[warmly] Tulis jawabanmu di komentar!
+```
+
+## 4. 16% × 25 (Kamis 31 Desember)
+
+```
+[curious] Enam belas persen dari dua puluh lima. Bisa dalam dua detik?
+[confident] Tukar saja angkanya. Jadi dua puluh lima persen dari enam belas.
+[confident] Dua puluh lima persen itu seperempat. Enam belas dibagi empat...
+[excited] Empat!
+[playful] Coba lagi. Tiga puluh enam persen dari lima puluh. Tukar: lima puluh persen dari tiga puluh enam. Separuhnya, delapan belas!
+[warmly] Kenapa boleh ditukar? Persen itu dibagi seratus. Enam belas kali dua puluh lima, atau dua puluh lima kali enam belas, hasilnya sama. Dibagi seratusnya juga sama.
+[serious] Tapi hati-hati. Tukar hanya kalau jadi lebih mudah: cari dua puluh lima, lima puluh, atau tujuh puluh lima.
+[curious] Ini berguna untuk TIU. Giliranmu: dua belas persen dari tujuh puluh lima.
+[warmly] Kirim ke temanmu, suruh jawab dalam dua detik!
+```

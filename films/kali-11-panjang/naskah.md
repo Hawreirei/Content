@@ -1,6 +1,6 @@
 # 342 × 11 dalam 2 detik
 
-Trik 2 Detik, lanjutan 43 × 11. Jadwal: Selasa 5 Januari 2027. Perkiraan ±52 detik; kartu jawaban jatuh di detik ±12 dan ucapannya selesai di detik ±14. Laju bicara dihitung dari rekaman 115².
+Trik 2 Detik, lanjutan 43 × 11. Jadwal: Senin 28 Desember 2026, 18.00 WIB. Perkiraan ±52 detik; kartu jawaban jatuh di detik ±12 dan ucapannya selesai di detik ±14. Laju bicara dihitung dari rekaman 115².
 
 ## Naskah rekaman
 
@@ -78,5 +78,3 @@ python3 films/kuadrat-115/suara_draf.py KELUARAN
 ```
 
 Tanpa rekaman, waktunya memakai laju bicara dari 115² (6,6 suku kata per detik). Kalau `vo/el/align.json` ada, semua gerakan mengikuti suara.
-
-Hasil 72 jam dari 115² (30 Desember) bisa mengubah baris pertama dan terakhir.

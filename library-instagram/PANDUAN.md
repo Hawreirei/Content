@@ -99,6 +99,7 @@ Kiriman adalah sinyal untuk menjangkau orang baru, dan belum pernah diminta di n
 - [ ] Ganti satu kalimat penutup, jangan ditambah.
 - [ ] Trik umum: 'Kirim ke temanmu, suruh jawab dalam dua detik.'
 - [ ] CPNS: 'Kirim ke temanmu yang ikut SKD Februari.'
+- [ ] Sampai 8 Januari, selang-seling dengan 'Tulis jawabanmu di komentar', supaya terbukti mana yang lebih baik.
 
 ### 6. Pendekkan penutup CPNS
 
@@ -130,33 +131,38 @@ Kata kunci membantu pencarian, dan hashtag dibatasi lima.
 - [ ] 3–5 hashtag, tidak perlu dipindah ke komentar.
 - [ ] Sematkan komentar berisi kunci tantangan setelah 24 jam.
 
-## Jadwal uji dua minggu
+## Jadwal harian dan ujinya
 
-Bandingkan semua video pada umur yang sama: 72 jam setelah tayang.
+Satu video per hari, 27 Desember sampai 8 Januari, pukul 18.00 WIB (115² pukul 05.13). Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari enam video, putuskan Selasa 12 Januari dari tiga belas video.
 
-| Tanggal | Konten | Yang diuji |
-|---|---|---|
-| Senin 28 Des | 115² | Apakah keluarga 35², yang sinyalnya paling kuat, bisa meledak? |
-| Rabu 30 Des | 12,5% × 640 | Apakah soal SKD hidup dalam format Trik 2 Detik? |
-| Jumat 1 Jan | 98 × 97 | Naskah 45 detik, jawaban sebelum detik 15 |
-| Minggu 3 Jan | 3,10 atau 3,9 (potongan 26 detik) | Trial Reel tanpa label CPNS, dibandingkan versi 113 detik |
-| Selasa 5 Jan | 342 × 11 | Lanjutan juara, dengan ajakan kirim menggantikan ajakan komentar |
-| Kamis 7 Jan | 26 × 36 dan 24 × 39: sama? | Satu pasangan, bukan lima |
-| Sabtu 9 Jan | 36 × 25 | Pembanding: format lama tanpa perubahan |
-| Senin 11 Jan | Evaluasi | Bandingkan semua di umur 72 jam, lalu pilih dua format untuk Februari |
+| Tanggal | Konten | Jalur | Ajakan |
+|---|---|---|---|
+| Minggu 27 Des (sudah tayang) | 115² | Umum | kirim |
+| Senin 28 Des | 342 × 11 | Umum | kirim |
+| Selasa 29 Des | 12,5% × 640 | SKD | komentar |
+| Rabu 30 Des | 98 × 97 | Umum | komentar |
+| Kamis 31 Des | 16% × 25 | SKD | kirim |
+| Jumat 1 Jan | 47² | Umum | komentar |
+| Sabtu 2 Jan | 36 × 25 | SKD | komentar |
+| Minggu 3 Jan | 1000 − 487 | Umum | kirim |
+| Senin 4 Jan | 18 × 35 | SKD | kirim |
+| Selasa 5 Jan | 104 × 107 | Umum | kirim |
+| Rabu 6 Jan | 0,45 atau 4/9? | SKD | komentar |
+| Kamis 7 Jan | 234 : 5 | Umum | komentar |
+| Jumat 8 Jan | 26 × 36 dan 24 × 39: sama? | SKD | kirim |
 
 ## Cetakan naskah: 12,5% × 640 (±42 detik)
 
 | Detik | Narasi | Layar |
 |---|---|---|
-| 0–4 | Dua belas koma lima persen dari enam ratus empat puluh. Bisa jawab dalam dua detik? | Kartu pembuka: 12,5% × 640 = ? |
-| 4–8 | Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja. | 12,5% berubah menjadi 1/8 |
-| 8–12 | Enam ratus empat puluh dibagi delapan... delapan puluh! | Cap jawaban 80 di detik 12 |
-| 12–18 | Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh! | Kartu kedua |
-| 18–24 | Hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen. | Cap merah di 1/4 |
-| 24–32 | Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. | Batang dibelah tiga kali |
-| 32–38 | Soal seperti ini sering muncul di TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh. | Kartu tantangan, kunci 90 |
-| 38–42 | Kirim ke temanmu yang ikut SKD Februari! | Satu ajakan saja |
+| 0–5 | Dua belas koma lima persen dari enam ratus empat puluh. Bisa dalam dua detik? | Kartu pembuka utuh: TRIK 2 DETIK, 12,5% × 640 = ? |
+| 5–10 | Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja. | 12,5% membalik menjadi 1/8, lalu menjadi : 8 |
+| 10–13 | Enam ratus empat puluh dibagi delapan... delapan puluh! | Kartu hijau 80 |
+| 13–18 | Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh! | Kartu kedua, 240 : 8 = 30 |
+| 18–28 | Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. Jadinya delapan bagian! | Pita 100% dilipat tiga kali: 50, 25, 12,5; lalu dibuka, terlihat 8 kotak |
+| 28–32 | Tapi hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen. | 640 : 4 disilang merah, 1/4 = 25% |
+| 33–39 | Ini berguna untuk TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh. | Kartu TANTANGAN: 37,5% × 240 = ? |
+| 39–40 | Tulis jawabanmu di komentar! | Balon komentar kosong berkedip, lalu stopwatch 2 detik |
 
 ## Bank ide
 
@@ -172,7 +178,7 @@ Semua hasil hitung sudah diperiksa.
 | 26 × 36 dan 24 × 39: sama? | SKD | Coret 13 di 26 dan 39: 2 × 36 dan 24 × 3, sama-sama 72. | Sama (936) | Langsung menghitung keduanya. | 22 × 15 dan 33 × 10 | Sama (330) | Pasangan sama |
 | 36 × 25 | SKD | Bagi empat, lalu kali seratus. | 900 | 37 × 25: sisa satu berarti tambah 25, jadi 925. | 84 × 25 | 2.100 | 4628 × 5 (17 ribu) |
 | 1000 − 487 | Umum | Semua dari 9, yang terakhir dari 10. | 513 | Memakai 10 untuk semua angka. | 1000 − 268 | 732 | Trik baru |
-| 16% × 25 | SKD | Tukar: 25% dari 16. | 4 | Menghitung 16 × 25 dulu. | 48% × 50 | 24 | Trik baru |
+| 16% × 25 | SKD | Tukar: 25% dari 16. | 4 | Menghitung 16 × 25 dulu. | 12% × 75 | 9 | Trik baru |
 | 104 × 107 | Umum | Depan: 104 + 7 = 111. Belakang: 4 × 7 = 28. | 11.128 | Hasil belakang satu angka harus diberi nol. | 108 × 109 | 11.772 | 73 × 77 (49,6 ribu) |
 | 234 : 5 | Umum | Kali dua, lalu geser koma satu langkah. | 46,8 | Lupa menggeser koma. | 413 : 5 | 82,6 | 4628 × 5 (17 ribu) |
 | 0,45 atau 4/9? | SKD | 4/9 = 0,444…, jadi 0,45 sedikit lebih besar. | 0,45 | Mengira 4/9 sama dengan 0,49. | 5/8 atau 0,62? | 5/8 | 3,10 atau 3,9 |

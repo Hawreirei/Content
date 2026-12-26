@@ -5,7 +5,7 @@ Katalog dan analisis reel @hawreirei. Versi yang enak dibaca di ponsel ada di ha
 | Berkas | Isi |
 |---|---|
 | `KATALOG.md` | 21 reel: tayangan, durasi, detik jawaban, kunci tantangan, catatan per video |
-| `PANDUAN.md` | Cara Instagram menilai reel, delapan perbaikan, jadwal uji, cetakan naskah, bank ide |
+| `PANDUAN.md` | Cara Instagram menilai reel, delapan perbaikan, jadwal harian dan ujinya, cetakan naskah, bank ide |
 | `data/catatan.json` | Tayangan dan catatan per video (disunting tangan) |
 | `data/panduan.json` | Isi panduan (disunting tangan) |
 | `data/layar-pertama.json` | Jumlah kata dan durasi dari render frame pertama |
@@ -14,6 +14,7 @@ Katalog dan analisis reel @hawreirei. Versi yang enak dibaca di ponsel ada di ha
 | `alat/bangun.py` | Menghitung ulang semuanya |
 | `alat/tarik_insight.py` | Menarik Insights lewat API resmi (hanya membaca) |
 | `alat/unggah.py` | Mengunggah satu reel dalam dua langkah: `siapkan`, lalu `tayangkan` setelah kreator setuju |
+| `rekam-28-31-desember.md` | Empat naskah untuk satu kali rekam |
 | `web/insight.json`, `data/insight/` | Hasil tarikan, tidak masuk repo (lihat di bawah) |
 
 ## Temuan per 26 Desember 2026

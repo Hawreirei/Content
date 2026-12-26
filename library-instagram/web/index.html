@@ -123,7 +123,7 @@ footer{font-size:14px;color:var(--soft)}
 <section id="v-perbaikan" hidden>
  <div class="band kertas"><div class="tumpuk"><h1>Delapan perbaikan, dari yang paling mendesak</h1><p>Centang langkah yang sudah selesai. <span id="maju"></span></p></div></div>
  <div class="band lembar"><div class="baik" id="baik"></div></div>
- <div class="band kertas"><div class="tumpuk"><h2>Jadwal uji dua minggu</h2><p>Nilai semua video pada umur yang sama, 72 jam setelah tayang. Kalau Trial Reel belum tersedia di akunmu, unggah seperti biasa.</p><table class="stack"><thead><tr><th>Tanggal</th><th>Konten</th><th>Yang diuji</th></tr></thead><tbody id="jadwal"></tbody></table></div></div>
+ <div class="band kertas"><div class="tumpuk"><h2>Satu video per hari, dua hal diuji</h2><p>Tayang pukul 18.00 WIB, 27 Desember sampai 8 Januari. Tiap video menjawab dua pertanyaan sekaligus: apakah soal SKD bisa hidup dalam format Trik 2 Detik, dan apakah “kirim ke temanmu” lebih baik daripada “tulis di komentar”.</p><p>Bentuk kartu pembuka, panjang video, dan jam tayang dibuat hampir sama; hanya 115² yang tayang pukul 05.13. Setiap video dibaca pada umur 72 jam. <b>Selasa 5 Januari</b> dilihat sementara dari enam video, <b>Selasa 12 Januari</b> diputuskan dari tiga belas video.</p><table class="stack"><thead><tr><th>Tanggal</th><th>Konten</th><th>Jalur dan ajakan</th></tr></thead><tbody id="jadwal"></tbody></table></div></div>
 </section>
 <section id="v-konten" hidden>
  <div class="band kertas"><div class="tumpuk"><h1>Rak konten</h1>
@@ -199,7 +199,7 @@ function panduan(){
  const P=D.panduan;
  $('sinyal').innerHTML=P.sinyal.map(s=>`<article><div class="tumpuk" style="gap:6px"><h3>${esc(s.nama)}</h3><p>${esc(s.isi)}</p><small>${esc(s.status)}. Sumber: <a href="${esc(s.url)}">${esc(s.situs)}</a></small></div><p class="untuk">${esc(s.artinya)}</p></article>`).join('');
  $('baik').innerHTML=P.perbaikan.map((x,i)=>`<article><h3>${i+1}. ${esc(x.judul)}</h3><small>${esc(x.kapan)}. Dasar: ${esc(x.yakin.toLowerCase())}.</small><p>${esc(x.kenapa)}</p><div>${x.langkah.map((l,j)=>`<label><input type="checkbox" id="c-${i}-${j}" data-k="${i}-${j}"><span>${esc(l)}</span></label>`).join('')}</div></article>`).join('');
- $('jadwal').innerHTML=P.jadwal.map(x=>`<tr><td>${esc(x.hari)}</td><td><b>${esc(x.konten)}</b></td><td>${esc(x.uji)}</td></tr>`).join('');
+ $('jadwal').innerHTML=P.jadwal.map(x=>`<tr><td>${esc(x.hari)}${x.tayang?' (tayang)':''}</td><td><b>${esc(x.konten)}</b></td><td>${esc(x.jalur)}, ${x.ajakan==='kirim'?'kirim ke teman':'tulis di komentar'}</td></tr>`).join('');
  $('ide').innerHTML=P.ide.map(x=>`<article><span class="big">${esc(x.soal)}</span><small class="soft">${x.jalur==='SKD'?'Umum dan SKD':'Umum'}. ${x.dari==='Trik baru'?'Trik baru':'Turunan dari '+esc(x.dari)}</small><p>${esc(x.trik)} Jawaban: <b>${esc(x.jawab)}</b>.</p><p><b>Jebakan:</b> ${esc(x.jebakan)}</p><p><b>Tantangan:</b> ${esc(x.tantangan)}. Kunci: ${esc(x.kunci)}.</p></article>`).join('');
  $('njud').textContent=P.naskah.judul+' ('+P.naskah.total+')';
  $('cetak').innerHTML=P.naskah.baris.map(b=>`<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td>${esc(b[2])}</td></tr>`).join('');
