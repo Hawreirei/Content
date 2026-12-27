@@ -5,8 +5,8 @@ import json, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 from scipy.signal import butter, fftconvolve, sosfilt
-HERE = Path(__file__).parent; SR = 48000; DUR = 24; N = DUR * SR; rng = np.random.default_rng(3)
-src = re.search(r"const T = (\{.*?\n\});", (HERE / "film.js").read_text(), re.S).group(1)
+HERE = Path(__file__).parent; SR = 48000; JS = (HERE / "film.js").read_text(); DUR = int(re.search(r"DUR = (\d+)", JS).group(1)); N = DUR * SR; rng = np.random.default_rng(3)
+src = re.search(r"const T = (\{.*?\n\});", JS, re.S).group(1)
 T = json.loads(subprocess.check_output(["node", "-e", f"console.log(JSON.stringify({src}))"]))
 bus = {k: np.zeros((N, 2)) for k in ("mus", "fx", "verb")}
 tt = lambda d: np.arange(int(d * SR)) / SR
@@ -86,12 +86,17 @@ for i, (t, m) in enumerate(zip(T["hidup"], (65, 69, 72, 76, 79))):
 big = tt(.75); cut = np.minimum(1, (.75 - big) / .02)                                                        # dipotong tegas di 21,25 supaya hening terasa
 for m in (41, 53, 57, 60, 64, 67, 72): put("mus", 20.5, piano(m, 2)[:len(big)] * cut, .16, (m - 58) / 20)
 put("mus", 20.5, boom()[:len(big)] * cut, .40)
-# 21,25–24 hening: lima denting mengikuti garis bintang, lalu gulungan balik ke detik 0
+# 21,25–23,5 hening: lima denting mengikuti garis bintang
 for k, m in enumerate((79, 72, 65, 76, 69)): put("fx", T["star5"] + .3 * (k + 1) - .02, bell(m, 2), .045, .5 * np.sin(k * 2), .8)
-put("fx", 23.2, whoosh(.8), .30); put("fx", 23.6, scratch(.42, 9), .26); r = piano(53, 1.2)[::-1][-int(.7 * SR):]; put("mus", 24 - len(r) / SR, r * np.linspace(0, 1, len(r)) ** 2, .30)
+# 23,5–29 pengenalan akun: irama cincin kembali, satu nada per kata dan per topik; lalu gulungan balik ke detik 0
+I = T["intro"]; put("fx", I - .3, whoosh(.45), .26); put("fx", I, boom(), .26); groove(I, 29, (41, 38, 34, 36, 41, 36), g=.85)
+for t, m in zip(T["akun"], (60, 65, 69)): put("fx", t, paper(.1), .18); [put("mus", t, piano(m + d, 1.5), g, 0, .3) for d, g in ((0, .20), (-12, .12), (4 if m == 65 else 3, .09))]
+for i, (t, m) in enumerate(zip(T["topik"], (72, 74, 77, 81))): put("fx", t, pop(420 + 70 * i), .15, -.3); put("mus", t, bell(m, 1.5), .12, -.25, .45); put("mus", t, piano(m - 12, 1.1), .16, -.1, .2)
+for m in (53, 60, 65, 69, 72): put("mus", 28.5, piano(m, 1), .09, (m - 62) / 14, .3)
+Z = T["runtuh"]; put("fx", T["keluar"] - .06, whoosh(.3), .26); put("fx", Z - .05, whoosh(.8), .30); put("fx", Z + .35, scratch(.42, 9), .26); r = piano(53, 1.2)[::-1][-int(.7 * SR):]; put("mus", DUR - len(r) / SR, r * np.linspace(0, 1, len(r)) ** 2, .30)
 
 t = tt(1.6); ir = np.stack([rng.normal(size=len(t)) * np.exp(-t * 4.2) for _ in (0, 1)], 1); wet = np.stack([fftconvolve(np.tile(filt(bus["verb"][:, c], 5000), 2), ir[:, c])[N:2 * N] for c in (0, 1)], 1) * .035
-quiet = np.ones(N); a, b = int(T["hening"] * SR), int((T["hening"] + .12) * SR); quiet[a:b] = np.linspace(1, .25, b - a); quiet[b:int(23.2 * SR)] = .25
+quiet = np.ones(N); a, b = int(T["hening"] * SR), int((T["hening"] + .12) * SR); quiet[a:b] = np.linspace(1, .25, b - a); quiet[b:int((T["intro"] - .3) * SR)] = .25
 hiss = filt(rng.normal(size=N), [300, 5000], "band") * .0016                                                  # kertas dan ruang, supaya hening tidak mati
 mus = bus["mus"] + wet * quiet[:, None]; fx = bus["fx"] + hiss[:, None]; name = "musik.wav"
 if len(sys.argv) > 1:

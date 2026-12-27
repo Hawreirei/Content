@@ -2,7 +2,7 @@
 [pause]
 [deadpan] Barusan.
 [pause]
-[softly] Waktu kamu mengingat... "kapan".
+[softly] Waktu kamu mengira-ngira... "kapan".
 [pause]
 [warmly] Matematika selalu ada.
 [pause]
@@ -15,3 +15,7 @@ Di jarak.
 [slowly] Selama ini... kamu menyebutnya...
 [pause]
 [whispers] hidup.
+[pause]
+[cheerfully] Di akun ini, kita bahas matematika.
+[pause]
+Dari soal cerita... trik hitung... pecahan... sampai logika.

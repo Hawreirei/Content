@@ -1,4 +1,4 @@
-// node render.mjs --at 0,1.2,4.5 [--sheet out/x.jpg]   |   node render.mjs [--out out/video.mp4] [--workers 4]   |   node render.mjs --cover
+// node render.mjs --at 0,1.2,4.5 [--sheet out/x.jpg]   |   node render.mjs [--out out/video.mp4] [--workers 4] [--frames 132-719: render ulang sebagian]   |   node render.mjs --cover
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const { chromium } = (() => { for (const b of [import.meta.url, '/opt/node22/lib/node_modules/']) try { return createRequire(b)('playwright'); } catch {} return createRequire(import.meta.url)('playwright'); })();
 const dir = path.dirname(fileURLToPath(import.meta.url)), av = process.argv.slice(2), opt = (k, d) => { const i = av.indexOf('--' + k); return i < 0 ? d : av[i + 1]; };
@@ -15,7 +15,7 @@ else if (opt('at')) {
   const cols = Number(opt('cols', 6)), rows = Math.ceil(ts.length / cols);
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...fs_.flatMap(f => ['-i', f]), '-filter_complex', fs_.map((_, i) => `[${i}]scale=${opt('w', 300)}:-1,drawtext=text='${ts[i].toFixed(2)}':x=6:y=6:fontsize=20:fontcolor=white:box=1:boxcolor=black@.6[s${i}]`).join(';') + ';' + fs_.map((_, i) => `[s${i}]`).join('') + `concat=n=${ts.length}:v=1:a=0,tile=${cols}x${rows}`, '-frames:v', '1', path.resolve(dir, opt('sheet', 'out/sheet.jpg'))]);
 } else {
-  const N = 576, fd = path.join(out, 'frames'); fs.rmSync(fd, { recursive: true, force: true }); fs.mkdirSync(fd); await run(Array.from({ length: N }, (_, f) => [f / 24, path.join(fd, String(f).padStart(4, '0') + '.jpg')]), Number(opt('workers', 4)));
+  const N = 24 * Number(fs.readFileSync(path.join(dir, 'film.js'), 'utf8').match(/DUR = (\d+)/)[1]), [fa, fb] = opt('frames', `0-${N - 1}`).split('-').map(Number), fd = path.join(out, 'frames'); if (!opt('frames')) fs.rmSync(fd, { recursive: true, force: true }); fs.mkdirSync(fd, { recursive: true }); await run(Array.from({ length: fb - fa + 1 }, (_, i) => i + fa).map(f => [f / 24, path.join(fd, String(f).padStart(4, '0') + '.jpg')]), Number(opt('workers', 4)));
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '24', '-i', path.join(fd, '%04d.jpg'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.resolve(dir, opt('out', 'out/video.mp4'))]);
 }
 await br.close(); srv.close();

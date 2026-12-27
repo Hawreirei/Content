@@ -25,4 +25,5 @@ def make(src, name, scale, erode, lo, hi, gamma=1.0, pitch=11):
     Image.fromarray(np.dstack([rgb, alpha]).astype(np.uint8)).save(OUT / f"{name}.png", optimize=True); print(name, size)
 
 for s, n in (("p27", "kaget"), ("p28", "mikir")): make(f"template/sprites30/{s}.png", n, 2.9, 17, 20, 225)
+make("template/sprites30/p14.png", "halo", 2.1, 13, 20, 225, pitch=9)
 for i, s in enumerate(("one2_b", "two_a", "three_b", "four_b", "open_b"), 1): make(f"hands3d/{s}.png", f"jari{i}", 2.7, 3, 95, 225, 1.15)

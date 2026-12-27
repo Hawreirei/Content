@@ -1,5 +1,5 @@
 // Sepuluh benda sehari-hari. Tiap benda: bentuk cetak (isi meleset sedikit dari garis) + lapisan matematika (garis merah, k 0->1).
-const C = { paper: '#E8E5DE', ink: '#16120F', red: '#EF3B1D', yellow: '#F4B61A', cream: '#FBF3DF', teal: '#2F8F83', blue: '#3A6FD8', brown: '#8A5230', green: '#5C9A3C' };
+const C = { paper: '#E8E5DE', ink: '#16120F', red: '#EF3B1D', yellow: '#F4B61A', cream: '#FBF3DF', teal: '#2F8F83', blue: '#3A6FD8', brown: '#8A5230', silver: '#C4C9CC', green: '#5C9A3C' };
 const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
 const prog = (t, a, d) => clamp((t - a) / d), smooth = x => (x = clamp(x), x * x * (3 - 2 * x)), outExpo = x => x >= 1 ? 1 : 1 - 2 ** (-10 * clamp(x));
 const outBack = (x, s = 2.2) => (x = clamp(x), 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2), inQuad = x => clamp(x) ** 2;
@@ -15,7 +15,8 @@ function pl(g, pts, k, col, w, dash) {
 }
 const arcPts = (x, y, r, a0, a1, n = 40, ry = r) => Array.from({ length: n + 1 }, (_, i) => { const a = lerp(a0, a1, i / n); return [x + r * Math.cos(a), y + ry * Math.sin(a)]; });
 function label(g, s, x, y, size, k, col) {
-  if (k <= 0) return; g.save(); g.translate(x, y); const z = outBack(k); g.scale(z, z); g.rotate(-.03); g.font = `${size}px Brush`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, 0, 0); g.restore();
+  if (k <= 0) return; g.save(); g.translate(x, y); const z = outBack(k); g.scale(z, z); g.rotate(-.03); g.font = `${size}px Brush`; g.letterSpacing = .03 * size + 'px'; g.wordSpacing = '0px';   // jangan mewarisi jarak huruf dari wid()
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, 0, 0); g.restore();
 }
 // isi meleset 5 px dari garis luar, seperti cetak saring
 function shape(g, path, fill, line, lw = 7) {
@@ -29,9 +30,9 @@ const OBJ = {
     for (let i = 0; i < 3; i++) { const x = -48 + i * 32, s = Math.sin(t * 3 + i) * 8; g.beginPath(); g.moveTo(x, -62); g.bezierCurveTo(x - 16 + s, -80, x + 16 + s, -96, x + s, -116); g.strokeStyle = l; g.lineWidth = 6; g.lineCap = 'round'; g.stroke(); }
     shape(g, circ(-10, 84, 96, 16), C.cream, l); shape(g, P('M56 -22 C104 -30 104 40 46 40'), null, l, 13);
     shape(g, P('M-78 -42 L-70 44 Q-66 80 -34 82 L16 82 Q46 80 50 44 L58 -42 Z'), C.cream, l); shape(g, circ(-10, -42, 68, 15), C.brown, l);
-  }, math(g, k, m) { // 15 g kopi : 225 ml air
-    pl(g, [[-112, -42], [-122, -42], [-122, -26], [-112, -26]], prog(k, 0, .3), m, 7); pl(g, [[-112, -18], [-122, -18], [-122, 80], [-112, 80]], prog(k, .25, .4), m, 7);
-    label(g, '1', -146, -34, 46, prog(k, .3, .3), m); label(g, '15', -154, 32, 46, prog(k, .6, .3), m);
+  }, math(g, k, m, s = 1) { // batang rasio menurut berat: 1 bagian kopi, 15 bagian air, digambar sesuai skala (122 / 16 = 7,6)
+    const y1 = -42 + 122 / 16; pl(g, [[-120, -42], [-120, 80]], prog(k, 0, .6), m, 5); [-42, y1, 80].forEach((y, i) => pl(g, [[-130, y], [-108, y]], prog(k, i * .25, .2), m, 4));
+    if (s > 1.5) label(g, '1', -148, -44, 44, prog(k, .3, .3), m); if (s > 1.5) label(g, '15', -162, 26, 46, prog(k, .6, .3), m);   // di cincin angkanya menabrak jam
   } },
   musik: { draw(g, l) {
     shape(g, P('M-86 26 C-104 -130 104 -130 86 26'), null, l, 15); shape(g, P('M-104 8 Q-104 -8 -88 -8 L-62 -8 L-62 84 L-88 84 Q-104 84 -104 68 Z'), C.teal, l); shape(g, P('M104 8 Q104 -8 88 -8 L62 -8 L62 84 L88 84 Q104 84 104 68 Z'), C.teal, l);
@@ -66,20 +67,21 @@ const OBJ = {
     pl(g, arcPts(0, 0, 130, -Math.PI / 2, -Math.PI / 2 + 137.5 * Math.PI / 180, 40), k, m, 8);
   } },
   koin: { draw(g, l) {
-    shape(g, circ(0, 0, 86), C.yellow, l, 9); shape(g, circ(0, 0, 68), null, l, 4); g.fillStyle = l === C.cream ? C.ink : l; g.font = '800 54px Jakarta'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('500', 0, 4);
+    shape(g, circ(0, 0, 86), C.silver, l, 9); shape(g, circ(0, 0, 68), null, l, 4);   // Rp500 yang masih berlaku berwarna perak (emisi 2003 dan 2016)
+    g.fillStyle = l === C.cream ? C.ink : l; g.font = '800 54px Jakarta'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('500', 0, 4);
   }, math(g, k, m) { // keliling : diameter = pi
-    pl(g, arcPts(0, 0, 108, Math.PI, Math.PI + TAU, 60), prog(k, 0, .7), m, 8); pl(g, [[-86, 44], [86, 44]], prog(k, .4, .3), m, 7); label(g, 'π', 0, -52, 58, prog(k, .6, .3), m);
+    pl(g, arcPts(0, 0, 86, Math.PI, Math.PI + TAU, 60), prog(k, 0, .7), m, 9); pl(g, [[-86, 116], [86, 116]], prog(k, .4, .3), m, 7); for (const x of [-86, 86]) pl(g, [[x, 104], [x, 128]], prog(k, .4, .2), m, 7); label(g, 'π', 0, 156, 60, prog(k, .6, .3), m);
   } },
   payung: { draw(g, l) {
     shape(g, P('M0 -20 L0 78 Q0 104 24 104 Q44 104 44 84'), null, l, 10); shape(g, P('M-108 -8 C-100 -120 100 -120 108 -8 Q90 -30 72 -8 Q54 -30 36 -8 Q18 -30 0 -8 Q-18 -30 -36 -8 Q-54 -30 -72 -8 Q-90 -30 -108 -8 Z'), C.blue, l);
     for (const x of [-36, 36]) shape(g, P(`M0 -92 Q${x * 1.1} -70 ${x} -8`), null, l, 5);
-  }, math(g, k, m) { // kubah payung = busur lingkaran, dibagi sama besar
-    pl(g, arcPts(0, 0, 124, Math.PI, TAU, 40, 118), prog(k, 0, .6), m, 8); for (let i = 1; i < 6; i++) { const a = Math.PI + i * Math.PI / 6; pl(g, [[112 * Math.cos(a), 107 * Math.sin(a)], [136 * Math.cos(a), 129 * Math.sin(a)]], prog(k, .3 + i * .1, .15), m, 7); }
+  }, math(g, k, m) { // busur lingkaran dan jari-jarinya
+    pl(g, arcPts(0, 0, 124, Math.PI, TAU, 40), prog(k, 0, .6), m, 8); for (const a of [-3 * Math.PI / 4, -Math.PI / 4]) pl(g, [[0, 0], [124 * Math.cos(a), 124 * Math.sin(a)]], prog(k, .4, .4), m, 6, [14, 11]);
   } },
   hp: { draw(g, l) {
-    shape(g, P('M-52 -92 Q-52 -108 -36 -108 L36 -108 Q52 -108 52 -92 L52 92 Q52 108 36 108 L-36 108 Q-52 108 -52 92 Z'), C.ink, l, 8); g.fillStyle = C.teal; g.fillRect(-40, -84, 84, 162); g.strokeStyle = l; g.lineWidth = 5; g.strokeRect(-42, -86, 84, 162);
-  }, math(g, k, m) { // layar 9 : 16
-    const c = C.cream; pl(g, [[-40, 74], [40, -84]], prog(k, 0, .5), c, 7); pl(g, [[-52, 128], [52, 128]], prog(k, .3, .3), m, 7); pl(g, [[74, -106], [74, 106]], prog(k, .3, .4), m, 7); label(g, '9', 0, 152, 44, prog(k, .6, .3), m); label(g, '16', 108, 0, 44, prog(k, .7, .3), m);
+    shape(g, P('M-54 -84 Q-54 -100 -38 -100 L38 -100 Q54 -100 54 -84 L54 84 Q54 100 38 100 L-38 100 Q-54 100 -54 84 Z'), C.ink, l, 8); g.fillStyle = C.teal; g.fillRect(-40, -73, 84, 84 * 16 / 9); g.strokeStyle = l; g.lineWidth = 5; g.strokeRect(-42, -75, 84, 84 * 16 / 9);
+  }, math(g, k, m) { // video ini 9 : 16; layar dan garis ukurnya digambar sesuai skala
+    const c = C.cream; pl(g, [[-42, 74], [42, -75]], prog(k, 0, .5), c, 7); pl(g, [[-42, 122], [42, 122]], prog(k, .3, .3), m, 7); pl(g, [[76, -75], [76, 74]], prog(k, .3, .4), m, 7); label(g, '9', 0, 148, 44, prog(k, .6, .3), m); label(g, '16', 108, 0, 44, prog(k, .7, .3), m);
   } },
   kupu: { draw(g, l) {
     for (const s of [-1, 1]) { g.save(); g.scale(s, 1); shape(g, P('M6 -10 C30 -96 116 -108 108 -38 C104 0 50 12 6 6 Z'), C.yellow, l); shape(g, P('M6 8 C60 8 92 40 74 74 C52 104 14 62 6 22 Z'), C.red, l); shape(g, circ(74, -48, 13), C.cream, l, 5); shape(g, P('M3 -34 Q14 -72 34 -78'), null, l, 5); g.restore(); }
@@ -91,5 +93,5 @@ const OBJ = {
 const RING = ['jam', 'kopi', 'layang', 'bola', 'bunga', 'koin', 'musik', 'payung', 'hp', 'kupu'];
 function obj(g, name, x, y, s, o = {}) {
   const { rot = 0, sx = 1, line = C.ink, k = 0, math = C.red, t = 0 } = o; if (s <= .01) return;
-  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s * sx, s); OBJ[name].draw(g, line, t); if (k > 0) OBJ[name].math(g, k, math); g.restore();
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s * sx, s); OBJ[name].draw(g, line, t); if (k > 0) OBJ[name].math(g, k, math, s); g.restore();
 }

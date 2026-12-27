@@ -1,6 +1,6 @@
 # Bedah referensi: "Visual Test 01 – Change" (@jordans.archivess)
 
-Reel DeKDmkmh_gM, 5 Okt 2026, 622 ribu like, 2.314 komentar (dilihat 27 Des 2026). 20,5 detik, 4:3, 24 fps. Angka di bawah diukur dari videonya.
+Reel DeKDmkmh_gM, 5 Okt 2026, 622 ribu like, 2.314 komentar (dilihat 27 Des 2026). 20,5 detik, 4:3, 24 fps. Angka di bawah diukur dari videonya; jumlah like dicek ulang di halaman embed (622.284).
 
 ## Naskahnya cuma ±25 kata
 > How do you communicate that you're going through a change? / You don't. / You just show it. / Through action. Intention. Curiosity. / Through one's own ability to L-O-V-E.
@@ -23,7 +23,7 @@ Pertanyaan → bantahan → jawaban → tiga kata benda → satu kata penutup �
 
 ## Tujuh aturan yang bisa ditiru
 1. **Satu kalimat, bukan satu topik.** Pertanyaannya langsung dijawab balik.
-2. **Potong di ketukan.** Grid ±0,225 dtk; 21 perubahan besar dalam 20 detik, hampir semua di grid.
+2. **Potong rapat.** 21 perubahan besar dalam 20 detik. *Koreksi:* versi awal dokumen ini menulis "hampir semua di ketukan"; setelah diukur ulang itu tidak terbukti. 11 dari 21 jatuh ≤ 50 ms dari serangan suara (acak: ±35%) dan 19 dari 21 ≤ 100 ms (acak: ±67%), jadi baru indikasi. Mengunci potongan ke ketukan adalah pilihan film kita sendiri.
 3. **Terang ↔ gelap.** Tiap ide baru membalik latar, jadi potongan terasa tanpa efek transisi.
 4. **Palet sempit.** Kertas, hitam, satu merah. Warna lain hanya kilat 1–2 frame.
 5. **Tidak pernah benar-benar diam.** Hanya ±1% frame yang nyaris kembar: tepi bergetar, butir film, blur singkat tiap perubahan.
