@@ -1,0 +1,121 @@
+[
+{
+"a": 0,
+"b": 2.4,
+"film": 0.03,
+"gain_dB": 0.0,
+"teks": [
+"Kapan terakhir kali kamu pakai matematika?"
+]
+},
+{
+"a": 2.78,
+"b": 3.64,
+"film": 3.96,
+"gain_dB": 3.4,
+"teks": [
+"Barusan."
+]
+},
+{
+"a": 4.38,
+"b": 7.1,
+"film": 5.18,
+"gain_dB": 7.9,
+"teks": [
+"Waktu kamu mengira-ngira “kapan”."
+]
+},
+{
+"a": 7.6,
+"b": 9.56,
+"film": 9.44,
+"gain_dB": -4.0,
+"teks": [
+"Matematika selalu ada."
+]
+},
+{
+"a": 9.75,
+"b": 10.9,
+"film": 12.94,
+"gain_dB": -3.3,
+"teks": [
+"Di takaran."
+]
+},
+{
+"a": 11.09,
+"b": 12.15,
+"film": 15.94,
+"gain_dB": -0.5,
+"teks": [
+"Di irama."
+]
+},
+{
+"a": 12.36,
+"b": 13.14,
+"film": 18.43,
+"gain_dB": 0.3,
+"teks": [
+"Di jarak."
+]
+},
+{
+"a": 13.51,
+"b": 14.95,
+"film": 20.93,
+"gain_dB": 1.8,
+"teks": [
+"Selama ini"
+]
+},
+{
+"a": 15.1,
+"b": 16.6,
+"film": 22.44,
+"gain_dB": 4.7,
+"teks": [
+"kamu menyebutnya"
+]
+},
+{
+"a": 16.84,
+"b": 17.46,
+"film": 25.96,
+"gain_dB": 9.7,
+"teks": [
+"hidup."
+]
+},
+{
+"a": 17.92,
+"b": 23.25,
+"film": 30.43,
+"gain_dB": -3.8,
+"teks": [
+"Di akun ini, kita bahas matematika.",
+"Ada soal cerita, trik hitung,"
+]
+},
+{
+"a": 23.27,
+"b": 27.3,
+"film": 35.65,
+"gain_dB": -3.0,
+"teks": [
+"pecahan, logika,",
+"dan berbagai hal menarik lainnya."
+]
+},
+{
+"a": 27.42,
+"b": 28.36,
+"film": 40.44,
+"gain_dB": -3.4,
+"teks": [
+"Ikuti, ya."
+]
+}
+]

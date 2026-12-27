@@ -66,9 +66,41 @@ Tiga sampai enam klip berkamera diam jadi satu video ±14 detik yang berputar mu
 
 Cara pakai: buka sesi Claude Code di repo ini, lampirkan klip, tulis `/kilat`. Proyek disimpan di `edits/<slug>/`; klip dan render tidak ikut commit.
 
+## `talkinghead-style/` — gaya Talking Head (wajah bicara + tipografi gerak)
+
+Orang bicara ke kamera lalu suaranya jalan di atas b-roll; kata besar berdiri di belakang orangnya, huruf kecil datang berserakan, garis tepi dan coretan tangan. Biru, kuning, putih tulang.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Font, warna, resep gerak per frame, pindah shot, irama, tata letak 16:9 dan 9:16, bentuk naskah, jebakan |
+| `notes/referensi.md` | Peta 30 shot video referensi dan angka ukurnya |
+| `demo/index.html` | Semua gerak dibangun ulang di Canvas dengan tokoh pengganti; bisa dimajukan per frame |
+| `engine/` | Mesin untuk rekaman asli, 9:16 30 fps: `align.py` (waktu tiap kata), `prep.py` (potongan orang + latar biru malam), `engine.js` (teks, garis tepi, coretan, pindah shot), `render.mjs`, `mix.py` (suara, musik, efek) |
+
+Contoh jadi: `edits/lampu-pohon-natal/` (naskah, waktu kata, dan `film.js`). Rekaman, potongan orang, dan video tidak ikut commit. Langkahnya ada di `STYLE.md` bagian 11.
+
+## `garis-merah-style/` — gaya Garis Merah (kinetik cetak saring, untuk membahas soal)
+
+Satu soal, satu benda sehari-hari, satu garis merah: matematika yang tersembunyi di benda itu. Kertas, tinta, merah, kuning; host halftone; potongan di ketukan; berputar mulus. Lahir dari `films/kapan-terakhir/`.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Kapan dipakai, alur soal (soal → jebakan → kunci → langkah → jawaban → cek → tantangan → loop), tampilan, benda + ide soal, tempo baca, suara, narasi, jebakan |
+| `template/` | Film contoh "Pukul 3.15, berapa sudut antara kedua jarumnya?" yang bisa langsung dirender: `gaya.js` (mesin), `objects.js` (benda), `film.js`, `render.mjs`, `suara.py` + `mix.py`, `cek.py` |
+| `template/vo/susun.py` | mp3 narasi → potongan suara di waktu yang tepat + `.srt`; `--cek` memeriksa posisinya |
+| `template/duotone.py` | Stiker host → halftone merah-kuning tanpa pinggir putih |
+| `tools/` | `setup.sh`, `new_film.sh` |
+| `demo/sheet.jpg` | Still film contoh |
+
+Cara pakai: buka sesi Claude Code di repo ini, tulis `/garis-merah <soal atau topik>`.
+
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
+
+## `films/kapan-terakhir/` — film pesan 43,5 detik + pengenalan akun (kinetik, loop)
+
+Hasil bedah reel "Visual Test 01 – Change": `BEDAH.md` (peta waktu dan tujuh aturan), `TREATMENT.md`, `FACTS.md`. Berdiri sendiri: Canvas 2D (`film.js`, `objects.js`), `render.mjs`, `mix.py`; tidak butuh Lemo-Opuscar.
 
 Gaya rumah dan CPNS butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 

@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Berapa Lampu di Pohon Natal Ini?</title>
+<style>
+@font-face{font-family:"League Spartan";font-weight:900;src:url(../../talkinghead-style/engine/fonts/league-spartan.woff2)}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(../../talkinghead-style/engine/fonts/instrument-serif.woff2)}
+@font-face{font-family:Kalam;src:url(../../talkinghead-style/engine/fonts/kalam.woff2)}
+@font-face{font-family:"Pixelify Sans";src:url(../../talkinghead-style/engine/fonts/pixelify-sans.woff2)}
+body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}
+</style><canvas id="cv" width="1080" height="1920"></canvas>
+<script src="../../talkinghead-style/engine/engine.js"></script><script src="film.js"></script>
+<script>
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+window.frame = async F => { await siap(F); gambar(ctx, F); return cv.toDataURL('image/jpeg', .97); };
+window.info = () => ({ fps: FPS, total: TOT, shots: SH.map(({ a, b, s, len, tr }) => ({ a, b, s, len, tr })), sfx: SFX });
+Promise.all(['sans', 'serif', 'hand', 'pix'].map(k => document.fonts.load(FONT[k](40), 'a×÷25'))).then(async r => {
+  if (r.some(x => !x.length)) throw new Error('font gagal dimuat'); window.__siap = true;
+  if (new URLSearchParams(location.search).has('putar')) { const t0 = performance.now(), l = async () => { await window.frame(Math.floor((performance.now() - t0) / 1000 * FPS) % TOT); requestAnimationFrame(l); }; l(); }
+});
+</script>
