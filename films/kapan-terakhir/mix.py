@@ -86,8 +86,8 @@ for i, (t, m) in enumerate(zip(T["hidup"], (65, 69, 72, 76, 79))):
 big = tt(.75); cut = np.minimum(1, (.75 - big) / .02)                                                        # dipotong tegas di 21,25 supaya hening terasa
 for m in (41, 53, 57, 60, 64, 67, 72): put("mus", 20.5, piano(m, 2)[:len(big)] * cut, .16, (m - 58) / 20)
 put("mus", 20.5, boom()[:len(big)] * cut, .40)
-# 21,25–23,5 hening: lima denting mengikuti garis bintang
-for k, m in enumerate((79, 72, 65, 76, 69)): put("fx", T["star5"] + .3 * (k + 1) - .02, bell(m, 2), .045, .5 * np.sin(k * 2), .8)
+# 21,25–23,5 hening: lima denting: nada H-I-D-U-P dari adegan sebelumnya, lalu pulang ke F
+for k, m in enumerate((65, 69, 72, 76, 79, 77)): put("fx", T["star5"] + .3 * k, bell(m, 2), .045, .5 * np.sin(k * 2 * 2 * np.pi / 5), .8)
 # 23,5–29 pengenalan akun: irama cincin kembali, satu nada per kata dan per topik; lalu gulungan balik ke detik 0
 I = T["intro"]; put("fx", I - .3, whoosh(.45), .26); put("fx", I, boom(), .26); groove(I, 29, (41, 38, 34, 36, 41, 36), g=.85)
 for t, m in zip(T["akun"], (60, 65, 69)): put("fx", t, paper(.1), .18); [put("mus", t, piano(m + d, 1.5), g, 0, .3) for d, g in ((0, .20), (-12, .12), (4 if m == 65 else 3, .09))]

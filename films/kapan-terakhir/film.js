@@ -162,18 +162,20 @@ function sHidup(t, f) {
   [...'HIDUP'].forEach((c, i) => { if (i <= n) text(c.toLowerCase(), HX(i), HY - (i === n ? 40 * (1 - outBack(prog(u, 0, .16))) : 0), HS, i === n && u < .09 ? (bg === C.red ? C.yellow : C.red) : line === C.cream || bg === C.red ? C.cream : C.ink, { align: 'center' }); });
 }
 // ------------------------------------------------------------ hening: bintang {5/2}, lalu HIDUP -> KAPAN
-const PEN = i => { const a = -Math.PI / 2 + i * TAU / 5; return [540 + 330 * Math.cos(a), 800 + 330 * Math.sin(a)]; };
+// huruf ke-i ditaruh di titik 2i mod 5, jadi garis bintang {5/2} mengeja h -> i -> d -> u -> p -> (h)
+const PEN = i => { const a = -Math.PI / 2 + (2 * i % 5) * TAU / 5; return [540 + 330 * Math.cos(a), 800 + 330 * Math.sin(a)]; };
 function sHening(t, f) {
   fill(C.paper, t); const e = outExpo(prog(t, T.hening, 1.1)), c1 = inQuad(prog(t, T.runtuh, .4)), k2 = outExpo(prog(t, T.runtuh + .4, .33));
   const gk = outExpo(prog(t, T.intro - .08, .5)) * (1 - smooth(prog(t, T.keluar + .12, .26))), gs = lerp(1, .5, gk), gy = lerp(800, 335, gk);
   if (t >= T.intro && t < T.runtuh + .1) sIntro(t, f);
-  const P0 = i => { const [x, y] = PEN(i), d = 9 * Math.sin(t * 1.4 + i * 2), q = 9 * Math.cos(t * 1.1 + i * 3), a = c1 * 2.4, X0 = lerp(HX(i), x + d, e), Y0 = lerp(HY - 70, y + q, e), dx = (X0 - 540) * (1 - c1 * .82), dy = (Y0 - 800) * (1 - c1 * .82); return [540 + (dx * Math.cos(a) - dy * Math.sin(a)) * gs, gy + (dx * Math.sin(a) + dy * Math.cos(a)) * gs]; };
+  const P0 = i => { const [x, y] = PEN(i), d = 9 * Math.sin(t * 1.4 + i * 2), q = 9 * Math.cos(t * 1.1 + i * 3), a = c1 * 2.4, X0 = lerp(HX(i), x + d, e), Y0 = lerp(HY - 70, y + q, e) + [0, 1, 0, 0, -1][i] * 480 * e * (1 - e), dx = (X0 - 540) * (1 - c1 * .82), dy = (Y0 - 800) * (1 - c1 * .82); return [540 + (dx * Math.cos(a) - dy * Math.sin(a)) * gs, gy + (dx * Math.sin(a) + dy * Math.cos(a)) * gs]; };
   const nd = (t - T.star5) / .3, gap = 82 * (1 - c1 * .7) * gs; if (nd > 0 && k2 < .3) for (let k = 0; k < Math.min(5, nd); k++) { // garis berhenti sebelum huruf
-    const A = P0(2 * k % 5), B = P0(2 * (k + 1) % 5), d = Math.hypot(B[0] - A[0], B[1] - A[1]), q = gap / d, m = f => [lerp(A[0], B[0], f), lerp(A[1], B[1], f)]; pl(g, [m(q), m(1 - q)], smooth(nd - k), C.red, 7 * lerp(1, .8, gk)); }
+    const A = P0(k), B = P0((k + 1) % 5), d = Math.hypot(B[0] - A[0], B[1] - A[1]), q = gap / d, m = f => [lerp(A[0], B[0], f), lerp(A[1], B[1], f)]; pl(g, [m(q), m(1 - q)], smooth(nd - k), C.red, 7 * lerp(1, .8, gk)); }
   if (c1 > .2 && k2 < .97) pl(g, loopy(540, 800, 300 + 120 * k2, 260, 4, f, .3), prog(c1, .2, .8) * (1 - k2 * .75), C.red, 6);
-  const R = rng(21); for (let i = 0; i < 6; i++) { const a = R() * TAU, r = 200 + R() * 320; g.fillStyle = C.ink; g.beginPath(); g.arc(540 + r * gs * Math.cos(a + t * .1) * (1 - c1), gy + r * gs * 1.2 * Math.sin(a + t * .1) * (1 - c1), (5 + R() * 5) * gs, 0, TAU); g.fill(); }
+  const R = rng(21); for (let i = 0; i < 6; i++) { const a = R() * TAU, r = 440 + R() * 90; g.save(); g.globalAlpha = 1 - gk; g.fillStyle = C.ink; g.beginPath(); g.arc(540 + r * gs * Math.cos(a + t * .1) * (1 - c1), gy + r * gs * 1.2 * Math.sin(a + t * .1) * (1 - c1), (5 + R() * 5) * gs, 0, TAU); g.fill(); g.restore(); }   // di luar lingkaran huruf, supaya tidak terbaca sebagai titik huruf i
   [...'HIDUP'].forEach((c, i) => { const [x, y] = P0(i), rot = (i % 2 ? .25 : -.2) * e * (1 - c1);
-    if (t < T.runtuh) { text(c.toLowerCase(), x + 38 * Math.sin(rot) * gs, y + lerp(70, 40, e) * gs, lerp(HS, 132, e) * gs, C.ink, { align: 'center', rot }); }
+    if (t < T.runtuh) { const u = t - (nd >= 5 && !i ? T.star5 + 1.5 : T.star5 + .3 * i), hit = u >= 0 ? .42 * Math.exp(-u * 8) : 0;   // huruf berdenyut saat garis tiba
+      text(c.toLowerCase(), x + 38 * Math.sin(rot) * gs, y + lerp(70, 40 + 40 * hit, e) * gs, lerp(HS, 132 * (1 + hit), e) * gs, u >= 0 && u < .2 ? C.red : C.ink, { align: 'center', rot }); }
     else { const b = KBOX(i); scribble(c, 'KAPAN'[i], k2, [lerp(x, b[0], k2), lerp(y, b[1], k2), lerp(74, b[2], k2), lerp(96, b[3], k2), lerp(c1 * 5 + i, b[4], k2)], i + 1 + (k2 > .97 ? 0 : (f >> 1) % 5) * 9, k2 > 0 ? 5 : 1, lerp(24, 15, k2), C.ink); } });
   if (k2 > .6) pl(g, [[120, 1060], [560, 1036], [930, 1022], [420, 1062], [700, 1052]], prog(k2, .6, .38), C.red, 9);
 }

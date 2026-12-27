@@ -17,7 +17,7 @@
 | 15–17 | Bola melayang, parabola, garis jarak | Di jarak. |
 | 17–19,5 | Jari 1-2-3-4-5 | Selama ini kamu menyebutnya… |
 | 19,5–21,25 | H-I-D-U-P: jam 90°, layang-layang ⟂, biji 137,5°, busur payung, simetri kupu-kupu | Hidup. |
-| 21,25–23,5 | Hening, bintang {5/2} | (tanpa suara) |
+| 21,25–23,5 | Hening, bintang {5/2}: hurufnya disusun supaya garisnya mengeja h → i → d → u → p, lalu menutup ke h | (tanpa suara) |
 | 23,5–29 | Pengenalan akun: bintang mengecil ke atas, host melambai, 4 topik masuk satu per satu, nama akun menebal | Di akun ini, kita bahas matematika. Dari soal cerita, trik hitung, pecahan, sampai logika. |
 | 29–30 | Bintang kembali, huruf menjadi KAPAN | (tanpa suara) |
 
