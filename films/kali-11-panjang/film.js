@@ -2,10 +2,10 @@
 // Naskah: naskah.md. The outer digits drop into the outer boxes, each middle box is filled by its two neighbours: 3 | 3+4 | 4+2 | 2.
 // Then a long one (12.345 × 11 = 135.795), why it works (3420 + 342 in columns), the carry trap (264 × 11), challenge 528 × 11 (= 5808, pinned later).
 // Built on films/kuadrat-115. Timing: at('v03', 3) = the moment word 3 of line v03 starts, from vo/el/align.json when the voice exists,
-// otherwise from the draft pace (6.6 syllables per second, measured on the voice of kuadrat-115).
+// otherwise from the draft pace (6 syllables per second and a breath after every answer: kuadrat-115 felt rushed).
 let VO_OFF = 0.3, ALIGN = null, CAPS = [], DUR = 0, T = {};
 const LINES = {
-  v01: 'Tiga ratus empat puluh dua kali sebelas. Bisa dalam dua detik?',
+  v01: 'Tiga ratus empat puluh dua kali sebelas. Bisa jawab dalam dua detik?',
   v02: 'Tulis dulu ujungnya: tiga... dan dua.',
   v03: 'Tengahnya, jumlahkan tetangganya. Tiga tambah empat, tujuh. Empat tambah dua, enam.',
   v04: 'Tiga ribu tujuh ratus enam puluh dua!',
@@ -17,7 +17,7 @@ const LINES = {
   v10: 'Kirim ke temanmu, suruh jawab dalam dua detik!',
 };
 const SAY = {   // caption parts: [text, first word]
-  v01: [['342 × 11. Bisa dalam 2 detik?', 0]],
+  v01: [['342 × 11. Bisa jawab dalam 2 detik?', 0]],
   v02: [['Tulis dulu ujungnya: 3… dan 2.', 0]],
   v03: [['Tengahnya, jumlahkan tetangganya.', 0], ['3 + 4 = 7.', 3], ['4 + 2 = 6.', 7]],
   v04: [['3.762!', 0]],
@@ -31,11 +31,11 @@ const SAY = {   // caption parts: [text, first word]
 const syl = w => Math.max(1, (w.toLowerCase().match(/[aiueo]/g) || []).length - (/(ai|au|oi)$/.test(w.toLowerCase().replace(/[^a-z]/g, '')) ? 1 : 0));
 const wordsOf = id => LINES[id].split(/\s+/);
 function draftAlign() {   // one segment per clause at the creator's own pace
-  const RATE = 6.6, GAP = { v07: .7 }, out = []; let t = 0;   // GAP: a breath so the finished sum can be read
+  const RATE = 6.0, GAP = { v04: .8, v06: .8, v07: .5, v08: .4 }, out = []; let t = 0;   // GAP: a breath so the finished sum can be read
   for (const id of Object.keys(LINES)) {
     const segs = []; let buf = 0;
-    wordsOf(id).forEach(w => { buf += syl(w); if (/[.,:?!]$/.test(w)) { segs.push([t, t + buf / RATE]); t += buf / RATE + (/,$/.test(w) ? .16 : .28); buf = 0; } });
-    const b = segs[segs.length - 1][1]; out.push({ id, a: segs[0][0], b, segs }); t = b + .3 + (GAP[id] || 0);
+    wordsOf(id).forEach(w => { buf += syl(w); if (/[.,:?!]$/.test(w)) { segs.push([t, t + buf / RATE]); t += buf / RATE + (/,$/.test(w) ? .22 : .4); buf = 0; } });
+    const b = segs[segs.length - 1][1]; out.push({ id, a: segs[0][0], b, segs }); t = b + .5 + (GAP[id] || 0);
   }
   return out;
 }
@@ -53,10 +53,10 @@ function buildTimes() {
   const e = id => WT[id][WT[id].length - 1];
   T = {
     pull: e('v01') + .02, slots: e('v01') + .5, put: [at('v02', 3), at('v03', 6), at('v03', 10), at('v02', 5)], chip: [0, at('v03', 3) - .05, at('v03', 7) - .05, 0], hint: at('v03', 0), merge: at('v04') - .32, res: at('v04'),
-    toBig: e('v04') + .2, bigCard: e('v04') + .55, bSlots: at('v05', 4), bPut: [14, 15, 16, 17, 18, 19].map(k => at('v05', k)), bMerge: at('v06') - .3, bRes: at('v06'),
-    toWhy: e('v06') + .1, w11: at('v07', 2), w10: at('v07', 4), w1: at('v07', 5), row1: at('v07', 7), row2: at('v07', 8) + .1, ends: at('v07', 10), col1: at('v07', 11), col2: at('v07', 13),
+    toBig: Math.max(e('v04') + .2, at('v05') - .6), bigCard: Math.max(e('v04') + .55, at('v05') - .25), bSlots: at('v05', 4), bPut: [14, 15, 16, 17, 18, 19].map(k => at('v05', k)), bMerge: at('v06') - .3, bRes: at('v06'),
+    toWhy: Math.max(e('v06') + .1, at('v07') - .7), w11: at('v07', 2), w10: at('v07', 4), w1: at('v07', 5), row1: at('v07', 7), row2: at('v07', 8) + .1, ends: at('v07', 10), col1: at('v07', 11), col2: at('v07', 13),
     toTrap: Math.max(e('v07') + .15, at('v08') - .55), pill: at('v08') + .1, tq: at('v08', 2) - .1, tEnds: at('v08', 7), t8: at('v08', 10) - .05, t10: at('v08', 12) - .05, wrong: at('v08', 13), zero: at('v08', 17) - .05, carry: at('v08', 18), nine: at('v08', 21), tRes: at('v08', 22),
-    toBonus: e('v08') + .1, bonus: at('v09') + .3, bonusQ: at('v09', 2), send: at('v10'), land: at('v10', 3), two: at('v10', 6),
+    toBonus: Math.max(e('v08') + .1, at('v09') - .6), bonus: at('v09') + .3, bonusQ: at('v09', 2), send: at('v10'), land: at('v10', 3), two: at('v10', 6),
   };
   T.pull0 = T.pull; T.fix = T.zero; T.sum = T.col2 + .35;   // pull0: watermark fades, fix: the draft music breathes in
   DUR = Math.ceil((e('v10') + 1.6) * 24) / 24; window.DUR = DUR;
@@ -224,7 +224,7 @@ function askCard(g, t, key, [x, y], o) {   // t0 null = printed from frame 1
     }
     rich(g, key + '-n', [[o.n, YEL], [' × ', C.ink], ['11', YEL], [' = ', C.ink]], L.x0, NUM_Y, o.size, 'left');
     g.save(); g.translate(L.x0 + L.body + L.q / 2, NUM_Y - o.size * .36); g.rotate(a * D2R); rich(g, key + '-q', [['?', RED]], 0, o.size * .36, o.size); g.restore();   // the question mark fidgets until the trick starts
-    if (o.sub) rich(g, key + '-s', o.sub, 0, 205, 84);
+    if (o.sub) { rich(g, key + '-t', [['tanpa kalkulator', C.ink]], 0, 145, 60); rich(g, key + '-s', o.sub, 0, 240, 72); }   // the same two lines as 43 × 11
   };
   if (o.t0 == null) { drawCard(g, PAT.hook, { c: [x, y], rot: ROT, h: 0 }); g.save(); g.translate(x, y); g.rotate(ROT * D2R); draw(); g.restore(); }
   else { card(g, PAT.hook, x, y, ROT, t, o.t0); onCard(g, x, y, ROT, t, o.t0, draw); }

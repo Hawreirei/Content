@@ -2,10 +2,12 @@
 
 Empat naskah untuk satu kali rekam. Simpan satu mp3 per naskah.
 
+Bicaralah santai, seperti menjelaskan ke satu anak di depanmu. Ambil napas di setiap baris baru, dan diam satu detik sesudah menyebut jawaban.
+
 ## 1. 342 × 11 (Senin 28 Desember)
 
 ```
-[curious] Tiga ratus empat puluh dua kali sebelas. Bisa dalam dua detik?
+[curious] Tiga ratus empat puluh dua kali sebelas. Bisa jawab dalam dua detik?
 [confident] Tulis dulu ujungnya: tiga... dan dua.
 [confident] Tengahnya, jumlahkan tetangganya. Tiga tambah empat, tujuh. Empat tambah dua, enam.
 [excited] Tiga ribu tujuh ratus enam puluh dua!
@@ -20,7 +22,7 @@ Empat naskah untuk satu kali rekam. Simpan satu mp3 per naskah.
 ## 2. 12,5% × 640 (Selasa 29 Desember)
 
 ```
-[curious] Dua belas koma lima persen dari enam ratus empat puluh. Bisa dalam dua detik?
+[curious] Dua belas koma lima persen dari enam ratus empat puluh. Bisa jawab dalam dua detik?
 [confident] Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja.
 [excited] Enam ratus empat puluh dibagi delapan... delapan puluh!
 [playful] Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh!
@@ -33,7 +35,7 @@ Empat naskah untuk satu kali rekam. Simpan satu mp3 per naskah.
 ## 3. 98 × 97 (Rabu 30 Desember)
 
 ```
-[curious] Sembilan puluh delapan kali sembilan puluh tujuh. Bisa dalam dua detik?
+[curious] Sembilan puluh delapan kali sembilan puluh tujuh. Bisa jawab dalam dua detik?
 [confident] Lihat jaraknya ke seratus: kurang dua, kurang tiga.
 [confident] Depannya, sembilan puluh delapan kurang tiga. Belakangnya, dua kali tiga.
 [excited] Sembilan ribu lima ratus enam!
@@ -47,7 +49,7 @@ Empat naskah untuk satu kali rekam. Simpan satu mp3 per naskah.
 ## 4. 16% × 25 (Kamis 31 Desember)
 
 ```
-[curious] Enam belas persen dari dua puluh lima. Bisa dalam dua detik?
+[curious] Enam belas persen dari dua puluh lima. Bisa jawab dalam dua detik?
 [confident] Tukar saja angkanya. Jadi dua puluh lima persen dari enam belas.
 [confident] Dua puluh lima persen itu seperempat. Enam belas dibagi empat...
 [excited] Empat!

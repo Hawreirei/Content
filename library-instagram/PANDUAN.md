@@ -88,7 +88,7 @@ SKD tinggal sekitar lima minggu, dan dua soal CPNS masuk tiga besar untuk kirima
 
 - [ ] Jawab soal di kartu pembuka dulu, baru contoh lain.
 - [ ] Lewati adegan 'Budi menghitung lama' atau pindahkan ke belakang.
-- [ ] Targetkan 45–60 detik.
+- [ ] Targetkan 60–75 detik, dan diam satu detik sesudah tiap jawaban. 115² (49 detik) terasa terburu-buru.
 
 ### 5. Minta penonton mengirim, bukan hanya berkomentar
 
@@ -127,7 +127,7 @@ Di antara video CPNS, 3,10 atau 3,9 yang soalnya paling pendek juga paling jaran
 
 Kata kunci membantu pencarian, dan hashtag dibatasi lima.
 
-- [ ] Baris pertama: topik yang dicari orang, misalnya 'Cara cepat perkalian 11'.
+- [ ] Baris pertama tetap '43 × 11 dalam 2 detik? Bisa!'. Topik yang dicari orang, misalnya 'Cara cepat perkalian 11', di baris kedua.
 - [ ] 3–5 hashtag, tidak perlu dipindah ke komentar.
 - [ ] Sematkan komentar berisi kunci tantangan setelah 24 jam.
 
@@ -151,18 +151,18 @@ Satu video per hari, 27 Desember sampai 8 Januari, pukul 18.00 WIB (115² pukul 
 | Kamis 7 Jan | 234 : 5 | Umum | komentar |
 | Jumat 8 Jan | 26 × 36 dan 24 × 39: sama? | SKD | kirim |
 
-## Cetakan naskah: 12,5% × 640 (±42 detik)
+## Cetakan naskah: 12,5% × 640 (±51 detik)
 
 | Detik | Narasi | Layar |
 |---|---|---|
-| 0–5 | Dua belas koma lima persen dari enam ratus empat puluh. Bisa dalam dua detik? | Kartu pembuka utuh: TRIK 2 DETIK, 12,5% × 640 = ? |
-| 5–10 | Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja. | 12,5% membalik menjadi 1/8, lalu menjadi : 8 |
-| 10–13 | Enam ratus empat puluh dibagi delapan... delapan puluh! | Kartu hijau 80 |
-| 13–18 | Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh! | Kartu kedua, 240 : 8 = 30 |
-| 18–28 | Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. Jadinya delapan bagian! | Pita 100% dilipat tiga kali: 50, 25, 12,5; lalu dibuka, terlihat 8 kotak |
-| 28–32 | Tapi hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen. | 640 : 4 disilang merah, 1/4 = 25% |
-| 33–39 | Ini berguna untuk TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh. | Kartu TANTANGAN: 37,5% × 240 = ? |
-| 39–40 | Tulis jawabanmu di komentar! | Balon komentar kosong berkedip, lalu stopwatch 2 detik |
+| 0–6 | Dua belas koma lima persen dari enam ratus empat puluh. Bisa jawab dalam dua detik? | Kartu pembuka utuh: TRIK 2 DETIK, 12,5% × 640 = ?, tanpa kalkulator, bisa dalam 2 detik? |
+| 6–11 | Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja. | 12,5% membalik menjadi 1/8, lalu menjadi : 8 |
+| 12–15 | Enam ratus empat puluh dibagi delapan... delapan puluh! | Kartu hijau 80 |
+| 17–22 | Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh! | Kartu kedua, 240 : 8 = 30 |
+| 23–34 | Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. Jadinya delapan bagian! | Pita 100% dilipat tiga kali: 50, 25, 12,5; lalu dibuka, terlihat 8 kotak |
+| 35–40 | Tapi hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen. | 640 : 4 disilang merah, 1/4 = 25% |
+| 41–47 | Ini berguna untuk TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh. | Kartu TANTANGAN: 37,5% × 240 = ? |
+| 48–50 | Tulis jawabanmu di komentar! | Balon komentar kosong berkedip, lalu stopwatch 2 detik |
 
 ## Bank ide
 

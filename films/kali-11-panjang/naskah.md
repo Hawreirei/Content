@@ -1,11 +1,11 @@
 # 342 × 11 dalam 2 detik
 
-Trik 2 Detik, lanjutan 43 × 11. Jadwal: Senin 28 Desember 2026, 18.00 WIB. Perkiraan ±52 detik; kartu jawaban jatuh di detik ±12 dan ucapannya selesai di detik ±14. Laju bicara dihitung dari rekaman 115².
+Trik 2 Detik, lanjutan 43 × 11. Jadwal: Senin 28 Desember 2026, 18.00 WIB. Perkiraan ±64 detik, jawaban pertama selesai di detik ±17. Tempo santai: jeda satu detik sesudah tiap jawaban.
 
 ## Naskah rekaman
 
 ```
-[curious] Tiga ratus empat puluh dua kali sebelas. Bisa dalam dua detik?
+[curious] Tiga ratus empat puluh dua kali sebelas. Bisa jawab dalam dua detik?
 [confident] Tulis dulu ujungnya: tiga... dan dua.
 [confident] Tengahnya, jumlahkan tetangganya. Tiga tambah empat, tujuh. Empat tambah dua, enam.
 [excited] Tiga ribu tujuh ratus enam puluh dua!
@@ -21,16 +21,16 @@ Trik 2 Detik, lanjutan 43 × 11. Jadwal: Senin 28 Desember 2026, 18.00 WIB. Perk
 
 | Detik | Narasi | Layar |
 |---|---|---|
-| 0–4 | Tiga ratus empat puluh dua kali sebelas. Bisa dalam dua detik? | Kartu pembuka utuh sejak frame 1: TRIK 2 DETIK, 342 × 11 = ?, "bisa dalam 2 detik?". Tidak ada teks lain. |
-| 4–7 | Tulis dulu ujungnya: tiga... dan dua. | Angka 3 dan 2 turun dari kartu soal ke dua kotak paling luar. Dua kotak di tengah masih kosong. |
-| 7–12 | Tengahnya, jumlahkan tetangganya. Tiga tambah empat, tujuh. Empat tambah dua, enam. | Busur menghubungkan 3–4, lalu 4–2. Hasilnya jatuh ke kotak kosong: 3 7 6 2. |
-| 12–14 | Tiga ribu tujuh ratus enam puluh dua! | Keempat kotak merapat, lalu kartu hijau 3.762 jatuh menutup baris kedua kartu soal. |
-| 15–22 | Angka panjang juga bisa. Dua belas ribu tiga ratus empat puluh lima kali sebelas: satu, tiga, lima, tujuh, sembilan, lima. | 12.345 × 11. Enam kotak menyala satu per satu mengikuti ucapan: 1 3 5 7 9 5. |
-| 23–26 | Seratus tiga puluh lima ribu tujuh ratus sembilan puluh lima! | Kartu hijau 135.795 jatuh, kamera berguncang. Ini puncak kedua. |
-| 26–32 | Kenapa bisa? Sebelas itu sepuluh tambah satu. Susun ke bawah, dan tiap angka bertemu tetangganya. | 3420 di atas 342, disusun per kolom. Kolom 4 + 3 dan 2 + 4 menyala, hasilnya 3762. |
-| 33–44 | Tapi hati-hati. Dua ratus enam puluh empat kali sebelas: tengahnya delapan, lalu sepuluh. Jangan ditulis sepuluh! Tulis nol, satunya naik ke delapan. Dua ribu sembilan ratus empat! | 2 | 8 | 10 | 4. Kotak 10 dicap SALAH. Angka 1 melompat ke kotak 8, menjadi 9. Hasil 2.904. |
-| 44–48 | Sekarang giliranmu. Lima ratus dua puluh delapan kali sebelas. | Kartu TANTANGAN: 528 × 11 = ? |
-| 48–51 | Kirim ke temanmu, suruh jawab dalam dua detik! | Pesawat kertas terbang ke Ani, lalu stopwatch 2 detik berjalan. |
+| 0–5 | Tiga ratus empat puluh dua kali sebelas. Bisa jawab dalam dua detik? | Kartu pembuka utuh sejak frame 1: TRIK 2 DETIK, 342 × 11 = ?, "tanpa kalkulator, bisa dalam 2 detik?". |
+| 5–8 | Tulis dulu ujungnya: tiga... dan dua. | Angka 3 dan 2 turun dari kartu soal ke dua kotak paling luar. Dua kotak di tengah masih kosong. |
+| 9–14 | Tengahnya, jumlahkan tetangganya. Tiga tambah empat, tujuh. Empat tambah dua, enam. | Busur menghubungkan 3–4, lalu 4–2. Hasilnya jatuh ke kotak kosong: 3 7 6 2. |
+| 15–17 | Tiga ribu tujuh ratus enam puluh dua! | Keempat kotak merapat, lalu kartu hijau 3.762 jatuh menutup baris kedua kartu soal. |
+| 19–27 | Angka panjang juga bisa. Dua belas ribu tiga ratus empat puluh lima kali sebelas: satu, tiga, lima, tujuh, sembilan, lima. | 12.345 × 11. Enam kotak menyala satu per satu mengikuti ucapan: 1 3 5 7 9 5. |
+| 28–32 | Seratus tiga puluh lima ribu tujuh ratus sembilan puluh lima! | Kartu hijau 135.795 jatuh, kamera berguncang. Ini puncak kedua. |
+| 33–40 | Kenapa bisa? Sebelas itu sepuluh tambah satu. Susun ke bawah, dan tiap angka bertemu tetangganya. | 3420 di atas 342, disusun per kolom. Kolom 4 + 3 dan 2 + 4 menyala, hasilnya 3762. |
+| 41–53 | Tapi hati-hati. Dua ratus enam puluh empat kali sebelas: tengahnya delapan, lalu sepuluh. Jangan ditulis sepuluh! Tulis nol, satunya naik ke delapan. Dua ribu sembilan ratus empat! | 4. Kotak 10 dicap SALAH. Angka 1 melompat ke kotak 8, menjadi 9. Hasil 2.904. |
+| 54–59 | Sekarang giliranmu. Lima ratus dua puluh delapan kali sebelas. | Kartu TANTANGAN: 528 × 11 = ? |
+| 59–62 | Kirim ke temanmu, suruh jawab dalam dua detik! | Pesawat kertas terbang ke Ani, lalu stopwatch 2 detik berjalan. |
 
 ## Kunci
 
@@ -44,7 +44,8 @@ Bukti: 342 × 11 = 3.420 + 342.
 ## Caption
 
 ```
-Cara cepat perkalian 11 untuk angka tiga digit ⚡
+342 × 11 dalam 2 detik? Bisa! ⚡
+Cara cepat perkalian 11 untuk angka panjang.
 
 342 × 11 = 3.762, tanpa bersusun:
 1️⃣ Tulis ujungnya: 3 … 2
