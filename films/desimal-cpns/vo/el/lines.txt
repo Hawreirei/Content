@@ -1,0 +1,22 @@
+Dua angka ini, mana yang lebih besar: yang pertama, atau yang kedua? Lagi ramai, dan banyak yang ragu.
+Kalau kamu pilih yang pertama, kemungkinan kamu membacanya tiga koma sepuluh, lalu sepuluh dikira lebih besar dari sembilan.
+Padahal angka di belakang koma dibaca satu per satu: tiga koma satu nol.
+Bandingkan angka pertama di belakang koma: satu lawan sembilan. Jadi yang kedua lebih besar!
+Aturan kedua: nol di ujung kanan tidak mengubah nilai. Tiga koma tujuh nol sama dengan tiga koma tujuh.
+Sekarang soal TIU-nya. Tiga koma tujuh nol kali dua belas koma lima persen, tambah tiga koma satu nol kali tiga puluh tujuh koma lima persen.
+Langkah satu: buang nol di ujung. Jadi tiga koma tujuh dan tiga koma satu.
+Langkah dua: dua belas koma lima persen itu seperdelapan. Tiga puluh tujuh koma lima persen, tiga perdelapan.
+Penyebutnya sama, satukan: tiga koma tujuh tambah tiga kali tiga koma satu, tiga belas.
+Tiga belas per delapan, satu koma enam dua lima.
+A. Nol koma satu enam dua lima. Komanya geser. Coret!
+B. Satu koma enam dua lima. Cocok!
+C. Tiga koma dua lima. Dua belas koma lima persen dianggap seperempat. Coret!
+D. Enam belas koma dua lima. Komanya geser lagi. Coret!
+E. Seratus enam puluh dua koma lima. Lupa persennya. Coret!
+Jawabannya B.
+Hafalkan kelipatan seperdelapan: dua belas koma lima, tiga puluh tujuh koma lima, enam puluh dua koma lima persen.
+Giliranmu! Soalnya di layar. Tulis hurufnya di komentar.
+Follow, kalau mau trik cepat soal CPNS lainnya!
+Trik seperdelapan ini ada di Tips dan Trik TIU SKORIN, lengkap dengan Drill Kilat.
+Kalau mau belajar persiapan CPNS, pakai SKORIN.
+Sekarang coba lagi, sepuluh detik saja.
