@@ -62,3 +62,13 @@ function latarPanjang() { // panorama untuk kamera yang ikut berenang; garis air
   for (const d of [330, 1130]) for (const [x, y, q, a] of [[213, 560, 70, .32], [297, 560, 55, .3], [349, 575, 60, .34], [425, 560, 70, .3]]) kilau(c, x + d, y, q, a); for (const d of [90, 980]) kilau(c, d + 6, 449, 46, .6);
   untaian(c, [[[96, 455], [461, 500], 26], [[792, 503], [986, 455], 20], [[986, 455], [1261, 500], 22]]); p(0, x => tepian(x, -10, 1700)); return c.canvas;
 }
+function latarAtas() { // tepi kolam dari atas: tajuk pohon, pot, kursi
+  const c = kanvas(1080, 1920); c.save(); c.shadowColor = "rgba(4,6,30,.6)"; c.shadowBlur = 40; c.shadowOffsetX = 18; c.shadowOffsetY = 28; c.restore();
+  const T = (sd, x, y, r) => { c.fillStyle = "rgba(4,6,30,.35)"; c.beginPath(); c.arc(x + 22, y + 34, r * .98, 0, TAU); c.fill(); c.save(); c.translate(x, y); c.scale(2.2, 2.2); rimbun(c, sd, 0, 0, r / 2.2, r / 2.2, "#1b1a4e", "#4a3b86"); rimbun(c, sd + 1, -r * .08, -r * .10, r / 3.2, r / 3.2, "#262363", "#5c4a98"); c.restore(); };
+  
+  // di dek bawah: dua kursi santai, handuk, dua pasang sandal (kuning Uka, jingga Hariri)
+  const kotak = (x, y, w, h, r, warna, a = 0) => { c.save(); c.translate(x, y); c.rotate(a); c.shadowColor = "rgba(4,6,30,.55)"; c.shadowBlur = 16; c.shadowOffsetX = 9; c.shadowOffsetY = 13; c.fillStyle = warna; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, r); c.fill(); c.restore(); };
+  for (const [x, a, h] of [[395, -.05, "#c9a02e"], [690, .06, "#c9694a"]]) { c.save(); c.translate(x, 1790); c.rotate(a); kotak(0, 0, 118, 244, 12, "#50448f"); c.fillStyle = "#3a3074"; for (let i = 0; i < 11; i++) c.fillRect(-50, -112 + i * 21, 100, 5); kotak(0, 34, 92, 150, 8, h); c.fillStyle = "rgba(255,240,225,.45)"; c.fillRect(-46, 78, 92, 7); c.fillRect(-46, 90, 92, 4); kotak(0, -84, 86, 44, 16, "#a9a0d8"); c.restore(); }
+  for (const [x, y, a, h] of [[506, 1668, -.12, "#e0b53a"], [584, 1674, .10, "#e07a54"]]) for (const q of [-1, 1]) { c.save(); c.translate(x + q * 12, y); c.rotate(a + q * .10); kotak(0, 0, 17, 42, 8.5, h); c.strokeStyle = "#1b1a4e"; c.lineWidth = 3; c.beginPath(); c.moveTo(-7, 0); c.lineTo(0, -10); c.lineTo(7, 0); c.stroke(); c.restore(); }
+  T(61, 1020, 520, 150); T(65, 30, 1660, 170); T(69, 1050, 1760, 190); return c.canvas;
+}

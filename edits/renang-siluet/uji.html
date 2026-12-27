@@ -1,0 +1,7 @@
+<body style="margin:0"><canvas id=c width=1800 height=1500></canvas><script src="tokoh.js"></script><script src="tokoh2.js"></script><script>
+const c=document.getElementById('c').getContext('2d');c.fillStyle='#1c9fb0';c.fillRect(0,0,1800,1500);
+const pg=(i,j,A)=>{c.save();c.beginPath();c.rect(i*600,j*500,600,500);c.clip();c.translate(i*600-20,j*500-420);c.scale(1.08,1.08);c.fillStyle='#8a3a70';c.fillRect(0,300,576,352);A.forEach(a=>a.badan());bibir(c,0,620,()=>A.forEach(a=>{a.badan()}));A.forEach(a=>a.atas());c.restore()};
+pg(0,0,[ukaMuncul(c,288,.9,0,0)]);pg(1,0,[ukaMuncul(c,288,1.6,1,1)]);pg(2,0,[ukaMenunggu(c,440,.3),hariri(c,215,1.1,'dadah')]);
+pg(0,1,[ukaMenunggu(c,120,.6,1),hariri(c,365,.9,'lap',.2)]);pg(1,1,[ukaMenunggu(c,120,.6,1),hariri(c,365,1.9,'lap',.9)]);pg(2,1,[ukaMenang(c,130,.8),hariri(c,400,.95,'ngos')]);
+for(let i=0;i<8;i++){dariAtas(c,i%2?'hariri':'uka',130+i*215,1230,330,i/8,0)}
+</script>
