@@ -19,3 +19,5 @@ Di jarak.
 [cheerfully] Di akun ini, kita bahas matematika.
 [pause]
 Dari soal cerita... trik hitung... pecahan... sampai logika.
+[pause]
+[warmly] Ikuti, ya.

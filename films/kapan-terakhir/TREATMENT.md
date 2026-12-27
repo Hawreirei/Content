@@ -1,4 +1,4 @@
-# Kapan terakhir (36,5 dtk, 9:16, loop)
+# Kapan terakhir (38 dtk, 9:16, loop)
 
 **Pesan:** matematika selalu ada di dalam hidup kita; kita hanya menyebutnya "hidup".
 **Kejutan:** pertanyaan "kapan terakhir kali kamu pakai matematika?" dijawab "barusan", karena mengira-ngira *kapan* berarti menaksir selisih waktu: sekarang − dulu.
@@ -19,7 +19,8 @@
 | 23,5–26,75 | H-I-D-U-P: jam 90°, layang-layang ⟂, biji 137,5°, busur payung, simetri kupu-kupu | Hidup. |
 | 26,75–29,5 | Hening, bintang {5/2}: hurufnya disusun supaya garisnya mengeja h → i → d → u → p, lalu menutup ke h | (tanpa suara) |
 | 29,5–35 | Pengenalan akun: bintang mengecil ke atas, host melambai, 4 topik masuk satu per satu, nama akun menebal | Di akun ini, kita bahas matematika. Dari soal cerita, trik hitung, pecahan, sampai logika. |
-| 35–36,5 | Bintang kembali, huruf menjadi KAPAN dan ditahan 0,5 dtk | (tanpa suara) |
+| 35–36,5 | Topik keluar, tombol merah "ikuti, ya!" + panah ke nama akun | Ikuti, ya. |
+| 36,5–38 | Bintang kembali, huruf menjadi KAPAN dan ditahan 0,5 dtk | (tanpa suara) |
 
 **Lama baca:** `node render.mjs --baca` mengukur berapa lama tiap teks utuh di layar. Patokan kita: 15 huruf per detik sejak kata pertama, dan utuh minimal 0,8 dtk. Versi 30 detik gagal di 6 teks (paling parah "sekarang − dulu = ?", 0,7 dtk); versi ini lolos semua. Teks merah tidak dipakai di atas kuning (kontras 2,2 : 1).
 
@@ -29,7 +30,7 @@
 
 **Pengenalan akun** diminta kreator. Letaknya sesudah hening supaya kejutan "hidup" tidak terpotong, dan sebelum huruf runtuh supaya loop tetap utuh. Keempat topik sudah punya film di `films/`, jadi bukan janji kosong.
 
-**Beda dari STYLE.md rumah:** tanpa kartu TANTANGAN/KOMENTAR karena akan memutus loop (ajakan pindah ke caption), tanpa kotak caption karena narasinya sudah menjadi gambar, watermark baru muncul di 9,8 dtk supaya tidak menimpa wajah host.
+**Beda dari STYLE.md rumah:** tanpa kartu TANTANGAN/KOMENTAR karena akan memutus loop (gantinya ajakan singkat "ikuti, ya!" 1,5 dtk di ujung pengenalan akun, diminta kreator), tanpa kotak caption karena narasinya sudah menjadi gambar, watermark baru muncul di 9,8 dtk supaya tidak menimpa wajah host.
 
 ## Bangun ulang
 ```

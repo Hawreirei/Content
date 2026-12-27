@@ -1,5 +1,5 @@
-// "Kapan terakhir" — 36,5 dtk, 24 fps, 120 BPM (1 ketuk = 12 frame). Semua waktu film ada di T; mix.py membaca T yang sama dari berkas ini.
-const W = 1080, H = 1920, FPS = 24, DUR = 36.5;
+// "Kapan terakhir" — 38 dtk, 24 fps, 120 BPM (1 ketuk = 12 frame). Semua waktu film ada di T; mix.py membaca T yang sama dari berkas ini.
+const W = 1080, H = 1920, FPS = 24, DUR = 38;
 const T = {
   q: [0, .5, 1, 1.25, 1.5, 2], fokus: 3.5, iris: 4,             // Kapan / terakhir / kali / kamu / pakai / matematika?
   barusan: 4.5, ingat: [6, 6.25, 6.5, 7], rumus: 7.25, buka: 9, // Barusan. / Waktu kamu mengira-ngira "kapan". / sekarang - dulu
@@ -7,7 +7,7 @@ const T = {
   kata: [13, 16, 18.5], putar: [15.5, 18],                      // di takaran. / di irama. / di jarak.
   jari: [21, 21.5, 22, 22.5, 23],                               // Selama / ini / kamu / menyebutnya / (5)
   hidup: [23.5, 24, 24.5, 25, 25.5], hening: 26.75, star5: 27, eja: .4,
-  intro: 29.5, akun: [29.5, 30.25, 30.75], topik: [31.5, 32.25, 33, 33.75], keluar: 34.95, runtuh: 35.25,   // Di akun ini / kita bahas / matematika. + 4 topik
+  intro: 29.5, akun: [29.5, 30.25, 30.75], topik: [31.5, 32.25, 33, 33.75], ajak: 35, keluar: 36.45, runtuh: 36.75,   // Di akun ini / kita bahas / matematika. + 4 topik / ikuti, ya!
 };
 const KATA = [['kopi', 'di takaran.'], ['musik', 'di irama.'], ['bola', 'di jarak.']];
 const FLIP = [['jam', C.paper, C.ink, C.red], ['layang', C.ink, C.cream, C.red], ['bunga', C.red, C.ink, C.cream], ['payung', C.yellow, C.ink, C.red], ['kupu', C.ink, C.cream, C.red]];
@@ -189,9 +189,12 @@ function sIntro(t, f) {
   g.save(); g.translate(752, H + 18 + 1100 * (1 - a) + 1200 * z); g.rotate(.022 * Math.sin((t - T.intro) * Math.PI * 2)); g.drawImage(im, -w / 2, -h - 10 * beat, w, h); g.restore();
   g.save(); g.translate(-1100 * z, 0);
   [['di akun ini', C.ink], ['kita bahas', C.ink], ['matematika.', C.red]].forEach(([s, c], i) => { const k = prog(t, T.akun[i], .16); if (k > 0) text(s, 80 - 40 * (1 - outBack(k)), 700 + i * 128, 132, c, { a: k }); });
-  TOPIK.forEach(([s, m], i) => { const k = prog(t, T.topik[i], .22); if (k <= 0) return; const W0 = wid(s, 52) + 124, y = 1070 + i * 104, q = outBack(k);
-    g.save(); g.translate(80, y); g.rotate([-.018, .014, -.01, .018][i]); g.scale(q, q); g.beginPath(); g.roundRect(0, -42, W0, 84, 42); g.fillStyle = C.ink; g.fill(); text(s, 94, 17, 52, C.cream);
+  TOPIK.forEach(([s, m], i) => { const k = prog(t, T.topik[i], .22), o = inQuad(prog(t, T.ajak - .2 + i * .03, .16)); if (k <= 0 || o >= 1) return; const W0 = wid(s, 52) + 124, y = 1070 + i * 104, q = outBack(k);
+    g.save(); g.translate(80 - 620 * o, y); g.rotate([-.018, .014, -.01, .018][i]); g.scale(q, q); g.beginPath(); g.roundRect(0, -42, W0, 84, 42); g.fillStyle = C.ink; g.fill(); text(s, 94, 17, 52, C.cream);
     if (m === '⇒') { pl(g, [[34, -8], [66, -8]], 1, C.red, 7); pl(g, [[34, 8], [66, 8]], 1, C.red, 7); pl(g, [[58, -22], [78, 0], [58, 22]], 1, C.red, 7); } else label(g, m, 56, 2, 74, 1, C.red); g.restore(); });
+  const aj = prog(t, T.ajak, .22); if (aj > 0) { const s = 'ikuti, ya!', w = wid(s, 70) + 84, q = outBack(aj) * (1 + .035 * Math.exp(-((t - T.ajak) % .5) * 9));   // ajakan: panahnya menunjuk nama akun
+    g.save(); g.translate(80 + w / 2, 1185); g.rotate(-.03); g.scale(q, q); g.beginPath(); g.roundRect(-w / 2, -60, w, 120, 60); g.fillStyle = C.red; g.fill(); text(s, -w / 2 + 42, 24, 70, C.cream); g.restore();
+    const p = prog(t, T.ajak + .2, .3); pl(g, [[232, 1278], [226, 1350], [262, 1424], [330, 1474]], p, C.ink, 11); if (p >= 1) pl(g, [[272, 1488], [336, 1478], [318, 1416]], 1, C.ink, 11); }
   g.restore();
 }
 function scene(t, f) {
@@ -200,7 +203,7 @@ function scene(t, f) {
   else if (t < K[0]) sRing(t, f); else if (t < P[0]) sKata(0, t, f); else if (t < K[1]) sPutar(t, P[0], 'musik', f); else if (t < P[1]) sKata(1, t, f); else if (t < K[2]) sPutar(t, P[1], 'bola', f); else if (t < T.jari[0]) sKata(2, t, f);
   else if (t < T.hidup[0]) sJari(t, f); else if (t < T.hening) sHidup(t, f); else sHening(t, f);
 }
-function wm(t) { const a = .4 * smooth(prog(t, T.ring + .3, .6)) * (1 - smooth(prog(t, T.keluar - .05, .3))) * (1 + 1.5 * smooth(prog(t, T.intro, .4))); if (a <= 0) return; X.save(); X.globalAlpha = a; X.font = '40px Lilita'; X.letterSpacing = '10px'; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 7; X.strokeStyle = C.cream; X.fillStyle = C.ink; X.strokeText('HAWREIREI', W / 2 + 5, 1530); X.fillText('HAWREIREI', W / 2 + 5, 1530); X.restore(); }
+function wm(t) { const a = .4 * smooth(prog(t, T.ring + .3, .6)) * (1 - smooth(prog(t, T.keluar - .05, .3))) * (1 + 1.5 * smooth(prog(t, T.intro, .4))); if (a <= 0) return; X.save(); X.globalAlpha = Math.min(1, a); const n = t >= T.ajak + .5 ? 1 + .16 * Math.exp(-(t - T.ajak - .5) * 7) : 1; X.translate(545, 1516); X.scale(n, n); X.translate(-545, -1516); X.font = '40px Lilita'; X.letterSpacing = '10px'; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 7; X.strokeStyle = C.cream; X.fillStyle = C.ink; X.strokeText('HAWREIREI', W / 2 + 5, 1530); X.fillText('HAWREIREI', W / 2 + 5, 1530); X.restore(); }
 function finish(f, blur, t) {
   X.drawImage(L, 0, 0);                                        // alas tanpa filter: tepi blur tidak bocor ke frame sebelumnya
   X.filter = `url(#r${(f >> 1) % 4})` + (blur > .4 ? ` blur(${blur.toFixed(1)}px)` : ''); X.drawImage(L, -16, -28, W + 32, H + 56); X.filter = 'none'; wm(t);
