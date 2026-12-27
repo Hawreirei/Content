@@ -1,17 +1,17 @@
-// "Kapan terakhir" — 30 dtk, 24 fps, 120 BPM (1 ketuk = 12 frame). Semua waktu film ada di T; mix.py membaca T yang sama dari berkas ini.
-const W = 1080, H = 1920, FPS = 24, DUR = 30;
+// "Kapan terakhir" — 36,5 dtk, 24 fps, 120 BPM (1 ketuk = 12 frame). Semua waktu film ada di T; mix.py membaca T yang sama dari berkas ini.
+const W = 1080, H = 1920, FPS = 24, DUR = 36.5;
 const T = {
-  q: [0, .5, 1, 1.25, 1.5, 2], fokus: 3, iris: 3.5,            // Kapan / terakhir / kali / kamu / pakai / matematika?
-  barusan: 4, ingat: [5.5, 5.75, 6, 6.5], buka: 7.5,            // Barusan. / Waktu kamu mengira-ngira "kapan".
-  ring: 8, selalu: 9.5, star: 8.25, hop: .25,                   // Matematika / selalu ada.   (bintang {10/3}: 10 lompatan)
-  kata: [11, 13, 15], putar: [12.5, 14.5],                      // di takaran. / di irama. / di jarak.
-  jari: [17, 17.5, 18, 18.5, 19],                               // Selama / ini / kamu / menyebutnya / (5)
-  hidup: [19.5, 19.75, 20, 20.25, 20.5], hening: 21.25, star5: 21.6,
-  intro: 23.5, akun: [23.5, 24.25, 24.75], topik: [25.5, 26.25, 27, 27.75], keluar: 28.95, runtuh: 29.25,   // Di akun ini / kita bahas / matematika. + 4 topik
+  q: [0, .5, 1, 1.25, 1.5, 2], fokus: 3.5, iris: 4,             // Kapan / terakhir / kali / kamu / pakai / matematika?
+  barusan: 4.5, ingat: [6, 6.25, 6.5, 7], rumus: 7.25, buka: 9, // Barusan. / Waktu kamu mengira-ngira "kapan". / sekarang - dulu
+  ring: 9.5, selalu: 11, star: 9.75, hop: .25,                  // Matematika / selalu ada.   (bintang {10/3}: 10 lompatan)
+  kata: [13, 16, 18.5], putar: [15.5, 18],                      // di takaran. / di irama. / di jarak.
+  jari: [21, 21.5, 22, 22.5, 23],                               // Selama / ini / kamu / menyebutnya / (5)
+  hidup: [23.5, 24, 24.5, 25, 25.5], hening: 26.75, star5: 27, eja: .4,
+  intro: 29.5, akun: [29.5, 30.25, 30.75], topik: [31.5, 32.25, 33, 33.75], keluar: 34.95, runtuh: 35.25,   // Di akun ini / kita bahas / matematika. + 4 topik
 };
 const KATA = [['kopi', 'di takaran.'], ['musik', 'di irama.'], ['bola', 'di jarak.']];
 const FLIP = [['jam', C.paper, C.ink, C.red], ['layang', C.ink, C.cream, C.red], ['bunga', C.red, C.ink, C.cream], ['payung', C.yellow, C.ink, C.red], ['kupu', C.ink, C.cream, C.red]];
-const BLUR = [[.12, 9], [.5, 6], [1, 6], [1.5, 7], [2, 18], [3.98, 22], [5.5, 9], [8, 14], [11, 16], [12.5, 14], [13, 16], [14.5, 14], [15, 12], [17, 14], [19.5, 9], [20, 7], [21.25, 20], [23.5, 9], [29.4, 6]];
+const BLUR = [[.12, 9], [.5, 6], [1, 6], [1.5, 7], [2, 18], [T.barusan - .02, 22], [T.ingat[0], 9], [T.ring, 14], [T.kata[0], 16], [T.putar[0], 14], [T.kata[1], 16], [T.putar[1], 14], [T.kata[2], 12], [T.jari[0], 14], [T.hidup[0], 9], [T.hidup[2], 7], [T.hening, 20], [T.intro, 9], [T.runtuh + .15, 6]];
 
 const cv = document.getElementById('c'), X = cv.getContext('2d'), L = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = L.getContext('2d');
 const F = s => `800 ${s}px Jakarta`, IMG = {}, noise = [];
@@ -19,11 +19,13 @@ document.getElementById('defs').innerHTML = [0, 1, 2, 3].map(i => `<filter id="r
 
 function fill(col, t = 0) {
   g.fillStyle = col; g.fillRect(0, 0, W, H);
-  const lx = 640 + 160 * Math.sin(t * .5), ly = 620 + 120 * Math.cos(t * .4), r = g.createRadialGradient(lx, ly, 100, lx, ly, 1500);
+  const lx = 640 + 160 * Math.sin(t * 3 * TAU / DUR), ly = 620 + 120 * Math.cos(t * 2 * TAU / DUR), r = g.createRadialGradient(lx, ly, 100, lx, ly, 1500);
   const dark = col === C.ink; r.addColorStop(0, dark ? 'rgba(255,240,220,.05)' : 'rgba(255,255,255,.35)'); r.addColorStop(1, dark ? 'rgba(0,0,0,.35)' : 'rgba(40,30,20,.24)'); g.fillStyle = r; g.fillRect(0, 0, W, H);
 }
+const log = (s, x, y, size, a, w = 0) => { if (!window.__TXT) return; const m = g.getTransform(), z = Math.hypot(m.a, m.b); window.__TXT.push({ s, x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, px: size * z, w: w * z, a }); };   // dibaca baca.mjs
 function text(s, x, y, size, col, o = {}) {
-  g.save(); g.globalAlpha *= o.a ?? 1; g.font = F(size); g.letterSpacing = -.04 * size + 'px'; g.wordSpacing = .1 * size + 'px'; g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = col;
+  g.save(); g.globalAlpha *= o.a ?? 1; g.font = F(size); g.letterSpacing = -.04 * size + 'px'; g.wordSpacing = .1 * size + 'px'; g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = col; if (o.tepi) { g.strokeStyle = o.tepi; g.lineWidth = 34; g.lineJoin = 'round'; g.strokeText(s, x, y); g.restore(); return; }
+  log(s, x - (o.align ? g.measureText(s).width / 2 : 0), y, size, g.globalAlpha, g.measureText(s).width);
   if (o.sy || o.sx || o.rot) { g.translate(x, y); g.rotate(o.rot || 0); g.scale(o.sx || 1, o.sy || 1); g.fillText(s, 0, 0); } else g.fillText(s, x, y);
   g.restore();
 }
@@ -59,7 +61,7 @@ function cam(z, fx, fy) { g.translate(540, 800); g.scale(z, z); g.translate(-fx,
 function qCam(t) {
   const c = i => [QL[i].x + QL[i].w / 2, lineY(i) - QS * .3], K = [[0, 820 / QL[0].w, ...c(0)], [.5, 860 / QL[1].w, ...c(1)], [1, 860 / QL[2].w, ...c(2)], [1.5, 660 / QL[3].w, ...c(3)], [2, 1, 540, lineY(2) + 20]];
   let i = K.findLastIndex(k => t >= k[0] - .07); i = Math.max(i, 0); if (!i) return K[0].slice(1).map((v, j) => j ? v : v * (1 + t * .05));
-  const e = outExpo(prog(t, K[i][0] - .07, .38)); return [1, 2, 3].map(j => lerp(K[i - 1][j], K[i][j], e) * (j === 1 ? 1 + .02 * prog(t, K[i][0], i === 4 ? 2 : .5) : 1));
+  const e = outExpo(prog(t, K[i][0] - .07, .38)); return [1, 2, 3].map(j => lerp(K[i - 1][j], K[i][j], e) * (j === 1 ? 1 + .02 * prog(t, K[i][0], i === 4 ? 2.5 : .5) : 1));
 }
 const DOOD = [['+', 170, 215, 190], ['=', 860, 330, 170], ['÷', 880, 1265, 190], ['×', 170, 1290, 190], ['π', 500, 180, 150], ['%', 540, 1290, 170], ['½', 880, 640, 150], ['√', 330, 1420, 160], ['x²', 730, 1430, 150], ['°', 720, 215, 170]];
 function sym(s, x, y, size, col, a) {
@@ -81,7 +83,7 @@ function sQ(t, f) {
     if (t < 2.1) { g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(x - 14, y0, (w + 28) * e, y1 - y0); for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { g.fillStyle = C.paper; const px = x - 14 + (w + 28) * e * a, py = lerp(y0, y1, b); g.fillRect(px - 8, py - 8, 16, 16); g.strokeRect(px - 8, py - 8, 16, 16); } } }
   if (t >= T.q[5]) text('matematika?', QL[4].x, lineY(4), QS, C.ink);
   g.restore();
-  if (t >= 2) { const o = outExpo(prog(t, 2, .5)), out = inQuad(prog(t, 2.85, .4)); if (out < 1) DOOD.forEach(([s, x, y, z], i) => { const a = Math.sin(t * 2 + i) * .12 + (1 - o) * 3; sym(s, lerp(540, x, o) + out * (x - 540) * 1.6, lerp(800, y, o) + out * (y - 800) * 1.2, z * (.5 + .5 * o), i % 3 === 1 ? C.red : C.ink, a); }); }
+  if (t >= 2) { const o = outExpo(prog(t, 2, .5)), out = inQuad(prog(t, T.fokus - .15, .4)); if (out < 1) DOOD.forEach(([s, x, y, z], i) => { const a = Math.sin(t * 2 + i) * .12 + (1 - o) * 3; sym(s, lerp(540, x, o) + out * (x - 540) * 1.6, lerp(800, y, o) + out * (y - 800) * 1.2, z * (.5 + .5 * o), i % 3 === 1 ? C.red : C.ink, a); }); }
   const k = prog(t, T.fokus, .45), kx = 540 + (QL[0].x + QL[0].w / 2 - fx) * z, ky = 800 + (lineY(0) - QS * .27 - fy) * z;
   if (k > 0) pl(g, loopy(kx, ky, QL[0].w * .66 * z, QS * .68 * z, 3, 11 + (f >> 2) % 2, .06), k, C.red, 9);
   if (t >= T.iris) { const e = prog(t, T.iris, .46), r = 1700 * (1 - inQuad(e) * .4 - .6 * outExpo(e * .7)) * (1 - e ** 6); g.save(); g.beginPath(); g.rect(0, 0, W, H); g.arc(kx, ky, Math.max(0, r), 0, TAU, true); g.fillStyle = C.ink; g.fill('evenodd'); g.beginPath(); g.arc(kx, ky, Math.max(0, r), 0, TAU); g.strokeStyle = C.red; g.lineWidth = 26; g.stroke(); g.restore(); }
@@ -92,28 +94,28 @@ function head(n, t, t0) { const im = IMG[n], e = outBack(prog(t, t0, .34), 1.6),
 function sBarusan(t, f) {
   fill(C.ink, t);
   if (t < T.ingat[0]) {
-    if (f < 98) spiky(540, 1350, 1100, 500, 11, .2 + f, C.red); else if (t < 4.5) burst(540, 1330, 560 + 500 * outExpo(prog(t, 4.08, .4)), 700 + 620 * outExpo(prog(t, 4.08, .4)), 17, C.red, 14 * (1 - prog(t, 4.1, .4)), 5);
-    head('kaget', t, 4); const e = prog(t, 4, .2), w = wid('barusan.', 212); text('barusan.', 80, 520, 212, C.cream); g.fillStyle = C.cream; const cw = lerp(w, 12, outExpo(e)); if (t < 5.1 && (t < 4.4 || f % 12 < 7)) g.fillRect(e < 1 ? 80 + w - cw + 14 * e : 80 + w + 18, 350, cw, 190);
+    const b0 = T.barusan; if (f < b0 * 24 + 2) spiky(540, 1350, 1100, 500, 11, .2 + f, C.red); else if (t < b0 + .5) burst(540, 1330, 560 + 500 * outExpo(prog(t, b0 + .08, .4)), 700 + 620 * outExpo(prog(t, b0 + .08, .4)), 17, C.red, 14 * (1 - prog(t, b0 + .1, .4)), 5);
+    head('kaget', t, b0); const e = prog(t, b0, .2), w = wid('barusan.', 212); text('barusan.', 80, 520, 212, C.cream); g.fillStyle = C.cream; const cw = lerp(w, 12, outExpo(e)); if (t < b0 + 1.1 && (t < b0 + .4 || f % 12 < 7)) g.fillRect(e < 1 ? 80 + w - cw + 14 * e : 80 + w + 18, 350, cw, 190);
     return;
   }
-  head('mikir', t, 5.5); const S = 128;
+  head('mikir', t, T.ingat[0]); const S = 128;
   ['waktu', 'kamu', 'mengira-ngira', '“kapan”.'].forEach((s, i) => { if (t < T.ingat[i]) return; const x = i === 1 ? 80 + wid('waktu ', S) : 80, y = [250, 250, 385, 520][i]; text(s, x, y, S, i === 3 ? C.red : C.cream); });
-  const k = prog(t, 5.6, .5), [x, y] = CLK, r = 122; if (k > 0) {
-    pl(g, arcPts(x, y, r, -Math.PI / 2, -Math.PI / 2 + TAU * 1.03, 60), k, C.red, 11); const back = 1 - outExpo(prog(t, 5.7, 1.3)), a0 = -Math.PI / 2;
+  const k = prog(t, T.ingat[0] + .1, .5), [x, y] = CLK, r = 122; if (k > 0) {
+    pl(g, arcPts(x, y, r, -Math.PI / 2, -Math.PI / 2 + TAU * 1.03, 60), k, C.red, 11); const back = 1 - outExpo(prog(t, T.ingat[0] + .2, 1.3)), a0 = -Math.PI / 2;
     for (let i = 0; i < 12; i++) if (k > i / 12) { const a = i * TAU / 12; pl(g, [[x + r * .82 * Math.cos(a), y + r * .82 * Math.sin(a)], [x + r * .7 * Math.cos(a), y + r * .7 * Math.sin(a)]], 1, C.red, 7); }
     const m = a0 + back * TAU * 5, hh = back * TAU * 5 / 12; pl(g, [[x, y], [x + 86 * Math.cos(m), y + 86 * Math.sin(m)]], 1, C.cream, 10); pl(g, [[x, y], [x + 56 * Math.cos(hh), y + 56 * Math.sin(hh)]], 1, C.cream, 10);
   }
-  label(g, 'sekarang − dulu = ?', 352, 628, 62, prog(t, 6.75, .25), C.red);
+  label(g, 'sekarang − dulu = ?', 470, 742, 96, prog(t, T.rumus, .2), C.red); const gk = prog(t, T.rumus + .35, .3); pl(g, [[120, 806], [480, 794], [830, 788]], gk, C.red, 8);
 }
 // ------------------------------------------------------------ cincin benda + bintang {10/3}
 const RC = [540, 800], RR = 372, ORDER = Array.from({ length: 11 }, (_, k) => 3 * k % 10);
 const ringPos = (i, rot, R = RR, tilt = 1) => { const a = -Math.PI / 2 + i * TAU / 10 + rot; return [RC[0] + R * Math.cos(a), RC[1] + R * Math.sin(a) * tilt]; };
 function sRing(t, f) {
-  fill(C.paper, t); const rot = -.10 * (t - 8) - 1.2 * inQuad(prog(t, 10.8, .25)) , jx = outBack(prog(t, 8, .4), 1.3);
-  const pos = i => { const p = ringPos(i, rot, RR * (i ? outBack(prog(t, 8 + i * .03, .4), 1.5) : 1)); return i ? p : [lerp(CLK[0], p[0], jx), lerp(CLK[1], p[1], jx)]; };
-  const nDone = (t - T.star) / T.hop, col = f >= 258 && f < 260 ? C.yellow : C.red;
+  fill(C.paper, t); const r0 = T.ring, r9 = T.star + 10 * T.hop, rot = -.10 * (t - r0) - 1.2 * inQuad(prog(t, T.kata[0] - .2, .2)), jx = outBack(prog(t, r0, .4), 1.3);
+  const pos = i => { const p = ringPos(i, rot, RR * (i ? outBack(prog(t, r0 + i * .03, .4), 1.5) : 1)); return i ? p : [lerp(CLK[0], p[0], jx), lerp(CLK[1], p[1], jx)]; };
+  const nDone = (t - T.star) / T.hop, col = f >= r9 * 24 && f < r9 * 24 + 2 ? C.yellow : C.red;
   if (nDone > 0) { const pts = []; for (let k = 0; k <= Math.min(10, Math.floor(nDone)); k++) pts.push(pos(ORDER[k])); if (nDone < 10) { const k = Math.floor(nDone), a = pos(ORDER[k]), b = pos(ORDER[k + 1]), e = outExpo((nDone - k) * 1.05); pts.push([lerp(a[0], b[0], e), lerp(a[1], b[1], e)]); } if (nDone >= 10) { g.beginPath(); pts.forEach(p => g.lineTo(...p)); g.fillStyle = 'rgba(239,59,29,.22)'; g.fill('evenodd'); } pl(g, pts, 1, C.red, nDone >= 10 ? 13 : 9); }
-  RING.forEach((n, i) => { const land = T.star + T.hop * (i ? ORDER.indexOf(i) : 0), hit = t - land, bump = hit >= 0 ? .28 * Math.exp(-hit * 9) : 0, all = t >= 10.75 ? .22 * Math.exp(-(t - 10.75) * 8) : 0, [x, y] = pos(i), s = (i ? outBack(prog(t, 8 + i * .03, .35)) : lerp(1.7, 1, prog(t, 8, .4))) * .80;
+  RING.forEach((n, i) => { const land = T.star + T.hop * (i ? ORDER.indexOf(i) : 0), hit = t - land, bump = hit >= 0 ? .28 * Math.exp(-hit * 9) : 0, all = t >= r9 ? .22 * Math.exp(-(t - r9) * 8) : 0, [x, y] = pos(i), s = (i ? outBack(prog(t, r0 + i * .03, .35)) : lerp(1.7, 1, prog(t, r0, .4))) * .80;
     if (hit >= 0 && hit < .2) burst(x, y, 95 + 200 * hit, 130 + 330 * hit, 9, C.red, 8, i + 3);
     if (hit >= 0 && hit < .09) { g.fillStyle = C.yellow; g.beginPath(); g.arc(x, y, 118, 0, TAU); g.fill(); }
     obj(g, n, x, y, s * (1 + bump + all), { rot: .05 * Math.sin(t * 2 + i) + bump * .6, k: prog(t, land, .3), t }); });
@@ -131,9 +133,9 @@ function sKata(i, t, f) {
   if (i === 2) return sBola(t, u, f);
   const bg = i ? C.yellow : C.ink, line = i ? C.ink : C.cream, fr = f - Math.round(t0 * 24); fill(fr === 0 ? C.red : bg, t);
   const R = 640 * outExpo(prog(u, 0, .35)) * (1 - .25 * prog(u, .3, 1.2)); spiky(540, 720, R, R * .52, 9, u * .35, i ? C.cream : C.yellow);
-  const e = outBack(prog(u, .02, .36), 1.8); obj(g, n, 540 + (i ? 0 : 30), 730, 2.75 * (1 + .03 * u), { sx: Math.max(.05, e), rot: -.05 + .05 * Math.sin(u * 3), line: C.ink, k: prog(u, .3, .5), t, math: C.red });
-  const w = wid(s, 160); text(s, 90, 1250, 160, line); const cw = lerp(w, 12, outExpo(prog(u, 0, .22))); if (u < .9 && (u < .3 || f % 12 < 7)) { g.fillStyle = line; g.fillRect(u < .22 ? 90 + w - cw : 90 + w + 16, 1125, cw, 145); }
-  label(g, i ? '4 ketuk, berulang' : '1 gram kopi, 15 gram air', i ? 330 : 440, 1345, 74, prog(u, .5, .25), C.red);
+  const e = outBack(prog(u, .02, .36), 1.8); obj(g, n, 540 + (i ? 0 : 52), 730, 2.75 * (1 + .015 * u), { sx: Math.max(.05, e), rot: -.05 + .05 * Math.sin(u * 3), line: C.ink, k: prog(u, .3, .5), t, math: C.red });
+  const w = wid(s, 160); if (!i) text(s, 90, 1250, 160, line, { tepi: bg }); text(s, 90, 1250, 160, line); const cw = lerp(w, 12, outExpo(prog(u, 0, .22))); if (u < .9 && (u < .3 || f % 12 < 7)) { g.fillStyle = line; g.fillRect(u < .22 ? 90 + w - cw : 90 + w + 16, 1125, cw, 145); }
+  label(g, i ? '4 ketuk, berulang' : '1 gram kopi, 15 gram air', i ? 330 : 440, 1345, 74, prog(u, .35, .2), i ? C.ink : C.red);
 }
 function sBola(t, u, f) {
   fill(C.paper, t); const x0 = 130, x1 = 880, y0 = 1010, top = 430, e = clamp(u / 1.15), px = q => lerp(x0, x1, q), py = q => y0 - 4 * (y0 - top) * q * (1 - q);
@@ -144,7 +146,7 @@ function sBola(t, u, f) {
   if (land > 0 && land < .2) burst(x1, y0 + 80, 100 + 200 * land, 150 + 330 * land, 9, C.red, 8, 8);
   if (land > 0) { const k = prog(land, 0, .3), y = y0 + 128; pl(g, [[x1, y], [x0, y]], k, C.red, 9); for (const x of [x0, x1]) pl(g, [[x, y - 20], [x, y + 20]], x === x1 ? 1 : prog(k, .9, .1), C.red, 9); }
   if (e > .5) { pl(g, [[505, top - 70], [505, top - 120]], prog(e, .5, .1), C.red, 8); label(g, 'titik tertinggi', 505, top - 160, 66, prog(e, .52, .15), C.red); }
-  text('di jarak.', 90, 1312, 160, C.ink); label(g, 'lintasannya hampir parabola', 468, 1405, 66, prog(u, .9, .25), C.red);
+  text('di jarak.', 90, 1312, 160, C.ink); label(g, 'lintasannya hampir parabola', 468, 1405, 66, prog(u, .4, .2), C.red);
 }
 // ------------------------------------------------------------ hitung jari -> HIDUP
 function sJari(t, f) {
@@ -158,7 +160,7 @@ const HX = i => 160 + i * 178, HY = 1290, HS = 200;
 function sHidup(t, f) {
   const n = T.hidup.findLastIndex(a => t >= a), u = t - T.hidup[n], [o, bg, line, math] = FLIP[n]; fill(bg, t);
   const R = 560 * outExpo(prog(u, 0, .2)); if (n !== 0) spiky(540, 690, R, R * .62, 12, n + u * .4, n === 1 || n === 4 ? '#2A231C' : n === 2 ? '#C92C12' : C.cream);
-  obj(g, o, 540, 700, 2.9 * lerp(1.18, 1, outExpo(prog(u, 0, .22))) * (1 + .03 * u), { sx: lerp(.4, 1, outExpo(prog(u, 0, .16))), line, math, k: prog(u, -.02, .22), t, rot: -.06 + .06 * n * .5 });
+  obj(g, o, 540, 700, 2.9 * lerp(1.18, 1, outExpo(prog(u, 0, .22))) * (1 + .03 * u), { sx: lerp(.4, 1, outExpo(prog(u, 0, .16))) * (n === 4 && u > .5 ? 1 - .3 * Math.sin((u - .5) * Math.PI * 4) ** 2 : 1), line, math, k: prog(u, -.02, .16), t, rot: -.06 + .06 * n * .5 });
   [...'HIDUP'].forEach((c, i) => { if (i <= n) text(c.toLowerCase(), HX(i), HY - (i === n ? 40 * (1 - outBack(prog(u, 0, .16))) : 0), HS, i === n && u < .09 ? (bg === C.red ? C.yellow : C.red) : line === C.cream || bg === C.red ? C.cream : C.ink, { align: 'center' }); });
 }
 // ------------------------------------------------------------ hening: bintang {5/2}, lalu HIDUP -> KAPAN
@@ -169,12 +171,12 @@ function sHening(t, f) {
   const gk = outExpo(prog(t, T.intro - .08, .5)) * (1 - smooth(prog(t, T.keluar + .12, .26))), gs = lerp(1, .5, gk), gy = lerp(800, 335, gk);
   if (t >= T.intro && t < T.runtuh + .1) sIntro(t, f);
   const P0 = i => { const [x, y] = PEN(i), d = 9 * Math.sin(t * 1.4 + i * 2), q = 9 * Math.cos(t * 1.1 + i * 3), a = c1 * 2.4, X0 = lerp(HX(i), x + d, e), Y0 = lerp(HY - 70, y + q, e) + [0, 1, 0, 0, -1][i] * 480 * e * (1 - e), dx = (X0 - 540) * (1 - c1 * .82), dy = (Y0 - 800) * (1 - c1 * .82); return [540 + (dx * Math.cos(a) - dy * Math.sin(a)) * gs, gy + (dx * Math.sin(a) + dy * Math.cos(a)) * gs]; };
-  const nd = (t - T.star5) / .3, gap = 82 * (1 - c1 * .7) * gs; if (nd > 0 && k2 < .3) for (let k = 0; k < Math.min(5, nd); k++) { // garis berhenti sebelum huruf
+  const nd = (t - T.star5) / T.eja, gap = 82 * (1 - c1 * .7) * gs; if (nd > 0 && k2 < .3) for (let k = 0; k < Math.min(5, nd); k++) { // garis berhenti sebelum huruf
     const A = P0(k), B = P0((k + 1) % 5), d = Math.hypot(B[0] - A[0], B[1] - A[1]), q = gap / d, m = f => [lerp(A[0], B[0], f), lerp(A[1], B[1], f)]; pl(g, [m(q), m(1 - q)], smooth(nd - k), C.red, 7 * lerp(1, .8, gk)); }
   if (c1 > .2 && k2 < .97) pl(g, loopy(540, 800, 300 + 120 * k2, 260, 4, f, .3), prog(c1, .2, .8) * (1 - k2 * .75), C.red, 6);
   const R = rng(21); for (let i = 0; i < 6; i++) { const a = R() * TAU, r = 440 + R() * 90; g.save(); g.globalAlpha = 1 - gk; g.fillStyle = C.ink; g.beginPath(); g.arc(540 + r * gs * Math.cos(a + t * .1) * (1 - c1), gy + r * gs * 1.2 * Math.sin(a + t * .1) * (1 - c1), (5 + R() * 5) * gs, 0, TAU); g.fill(); g.restore(); }   // di luar lingkaran huruf, supaya tidak terbaca sebagai titik huruf i
   [...'HIDUP'].forEach((c, i) => { const [x, y] = P0(i), rot = (i % 2 ? .25 : -.2) * e * (1 - c1);
-    if (t < T.runtuh) { const u = t - (nd >= 5 && !i ? T.star5 + 1.5 : T.star5 + .3 * i), hit = u >= 0 ? .42 * Math.exp(-u * 8) : 0;   // huruf berdenyut saat garis tiba
+    if (t < T.runtuh) { const u = t - (nd >= 5 && !i ? T.star5 + 5 * T.eja : T.star5 + T.eja * i), hit = u >= 0 ? .42 * Math.exp(-u * 8) : 0;   // huruf berdenyut saat garis tiba
       text(c.toLowerCase(), x + 38 * Math.sin(rot) * gs, y + lerp(70, 40 + 40 * hit, e) * gs, lerp(HS, 132 * (1 + hit), e) * gs, u >= 0 && u < .2 ? C.red : C.ink, { align: 'center', rot }); }
     else { const b = KBOX(i); scribble(c, 'KAPAN'[i], k2, [lerp(x, b[0], k2), lerp(y, b[1], k2), lerp(74, b[2], k2), lerp(96, b[3], k2), lerp(c1 * 5 + i, b[4], k2)], i + 1 + (k2 > .97 ? 0 : (f >> 1) % 5) * 9, k2 > 0 ? 5 : 1, lerp(24, 15, k2), C.ink); } });
   if (k2 > .6) pl(g, [[120, 1060], [560, 1036], [930, 1022], [420, 1062], [700, 1052]], prog(k2, .6, .38), C.red, 9);
@@ -183,7 +185,7 @@ function sHening(t, f) {
 const TOPIK = [['soal cerita', '?'], ['trik hitung', '×'], ['pecahan', '½'], ['logika', '⇒']]   // semuanya sudah punya film di films/;
 function sIntro(t, f) {
   const a = outBack(prog(t, T.intro, .42), 1.3), z = inQuad(prog(t, T.keluar, .22)), im = IMG.halo, beat = Math.abs(Math.sin((t - T.intro) * Math.PI * 2)), h = 920, w = h * im.width / im.height;
-  spiky(790, 1500, 640 * outExpo(prog(t, T.intro, .5)) * (1 - z), 430 * outExpo(prog(t, T.intro, .5)) * (1 - z), 13, t * .12, C.yellow);
+  spiky(790, 1560, 545 * outExpo(prog(t, T.intro, .5)) * (1 - z), 385 * outExpo(prog(t, T.intro, .5)) * (1 - z), 13, t * .12, C.yellow);
   g.save(); g.translate(752, H + 18 + 1100 * (1 - a) + 1200 * z); g.rotate(.022 * Math.sin((t - T.intro) * Math.PI * 2)); g.drawImage(im, -w / 2, -h - 10 * beat, w, h); g.restore();
   g.save(); g.translate(-1100 * z, 0);
   [['di akun ini', C.ink], ['kita bahas', C.ink], ['matematika.', C.red]].forEach(([s, c], i) => { const k = prog(t, T.akun[i], .16); if (k > 0) text(s, 80 - 40 * (1 - outBack(k)), 700 + i * 128, 132, c, { a: k }); });
@@ -193,11 +195,12 @@ function sIntro(t, f) {
   g.restore();
 }
 function scene(t, f) {
-  if (t < 4) sQ(t, f); else if (t < 8) { sBarusan(t, f); if (t >= T.buka) { const e = prog(t, T.buka, .5), r = 2100 * e ** 2.2; g.save(); g.beginPath(); g.arc(...CLK, r, 0, TAU); g.clip(); fill(C.paper, t); g.restore(); g.beginPath(); g.arc(...CLK, r, 0, TAU); g.strokeStyle = C.red; g.lineWidth = 24; g.stroke(); obj(g, 'jam', ...CLK, 1.36, { t }); } }
-  else if (t < 11) sRing(t, f); else if (t < 12.5) sKata(0, t, f); else if (t < 13) sPutar(t, 12.5, 'musik', f); else if (t < 14.5) sKata(1, t, f); else if (t < 15) sPutar(t, 14.5, 'bola', f); else if (t < 17) sKata(2, t, f);
-  else if (t < 19.5) sJari(t, f); else if (t < T.hening) sHidup(t, f); else sHening(t, f);
+  const K = T.kata, P = T.putar;
+  if (t < T.barusan) sQ(t, f); else if (t < T.ring) { sBarusan(t, f); if (t >= T.buka) { const e = prog(t, T.buka, .5), r = 2100 * e ** 2.2; g.save(); g.beginPath(); g.arc(...CLK, r, 0, TAU); g.clip(); fill(C.paper, t); g.restore(); g.beginPath(); g.arc(...CLK, r, 0, TAU); g.strokeStyle = C.red; g.lineWidth = 24; g.stroke(); obj(g, 'jam', ...CLK, 1.36, { t }); } }
+  else if (t < K[0]) sRing(t, f); else if (t < P[0]) sKata(0, t, f); else if (t < K[1]) sPutar(t, P[0], 'musik', f); else if (t < P[1]) sKata(1, t, f); else if (t < K[2]) sPutar(t, P[1], 'bola', f); else if (t < T.jari[0]) sKata(2, t, f);
+  else if (t < T.hidup[0]) sJari(t, f); else if (t < T.hening) sHidup(t, f); else sHening(t, f);
 }
-function wm(t) { const a = .4 * smooth(prog(t, 8.3, .6)) * (1 - smooth(prog(t, 28.9, .3))) * (1 + 1.5 * smooth(prog(t, T.intro, .4))); if (a <= 0) return; X.save(); X.globalAlpha = a; X.font = '40px Lilita'; X.letterSpacing = '10px'; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 7; X.strokeStyle = C.cream; X.fillStyle = C.ink; X.strokeText('HAWREIREI', W / 2 + 5, 1530); X.fillText('HAWREIREI', W / 2 + 5, 1530); X.restore(); }
+function wm(t) { const a = .4 * smooth(prog(t, T.ring + .3, .6)) * (1 - smooth(prog(t, T.keluar - .05, .3))) * (1 + 1.5 * smooth(prog(t, T.intro, .4))); if (a <= 0) return; X.save(); X.globalAlpha = a; X.font = '40px Lilita'; X.letterSpacing = '10px'; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 7; X.strokeStyle = C.cream; X.fillStyle = C.ink; X.strokeText('HAWREIREI', W / 2 + 5, 1530); X.fillText('HAWREIREI', W / 2 + 5, 1530); X.restore(); }
 function finish(f, blur, t) {
   X.drawImage(L, 0, 0);                                        // alas tanpa filter: tepi blur tidak bocor ke frame sebelumnya
   X.filter = `url(#r${(f >> 1) % 4})` + (blur > .4 ? ` blur(${blur.toFixed(1)}px)` : ''); X.drawImage(L, -16, -28, W + 32, H + 56); X.filter = 'none'; wm(t);
@@ -207,7 +210,7 @@ function finish(f, blur, t) {
 window.renderAt = t => { const f = Math.round(t * FPS) % (DUR * FPS); t = f / FPS; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; let b = 0; for (const [a, v] of BLUR) if (t >= a - .001 && t < a + .2) b = Math.max(b, v * (1 - (t - a) / .2) ** 2); scene(t, f); finish(f, f < 3 ? 0 : b, t); };
 window.renderCover = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; fill(C.ink, 1); spiky(540, 1640, 1020, 640, 15, .1, C.red); g.save(); g.translate(540, H + 20); g.scale(.86, .86); g.translate(-540, -H); head('kaget', 9, 1); g.restore();
   const S = 890 / wid('matematika?', 100) * 100; [['kapan', C.yellow], ['terakhir kali', C.cream], ['kamu pakai', C.cream], ['matematika?', C.cream]].forEach(([w, c], i) => text(w, 80, 330 + i * S * 1.08, S, c)); finish(8, 0, 0); };
-window.DURATION = DUR; window.T = T;
+window.DURATION = DUR; window.T = T; window.layoutAt = t => { window.__TXT = []; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; scene(t, Math.round(t * FPS)); const r = window.__TXT; window.__TXT = null; return r; };
 (async () => {
   await Promise.all(['800 40px Jakarta', '40px Brush', '40px Lilita'].map(f => document.fonts.load(f, 'aπ')));
   await Promise.all(['kaget', 'mikir', 'jari1', 'jari2', 'jari3', 'jari4', 'jari5', 'halo'].map(n => new Promise((ok, no) => { const i = new Image(); i.onload = () => (IMG[n] = i, ok()); i.onerror = no; i.src = `assets/${n}.png`; })));

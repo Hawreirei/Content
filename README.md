@@ -55,7 +55,7 @@ Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`.
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
 
-## `films/kapan-terakhir/` — film pesan 30 detik + pengenalan akun (kinetik, loop)
+## `films/kapan-terakhir/` — film pesan 36 detik + pengenalan akun (kinetik, loop)
 
 Hasil bedah reel "Visual Test 01 – Change": `BEDAH.md` (peta waktu dan tujuh aturan), `TREATMENT.md`, `FACTS.md`. Berdiri sendiri: Canvas 2D (`film.js`, `objects.js`), `render.mjs`, `mix.py`; tidak butuh Lemo-Opuscar.
 

@@ -16,7 +16,7 @@ function pl(g, pts, k, col, w, dash) {
 const arcPts = (x, y, r, a0, a1, n = 40, ry = r) => Array.from({ length: n + 1 }, (_, i) => { const a = lerp(a0, a1, i / n); return [x + r * Math.cos(a), y + ry * Math.sin(a)]; });
 function label(g, s, x, y, size, k, col) {
   if (k <= 0) return; g.save(); g.translate(x, y); const z = outBack(k); g.scale(z, z); g.rotate(-.03); g.font = `${size}px Brush`; g.letterSpacing = .03 * size + 'px'; g.wordSpacing = '0px';   // jangan mewarisi jarak huruf dari wid()
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, 0, 0); g.restore();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; if (window.__TXT) { const w = g.measureText(s).width; log(s, -w / 2, 0, size, k >= 1 ? 1 : k * .5, w); } g.fillText(s, 0, 0); g.restore();
 }
 // isi meleset 5 px dari garis luar, seperti cetak saring
 function shape(g, path, fill, line, lw = 7) {
