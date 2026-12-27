@@ -65,4 +65,4 @@ python3 films/kuadrat-115/suara_draf.py KELUARAN
 
 ## Video jadi
 
-61 detik. Rekaman asli 51,3 detik, ditambah 7,5 detik jeda (`vo/jeda.json`), paling lama sesudah jawaban. Musik dan bunyi: `mix.py`. Diunggah manual dari aplikasi Instagram sebagai Trial Reel, Senin 28 Desember pukul 18.00 WIB.
+61 detik. Rekaman asli 51,3 detik, ditambah 7,5 detik jeda (`vo/jeda.json`), paling lama sesudah jawaban. Musik dan bunyi: `mix.py`. Diunggah manual dari aplikasi Instagram sebagai Trial Reel, tayang Senin 28 Desember pukul 05.27 WIB: https://www.instagram.com/reel/Dhd_lqDi30e/

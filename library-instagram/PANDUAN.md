@@ -133,13 +133,13 @@ Kata kunci membantu pencarian, dan hashtag dibatasi lima.
 
 ## Jadwal harian dan ujinya
 
-Satu video per hari pukul 18.00 WIB sampai 7 Januari. Pengecualian: 27 Desember dua video, 115² pukul 05.13 sebagai reel biasa dan 342 × 11 pukul 18.01. Mulai 342 × 11 semuanya Trial Reel. 12,5% × 640 diunggah manual dari aplikasi, untuk melihat apakah jalur API memengaruhi tayangan; 115² dan 342 × 11 diunggah lewat API. Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari tujuh video, putuskan Selasa 12 Januari dari tiga belas video.
+Satu video per hari sampai 7 Januari. 27 Desember ada dua video: 115² pukul 05.13 sebagai reel biasa dan 342 × 11 pukul 18.01. 12,5% × 640 tayang 28 Desember pukul 05.27. Mulai 342 × 11 semuanya Trial Reel. Sejak 28 Desember semua video diunggah manual dari aplikasi. 115² dan 342 × 11 diunggah lewat API dan tertahan, sedangkan 12,5% × 640 dari aplikasi langsung jalan, jadi hasil dua video API itu tidak dipakai untuk menilai format. Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari tujuh video, putuskan Selasa 12 Januari dari tiga belas video.
 
 | Tanggal | Konten | Jalur | Ajakan |
 |---|---|---|---|
 | Minggu 27 Des (sudah tayang) | 115² | Umum | kirim |
 | Minggu 27 Des (sudah tayang) | 342 × 11 | Umum | kirim |
-| Senin 28 Des | 12,5% × 640 | SKD | komentar |
+| Senin 28 Des (sudah tayang) | 12,5% × 640 | SKD | komentar |
 | Selasa 29 Des | 98 × 97 | Umum | komentar |
 | Rabu 30 Des | 16% × 25 | SKD | kirim |
 | Kamis 31 Des | 47² | Umum | komentar |

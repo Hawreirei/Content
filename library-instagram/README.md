@@ -13,7 +13,7 @@ Katalog dan analisis reel @hawreirei. Versi yang enak dibaca di ponsel ada di ha
 | `web/` | Halaman library: `index.html`, `konten.json`, gambar kartu pembuka |
 | `alat/bangun.py` | Menghitung ulang semuanya |
 | `alat/tarik_insight.py` | Menarik Insights lewat API resmi (hanya membaca) |
-| `alat/unggah.py` | Mengunggah satu reel dalam dua langkah: `siapkan`, lalu `tayangkan` setelah kreator setuju |
+| `alat/unggah.py` | Mengunggah satu reel dalam dua langkah: `siapkan`, lalu `tayangkan` setelah kreator setuju. Tidak dipakai sejak 28 Desember 2026: dua video yang diunggah lewat sini tertahan, jadi unggah manual dari aplikasi |
 | `rekam-28-31-desember.md` | Empat naskah untuk satu kali rekam |
 | `web/insight.json`, `data/insight/` | Hasil tarikan, tidak masuk repo (lihat di bawah) |
 
