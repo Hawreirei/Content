@@ -1,6 +1,6 @@
 # 98 × 97 dalam 2 detik
 
-Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Selasa 29 Desember 2026, 18.00 WIB. Perkiraan ±61 detik, jawaban pertama selesai di detik ±17. Tempo santai: jeda satu detik sesudah tiap jawaban.
+Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Selasa 29 Desember 2026, 18.00 WIB. Draf visual 65 detik, kartu jawaban pertama jatuh di detik 15. Tempo santai: jeda satu detik sesudah tiap jawaban.
 
 ## Naskah rekaman
 
@@ -21,14 +21,14 @@ Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Selasa 29 Desember 2026, 18.0
 | Detik | Narasi | Layar |
 |---|---|---|
 | 0–5 | Sembilan puluh delapan kali sembilan puluh tujuh. Bisa jawab dalam dua detik? | Kartu pembuka utuh: TRIK 2 DETIK, 98 × 97 = ?, tanpa kalkulator, bisa dalam 2 detik? |
-| 6–9 | Lihat jaraknya ke seratus: kurang dua, kurang tiga. | Label −2 dan −3 menempel di bawah 98 dan 97 |
-| 10–15 | Depannya, sembilan puluh delapan kurang tiga. Belakangnya, dua kali tiga. | 98 − 3 = 95 masuk kotak depan, 2 × 3 = 06 masuk kotak belakang |
-| 15–17 | Sembilan ribu lima ratus enam! | Kartu hijau 9.506 |
-| 18–32 | Coba lagi. Sembilan puluh tiga kali sembilan puluh enam: kurang tujuh, kurang empat. Depannya delapan puluh sembilan, belakangnya dua puluh delapan. Delapan ribu sembilan ratus dua puluh delapan! | 93 × 96 dengan label −7 dan −4, kotak 89 dan 28, kartu hijau 8.928 |
-| 33–44 | Kenapa bisa? Bayangkan persegi seratus kali seratus. Potong tiga baris dan dua kolom: sisa sembilan ribu lima ratus. Pojoknya terpotong dua kali, jadi kembalikan enam. | Persegi 100 × 100, dua pita digunting, pojok 2 × 3 menyala lalu kembali: 9.500 + 6 |
-| 45–52 | Tapi hati-hati. Dua kali tiga itu enam, tapi tulisnya nol enam. Belakangnya harus dua angka! | 956 disilang merah, 9506 dicentang |
-| 53–57 | Sekarang giliranmu. Sembilan puluh enam kali sembilan puluh tujuh. | Kartu TANTANGAN: 96 × 97 = ? |
-| 58–59 | Tulis jawabanmu di komentar! | Balon komentar kosong berkedip, lalu stopwatch 2 detik |
+| 6–9 | Lihat jaraknya ke seratus: kurang dua, kurang tiga. | Baris pembuka memudar, diganti "jarak ke 100"; label −2 dan −3 menempel di bawah 98 dan 97 |
+| 10–15 | Depannya, sembilan puluh delapan kurang tiga. Belakangnya, dua kali tiga. | 98 dan −3 menyala, "98 − 3" jatuh ke kotak depan dan membalik jadi 95; −2 dan −3 menyala, "2 × 3" jatuh ke kotak belakang jadi 06 |
+| 15–18 | Sembilan ribu lima ratus enam! | Kartu hijau 9.506 |
+| 19–33 | Coba lagi. Sembilan puluh tiga kali sembilan puluh enam: kurang tujuh, kurang empat. Depannya delapan puluh sembilan, belakangnya dua puluh delapan. Delapan ribu sembilan ratus dua puluh delapan! | 93 × 96 dengan label −7 dan −4, kotak 89 dan 28, kartu hijau 8.928 |
+| 34–47 | Kenapa bisa? Bayangkan persegi seratus kali seratus. Potong tiga baris dan dua kolom: sisa sembilan ribu lima ratus. Pojoknya terpotong dua kali, jadi kembalikan enam. | Persegi 100 × 100 (tidak sesuai skala): 3 baris merah dan 2 kolom biru, sisa kuning 98 × 97. Di samping: 10.000 − 300 − 200 = 9.500. Pojok 2 × 3 terkena dua warna, lalu kembali: 9.500 + 6 = 9.506 |
+| 48–56 | Tapi hati-hati. Dua kali tiga itu enam, tapi tulisnya nol enam. Belakangnya harus dua angka! | 2 × 3 = 6, kotak 95 dan 6 disilang merah, 6 membalik jadi 06 dan dicentang, "dua angka", kartu hijau 9.506 |
+| 57–61 | Sekarang giliranmu. Sembilan puluh enam kali sembilan puluh tujuh. | Kartu TANTANGAN: 96 × 97 = ? Dua kotak kosong: depan dan belakang |
+| 62–65 | Tulis jawabanmu di komentar! | Balon komentar kosong berkedip, lalu stopwatch 2 detik |
 
 ## Kunci
 
@@ -56,3 +56,7 @@ Giliranmu: 96 × 97 = ? Tulis jawabanmu di komentar 👇
 ```
 
 Sematkan komentar "Kunci: 9.312" setelah 24 jam.
+
+## Membangun
+
+`film.js` memakai mesin dan folder rakitan yang sama dengan `films/persen-seperdelapan`. Tanpa `vo/el/align.json`, waktunya mengikuti tempo draf.
