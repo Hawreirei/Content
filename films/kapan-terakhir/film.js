@@ -1,17 +1,18 @@
-// "Kapan terakhir" — 41 dtk, 24 fps, 120 BPM (1 ketuk = 12 frame). Semua waktu film ada di T; mix.py membaca T yang sama dari berkas ini.
-const W = 1080, H = 1920, FPS = 24, DUR = 41;
-const T = {
-  q: [0, .5, 1, 1.25, 1.5, 2], fokus: 3.5, iris: 4,             // Kapan / terakhir / kali / kamu / pakai / matematika?
-  barusan: 4.5, ingat: [6, 6.25, 6.5, 7], rumus: 7.25, buka: 9, // Barusan. / Waktu kamu mengira-ngira "kapan". / sekarang - dulu
-  ring: 9.5, selalu: 11, star: 9.75, hop: .25,                  // Matematika / selalu ada.   (bintang {10/3}: 10 lompatan)
+// "Kapan terakhir" — 43,5 dtk, 24 fps, 120 BPM (1 ketuk = 12 frame). Semua waktu film ada di T; mix.py membaca T yang sama dari berkas ini.
+const W = 1080, H = 1920, FPS = 24, DUR = 43.5;
+const T = { // dikunci ke suara kreator (vo/susun.py): tiap kata muncul saat diucapkan
+  q: [0, .5, .75, 1, 1.25, 1.5], fokus: 3, iris: 3.5,           // Kapan / terakhir / kali / kamu / pakai / matematika?
+  barusan: 4, ingat: [5.25, 5.5, 5.875, 7.25], rumus: 7.5, buka: 9,   // Barusan. / Waktu kamu mengira-ngira "kapan". / sekarang - dulu
+  ring: 9.5, selalu: 10.25, star: 9.75, hop: .25,               // Matematika / selalu ada.   (bintang {10/3}: 10 lompatan)
   kata: [13, 16, 18.5], putar: [15.5, 18],                      // di takaran. / di irama. / di jarak.
-  jari: [21, 21.5, 22, 22.5, 23],                               // Selama / ini / kamu / menyebutnya / (5)
-  hidup: [23.5, 24, 24.5, 25, 25.5], hening: 26.75, star5: 27.5, eja: .4,                 // kupu-kupu terbang, lalu menarik garis bintang
-  intro: 30, akun: [30, 30.75, 31.25], topik: [32, 32.75, 33.5, 34.25], lain: 35.5, ajak: 38, keluar: 39.45, runtuh: 39.75,   // Di akun ini / kita bahas / matematika. + 4 topik / dan berbagai hal menarik lainnya. / ikuti, ya!
+  jari: [21, 21.5, 22.5, 22.875, 23.25],                        // Selama / ini / kamu / menyebutnya / (5)
+  hidup: [24, 24.5, 25, 25.5, 26], hening: 27.25, star5: 28, eja: .4,   // h i d u p ("hidup" dibisikkan di huruf p); kupu-kupu terbang, lalu menarik garis bintang
+  intro: 30.5, akun: [30.5, 31.5, 32.125], topik: [33.5, 34.75, 35.75, 36.75],   // Di akun ini / kita bahas / matematika. + 4 topik
+  lain: 37.75, lagi: [0, .625, 1.25], ajak: 40.5, keluar: 41.95, runtuh: 42.25,  // dan berbagai / hal menarik / lainnya. / ikuti, ya!
 };
 const KATA = [['kopi', 'di takaran.'], ['musik', 'di irama.'], ['bola', 'di jarak.']];
 const FLIP = [['jam', C.paper, C.ink, C.red], ['layang', C.ink, C.cream, C.red], ['bunga', C.red, C.ink, C.cream], ['payung', C.yellow, C.ink, C.red], ['kupu', C.ink, C.cream, C.red]];
-const BLUR = [[.12, 9], [.5, 6], [1, 6], [1.5, 7], [2, 18], [T.barusan - .02, 22], [T.ingat[0], 9], [T.ring, 14], [T.kata[0], 16], [T.putar[0], 14], [T.kata[1], 16], [T.putar[1], 14], [T.kata[2], 12], [T.jari[0], 14], [T.hidup[0], 9], [T.hidup[2], 7], [T.intro, 9], [T.runtuh + .15, 6]];
+const BLUR = [[.12, 9], [T.q[1], 6], [T.q[2], 6], [T.q[4], 7], [T.q[5], 18], [T.barusan - .02, 22], [T.ingat[0], 9], [T.ring, 14], [T.kata[0], 16], [T.putar[0], 14], [T.kata[1], 16], [T.putar[1], 14], [T.kata[2], 12], [T.jari[0], 14], [T.hidup[0], 9], [T.hidup[2], 7], [T.intro, 9], [T.runtuh + .15, 6]];
 
 const cv = document.getElementById('c'), X = cv.getContext('2d'), L = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = L.getContext('2d');
 const F = s => `800 ${s}px Jakarta`, IMG = {}, noise = [];
@@ -59,7 +60,7 @@ let QS, QL; const LINES = ['kapan', 'terakhir', 'kali kamu', 'pakai', 'matematik
 const lineY = i => 340 + i * QS * 1.13;
 function cam(z, fx, fy) { g.translate(540, 800); g.scale(z, z); g.translate(-fx, -fy); }
 function qCam(t) {
-  const c = i => [QL[i].x + QL[i].w / 2, lineY(i) - QS * .3], K = [[0, 820 / QL[0].w, ...c(0)], [.5, 860 / QL[1].w, ...c(1)], [1, 860 / QL[2].w, ...c(2)], [1.5, 660 / QL[3].w, ...c(3)], [2, 1, 540, lineY(2) + 20]];
+  const c = i => [QL[i].x + QL[i].w / 2, lineY(i) - QS * .3], K = [[0, 820 / QL[0].w, ...c(0)], [T.q[1], 860 / QL[1].w, ...c(1)], [T.q[2], 860 / QL[2].w, ...c(2)], [T.q[4], 660 / QL[3].w, ...c(3)], [T.q[5], 1, 540, lineY(2) + 20]];
   let i = K.findLastIndex(k => t >= k[0] - .07); i = Math.max(i, 0); if (!i) return K[0].slice(1).map((v, j) => j ? v : v * (1 + t * .05));
   const e = outExpo(prog(t, K[i][0] - .07, .38)); return [1, 2, 3].map(j => lerp(K[i - 1][j], K[i][j], e) * (j === 1 ? 1 + .02 * prog(t, K[i][0], i === 4 ? 2.5 : .5) : 1));
 }
@@ -69,7 +70,7 @@ function sym(s, x, y, size, col, a) {
   g.save(); g.translate(x, y); g.rotate(a); g.font = `${size}px Brush`; g.letterSpacing = '0px'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, 0, 0); g.restore();
 }
 function sQ(t, f) {
-  const base = f === 1 ? C.red : f === 2 ? C.yellow : t >= 2 && f < 50 ? C.yellow : C.paper; fill(base, t);
+  const base = f === 1 ? C.red : f === 2 ? C.yellow : t >= T.q[5] && f < T.q[5] * 24 + 2 ? C.yellow : C.paper; fill(base, t);
   if (f === 0) return kapan(0);
   if (f < 3) { const s = 820 / QL[0].w * QS; return f === 1 ? text('kapan', 540, 1500, s, C.ink, { align: 'center', sy: 3.4 }) : text('kapan', 540, 800 + s * .3, s, C.ink, { align: 'center' }); }
   const [z, fx, fy] = qCam(t), dim = 1 - .9 * smooth(prog(t, T.fokus, .3)); g.save(); cam(z, fx, fy);
@@ -80,10 +81,10 @@ function sQ(t, f) {
   if (t >= T.q[2]) text('kali', QL[2].x, lineY(2), QS, C.ink);
   if (t >= T.q[3]) { const x = QL[2].x + wid('kali ', QS), w = wid('kamu', QS); text('kamu', x, lineY(2), QS, C.ink); pl(g, loopy(x + w / 2, lineY(2) - QS * .3, w * .6, QS * .62, 2, 4), prog(t, T.q[3], .3), C.red, 6); }
   if (t >= T.q[4]) { const { x, w } = QL[3], y0 = lineY(3) - QS * .84, y1 = lineY(3) + QS * .32, e = outExpo(prog(t, T.q[4], .25)); text('pakai', x, lineY(3), QS, C.ink);
-    if (t < 2.1) { g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(x - 14, y0, (w + 28) * e, y1 - y0); for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { g.fillStyle = C.paper; const px = x - 14 + (w + 28) * e * a, py = lerp(y0, y1, b); g.fillRect(px - 8, py - 8, 16, 16); g.strokeRect(px - 8, py - 8, 16, 16); } } }
+    if (t < T.q[5] + .1) { g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(x - 14, y0, (w + 28) * e, y1 - y0); for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { g.fillStyle = C.paper; const px = x - 14 + (w + 28) * e * a, py = lerp(y0, y1, b); g.fillRect(px - 8, py - 8, 16, 16); g.strokeRect(px - 8, py - 8, 16, 16); } } }
   if (t >= T.q[5]) text('matematika?', QL[4].x, lineY(4), QS, C.ink);
   g.restore();
-  if (t >= 2) { const o = outExpo(prog(t, 2, .5)), out = inQuad(prog(t, T.fokus - .15, .4)); if (out < 1) DOOD.forEach(([s, x, y, z], i) => { const a = Math.sin(t * 2 + i) * .12 + (1 - o) * 3; sym(s, lerp(540, x, o) + out * (x - 540) * 1.6, lerp(800, y, o) + out * (y - 800) * 1.2, z * (.5 + .5 * o), i % 3 === 1 ? C.red : C.ink, a); }); }
+  if (t >= T.q[5]) { const o = outExpo(prog(t, T.q[5], .5)), out = inQuad(prog(t, T.fokus - .15, .4)); if (out < 1) DOOD.forEach(([s, x, y, z], i) => { const a = Math.sin(t * 2 + i) * .12 + (1 - o) * 3; sym(s, lerp(540, x, o) + out * (x - 540) * 1.6, lerp(800, y, o) + out * (y - 800) * 1.2, z * (.5 + .5 * o), i % 3 === 1 ? C.red : C.ink, a); }); }
   const k = prog(t, T.fokus, .45), kx = 540 + (QL[0].x + QL[0].w / 2 - fx) * z, ky = 800 + (lineY(0) - QS * .27 - fy) * z;
   if (k > 0) pl(g, loopy(kx, ky, QL[0].w * .66 * z, QS * .68 * z, 3, 11 + (f >> 2) % 2, .06), k, C.red, 9);
   if (t >= T.iris) { const e = prog(t, T.iris, .46), r = 1700 * (1 - inQuad(e) * .4 - .6 * outExpo(e * .7)) * (1 - e ** 6); g.save(); g.beginPath(); g.rect(0, 0, W, H); g.arc(kx, ky, Math.max(0, r), 0, TAU, true); g.fillStyle = C.ink; g.fill('evenodd'); g.beginPath(); g.arc(kx, ky, Math.max(0, r), 0, TAU); g.strokeStyle = C.red; g.lineWidth = 26; g.stroke(); g.restore(); }
@@ -206,7 +207,7 @@ const SEBAR = [[150, 185], [930, 185], [205, 405], [970, 372], [842, 508], [905,
 function sIntro(t, f) {
   const a = outBack(prog(t, T.intro, .42), 1.3), z = inQuad(prog(t, T.keluar, .22)), im = IMG.halo, beat = Math.abs(Math.sin((t - T.intro) * Math.PI * 2)), h = 920, w = h * im.width / im.height;
   spiky(790, 1560, 545 * outExpo(prog(t, T.intro, .5)) * (1 - z), 385 * outExpo(prog(t, T.intro, .5)) * (1 - z), 13, t * .12, C.yellow);
-  RING.forEach((n, i) => { const t0 = T.lain + .25 + i * .07, k = prog(t, t0, .3), o = inQuad(prog(t, T.ajak - .22 + i * .01, .14)); if (k <= 0 || o >= 1) return; const [x, y] = SEBAR[i], b = .06 * Math.exp(-((t - T.lain) % .5) * 8); obj(g, n, x, y, .66 * outBack(k) * (1 - o) * (1 + b), { rot: .09 * Math.sin(t * 2.4 + i * 1.7), t }); if (k < .6) burst(x, y, 70 + 90 * k, 90 + 130 * k, 8, C.red, 6, i + 3); });
+  RING.forEach((n, i) => { const t0 = T.lain + T.lagi[1] + i * .07, k = prog(t, t0, .3), o = inQuad(prog(t, T.ajak - .22 + i * .01, .14)); if (k <= 0 || o >= 1) return; const [x, y] = SEBAR[i], b = .06 * Math.exp(-((t - T.lain) % .5) * 8); obj(g, n, x, y, .66 * outBack(k) * (1 - o) * (1 + b), { rot: .09 * Math.sin(t * 2.4 + i * 1.7), t }); if (k < .6) burst(x, y, 70 + 90 * k, 90 + 130 * k, 8, C.red, 6, i + 3); });
   g.save(); g.translate(752, H + 18 + 1100 * (1 - a) + 1200 * z); g.rotate(.022 * Math.sin((t - T.intro) * Math.PI * 2)); g.drawImage(im, -w / 2, -h - 10 * beat, w, h); g.restore();
   g.save(); g.translate(-1100 * z, 0);
   [['di akun ini', C.ink], ['kita bahas', C.ink], ['matematika.', C.red]].forEach(([s, c], i) => { const k = prog(t, T.akun[i], .16); if (k > 0) text(s, 80 - 40 * (1 - outBack(k)), 700 + i * 128, 132, c, { a: k }); });
@@ -214,7 +215,7 @@ function sIntro(t, f) {
     g.save(); g.translate(80 - 620 * o, y); g.rotate([-.018, .014, -.01, .018][i]); g.scale(q, q); g.beginPath(); g.roundRect(0, -42, W0, 84, 42); g.fillStyle = C.ink; g.fill(); text(s, 94, 17, 52, C.cream);
     if (m === '⇒') { pl(g, [[34, -8], [66, -8]], 1, C.red, 7); pl(g, [[34, 8], [66, 8]], 1, C.red, 7); pl(g, [[58, -22], [78, 0], [58, 22]], 1, C.red, 7); } else label(g, m, 56, 2, 74, 1, C.red); g.restore(); });
   const lo = inQuad(prog(t, T.ajak - .2, .16)); if (t >= T.lain && lo < 1) { g.save(); g.translate(-640 * lo, 0);
-    [['dan berbagai', 0], ['hal menarik', .25], ['lainnya.', .5]].forEach(([s, d], i) => { const k = prog(t, T.lain + d, .16); if (k > 0) text(s, 80 - 40 * (1 - outBack(k)), 1092 + i * 88, 76, C.ink, { a: k }); }); g.restore(); }
+    ['dan berbagai', 'hal menarik', 'lainnya.'].forEach((s, i) => { const d = T.lagi[i]; const k = prog(t, T.lain + d, .16); if (k > 0) text(s, 80 - 40 * (1 - outBack(k)), 1092 + i * 88, 76, C.ink, { a: k }); }); g.restore(); }
   const aj = prog(t, T.ajak, .22); if (aj > 0) { const s = 'ikuti, ya!', w = wid(s, 70) + 84, q = outBack(aj) * (1 + .035 * Math.exp(-((t - T.ajak) % .5) * 9));   // ajakan: panahnya menunjuk nama akun
     g.save(); g.translate(80 + w / 2, 1185); g.rotate(-.03); g.scale(q, q); g.beginPath(); g.roundRect(-w / 2, -60, w, 120, 60); g.fillStyle = C.red; g.fill(); text(s, -w / 2 + 42, 24, 70, C.cream); g.restore();
     const p = prog(t, T.ajak + .2, .3); pl(g, [[232, 1278], [226, 1350], [262, 1424], [330, 1474]], p, C.ink, 11); if (p >= 1) pl(g, [[272, 1488], [336, 1478], [318, 1416]], 1, C.ink, 11); }

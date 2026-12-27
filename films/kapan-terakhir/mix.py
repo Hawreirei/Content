@@ -1,10 +1,10 @@
 """Musik + efek suara orisinal "Kapan terakhir" (120 BPM, F mayor), disintesis penuh. Berputar mulus.
 python3 mix.py                      -> out/musik.wav (tanpa narasi)
-python3 mix.py vo/full.wav          -> out/mix.wav (narasi 48 kHz mono/stereo mulai di detik 0; musik turun otomatis)"""
+python3 mix.py vo/el/susun.wav      -> out/mix.wav (narasi yang sudah disusun vo/susun.py, mulai di detik 0; musik turun otomatis)"""
 import json, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
-from scipy.signal import butter, fftconvolve, sosfilt
+from scipy.signal import butter, fftconvolve, sosfilt, sosfiltfilt
 HERE = Path(__file__).parent; SR = 48000; JS = (HERE / "film.js").read_text(); DUR = float(re.search(r"DUR = ([\d.]+)", JS).group(1)); N = int(DUR * SR); rng = np.random.default_rng(3)
 src = re.search(r"const T = (\{.*?\n\});", JS, re.S).group(1)
 T = json.loads(subprocess.check_output(["node", "-e", f"console.log(JSON.stringify({src}))"]))
@@ -44,12 +44,12 @@ B, R0, K, P, J, H, I, Z = T["barusan"], T["ring"], T["kata"], T["putar"], T["jar
 # pertanyaan: tiap kata naik satu nada, berhenti di nada yang belum selesai
 for i, (t, m) in enumerate(zip(T["q"], (53, 57, 60, 64, 65, 67))):
     put("mus", t, piano(m), .30, rev=.25); put("mus", t, piano(m - 12, 1.2), .20); put("fx", t, paper(), .16, (-.3, .3)[i % 2]); put("mus", t, kick(), .42 if i in (0, 1, 2, 4, 5) else 0)
-for m in (55, 60, 64, 67, 71): put("mus", 2, piano(m, 2.4), .13, (m - 62) / 14, .4)
+for m in (55, 60, 64, 67, 71): put("mus", T["q"][5], piano(m, 2.4), .13, (m - 62) / 14, .4)
 for k in range(3): put("fx", k / 24, paper(.05), .35)
-put("fx", 1.25, scratch(.3, 3), .13); put("fx", 1.93, whoosh(.3), .22)
-for i in range(10): put("fx", 2.02 + i * .035, pop(420 + 60 * i), .07, -.6 + .13 * i)
+put("fx", T["q"][3], scratch(.3, 3), .13); put("fx", T["q"][5] - .07, whoosh(.3), .22)
+for i in range(10): put("fx", T["q"][5] + .02 + i * .035, pop(420 + 60 * i), .07, -.6 + .13 * i)
 for q in np.arange(0, T["fokus"], .25): put("mus", q, hat(), .05 if q % .5 else .03, .3)
-put("mus", 3, piano(55, 1.2), .12, rev=.4)
+put("mus", T["fokus"] - .5, piano(55, 1.2), .12, rev=.4)
 put("fx", T["fokus"], scratch(.45, 6), .16); put("fx", T["iris"] - .05, whoosh(.55)[::-1] * np.linspace(.2, 1, int(.55 * SR)), .30)
 # barusan: hampir kosong, lalu jam; rumus "sekarang - dulu" mendapat dua nada tanya
 put("fx", B, boom(), .62, rev=.25); put("fx", B, clap(), .30, rev=.5)
@@ -97,12 +97,12 @@ for k, m in enumerate((65, 69, 72, 76, 79, 77)): put("fx", T["star5"] + T["eja"]
 put("fx", T["hening"], whoosh(.6), .22)                                                                          # latar terang terbuka
 for j in range(int((T["star5"] + 5 * T["eja"] + .45 - T["hening"]) * 6)): put("fx", T["hening"] + j / 6, filt(rng.normal(size=int(.09 * SR)), [250, 1700], "band") * np.hanning(int(.09 * SR)), .16 if j < 5 else .085, .5 * np.sin(j * .9), .15)   # kepak sayap, 6 per detik
 # pengenalan akun: irama cincin kembali, satu nada per kata dan per topik; lalu gulungan balik ke detik 0
-put("fx", I - .3, whoosh(.45), .26); put("fx", I, boom(), .26); groove(I, T["ajak"], (41, 38, 34, 36, 41, 38, 34, 36), g=.85)
+put("fx", I - .3, whoosh(.45), .26); put("fx", I, boom(), .26); groove(I, T["ajak"], (41, 38, 34, 36, 41, 38, 34, 34, 36, 36), g=.85)
 for t, m in zip(T["akun"], (60, 65, 69)): put("fx", t, paper(.1), .18); [put("mus", t, piano(m + d, 1.5), g, 0, .3) for d, g in ((0, .20), (-12, .12), (4 if m == 65 else 3, .09))]
 for i, (t, m) in enumerate(zip(T["topik"], (72, 74, 77, 81))): put("fx", t, pop(420 + 70 * i), .15, -.3); put("mus", t, bell(m, 1.5), .12, -.25, .45); put("mus", t, piano(m - 12, 1.1), .16, -.1, .2)
 V = T["lain"]; put("fx", V - .2, whoosh(.25), .16); put("fx", T["ajak"] - .2, paper(.12), .16)                      # berbagai hal lain: 10 benda = 10 nada cincin, naik berurutan
-for d, m in ((0, 65), (.25, 69), (.5, 72)): put("fx", V + d, paper(.1), .16); put("mus", V + d, piano(m, 1.5), .17, -.2, .3)
-for i in range(10): put("fx", V + .25 + i * .07, pop(480 + 45 * i), .09, .7 * np.sin(i * 1.9)); put("mus", V + .25 + i * .07, bell(SCALE[i], 1.1), .07, .7 * np.sin(i * 1.9), .45)
+for d, m in zip(T["lagi"], (65, 69, 72)): put("fx", V + d, paper(.1), .16); put("mus", V + d, piano(m, 1.5), .17, -.2, .3)
+for i in range(10): put("fx", V + T["lagi"][1] + i * .07, pop(480 + 45 * i), .09, .7 * np.sin(i * 1.9)); put("mus", V + T["lagi"][1] + i * .07, bell(SCALE[i], 1.1), .07, .7 * np.sin(i * 1.9), .45)
 A = T["ajak"]; groove(A, A + 1.5, (41,), g=.85)                                                                   # ajakan: pulang ke F, goresan panah, denting di nama akun
 for m in (53, 60, 65, 69, 72): put("mus", A, piano(m, 1.5), .11, (m - 62) / 14, .3)
 put("fx", A - .2, whoosh(.25), .16); put("fx", A, pop(620), .18, -.3); put("fx", A + .2, scratch(.3, 2), .14); put("mus", A + .5, bell(84, 1.2), .11, 0, .4)
@@ -116,6 +116,7 @@ mus = bus["mus"] + wet * quiet[:, None]; fx = bus["fx"] + hiss[:, None]; name = 
 if len(sys.argv) > 1:
     with wave.open(sys.argv[1]) as w: assert w.getframerate() == SR, "narasi harus 48 kHz (voice_prep.py)"; ch = w.getnchannels(); v = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, ch).mean(1) / 32768
     v = np.pad(v, (0, max(0, N - len(v))))[:N]; env = np.convolve(np.abs(v), np.ones(4800) / 4800, "same"); duck = 1 - .5 * np.clip(env / .02, 0, 1); v = v / np.sqrt(np.mean(v[env > .01] ** 2)) * .16
+    ucap = lambda s: s - .6 * (2 - 2 * duck[:, None]) * sosfiltfilt(butter(2, np.array([300, 4000]) / (SR / 2), "band", output="sos"), s, axis=0); mus, fx = ucap(mus), ucap(fx)   # pita ucapan turun 8 dB lagi di bawah suara
     mus, fx, name = mus * duck[:, None] * .75, fx * (.5 + .5 * duck[:, None]) * .8 + v[:, None], "mix.wav"
 out = np.tanh((mus + fx) * 1.1); (HERE / "out").mkdir(exist_ok=True); tmp = HERE / "out/_raw.wav"
 out[-480:] *= np.linspace(1, 0, 480)[:, None]; out[:96] *= np.linspace(0, 1, 96)[:, None]                       # titik putar tanpa klik
