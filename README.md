@@ -66,6 +66,19 @@ Tiga sampai enam klip berkamera diam jadi satu video ±14 detik yang berputar mu
 
 Cara pakai: buka sesi Claude Code di repo ini, lampirkan klip, tulis `/kilat`. Proyek disimpan di `edits/<slug>/`; klip dan render tidak ikut commit.
 
+## `vlog-style/` — gaya Vlog Masking (klip HP → vlog "day in my life")
+
+±19 detik, setiap perpindahan adegan punya trik: bingkai jari jadi portal, nama kota tersingkap di belakang orang berjalan, piring masuk duluan lalu mejanya menyusul, dunia lain di belakang badan, belanjaan jatuh ke tas, makanan habis stop motion, mundur dari layar laptop. HUD `vlog` + jam terkunci di tengah layar.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Bedah referensi per detik, aturan gaya, **daftar syuting**, format `film.json`, jebakan |
+| `engine/` | `vlog.py` (perintah utama), `klip.py` (video, matting orang, pelacak tangan; masker benda dari `masking-style`), `huruf.py`, `bunyi.py` |
+| `tools/` | `setup.sh`, `siap.py` (klip HP → proyek siap edit) |
+| `template/film.json` | Resep lengkap 19 adegan |
+
+Cara pakai: lampirkan klip, tulis `/vlog`.
+
 ## `talkinghead-style/` — gaya Talking Head (wajah bicara + tipografi gerak)
 
 Orang bicara ke kamera lalu suaranya jalan di atas b-roll; kata besar berdiri di belakang orangnya, huruf kecil datang berserakan, garis tepi dan coretan tangan. Biru, kuning, putih tulang.
@@ -109,4 +122,4 @@ git clone https://github.com/Hawreirei/Content /home/claude/content
 sh /home/claude/content/hawreirei-style/tools/new_film.sh /home/claude/<judul>
 ```
 
-Lisensi: kode mesin turunan Lemo-Opuscar (MIT); font OFL (lisensi di `template/fonts/`); stiker dan karakter Hawreirei milik kreator, tidak untuk dipakai ulang.
+Lisensi: kode mesin turunan Lemo-Opuscar (MIT); font OFL (lisensi di `template/fonts/` dan `vlog-style/fonts/`); stiker dan karakter Hawreirei milik kreator, tidak untuk dipakai ulang.

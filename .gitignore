@@ -5,7 +5,7 @@ out/
 review/
 __pycache__/
 edits/*/photos/
-edits/*/klip/
 edits/*/masks/
 edits/*/.cache/
 edits/*/kerja/
+edits/*/klip/
