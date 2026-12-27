@@ -29,7 +29,7 @@
 
 ## Bangun ulang
 ```
-python3 duotone.py                      # aset host + tangan (numpy, Pillow)
+python3 duotone.py                      # aset host + tangan (numpy, scipy, Pillow)
 node render.mjs --at 0,4.5,10.8         # still; --cover untuk sampul
 node render.mjs                         # out/video.mp4 (±1 menit, 4 pekerja)
 python3 mix.py                          # out/musik.wav; python3 mix.py vo/full.wav -> out/mix.wav (numpy, scipy)

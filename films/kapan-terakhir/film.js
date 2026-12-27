@@ -88,7 +88,7 @@ function sQ(t, f) {
 }
 // ------------------------------------------------------------ 4–8 barusan
 const CLK = [828, 545];
-function head(n, t, t0) { const im = IMG[n], e = outBack(prog(t, t0, .34), 1.6), w = 1030 * lerp(.86, 1, e), h = w * im.height / im.width; g.save(); g.translate(540, H + 46 + 260 * (1 - e)); g.rotate(.018 * Math.sin((t - t0) * 2.2)); g.drawImage(im, -w / 2, -h + 6 * Math.sin(t * 3), w, h); g.restore(); }
+function head(n, t, t0) { const im = IMG[n], e = outBack(prog(t, t0, .34), 1.6), w = 1030 * lerp(.86, 1, e), h = w * im.height / im.width; g.save(); g.translate(540, H + 68 + 260 * (1 - e)); g.rotate(.018 * Math.sin((t - t0) * 2.2)); g.drawImage(im, -w / 2, -h + 6 * Math.sin(t * 3), w, h); g.restore(); }
 function sBarusan(t, f) {
   fill(C.ink, t);
   if (t < T.ingat[0]) {
