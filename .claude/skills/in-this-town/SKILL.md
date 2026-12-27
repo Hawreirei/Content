@@ -48,6 +48,7 @@ Kode `0` adalah fungsi video referensi dan sudah tidak boleh dipakai.
 - 1F Aturannya berubah setiap pagi
 - 1G Satu hal biasa tidak ada di kota ini, dan tidak boleh ditanyakan
 - 1H Setiap tahun satu warga dipilih, dan semua menganggapnya kehormatan
+- 1I Aturan rumus: setiap pemberian harus mengikuti satu rumus tepat (mis. tepat setengah dari yang dimiliki)
 
 **Babak 2, kejanggalan**
 - 2-0 Benda bergeser sedikit, sahabat ragu, foto lama membuktikan
@@ -70,6 +71,7 @@ Kode `0` adalah fungsi video referensi dan sudah tidak boleh dipakai.
 - 3F Memanjat ke atas, bukan turun ke bawah
 - 3G Merakit potongan yang tersebar di seluruh kota
 - 3H Mereka sendiri yang ternyata sedang diawasi
+- 3I Menguji aturan itu sendiri berulang-ulang untuk melihat ujungnya
 
 **Babak 4, kebenaran**
 - 4-0 Yang dikira diam ternyata melambat, dan ada musuh di baliknya
@@ -92,6 +94,7 @@ Kode `0` adalah fungsi video referensi dan sudah tidak boleh dipakai.
 - 5F Berlomba mencapai satu titik di kota
 - 5G Sahabat berubah atau memudar sedikit demi sedikit
 - 5H Seluruh kota harus bertindak bersamaan, dan kurang satu orang
+- 5I Aturan memaksa tokoh melakukan hal yang hampir mustahil di depan semua orang
 
 **Babak 6, twist**
 - 6-0 Ancaman sebenarnya sudah terlihat sejak awal
@@ -106,7 +109,7 @@ Kode `0` adalah fungsi video referensi dan sudah tidak boleh dipakai.
 
 ## 3. Naskah
 
-- Narator orang pertama, penduduk kota itu, bersama satu sahabat bernama. Ganti nama sahabat di tiap cerita, dan jangan pakai "Noah".
+- Narator orang pertama adalah **host Hawreirei**, sebagai penduduk kota itu, bersama satu sahabat bernama. Ganti nama sahabat di tiap cerita, dan jangan pakai "Noah".
 - Panjang untuk 2:15: Inggris 350–380 kata (2,7 kata/detik), Indonesia sekitar 300–320 kata (2,3–2,4 kata/detik).
 - Bahasa: ikuti permintaan user. Bila tidak disebut, tulis naskah Inggris dengan terjemahan Indonesia di sampingnya. Pembuka versi Indonesia: "Di kota ini, ...".
 - Kalimat pendek, kata sederhana, satu gambar jelas per frasa. Tanpa salam pembuka dan tanpa ajakan follow di dalam cerita.
@@ -121,12 +124,14 @@ Kode `0` adalah fungsi video referensi dan sudah tidak boleh dipakai.
 - Close-up wajah hanya saat emosi berubah (yakin, kaget, cemas). Ganti ekspresi di dalam shot.
 - Pola pandang: tokoh menoleh, kamera ikut, baru bendanya terlihat.
 - Ulangi satu komposisi babak 1 di babak 5 atau 6 dengan keadaan yang sudah berubah.
-- Horizon miring hanya di babak 5.
+- Horizon miring hanya di babak 5: 5–11° (0,08–0,2 radian), berganti arah antar shot krisis.
 - Warna per babak: setiap babak punya satu warna dominan yang jelas berbeda dari babak sebelumnya. Pilih sesuai ceritanya.
 - Maksimal 8 set. Versi krisis memakai set yang sama dengan lampu dan partikel berbeda.
 - Teks penting di dalam gambar harus terbaca: tidak tertutup benda, tidak terpotong tepi, tidak berada di pita caption.
 
 Caption: satu kata per tampilan, kuning #E0FC03 dengan tepi hitam tebal, y sekitar 1400 di 1080×1920, muncul memantul 6 frame. Audio: −14 LUFS, musik terus berjalan, efek suara untuk peristiwa besar, hening singkat sebelum twist.
+
+**Animasi:** videonya dibuat dengan skill `blok3d` (figur blok orisinal, host Hawreirei, kota Indonesia). Semua aturan bagian ini sudah tersedia di sana: caption per kata (`drawCaption`), potong sebelum kata kunci (`cutAt`), `roll` di kunci kamera, dan mood per babak (`SHOTS`). Jangan pakai aset, logo, atau karakter Roblox; "Roblox" hanya menyebut gaya genrenya.
 
 ## 5. Yang diserahkan
 
@@ -135,7 +140,7 @@ Caption: satu kata per tampilan, kuning #E0FC03 dengan tepi hitam tebal, y sekit
 3. **Shot list:** nomor, detik, potongan narasi, ukuran, gerakan kamera, isi gambar, set.
 4. **Daftar set, tokoh, dan properti**, termasuk ekspresi wajah yang dibutuhkan.
 
-Bila user hanya meminta ide, berikan 5 ide dengan kode yang tidak saling berulang dan tunggu pilihannya. Bila hanya meminta naskah, berikan nomor 1 dan 2. Simpan cerita jadi di `films/in-this-town/<slug>.md`, lalu perbarui `KOMBINASI.md`.
+Bila user meminta videonya, lanjutkan dari shot list ini dengan skill `blok3d`. Bila user hanya meminta ide, berikan 5 ide dengan kode yang tidak saling berulang dan tunggu pilihannya. Bila hanya meminta naskah, berikan nomor 1 dan 2. Simpan cerita jadi di `films/in-this-town/<slug>.md`, lalu perbarui `KOMBINASI.md`.
 
 ## 6. Cek sebelum dikirim
 
