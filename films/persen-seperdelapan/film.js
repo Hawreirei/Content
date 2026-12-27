@@ -27,7 +27,7 @@ const SAY = {   // caption parts: [text, first word]
 const syl = w => Math.max(1, (w.toLowerCase().match(/[aiueo]/g) || []).length - (/(ai|au|oi)$/.test(w.toLowerCase().replace(/[^a-z]/g, '')) ? 1 : 0));
 const wordsOf = id => LINES[id].split(/\s+/);
 function draftAlign() {   // one segment per clause at the creator's own pace
-  const RATE = 6.0, GAP = { v03: .8, v04: .8, v05: .6, v06: 1.1 }, out = []; let t = 0;   // GAP: a breath so the finished sum can be read
+  const RATE = 6.0, GAP = { v03: 1.7, v04: 1.1, v05: 1.2, v06: 1.4 }, out = []; let t = 0;   // GAP: a breath so the finished sum can be read
   for (const id of Object.keys(LINES)) {
     const segs = []; let buf = 0;
     wordsOf(id).forEach(w => { buf += syl(w); if (/[.,:?!]$/.test(w)) { segs.push([t, t + buf / RATE]); t += buf / RATE + (/,$/.test(w) ? .22 : .4); buf = 0; } });
@@ -49,7 +49,7 @@ const at = (id, k = 0) => WT[id][k];
 function buildTimes() {
   const e = id => WT[id][WT[id].length - 1];
   T = {
-    pull: e('v01') + .02, ring: at('v02', 0) - .1, pct: at('v02', 2), eighth: at('v02', 6), n640: at('v02', 7), div: at('v02', 8), by8: at('v02', 9) - .1, say640: at('v03', 0), say8: at('v03', 5), res: at('v03', 6), hint: at('v03', 6) + .75,
+    pull: e('v01') + .02, ring: at('v02', 0) - .1, pct: at('v02', 2), eighth: at('v02', 6), n640: at('v02', 7), div: at('v02', 8), by8: at('v02', 9) - .1, say640: at('v03', 0), say8: at('v03', 5), res: at('v03', 6), hint: at('v03', 6) + .5,
     toTwo: Math.max(e('v03') + .3, at('v04') - .6), twoCard: Math.max(e('v03') + .65, at('v04') - .25), twoQ: at('v04', 2) - .1, two8: at('v04', 5), two240: at('v04', 8), tRes: at('v04', 12),
     toWhy: Math.max(e('v04') + .2, at('v05') - .7), full: at('v05', 2) - .05, cut1: at('v05', 4), half: at('v05', 6), cut2: at('v05', 8), quarter: at('v05', 10), cut3: at('v05', 13), part: at('v05', 15), count: at('v05', 19), eq: at('v05', 21),
     toTrap: Math.max(e('v05') + .15, at('v06') - .55), pill: at('v06') + .1, tq: at('v06', 2) - .1, wrong: at('v06', 4), quart: at('v06', 5), is25: at('v06', 7), right: at('v06', 10) + .15,
