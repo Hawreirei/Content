@@ -64,6 +64,19 @@ Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`.
 
 Cara pakai: lampirkan klip, tulis `/vlog`.
 
+## `talkinghead-style/` — gaya Talking Head (wajah bicara + tipografi gerak)
+
+Orang bicara ke kamera lalu suaranya jalan di atas b-roll; kata besar berdiri di belakang orangnya, huruf kecil datang berserakan, garis tepi dan coretan tangan. Biru, kuning, putih tulang.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Font, warna, resep gerak per frame, pindah shot, irama, tata letak 16:9 dan 9:16, bentuk naskah, jebakan |
+| `notes/referensi.md` | Peta 30 shot video referensi dan angka ukurnya |
+| `demo/index.html` | Semua gerak dibangun ulang di Canvas dengan tokoh pengganti; bisa dimajukan per frame |
+| `engine/` | Mesin untuk rekaman asli, 9:16 30 fps: `align.py` (waktu tiap kata), `prep.py` (potongan orang + latar biru malam), `engine.js` (teks, garis tepi, coretan, pindah shot), `render.mjs`, `mix.py` (suara, musik, efek) |
+
+Contoh jadi: `edits/lampu-pohon-natal/` (naskah, waktu kata, dan `film.js`). Rekaman, potongan orang, dan video tidak ikut commit. Langkahnya ada di `STYLE.md` bagian 11.
+
 ## `garis-merah-style/` — gaya Garis Merah (kinetik cetak saring, untuk membahas soal)
 
 Satu soal, satu benda sehari-hari, satu garis merah: matematika yang tersembunyi di benda itu. Kertas, tinta, merah, kuning; host halftone; potongan di ketukan; berputar mulus. Lahir dari `films/kapan-terakhir/`.
