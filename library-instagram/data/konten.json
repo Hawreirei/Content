@@ -2191,7 +2191,7 @@
      "Ganti satu kalimat penutup, jangan ditambah.",
      "Trik umum: 'Kirim ke temanmu, suruh jawab dalam dua detik.'",
      "CPNS: 'Kirim ke temanmu yang ikut SKD Februari.'",
-     "Sampai 8 Januari, selang-seling dengan 'Tulis jawabanmu di komentar', supaya terbukti mana yang lebih baik."
+     "Sampai 7 Januari, selang-seling dengan 'Tulis jawabanmu di komentar', supaya terbukti mana yang lebih baik."
     ]
    },
    {
@@ -2238,85 +2238,86 @@
     "tayang": true
    },
    {
-    "tgl": "2026-12-28",
-    "hari": "Senin 28 Des",
+    "tgl": "2026-12-27",
+    "hari": "Minggu 27 Des",
     "konten": "342 × 11",
     "jalur": "Umum",
-    "ajakan": "kirim"
+    "ajakan": "kirim",
+    "tayang": true
    },
    {
-    "tgl": "2026-12-29",
-    "hari": "Selasa 29 Des",
+    "tgl": "2026-12-28",
+    "hari": "Senin 28 Des",
     "konten": "12,5% × 640",
     "jalur": "SKD",
     "ajakan": "komentar"
    },
    {
-    "tgl": "2026-12-30",
-    "hari": "Rabu 30 Des",
+    "tgl": "2026-12-29",
+    "hari": "Selasa 29 Des",
     "konten": "98 × 97",
     "jalur": "Umum",
     "ajakan": "komentar"
    },
    {
-    "tgl": "2026-12-31",
-    "hari": "Kamis 31 Des",
+    "tgl": "2026-12-30",
+    "hari": "Rabu 30 Des",
     "konten": "16% × 25",
     "jalur": "SKD",
     "ajakan": "kirim"
    },
    {
-    "tgl": "2027-01-01",
-    "hari": "Jumat 1 Jan",
+    "tgl": "2026-12-31",
+    "hari": "Kamis 31 Des",
     "konten": "47²",
     "jalur": "Umum",
     "ajakan": "komentar"
    },
    {
-    "tgl": "2027-01-02",
-    "hari": "Sabtu 2 Jan",
+    "tgl": "2027-01-01",
+    "hari": "Jumat 1 Jan",
     "konten": "36 × 25",
     "jalur": "SKD",
     "ajakan": "komentar"
    },
    {
-    "tgl": "2027-01-03",
-    "hari": "Minggu 3 Jan",
+    "tgl": "2027-01-02",
+    "hari": "Sabtu 2 Jan",
     "konten": "1000 − 487",
     "jalur": "Umum",
     "ajakan": "kirim"
    },
    {
-    "tgl": "2027-01-04",
-    "hari": "Senin 4 Jan",
+    "tgl": "2027-01-03",
+    "hari": "Minggu 3 Jan",
     "konten": "18 × 35",
     "jalur": "SKD",
     "ajakan": "kirim"
    },
    {
-    "tgl": "2027-01-05",
-    "hari": "Selasa 5 Jan",
+    "tgl": "2027-01-04",
+    "hari": "Senin 4 Jan",
     "konten": "104 × 107",
     "jalur": "Umum",
     "ajakan": "kirim"
    },
    {
-    "tgl": "2027-01-06",
-    "hari": "Rabu 6 Jan",
+    "tgl": "2027-01-05",
+    "hari": "Selasa 5 Jan",
     "konten": "0,45 atau 4/9?",
     "jalur": "SKD",
     "ajakan": "komentar"
    },
    {
-    "tgl": "2027-01-07",
-    "hari": "Kamis 7 Jan",
+    "tgl": "2027-01-06",
+    "hari": "Rabu 6 Jan",
     "konten": "234 : 5",
     "jalur": "Umum",
     "ajakan": "komentar"
    },
    {
-    "tgl": "2027-01-08",
-    "hari": "Jumat 8 Jan",
+    "tgl": "2027-01-07",
+    "hari": "Kamis 7 Jan",
     "konten": "26 × 36 dan 24 × 39: sama?",
     "jalur": "SKD",
     "ajakan": "kirim"
@@ -2324,7 +2325,7 @@
   ],
   "naskah": {
    "judul": "12,5% × 640",
-   "total": "±51 detik",
+   "total": "±55 detik",
    "baris": [
     [
      "0–6",
@@ -2334,37 +2335,37 @@
     [
      "6–11",
      "Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja.",
-     "12,5% membalik menjadi 1/8, lalu menjadi : 8"
+     "Kartu 12,5% turun dari soal dan membalik menjadi 1/8. 640 menyusul: \"640 × 1/8\", lalu tanda dan kartunya membalik bersamaan menjadi \"640 : 8\""
     ],
     [
-     "12–15",
+     "12–17",
      "Enam ratus empat puluh dibagi delapan... delapan puluh!",
-     "Kartu hijau 80"
+     "Kartu hijau 80, lalu catatan \"64 : 8 = 8, tempel 0\""
     ],
     [
-     "17–22",
+     "18–24",
      "Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh!",
-     "Kartu kedua, 240 : 8 = 30"
+     "Kartu COBA LAGI, langkah yang sama lebih cepat: 240 : 8, kartu hijau 30"
     ],
     [
-     "23–34",
+     "24–36",
      "Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. Jadinya delapan bagian!",
-     "Pita 100% dilipat tiga kali: 50, 25, 12,5; lalu dibuka, terlihat 8 kotak"
+     "Tembok pecahan: tiap baris adalah salinan baris di atasnya yang dibelah dua. 100%, 50%, 25%, lalu 8 kotak bernomor; satu kotak dilingkari, 12,5% = 1/8"
     ],
     [
-     "35–40",
+     "37–43",
      "Tapi hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen.",
-     "640 : 4 disilang merah, 1/4 = 25%"
+     "640 : 4 disilang merah. Pita 4 kotak, 1/4 = 25%; pita 8 kotak, 1/8 = 12,5%"
     ],
     [
-     "41–47",
+     "44–50",
      "Ini berguna untuk TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh.",
-     "Kartu TANTANGAN: 37,5% × 240 = ?"
+     "Kartu TIU SKD CPNS, lalu TANTANGAN: 37,5% × 240 = ? Petunjuk: 3 dari 8 kotak menyala, \"3 × 12,5%\""
     ],
     [
-     "48–50",
+     "51–54",
      "Tulis jawabanmu di komentar!",
-     "Balon komentar kosong berkedip, lalu stopwatch 2 detik"
+     "Balon komentar dengan kursor berkedip, lalu stopwatch 2 detik"
     ]
    ]
   },

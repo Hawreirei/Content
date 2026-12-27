@@ -1,6 +1,6 @@
 # 98 × 97 dalam 2 detik
 
-Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Rabu 30 Desember 2026, 18.00 WIB. Perkiraan ±61 detik, jawaban pertama selesai di detik ±17. Tempo santai: jeda satu detik sesudah tiap jawaban.
+Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Selasa 29 Desember 2026, 18.00 WIB. Perkiraan ±61 detik, jawaban pertama selesai di detik ±17. Tempo santai: jeda satu detik sesudah tiap jawaban.
 
 ## Naskah rekaman
 

@@ -1,10 +1,10 @@
-# Naskah rekaman 28–31 Desember
+# Naskah rekaman 27–30 Desember
 
 Empat naskah untuk satu kali rekam. Simpan satu mp3 per naskah.
 
 Bicaralah santai, seperti menjelaskan ke satu anak di depanmu. Ambil napas di setiap baris baru, dan diam satu detik sesudah menyebut jawaban.
 
-## 1. 342 × 11 (Senin 28 Desember)
+## 1. 342 × 11 (sudah tayang Minggu 27 Desember)
 
 ```
 [curious] Tiga ratus empat puluh dua kali sebelas. Bisa jawab dalam dua detik?
@@ -19,7 +19,7 @@ Bicaralah santai, seperti menjelaskan ke satu anak di depanmu. Ambil napas di se
 [warmly] Kirim ke temanmu, suruh jawab dalam dua detik!
 ```
 
-## 2. 12,5% × 640 (Selasa 29 Desember)
+## 2. 12,5% × 640 (Senin 28 Desember)
 
 ```
 [curious] Dua belas koma lima persen dari enam ratus empat puluh. Bisa jawab dalam dua detik?
@@ -32,7 +32,7 @@ Bicaralah santai, seperti menjelaskan ke satu anak di depanmu. Ambil napas di se
 [warmly] Tulis jawabanmu di komentar!
 ```
 
-## 3. 98 × 97 (Rabu 30 Desember)
+## 3. 98 × 97 (Selasa 29 Desember)
 
 ```
 [curious] Sembilan puluh delapan kali sembilan puluh tujuh. Bisa jawab dalam dua detik?
@@ -46,7 +46,7 @@ Bicaralah santai, seperti menjelaskan ke satu anak di depanmu. Ambil napas di se
 [warmly] Tulis jawabanmu di komentar!
 ```
 
-## 4. 16% × 25 (Kamis 31 Desember)
+## 4. 16% × 25 (Rabu 30 Desember)
 
 ```
 [curious] Enam belas persen dari dua puluh lima. Bisa jawab dalam dua detik?

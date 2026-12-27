@@ -1,6 +1,6 @@
 # 342 × 11 dalam 2 detik
 
-Trik 2 Detik, lanjutan 43 × 11. Jadwal: Senin 28 Desember 2026, 18.00 WIB. Durasi 64 detik; kartu jawaban jatuh di detik 15. Suara kreator, 27 Desember, dengan jeda tambahan 7 detik (`vo/jeda.json`).
+Trik 2 Detik, lanjutan 43 × 11. Tayang: Minggu 27 Desember 2026, 18.01 WIB, Trial Reel. Durasi 64 detik; kartu jawaban jatuh di detik 15. Suara kreator, 27 Desember, dengan jeda tambahan 7 detik (`vo/jeda.json`).
 
 ## Naskah rekaman
 

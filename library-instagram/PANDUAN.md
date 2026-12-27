@@ -99,7 +99,7 @@ Kiriman adalah sinyal untuk menjangkau orang baru, dan belum pernah diminta di n
 - [ ] Ganti satu kalimat penutup, jangan ditambah.
 - [ ] Trik umum: 'Kirim ke temanmu, suruh jawab dalam dua detik.'
 - [ ] CPNS: 'Kirim ke temanmu yang ikut SKD Februari.'
-- [ ] Sampai 8 Januari, selang-seling dengan 'Tulis jawabanmu di komentar', supaya terbukti mana yang lebih baik.
+- [ ] Sampai 7 Januari, selang-seling dengan 'Tulis jawabanmu di komentar', supaya terbukti mana yang lebih baik.
 
 ### 6. Pendekkan penutup CPNS
 
@@ -133,36 +133,36 @@ Kata kunci membantu pencarian, dan hashtag dibatasi lima.
 
 ## Jadwal harian dan ujinya
 
-Satu video per hari, 27 Desember sampai 8 Januari, pukul 18.00 WIB (115² pukul 05.13, sebagai reel biasa). Mulai 342 × 11 semuanya Trial Reel. Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari enam video, putuskan Selasa 12 Januari dari tiga belas video.
+Satu video per hari pukul 18.00 WIB sampai 7 Januari. Pengecualian: 27 Desember dua video, 115² pukul 05.13 sebagai reel biasa dan 342 × 11 pukul 18.01. Mulai 342 × 11 semuanya Trial Reel. Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari tujuh video, putuskan Selasa 12 Januari dari tiga belas video.
 
 | Tanggal | Konten | Jalur | Ajakan |
 |---|---|---|---|
 | Minggu 27 Des (sudah tayang) | 115² | Umum | kirim |
-| Senin 28 Des | 342 × 11 | Umum | kirim |
-| Selasa 29 Des | 12,5% × 640 | SKD | komentar |
-| Rabu 30 Des | 98 × 97 | Umum | komentar |
-| Kamis 31 Des | 16% × 25 | SKD | kirim |
-| Jumat 1 Jan | 47² | Umum | komentar |
-| Sabtu 2 Jan | 36 × 25 | SKD | komentar |
-| Minggu 3 Jan | 1000 − 487 | Umum | kirim |
-| Senin 4 Jan | 18 × 35 | SKD | kirim |
-| Selasa 5 Jan | 104 × 107 | Umum | kirim |
-| Rabu 6 Jan | 0,45 atau 4/9? | SKD | komentar |
-| Kamis 7 Jan | 234 : 5 | Umum | komentar |
-| Jumat 8 Jan | 26 × 36 dan 24 × 39: sama? | SKD | kirim |
+| Minggu 27 Des (sudah tayang) | 342 × 11 | Umum | kirim |
+| Senin 28 Des | 12,5% × 640 | SKD | komentar |
+| Selasa 29 Des | 98 × 97 | Umum | komentar |
+| Rabu 30 Des | 16% × 25 | SKD | kirim |
+| Kamis 31 Des | 47² | Umum | komentar |
+| Jumat 1 Jan | 36 × 25 | SKD | komentar |
+| Sabtu 2 Jan | 1000 − 487 | Umum | kirim |
+| Minggu 3 Jan | 18 × 35 | SKD | kirim |
+| Senin 4 Jan | 104 × 107 | Umum | kirim |
+| Selasa 5 Jan | 0,45 atau 4/9? | SKD | komentar |
+| Rabu 6 Jan | 234 : 5 | Umum | komentar |
+| Kamis 7 Jan | 26 × 36 dan 24 × 39: sama? | SKD | kirim |
 
-## Cetakan naskah: 12,5% × 640 (±51 detik)
+## Cetakan naskah: 12,5% × 640 (±55 detik)
 
 | Detik | Narasi | Layar |
 |---|---|---|
 | 0–6 | Dua belas koma lima persen dari enam ratus empat puluh. Bisa jawab dalam dua detik? | Kartu pembuka utuh: TRIK 2 DETIK, 12,5% × 640 = ?, tanpa kalkulator, bisa dalam 2 detik? |
-| 6–11 | Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja. | 12,5% membalik menjadi 1/8, lalu menjadi : 8 |
-| 12–15 | Enam ratus empat puluh dibagi delapan... delapan puluh! | Kartu hijau 80 |
-| 17–22 | Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh! | Kartu kedua, 240 : 8 = 30 |
-| 23–34 | Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. Jadinya delapan bagian! | Pita 100% dilipat tiga kali: 50, 25, 12,5; lalu dibuka, terlihat 8 kotak |
-| 35–40 | Tapi hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen. | 640 : 4 disilang merah, 1/4 = 25% |
-| 41–47 | Ini berguna untuk TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh. | Kartu TANTANGAN: 37,5% × 240 = ? |
-| 48–50 | Tulis jawabanmu di komentar! | Balon komentar kosong berkedip, lalu stopwatch 2 detik |
+| 6–11 | Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja. | Kartu 12,5% turun dari soal dan membalik menjadi 1/8. 640 menyusul: "640 × 1/8", lalu tanda dan kartunya membalik bersamaan menjadi "640 : 8" |
+| 12–17 | Enam ratus empat puluh dibagi delapan... delapan puluh! | Kartu hijau 80, lalu catatan "64 : 8 = 8, tempel 0" |
+| 18–24 | Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh! | Kartu COBA LAGI, langkah yang sama lebih cepat: 240 : 8, kartu hijau 30 |
+| 24–36 | Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. Jadinya delapan bagian! | Tembok pecahan: tiap baris adalah salinan baris di atasnya yang dibelah dua. 100%, 50%, 25%, lalu 8 kotak bernomor; satu kotak dilingkari, 12,5% = 1/8 |
+| 37–43 | Tapi hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen. | 640 : 4 disilang merah. Pita 4 kotak, 1/4 = 25%; pita 8 kotak, 1/8 = 12,5% |
+| 44–50 | Ini berguna untuk TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh. | Kartu TIU SKD CPNS, lalu TANTANGAN: 37,5% × 240 = ? Petunjuk: 3 dari 8 kotak menyala, "3 × 12,5%" |
+| 51–54 | Tulis jawabanmu di komentar! | Balon komentar dengan kursor berkedip, lalu stopwatch 2 detik |
 
 ## Bank ide
 

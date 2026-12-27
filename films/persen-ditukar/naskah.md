@@ -1,6 +1,6 @@
 # 16% × 25 dalam 2 detik
 
-Trik 2 Detik, jalur SKD, ajakan kirim. Jadwal: Kamis 31 Desember 2026, 18.00 WIB. Perkiraan ±58 detik, jawaban pertama selesai di detik ±15. Tempo santai: jeda satu detik sesudah tiap jawaban.
+Trik 2 Detik, jalur SKD, ajakan kirim. Jadwal: Rabu 30 Desember 2026, 18.00 WIB. Perkiraan ±58 detik, jawaban pertama selesai di detik ±15. Tempo santai: jeda satu detik sesudah tiap jawaban.
 
 ## Naskah rekaman
 

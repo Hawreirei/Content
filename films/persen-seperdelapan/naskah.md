@@ -1,6 +1,6 @@
 # 12,5% × 640 dalam 2 detik
 
-Trik 2 Detik, jalur SKD, ajakan komentar. Jadwal: Selasa 29 Desember 2026, 18.00 WIB. Draf visual 55 detik, kartu jawaban pertama jatuh di detik 14. Tempo santai: jeda satu detik sesudah tiap jawaban.
+Trik 2 Detik, jalur SKD, ajakan komentar. Jadwal: Senin 28 Desember 2026, 18.00 WIB. Draf visual 55 detik, kartu jawaban pertama jatuh di detik 14. Tempo santai: jeda satu detik sesudah tiap jawaban.
 
 ## Naskah rekaman
 
