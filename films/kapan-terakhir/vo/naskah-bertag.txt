@@ -1,0 +1,23 @@
+[curious] Kapan terakhir kali kamu pakai matematika?
+[pause]
+[deadpan] Barusan.
+[pause]
+[softly] Waktu kamu mengira-ngira... "kapan".
+[pause]
+[warmly] Matematika selalu ada.
+[pause]
+Di takaran.
+[pause]
+Di irama.
+[pause]
+Di jarak.
+[pause]
+[slowly] Selama ini... kamu menyebutnya...
+[pause]
+[whispers] hidup.
+[pause]
+[cheerfully] Di akun ini, kita bahas matematika.
+[pause]
+Ada soal cerita... trik hitung... pecahan... logika... dan berbagai hal menarik lainnya.
+[pause]
+[warmly] Ikuti, ya.
