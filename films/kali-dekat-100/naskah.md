@@ -5,14 +5,14 @@ Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Selasa 29 Desember 2026, 18.0
 ## Naskah rekaman
 
 ```
-[curious] Sembilan puluh delapan kali sembilan puluh tujuh. Bisa jawab dalam dua detik?
-[confident] Lihat jaraknya ke seratus: kurang dua, kurang tiga.
-[confident] Depannya, sembilan puluh delapan kurang tiga. Belakangnya, dua kali tiga.
-[excited] Sembilan ribu lima ratus enam!
-[playful] Coba lagi. Sembilan puluh tiga kali sembilan puluh enam: kurang tujuh, kurang empat. Depannya delapan puluh sembilan, belakangnya dua puluh delapan. Delapan ribu sembilan ratus dua puluh delapan!
-[warmly] Kenapa bisa? Bayangkan persegi seratus kali seratus. Potong tiga baris dan dua kolom: sisa sembilan ribu lima ratus. Pojoknya terpotong dua kali, jadi kembalikan enam.
-[serious] Tapi hati-hati. Dua kali tiga itu enam, tapi tulisnya nol enam. Belakangnya harus dua angka!
-[curious] Sekarang giliranmu. Sembilan puluh enam kali sembilan puluh tujuh.
+[curious] Sembilan puluh delapan kali sembilan puluh tujuh. [playful] Bisa jawab dalam dua detik? [pause]
+[confident] [slowly] Lihat jaraknya ke seratus: kurang dua, kurang tiga. [pause]
+[confident] [slowly] Depannya, sembilan puluh delapan kurang tiga. [pause] Belakangnya, dua kali tiga. [pause]
+[excited] Sembilan ribu lima ratus enam! [pause]
+[playful] Coba lagi. Sembilan puluh tiga kali sembilan puluh enam: [slowly] kurang tujuh, kurang empat. [confident] Depannya delapan puluh sembilan, belakangnya dua puluh delapan. [excited] Delapan ribu sembilan ratus dua puluh delapan! [pause]
+[curious] Kenapa bisa? [warmly] [slowly] Bayangkan persegi seratus kali seratus. Potong tiga baris dan dua kolom: sisa sembilan ribu lima ratus. [pause] [curious] Pojoknya terpotong dua kali, [warmly] jadi kembalikan enam. [pause]
+[serious] Tapi hati-hati. [slowly] Dua kali tiga itu enam, tapi tulisnya nol enam. [confident] Belakangnya harus dua angka! [pause]
+[curious] Sekarang giliranmu. [slowly] Sembilan puluh enam kali sembilan puluh tujuh. [pause]
 [warmly] Tulis jawabanmu di komentar!
 ```
 

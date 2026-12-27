@@ -5,13 +5,13 @@ Trik 2 Detik, jalur SKD, ajakan komentar. Jadwal: Senin 28 Desember 2026, 18.00 
 ## Naskah rekaman
 
 ```
-[curious] Dua belas koma lima persen dari enam ratus empat puluh. Bisa jawab dalam dua detik?
-[confident] Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja.
-[excited] Enam ratus empat puluh dibagi delapan... delapan puluh!
-[playful] Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh!
-[warmly] Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. Jadinya delapan bagian!
-[serious] Tapi hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen.
-[curious] Ini berguna untuk TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh.
+[curious] Dua belas koma lima persen dari enam ratus empat puluh. [playful] Bisa jawab dalam dua detik? [pause]
+[confident] [slowly] Dua belas koma lima persen itu seperdelapan. [pause] Jadi, bagi delapan saja. [pause]
+[slowly] Enam ratus empat puluh dibagi delapan... [excited] delapan puluh! [pause]
+[playful] Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: [excited] tiga puluh! [pause]
+[curious] Kenapa bisa? [warmly] [slowly] Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. [excited] Jadinya delapan bagian! [pause]
+[serious] Tapi hati-hati, jangan dibagi empat. [slowly] Seperempat itu dua puluh lima persen. [pause]
+[confident] Ini berguna untuk TIU. [curious] Giliranmu: [slowly] tiga puluh tujuh koma lima persen dari dua ratus empat puluh. [pause]
 [warmly] Tulis jawabanmu di komentar!
 ```
 

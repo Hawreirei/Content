@@ -4,6 +4,8 @@ Empat naskah untuk satu kali rekam. Simpan satu mp3 per naskah.
 
 Bicaralah santai, seperti menjelaskan ke satu anak di depanmu. Ambil napas di setiap baris baru, dan diam satu detik sesudah menyebut jawaban.
 
+Tag dalam kurung siku adalah arahan nada, bukan untuk dibaca. Satu tag berlaku sampai tag berikutnya; `[pause]` berarti diam sekitar satu detik.
+
 ## 1. 342 × 11 (sudah tayang Minggu 27 Desember)
 
 ```
@@ -22,27 +24,27 @@ Bicaralah santai, seperti menjelaskan ke satu anak di depanmu. Ambil napas di se
 ## 2. 12,5% × 640 (Senin 28 Desember)
 
 ```
-[curious] Dua belas koma lima persen dari enam ratus empat puluh. Bisa jawab dalam dua detik?
-[confident] Dua belas koma lima persen itu seperdelapan. Jadi, bagi delapan saja.
-[excited] Enam ratus empat puluh dibagi delapan... delapan puluh!
-[playful] Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: tiga puluh!
-[warmly] Kenapa bisa? Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. Jadinya delapan bagian!
-[serious] Tapi hati-hati, jangan dibagi empat. Seperempat itu dua puluh lima persen.
-[curious] Ini berguna untuk TIU. Giliranmu: tiga puluh tujuh koma lima persen dari dua ratus empat puluh.
+[curious] Dua belas koma lima persen dari enam ratus empat puluh. [playful] Bisa jawab dalam dua detik? [pause]
+[confident] [slowly] Dua belas koma lima persen itu seperdelapan. [pause] Jadi, bagi delapan saja. [pause]
+[slowly] Enam ratus empat puluh dibagi delapan... [excited] delapan puluh! [pause]
+[playful] Coba lagi. Dua belas koma lima persen dari dua ratus empat puluh: [excited] tiga puluh! [pause]
+[curious] Kenapa bisa? [warmly] [slowly] Seratus persen dibelah dua, lima puluh. Belah lagi, dua puluh lima. Belah lagi, dua belas koma lima. [excited] Jadinya delapan bagian! [pause]
+[serious] Tapi hati-hati, jangan dibagi empat. [slowly] Seperempat itu dua puluh lima persen. [pause]
+[confident] Ini berguna untuk TIU. [curious] Giliranmu: [slowly] tiga puluh tujuh koma lima persen dari dua ratus empat puluh. [pause]
 [warmly] Tulis jawabanmu di komentar!
 ```
 
 ## 3. 98 × 97 (Selasa 29 Desember)
 
 ```
-[curious] Sembilan puluh delapan kali sembilan puluh tujuh. Bisa jawab dalam dua detik?
-[confident] Lihat jaraknya ke seratus: kurang dua, kurang tiga.
-[confident] Depannya, sembilan puluh delapan kurang tiga. Belakangnya, dua kali tiga.
-[excited] Sembilan ribu lima ratus enam!
-[playful] Coba lagi. Sembilan puluh tiga kali sembilan puluh enam: kurang tujuh, kurang empat. Depannya delapan puluh sembilan, belakangnya dua puluh delapan. Delapan ribu sembilan ratus dua puluh delapan!
-[warmly] Kenapa bisa? Bayangkan persegi seratus kali seratus. Potong tiga baris dan dua kolom: sisa sembilan ribu lima ratus. Pojoknya terpotong dua kali, jadi kembalikan enam.
-[serious] Tapi hati-hati. Dua kali tiga itu enam, tapi tulisnya nol enam. Belakangnya harus dua angka!
-[curious] Sekarang giliranmu. Sembilan puluh enam kali sembilan puluh tujuh.
+[curious] Sembilan puluh delapan kali sembilan puluh tujuh. [playful] Bisa jawab dalam dua detik? [pause]
+[confident] [slowly] Lihat jaraknya ke seratus: kurang dua, kurang tiga. [pause]
+[confident] [slowly] Depannya, sembilan puluh delapan kurang tiga. [pause] Belakangnya, dua kali tiga. [pause]
+[excited] Sembilan ribu lima ratus enam! [pause]
+[playful] Coba lagi. Sembilan puluh tiga kali sembilan puluh enam: [slowly] kurang tujuh, kurang empat. [confident] Depannya delapan puluh sembilan, belakangnya dua puluh delapan. [excited] Delapan ribu sembilan ratus dua puluh delapan! [pause]
+[curious] Kenapa bisa? [warmly] [slowly] Bayangkan persegi seratus kali seratus. Potong tiga baris dan dua kolom: sisa sembilan ribu lima ratus. [pause] [curious] Pojoknya terpotong dua kali, [warmly] jadi kembalikan enam. [pause]
+[serious] Tapi hati-hati. [slowly] Dua kali tiga itu enam, tapi tulisnya nol enam. [confident] Belakangnya harus dua angka! [pause]
+[curious] Sekarang giliranmu. [slowly] Sembilan puluh enam kali sembilan puluh tujuh. [pause]
 [warmly] Tulis jawabanmu di komentar!
 ```
 
