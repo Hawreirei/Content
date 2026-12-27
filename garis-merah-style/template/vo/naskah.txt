@@ -13,5 +13,6 @@ l2.2 | itu seperempat jam. | itu ¼ jam.
 l3.0 | Berarti, seperempat dari tiga puluh: | Berarti, ¼ dari 30°:
 jawab.0 | tujuh koma lima derajat. | 7,5°.
 giliran | Giliranmu.
-enam | Pukul enam tiga puluh, berapa sudutnya? | Pukul 6.30, berapa sudutnya?
+kapan.0 | Kapan saja, sudut antara kedua jarumnya
+kapan.3 | nol derajat? | 0 derajat?
 tulis | Jawab di komentar.

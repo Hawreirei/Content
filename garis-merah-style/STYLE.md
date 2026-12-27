@@ -1,6 +1,6 @@
 # Gaya Garis Merah
 
-Gaya kinetik cetak saring untuk video matematika 9:16. Lahir dari film pesan `films/kapan-terakhir/`, disimpan sebagai gaya supaya bisa dipakai membahas soal. Contoh soal lengkap: `template/` ("Pukul 3.15, berapa sudut antara kedua jarumnya?", 39,5 dtk).
+Gaya kinetik cetak saring untuk video matematika 9:16. Lahir dari film pesan `films/kapan-terakhir/`, disimpan sebagai gaya supaya bisa dipakai membahas soal. Contoh soal lengkap: `template/` ("Pukul 3.15, berapa sudut antara kedua jarumnya?", 41,5 dtk).
 
 **Satu aturan yang tidak boleh hilang: garis merah = matematika yang tersembunyi di dalam benda.** Benda digambar tinta hitam. Begitu matematikanya ditemukan, ia digambar merah di atas benda itu (sudut, busur, jari-jari, juring, sumbu). Merah tidak dipakai sebagai hiasan benda.
 
@@ -24,10 +24,11 @@ Uji cepat sebelum menulis: *benda apa? garis merahnya apa? tebakan salahnya bera
 | **Langkah** 9–12 dtk | Paling banyak 3 (paling mentok 5). Jari = nomor langkah + 1–3 kata, lalu gambar + rumus | tinta, lalu ganti-ganti | `l1 l2 l3` | `tangan`, `rumus`, `pecahan` |
 | **Jawaban** 3,5 dtk | Satu tanda per ketuk, latar berganti tiap ketuk, lalu ditahan ≥ 1,5 dtk | 4 latar | `jawab` | `spiky`, `hentak()` |
 | **Cek** 4 dtk | Hampir hening. Jawaban dihitung ulang **dengan cara lain** di benda yang sama | kertas, terbuka dari benda | `cek busur rumus` | `buka`, `centang` |
-| **Tantangan** 5 dtk | "giliranmu." + soal yang sama dengan angka baru, tombol "jawab di komentar" | kertas + kuning | `giliran … tulis` | `badan`, `pil` |
+| **Tantangan** 5–7 dtk | "giliranmu." + **jebakannya dibalik** (kapan tebakan tadi benar?), satu contoh digambar, tombol "jawab di komentar" | kertas + kuning | `giliran kapan tulis` | `badan`, `pil` |
 | **Loop** 1,5 dtk | Benda bergerak balik ke keadaan awal, soal kembali. Frame akhir = frame 0 | kertas | `keluar pulang soal` | `papan()` |
 
 - Aturan pedagogis `/vmath` tetap berlaku: jangan menyebut cara yang sah "salah"; tiap video berdiri sendiri; jangan menjanjikan video lain; kunci jawaban tantangan ditaruh di `FACTS.md` untuk komentar yang di-pin.
+- Tantangan harus lebih menantang dari soalnya, bukan angka yang diganti. Balikkan jebakannya: 3.15 bukan 0°, jadi *kapan saja* 0°? Tetap bisa dijawab dengan isi video itu (30° per jam, 360° sekali putar). Tulis batasnya di layar ("dalam 12 jam"), kalau tidak jawabannya tidak tunggal.
 - Alasan tiap langkah harus terlihat di gambar. Contoh: langkah 2 menulis "3 ke 4 = satu jam", kalau tidak, ¼ tidak punya alasan.
 - Cek tidak boleh berputar-putar: tampilkan asal angkanya ("3,25 × 30° = 97,5°"), jangan hanya hasilnya.
 - Tanpa kartu TANTANGAN/KOMENTAR gaya rumah, tanpa kotak caption: narasinya sudah menjadi gambar.
@@ -113,5 +114,7 @@ python3 cek.py out/<judul>.mp4                              # frame, loop, poton
 - Saat kamera masuk, jarum atau garis menimpa angka: pendekkan (`rp`) dan tipiskan (`lw`).
 - Koma dan huruf berekor (j, g, p) turun ±0,2 × ukuran huruf: jangan taruh garis bawah atau watermark di sana.
 - Host tidak boleh terpotong transisi dengan sisa putih; cek di kertas dan tinta.
+- Catatan di kiri bawah menabrak watermark (x 410–670, y 1500–1535): berhenti di x 375.
+- `burst` dengan tebal 0 tetap tergambar: batasi waktunya.
 - Adegan hening tidak boleh terputus dari adegan sebelumnya: buka latar baru dari benda yang sama (`buka`).
 - Film ini dibuat dengan kode oleh Claude; jangan menulis "tanpa AI" di caption.

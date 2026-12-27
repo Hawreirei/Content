@@ -37,10 +37,10 @@ lepas(J[3], (41, 53, 57, 60, 65, 69, 72), T["cek"] - J[3]); [put("mus", J[3] + d
 put("fx", T["cek"], whoosh(.6), .20); [(put("fx", t, scratch(.6, 1), .06), put("fx", t + .5, bell(m, 2), .06, p, .8)) for t, m, p in zip(T["busur"], (65, 69), (-.3, .3))]
 for i, m in enumerate((69, 65, 72)): put("fx", T["rumus"] + .25 * i, bell(m, 2), .06, -.3 + .3 * i, .8)
 put("fx", T["rumus"] + 1, scratch(.25, 2), .10); put("fx", T["rumus"] + 1.1, bell(77, 1.8), .06, 0, .8)
-# TANTANGAN dan LOOP: jam diputar balik, piano terbalik mengantar ke frame pertama
-G, E = T["giliran"], T["keluar"]; put("fx", G - .3, whoosh(.45), .26); put("fx", G, boom(), .26); groove(G, E, (41, 38, 34, 36), .85); akor(G, (53, 60, 65, 69), .12)
-for t, m in ((T["enam"], 65), (T["tanya"], 69), (T["tanya"] + .25, 72)): put("fx", t, paper(.1), .18); put("mus", t, piano(m, 1.5), .20, 0, .3)
-put("fx", T["enam"], pop(520), .14, -.3); put("fx", T["tulis"], pop(620), .18, -.3); put("mus", T["tulis"], bell(84, 1.3), .10, -.2, .4); akor(T["tulis"], (57, 60, 65), .10)
+# TANTANGAN dan LOOP: detak mundur sampai jarum menyatu, lalu jam berjalan lagi; piano terbalik mengantar ke frame pertama
+G, E, K = T["giliran"], T["keluar"], T["kapan"]; put("fx", G - .3, whoosh(.45), .26); put("fx", G, boom(), .26); groove(G, E, (41, 38, 34, 36), .85); akor(G, (53, 60, 65, 69), .12)
+for t, m in zip(K, (65, 69, 72, 77)): put("fx", t, paper(.1), .18); put("mus", t, piano(m, 1.5), .20, 0, .3)
+put("fx", K[0], pop(520), .14, -.3); [put("fx", K[2] + (K[3] - K[2]) * i / 13, tick(i % 2 == 0), .12, -.4) for i in range(13)]; put("mus", K[3], bell(89, 1.8), .13, -.2, .5); put("fx", K[3], clap(), .16, 0, .4); put("fx", K[3] + .75, scratch(.25, 3), .10, -.3); put("fx", T["tulis"], pop(620), .18, -.3); put("mus", T["tulis"], bell(84, 1.3), .10, -.2, .4); akor(T["tulis"], (57, 60, 65), .10)
 put("fx", E - .04, whoosh(.35), .26); [put("fx", T["pulang"] + .7 * i / 12, tick(i % 2 == 0), .12, -.4 + .07 * i) for i in range(12)]
 for i, m in enumerate((53, 57, 60, 64)): put("mus", T["soal"] + i * .1, piano(m, 1), .13, 0, .2); put("fx", T["soal"] + i * .1, paper(.06), .13)
 mundur(); master((T["cek"], G - .3))

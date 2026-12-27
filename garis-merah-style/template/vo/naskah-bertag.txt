@@ -26,6 +26,8 @@ Berarti, seperempat dari tiga puluh:
 [pause]
 [cheerfully] Giliranmu.
 [pause]
-Pukul enam tiga puluh, berapa sudutnya?
+[curious] Kapan saja, sudut antara kedua jarumnya...
+[pause]
+nol derajat?
 [pause]
 [warmly] Jawab di komentar.

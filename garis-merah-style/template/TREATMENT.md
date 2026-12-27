@@ -1,4 +1,4 @@
-# Pukul 3.15 (39,5 dtk, loop) — contoh soal gaya Garis Merah
+# Pukul 3.15 (41,5 dtk, loop) — contoh soal gaya Garis Merah
 
 **Soal:** pukul 3.15, berapa sudut (terkecil) antara kedua jarumnya? **Tebakan:** 0°. **Jawaban:** 7,5°.
 **Satu ide:** jarum pendek ikut jalan. **Garis merah:** juring tipis antara dua jarum yang kelihatannya menumpuk.
@@ -15,7 +15,9 @@
 | 22,5–25,5 | Jari 3; 30° ÷ 4 = ? | Berarti, seperempat dari tiga puluh: |
 | 25,5–29 | 7 / , / 5 / ° satu per ketuk | tujuh koma lima derajat. |
 | 29–33 | Cek dari angka 12: 97,5° − 90° = 7,5° | (tanpa suara) |
-| 33–38 | Host menunjuk; jam 6.30; tombol merah | Giliranmu. Pukul enam tiga puluh, berapa sudutnya? Jawab di komentar. |
-| 38–39,5 | Jam berputar balik ke 3.15, soal kembali | (tanpa suara) |
+| 33–40 | Host menunjuk; jam mundur dari 3.15 ke 12.00 sampai jarumnya menyatu jadi satu garis merah; "dalam 12 jam", "12.00, lalu?"; tombol merah | Giliranmu. Kapan saja, sudut antara kedua jarumnya / nol derajat? / Jawab di komentar. |
+| 40–41,5 | Jam berjalan dari 12.00 ke 3.15, soal kembali | (tanpa suara) |
+
+**Tantangan** (pilihan kreator): jebakannya dibalik. 3.15 terbukti bukan 0°, jadi kapan yang benar-benar 0°? Kuncinya di FACTS.md.
 
 **Audit 5 pertanyaan:** berdiri sendiri ya; penasaran di 2 detik pertama ya; satu ide ya; "aha" ya (jarum pendek sudah jalan); alasan memutar ulang ya (sesudah tahu, jam di frame 0 terlihat berbeda).

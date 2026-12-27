@@ -1,6 +1,6 @@
 // Contoh gaya Garis Merah untuk SOAL: "Pukul 3.15, berapa sudut antara kedua jarumnya?" 24 fps, 120 BPM (1 ketuk = ,5 dtk = 12 frame).
 // Semua waktu ada di T; mix.py dan vo/susun.py membaca T dan DUR dari berkas ini. Film baru: tulis ulang T, adegan, dan FILM; gaya.js + objects.js biarkan.
-const DUR = 39.5;
+const DUR = 41.5;
 const T = {
   q: [0, 1.5, 2, 2.5], cari: 2.75, lingkar: 4, iris: 4.5,   // SOAL      Pukul 3.15. / Berapa sudut / antara kedua / jarumnya?
   nol: 5, bukan: 7,                                          // JEBAKAN   Nol derajat? / Bukan.
@@ -10,8 +10,8 @@ const T = {
   l3: [22.5, 23, 24],                                        // LANGKAH 3 Berarti seperempat / dari tiga puluh. / (30 : 4 = ?)
   jawab: [25.5, 26, 26.5, 27],                               // JAWABAN   Tujuh / koma / lima / derajat.
   cek: 29, busur: [29.5, 30.25], rumus: 31.25,               // CEK       (hening, tanpa suara)
-  giliran: 33, enam: 34, tanya: 34.75, tulis: 36,            // TANTANGAN Giliranmu. / Pukul enam tiga puluh, / berapa sudutnya? / Jawab di komentar.
-  keluar: 37.9, pulang: 38, soal: 38.4,                      // LOOP      jam berputar balik ke 3.15, pertanyaannya kembali
+  giliran: 33, kapan: [34, 34.75, 35.5, 36.5], tulis: 38,    // TANTANGAN Giliranmu. / Kapan saja / sudut antara / kedua jarumnya / nol derajat? / Jawab di komentar.
+  keluar: 39.9, pulang: 40, soal: 40.4,                      // LOOP      jam berjalan dari 12.00 ke 3.15, pertanyaannya kembali
 };
 const JAM = [540, 1130, 265], M0 = 195;                      // jam di papan soal; 3.15 = 195 menit
 let S0;                                                      // ukuran huruf papan soal, diisi FILM.siap
@@ -95,14 +95,17 @@ function sCek(t, f) {
     const S = 860 / wid('97,5° − 90° = 7,5°', 100) * 100; rumus([['97,5°', C.red, T.rumus], [' − 90°', C.ink, T.rumus + .25], [' = 7,5°', C.ink, T.rumus + .5]], 80, 1300, S, t); centang(410, 1410, 130, prog(t, T.rumus + 1, .3)); };
   const k = prog(t, T.cek, .5); if (k < 1) { sJawab(Math.min(t, T.cek - .001), f); buka(540, 640, k, isi); } else isi();
 }
-// ---------- giliranmu, lalu jam berputar balik ke soal
+// ---------- giliranmu: jebakan dibalik (kapan 0° itu benar?). Jam mundur dari 3.15 ke 12.00, jarumnya menyatu jadi satu garis merah; lalu berjalan lagi ke soal
 function sGiliran(t, f) {
-  const p = smooth(prog(t, T.pulang, .7)), z = inQuad(prog(t, T.keluar, .22)), m = lerp(390, M0, p), [x, y, r] = JAM;
+  const p = smooth(prog(t, T.pulang, .7)), z = inQuad(prog(t, T.keluar, .22)), K = T.kapan, m = t < T.pulang ? M0 * (1 - smooth(prog(t, K[2], K[3] - K[2]))) : M0 * p, satu = t >= K[3] && t < T.pulang, [x, y, r] = JAM;
   if (t >= T.soal + .4) return papan(t, M0, [T.soal, T.soal + .1, T.soal + .2, T.soal + .3], prog(t, T.soal + .4, .16));
   fill(C.paper, t); badan('giliran', t, T.giliran, { h: 850, x: 775, keluar: T.keluar });
-  g.save(); g.translate(-1150 * z, 0); const S = 134; kata('giliranmu.', 80, 330, 164, C.red, t, T.giliran); baris([['pukul 6.30,', C.ink, T.enam], ['berapa', C.ink, T.tanya], ['sudutnya?', C.ink, T.tanya + .25]], 80, 510, S, t); g.restore();
-  g.save(); g.translate(-1150 * z, 0); pil('jawab di komentar', 385, 930, prog(t, T.tulis, .22), t, T.tulis, { size: 62 }); g.restore();
-  const j = outBack(prog(t, T.enam, .3)); if (j > 0) jamBesar(g, lerp(275, x, p), lerp(1270, y, p), lerp(200, r, p) * j, m);
+  g.save(); g.translate(-1150 * z, 0); const S = 860 / wid('kedua jarumnya', 100) * 100; kata('giliranmu.', 80, 310, 156, C.red, t, T.giliran); baris([['kapan saja', C.ink, K[0]], ['sudut antara', C.ink, K[1]], ['kedua jarumnya', C.ink, K[2]], ['0°?', C.red, K[3]]], 80, 465, S, t);
+  label(g, 'dalam 12 jam', 530, 465 + S * 3.16, 80, prog(t, K[3] + .25, .2), C.ink); label(g, '12.00, lalu?', 224, 1510, 66, prog(t, K[3] + .75, .2), C.red); g.restore();
+  g.save(); g.translate(-1150 * z, 0); pil('jawab di komentar', 385, 1000, prog(t, T.tulis, .22), t, T.tulis, { size: 62 }); g.restore();
+  const j = outBack(prog(t, K[0], .3)), merah = satu ? C.red : C.ink; if (satu && t < K[3] + .42) burst(248, 1262, 190 + 60 * outExpo(prog(t, K[3], .4)), 215 + 120 * outExpo(prog(t, K[3], .4)), 13, C.red, 10 * (1 - prog(t, K[3], .45)), 7);
+  if (j > 0) jamBesar(g, lerp(248, x, p), lerp(1262, y, p), lerp(178, r, p) * j, m, { panjang: merah, pendek: merah });
+  if (satu) pl(g, [[248, 1262], kutub(248, 1262, 178 * .62, 0)], 1, C.red, 17);
   if (t >= T.soal) SOAL.forEach((s, i) => { kata(s, 80, barisY(i), S0, C.ink, t, T.soal + i * .1); if (!i) kata('3.15', 80 + wid(s, S0), barisY(0), S0, C.red, t, T.soal); });   // koma menyusul di papan()
 }
 const FILM = {
@@ -112,5 +115,5 @@ const FILM = {
   scene(t, f) { (t < T.nol ? sSoal : t < T.panjang ? sTebak : t < T.l1[0] ? sKunci : t < T.l2[0] ? sL1 : t < T.l3[0] ? sL2 : t < T.jawab[0] ? sL3 : t < T.cek ? sJawab : t < T.giliran ? sCek : sGiliran)(t, f); },
   cover() { fill(C.ink, 1); spiky(540, 1640, 1020, 640, 15, .1, C.red); g.save(); g.translate(540, H + 20); g.scale(.8, .8); g.translate(-540, -H); kepala('mikir', 9, 1); g.restore(); text('pukul 3.15', 80, 330, 170, C.yellow); text('sudutnya', 80, 520, 170, C.cream); text('0°?', 80, 800, 300, C.cream); },
   baca: [['pukul |3.15|berapa sudut|antara kedua|jarumnya?', .2, T.nol], ['yang dicari: sudut terkecilnya', 1, T.nol], ['0°|?', T.nol, T.bukan], ['jarumnya kelihatan menumpuk', T.nol, T.bukan], ['bukan.', T.bukan, T.panjang], ['jarum panjang|tepat di 3.', T.panjang, T.pendek], ['jarum pendek|sudah jalan.', T.pendek, T.l1[0]],
-    ['jarak|antarangka', T.l1[0], T.l1[2]], ['360°| ÷ 12|= |30°', T.l1[2], T.l2[0]], ['15 menit', T.l2[0], T.l3[0]], ['= |1|4|jam', T.l2[1], T.l3[0]], ['seperempat|dari 30°', T.l3[0], T.l3[2]], ['30°| ÷ 4|= |?', T.l3[2], T.jawab[0]], ['7|,|5|°', T.jawab[0], T.cek], ['3 ke 4 = satu jam', T.l2[1], T.l3[0]], ['90°|97,5°', T.cek, T.giliran], ['jarum pendek: 3,25 × 30° = 97,5°', T.cek, T.giliran], ['97,5°| − 90°| = 7,5°', T.rumus, T.giliran], ['giliranmu.|pukul 6.30,|berapa|sudutnya?', T.giliran, T.pulang], ['jawab di komentar', T.giliran, T.pulang]],
+    ['jarak|antarangka', T.l1[0], T.l1[2]], ['360°| ÷ 12|= |30°', T.l1[2], T.l2[0]], ['15 menit', T.l2[0], T.l3[0]], ['= |1|4|jam', T.l2[1], T.l3[0]], ['seperempat|dari 30°', T.l3[0], T.l3[2]], ['30°| ÷ 4|= |?', T.l3[2], T.jawab[0]], ['7|,|5|°', T.jawab[0], T.cek], ['3 ke 4 = satu jam', T.l2[1], T.l3[0]], ['90°|97,5°', T.cek, T.giliran], ['jarum pendek: 3,25 × 30° = 97,5°', T.cek, T.giliran], ['97,5°| − 90°| = 7,5°', T.rumus, T.giliran], ['giliranmu.|kapan saja|sudut antara|kedua jarumnya|0°?', T.giliran, T.pulang], ['dalam 12 jam', T.giliran, T.pulang], ['12.00, lalu?', T.giliran, T.pulang], ['jawab di komentar', T.giliran, T.pulang]],
 };
