@@ -88,12 +88,14 @@ for i, (t, ch, r) in enumerate(zip(J, ((53, 57, 60), (55, 58, 62), (57, 60, 64),
 for i, (t, m, r) in enumerate(zip(H, (65, 69, 72, 76, 79), (41, 45, 48, 48, 41))):
     put("fx", t, boom()[:int(.3 * SR)] * np.linspace(1, 0, int(.3 * SR)), .32); put("mus", t, piano(m, 1.4), .22, rev=.35); put("mus", t, piano(m - 12, 1.2), .16); put("mus", t, bell(m, 1.2), .07, rev=.3); put("mus", t, clap(), .20); put("fx", t, paper(.08), .2)
     if i < 4: put("mus", t, kick(), .5); put("mus", t, bass(r, .42), .28); put("mus", t + .25, kick(), .34); [put("mus", t + j * .125, hat(), .05 + .012 * i + .02 * (j == 2), .3) for j in range(4)]
-hold = T["hening"] - H[4]; big = tt(hold); cut = np.minimum(1, (hold - big) / .02)                           # dipotong tegas supaya hening terasa
-for m in (41, 53, 57, 60, 64, 67, 72): put("mus", H[4], piano(m, 2)[:len(big)] * cut, .16, (m - 58) / 20)
-put("mus", H[4], boom()[:len(big)] * cut, .40)
+hold = T["hening"] - H[4] + .9; big = tt(hold); cut = np.clip((hold - big) / .9, 0, 1) ** 1.6                 # akor dilepas pelan 0,9 dtk: mengantar kupu-kupu ke hening, tidak putus
+for m in (41, 53, 57, 60, 64, 67, 72): put("mus", H[4], piano(m, 2.6)[:len(big)] * cut, .16, (m - 58) / 20)
+put("mus", H[4], (lambda b: b * np.minimum(1, (len(b) - np.arange(len(b))) / (.05 * SR)))(boom()[:int(1.25 * SR)]), .40)
 for d, m in ((.5, 84), (.75, 81), (1, 77)): put("mus", H[4] + d, bell(m, 2)[:int((hold - d) * SR)] * cut[int(d * SR):][:int((hold - d) * SR)], .05, .2)
 # hening: lima denting: nada H-I-D-U-P dari adegan sebelumnya, lalu pulang ke F
-for k, m in enumerate((65, 69, 72, 76, 79, 77)): put("fx", T["star5"] + T["eja"] * k, bell(m, 2), .045, .5 * np.sin(k * 2 * 2 * np.pi / 5), .8)
+for k, m in enumerate((65, 69, 72, 76, 79, 77)): put("fx", T["star5"] + T["eja"] * k, bell(m, 2), .065, .5 * np.sin(k * 2 * 2 * np.pi / 5), .8)
+put("fx", T["hening"], whoosh(.6), .22)                                                                          # latar terang terbuka
+for j in range(int((T["star5"] + 5 * T["eja"] + .45 - T["hening"]) * 6)): put("fx", T["hening"] + j / 6, filt(rng.normal(size=int(.09 * SR)), [250, 1700], "band") * np.hanning(int(.09 * SR)), .16 if j < 5 else .085, .5 * np.sin(j * .9), .15)   # kepak sayap, 6 per detik
 # pengenalan akun: irama cincin kembali, satu nada per kata dan per topik; lalu gulungan balik ke detik 0
 put("fx", I - .3, whoosh(.45), .26); put("fx", I, boom(), .26); groove(I, T["ajak"], (41, 38, 34, 36, 41, 38, 34, 36), g=.85)
 for t, m in zip(T["akun"], (60, 65, 69)): put("fx", t, paper(.1), .18); [put("mus", t, piano(m + d, 1.5), g, 0, .3) for d, g in ((0, .20), (-12, .12), (4 if m == 65 else 3, .09))]
@@ -108,7 +110,7 @@ put("fx", T["keluar"] - .06, whoosh(.3), .26); put("fx", Z - .05, whoosh(.8), .3
 r = piano(53, 1.2)[::-1][-int(.5 * SR):]; put("mus", DUR - len(r) / SR, r * np.linspace(0, 1, len(r)) ** 2, .30)
 
 t = tt(1.6); ir = np.stack([rng.normal(size=len(t)) * np.exp(-t * 4.2) for _ in (0, 1)], 1); wet = np.stack([fftconvolve(np.tile(filt(bus["verb"][:, c], 5000), 2), ir[:, c])[N:2 * N] for c in (0, 1)], 1) * .035
-quiet = np.ones(N); a, b = int(T["hening"] * SR), int((T["hening"] + .12) * SR); quiet[a:b] = np.linspace(1, .25, b - a); quiet[b:int((T["intro"] - .3) * SR)] = .25
+quiet = np.ones(N); a, b = int(T["hening"] * SR), int((T["hening"] + .9) * SR); quiet[a:b] = np.linspace(1, .25, b - a); quiet[b:int((T["intro"] - .3) * SR)] = .25
 hiss = filt(rng.normal(size=N), [300, 5000], "band") * .0016                                                  # kertas dan ruang, supaya hening tidak mati
 mus = bus["mus"] + wet * quiet[:, None]; fx = bus["fx"] + hiss[:, None]; name = "musik.wav"
 if len(sys.argv) > 1:

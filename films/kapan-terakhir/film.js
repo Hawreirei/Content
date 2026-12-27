@@ -1,17 +1,17 @@
-// "Kapan terakhir" — 40,5 dtk, 24 fps, 120 BPM (1 ketuk = 12 frame). Semua waktu film ada di T; mix.py membaca T yang sama dari berkas ini.
-const W = 1080, H = 1920, FPS = 24, DUR = 40.5;
+// "Kapan terakhir" — 41 dtk, 24 fps, 120 BPM (1 ketuk = 12 frame). Semua waktu film ada di T; mix.py membaca T yang sama dari berkas ini.
+const W = 1080, H = 1920, FPS = 24, DUR = 41;
 const T = {
   q: [0, .5, 1, 1.25, 1.5, 2], fokus: 3.5, iris: 4,             // Kapan / terakhir / kali / kamu / pakai / matematika?
   barusan: 4.5, ingat: [6, 6.25, 6.5, 7], rumus: 7.25, buka: 9, // Barusan. / Waktu kamu mengira-ngira "kapan". / sekarang - dulu
   ring: 9.5, selalu: 11, star: 9.75, hop: .25,                  // Matematika / selalu ada.   (bintang {10/3}: 10 lompatan)
   kata: [13, 16, 18.5], putar: [15.5, 18],                      // di takaran. / di irama. / di jarak.
   jari: [21, 21.5, 22, 22.5, 23],                               // Selama / ini / kamu / menyebutnya / (5)
-  hidup: [23.5, 24, 24.5, 25, 25.5], hening: 26.75, star5: 27, eja: .4,
-  intro: 29.5, akun: [29.5, 30.25, 30.75], topik: [31.5, 32.25, 33, 33.75], lain: 35, ajak: 37.5, keluar: 38.95, runtuh: 39.25,   // Di akun ini / kita bahas / matematika. + 4 topik / dan berbagai hal menarik lainnya. / ikuti, ya!
+  hidup: [23.5, 24, 24.5, 25, 25.5], hening: 26.75, star5: 27.5, eja: .4,                 // kupu-kupu terbang, lalu menarik garis bintang
+  intro: 30, akun: [30, 30.75, 31.25], topik: [32, 32.75, 33.5, 34.25], lain: 35.5, ajak: 38, keluar: 39.45, runtuh: 39.75,   // Di akun ini / kita bahas / matematika. + 4 topik / dan berbagai hal menarik lainnya. / ikuti, ya!
 };
 const KATA = [['kopi', 'di takaran.'], ['musik', 'di irama.'], ['bola', 'di jarak.']];
 const FLIP = [['jam', C.paper, C.ink, C.red], ['layang', C.ink, C.cream, C.red], ['bunga', C.red, C.ink, C.cream], ['payung', C.yellow, C.ink, C.red], ['kupu', C.ink, C.cream, C.red]];
-const BLUR = [[.12, 9], [.5, 6], [1, 6], [1.5, 7], [2, 18], [T.barusan - .02, 22], [T.ingat[0], 9], [T.ring, 14], [T.kata[0], 16], [T.putar[0], 14], [T.kata[1], 16], [T.putar[1], 14], [T.kata[2], 12], [T.jari[0], 14], [T.hidup[0], 9], [T.hidup[2], 7], [T.hening, 20], [T.intro, 9], [T.runtuh + .15, 6]];
+const BLUR = [[.12, 9], [.5, 6], [1, 6], [1.5, 7], [2, 18], [T.barusan - .02, 22], [T.ingat[0], 9], [T.ring, 14], [T.kata[0], 16], [T.putar[0], 14], [T.kata[1], 16], [T.putar[1], 14], [T.kata[2], 12], [T.jari[0], 14], [T.hidup[0], 9], [T.hidup[2], 7], [T.intro, 9], [T.runtuh + .15, 6]];
 
 const cv = document.getElementById('c'), X = cv.getContext('2d'), L = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = L.getContext('2d');
 const F = s => `800 ${s}px Jakarta`, IMG = {}, noise = [];
@@ -166,18 +166,37 @@ function sHidup(t, f) {
 // ------------------------------------------------------------ hening: bintang {5/2}, lalu HIDUP -> KAPAN
 // huruf ke-i ditaruh di titik 2i mod 5, jadi garis bintang {5/2} mengeja h -> i -> d -> u -> p -> (h)
 const PEN = i => { const a = -Math.PI / 2 + (2 * i % 5) * TAU / 5; return [540 + 330 * Math.cos(a), 800 + 330 * Math.sin(a)]; };
+// kupu-kupu dari huruf terakhir: melingkari h, menarik garis h -> i -> d -> u -> p -> h, lalu terbang keluar
+const ujung = s => { const n = clamp((s - T.star5) / T.eja, 0, 4.999), k = Math.floor(n), A = PEN(k), B = PEN((k + 1) % 5), q = 82 / Math.hypot(B[0] - A[0], B[1] - A[1]), v = lerp(q, 1 - q, smooth(n - k)); return [lerp(A[0], B[0], v), lerp(A[1], B[1], v)]; };
+const bez = (P, p) => { while (P.length > 1) P = P.slice(1).map((b, i) => [lerp(P[i][0], b[0], p), lerp(P[i][1], b[1], p)]); return P[0]; };
+function kupu(t) {
+  const nd = (t - T.star5) / T.eja, a = prog(t, T.hening, T.star5 - T.hening), out = prog(t, T.star5 + 5 * T.eja, .5) ** 1.5; let x = 0, y = 0, rot = lerp(.06, 2.83, smooth(a));
+  for (let j = -3; j <= 3; j++) { const p = ujung(t + j * .025); x += p[0] / 7; y += p[1] / 7; }
+  if (a < 1) [x, y] = bez([[540, 700], [330, 330], [820, 180], ujung(T.star5)], smooth(a));
+  for (let k = 1; k < 5; k++) rot += TAU * .4 * smooth(clamp((nd - k + .2) / .4));
+  if (out > 0) { [x, y] = bez([ujung(T.star5 + 5 * T.eja), [250, 380], [800, -190]], out); rot += .5 * out; }
+  return { x, y, s: lerp(3.009, .62, 1 - (1 - a) ** 2), rot, sx: .66 + .34 * Math.cos((t - T.hening) * TAU * 6), k: 1 - prog(t, T.hening, .2), on: out < 1 };
+}
 function sHening(t, f) {
-  fill(C.paper, t); const e = outExpo(prog(t, T.hening, 1.1)), c1 = inQuad(prog(t, T.runtuh, .4)), k2 = outExpo(prog(t, T.runtuh + .4, .33));
+  const buka = prog(t, T.hening, .6), ku = kupu(t);
+  if (buka < 1) { // latar terang terbuka dari tubuh kupu-kupu; huruf dan kupu-kupu tidak pernah putus
+    fill(C.ink, t); spiky(540, 690, 560 * (1 - buka), 347 * (1 - buka), 12, 4.5 + (t - T.hening) * .4, '#2A231C'); lapis(t, f, C.cream, ku);
+    const r = 2100 * buka ** 2.2; g.save(); g.beginPath(); g.arc(ku.x, ku.y, r, 0, TAU); g.clip(); fill(C.paper, t); lapis(t, f, C.ink, ku); g.restore(); g.beginPath(); g.arc(ku.x, ku.y, r, 0, TAU); g.strokeStyle = C.red; g.lineWidth = 24 * clamp((r - 230) / 150); if (r > 230) g.stroke();   // cincin baru tampak setelah lebih lebar dari kupu-kupu
+  } else { fill(C.paper, t); lapis(t, f, C.ink, ku); }
+}
+function lapis(t, f, tinta, ku) {
+  const E = i => smooth(prog(t, T.hening + [0, .08, .03, .05, .1][i], .6)), c1 = inQuad(prog(t, T.runtuh, .4)), k2 = outExpo(prog(t, T.runtuh + .4, .33));
   const gk = outExpo(prog(t, T.intro - .08, .5)) * (1 - smooth(prog(t, T.keluar + .12, .26))), gs = lerp(1, .5, gk), gy = lerp(800, 335, gk);
   if (t >= T.intro && t < T.runtuh + .1) sIntro(t, f);
-  const P0 = i => { const [x, y] = PEN(i), d = 9 * Math.sin(t * 1.4 + i * 2), q = 9 * Math.cos(t * 1.1 + i * 3), a = c1 * 2.4, X0 = lerp(HX(i), x + d, e), Y0 = lerp(HY - 70, y + q, e) + [0, 1, 0, 0, -1][i] * 480 * e * (1 - e), dx = (X0 - 540) * (1 - c1 * .82), dy = (Y0 - 800) * (1 - c1 * .82); return [540 + (dx * Math.cos(a) - dy * Math.sin(a)) * gs, gy + (dx * Math.sin(a) + dy * Math.cos(a)) * gs]; };
+  const P0 = i => { const e = E(i), [x, y] = PEN(i), d = 9 * Math.sin(t * 1.4 + i * 2), q = 9 * Math.cos(t * 1.1 + i * 3), a = c1 * 2.4, X0 = lerp(HX(i), x + d, e), Y0 = lerp(HY - 70, y + q, e) + [0, 1, 0, 0, 2][i] * 480 * e * (1 - e), dx = (X0 - 540) * (1 - c1 * .82), dy = (Y0 - 800) * (1 - c1 * .82); return [540 + (dx * Math.cos(a) - dy * Math.sin(a)) * gs, gy + (dx * Math.sin(a) + dy * Math.cos(a)) * gs]; };
   const nd = (t - T.star5) / T.eja, gap = 82 * (1 - c1 * .7) * gs; if (nd > 0 && k2 < .3) for (let k = 0; k < Math.min(5, nd); k++) { // garis berhenti sebelum huruf
     const A = P0(k), B = P0((k + 1) % 5), d = Math.hypot(B[0] - A[0], B[1] - A[1]), q = gap / d, m = f => [lerp(A[0], B[0], f), lerp(A[1], B[1], f)]; pl(g, [m(q), m(1 - q)], smooth(nd - k), C.red, 7 * lerp(1, .8, gk)); }
   if (c1 > .2 && k2 < .97) pl(g, loopy(540, 800, 300 + 120 * k2, 260, 4, f, .3), prog(c1, .2, .8) * (1 - k2 * .75), C.red, 6);
-  const R = rng(21); for (let i = 0; i < 6; i++) { const a = R() * TAU, r = 440 + R() * 90; g.save(); g.globalAlpha = 1 - gk; g.fillStyle = C.ink; g.beginPath(); g.arc(540 + r * gs * Math.cos(a + t * .1) * (1 - c1), gy + r * gs * 1.2 * Math.sin(a + t * .1) * (1 - c1), (5 + R() * 5) * gs, 0, TAU); g.fill(); g.restore(); }   // di luar lingkaran huruf, supaya tidak terbaca sebagai titik huruf i
-  [...'HIDUP'].forEach((c, i) => { const [x, y] = P0(i), rot = (i % 2 ? .25 : -.2) * e * (1 - c1);
+  const R = rng(21); for (let i = 0; i < 6; i++) { const a = R() * TAU, r = 440 + R() * 90; g.save(); g.globalAlpha = (1 - gk) * prog(t, T.star5 - .2, .4); g.fillStyle = C.ink; g.beginPath(); g.arc(540 + r * gs * Math.cos(a + t * .1) * (1 - c1), gy + r * gs * 1.2 * Math.sin(a + t * .1) * (1 - c1), (5 + R() * 5) * gs, 0, TAU); g.fill(); g.restore(); }   // di luar lingkaran huruf, supaya tidak terbaca sebagai titik huruf i
+  if (ku.on) obj(g, 'kupu', ku.x, ku.y, ku.s, { rot: ku.rot, sx: ku.sx, line: tinta, math: C.red, k: ku.k, t });
+  [...'HIDUP'].forEach((c, i) => { const e = E(i), [x, y] = P0(i), rot = (i % 2 ? .25 : -.2) * e * (1 - c1);
     if (t < T.runtuh) { const u = t - (nd >= 5 && !i ? T.star5 + 5 * T.eja : T.star5 + T.eja * i), hit = u >= 0 ? .42 * Math.exp(-u * 8) : 0;   // huruf berdenyut saat garis tiba
-      text(c.toLowerCase(), x + 38 * Math.sin(rot) * gs, y + lerp(70, 40 + 40 * hit, e) * gs, lerp(HS, 132 * (1 + hit), e) * gs, u >= 0 && u < .2 ? C.red : C.ink, { align: 'center', rot }); }
+      text(c.toLowerCase(), x + 38 * Math.sin(rot) * gs, y + lerp(70, 40 + 40 * hit, e) * gs, lerp(HS, 132 * (1 + hit), e) * gs, u >= 0 && u < .2 ? C.red : tinta, { align: 'center', rot }); }
     else { const b = KBOX(i); scribble(c, 'KAPAN'[i], k2, [lerp(x, b[0], k2), lerp(y, b[1], k2), lerp(74, b[2], k2), lerp(96, b[3], k2), lerp(c1 * 5 + i, b[4], k2)], i + 1 + (k2 > .97 ? 0 : (f >> 1) % 5) * 9, k2 > 0 ? 5 : 1, lerp(24, 15, k2), C.ink); } });
   if (k2 > .6) pl(g, [[120, 1060], [560, 1036], [930, 1022], [420, 1062], [700, 1052]], prog(k2, .6, .38), C.red, 9);
 }
