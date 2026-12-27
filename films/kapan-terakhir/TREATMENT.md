@@ -1,0 +1,32 @@
+# Kapan terakhir (24 dtk, 9:16, loop)
+
+**Pesan:** matematika selalu ada di dalam hidup kita; kita hanya menyebutnya "hidup".
+**Kejutan:** pertanyaan "kapan terakhir kali kamu pakai matematika?" dijawab "barusan", karena mengingat *kapan* berarti menghitung selisih waktu.
+**Satu aturan visual:** garis merah = matematika yang tersembunyi di benda itu. Di latar merah garisnya krem.
+**Momen tanda:** satu garis merah melompat ke 10 benda di cincin dan membentuk bintang {10/3}. Nada tiap lompatan = nomor benda (3k mod 10) di tangga nada pentatonik.
+**Loop:** HIDUP dan KAPAN sama-sama 5 huruf; garis hurufnya berubah dari yang satu ke yang lain.
+
+| Detik | Layar | Narasi |
+|---|---|---|
+| 0–4 | Kata bertumpuk, simbol beterbangan, "kapan" dilingkari | Kapan terakhir kali kamu pakai matematika? |
+| 4–5,5 | Host kaget, latar gelap, nyaris hening | Barusan. |
+| 5,5–8 | Jam merah mundur ke pukul 3, "sekarang − dulu = ?" | Waktu kamu mengingat "kapan". |
+| 8–11 | Cincin 10 benda + bintang {10/3} | Matematika selalu ada. |
+| 11–12,5 | Kopi, 1 : 15 | Di takaran. |
+| 13–14,5 | Headphone, gelombang, 4 ketuk | Di irama. |
+| 15–17 | Bola melayang, parabola, garis jarak | Di jarak. |
+| 17–19,5 | Jari 1-2-3-4-5 | Selama ini kamu menyebutnya… |
+| 19,5–21,25 | H-I-D-U-P: jam 90°, layang-layang ⟂, biji 137,5°, busur payung, simetri kupu-kupu | Hidup. |
+| 21,25–24 | Hening, bintang {5/2}, huruf menjadi KAPAN | (tanpa suara) |
+
+**Audit 5 pertanyaan:** berdiri sendiri ya; penasaran di 2 detik pertama ya; satu ide ya; momen "aha" ya ("barusan" dan "hidup"); alasan memutar ulang ya (loop menjawab dirinya sendiri).
+
+**Beda dari STYLE.md rumah:** tanpa kartu TANTANGAN/KOMENTAR karena akan memutus loop (ajakan pindah ke caption), tanpa kotak caption karena narasinya sudah menjadi gambar, watermark baru muncul di 8,3 dtk supaya tidak menimpa wajah host.
+
+## Bangun ulang
+```
+python3 duotone.py                      # aset host + tangan (numpy, Pillow)
+node render.mjs --at 0,4.5,10.8         # still; --cover untuk sampul
+node render.mjs                         # out/video.mp4 (±1 menit, 4 pekerja)
+python3 mix.py                          # out/musik.wav; python3 mix.py vo/full.wav -> out/mix.wav (numpy, scipy)
+```

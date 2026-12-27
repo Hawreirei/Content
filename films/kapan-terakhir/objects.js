@@ -1,0 +1,95 @@
+// Sepuluh benda sehari-hari. Tiap benda: bentuk cetak (isi meleset sedikit dari garis) + lapisan matematika (garis merah, k 0->1).
+const C = { paper: '#E8E5DE', ink: '#16120F', red: '#EF3B1D', yellow: '#F4B61A', cream: '#FBF3DF', teal: '#2F8F83', blue: '#3A6FD8', brown: '#8A5230', green: '#5C9A3C' };
+const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, d) => clamp((t - a) / d), smooth = x => (x = clamp(x), x * x * (3 - 2 * x)), outExpo = x => x >= 1 ? 1 : 1 - 2 ** (-10 * clamp(x));
+const outBack = (x, s = 2.2) => (x = clamp(x), 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2), inQuad = x => clamp(x) ** 2;
+const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+// garis tangan sebagian: pts [[x,y]..], k 0..1
+function pl(g, pts, k, col, w, dash) {
+  if (k <= 0) return; let L = 0; const seg = [];
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+  let left = L * clamp(k); g.beginPath(); g.moveTo(...pts[0]);
+  for (let i = 1; i < pts.length && left > 0; i++) { const f = Math.min(1, left / (seg[i - 1] || 1)); g.lineTo(lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)); left -= seg[i - 1]; }
+  g.strokeStyle = col; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; if (dash) g.setLineDash(dash); g.stroke(); g.setLineDash([]);
+}
+const arcPts = (x, y, r, a0, a1, n = 40, ry = r) => Array.from({ length: n + 1 }, (_, i) => { const a = lerp(a0, a1, i / n); return [x + r * Math.cos(a), y + ry * Math.sin(a)]; });
+function label(g, s, x, y, size, k, col) {
+  if (k <= 0) return; g.save(); g.translate(x, y); const z = outBack(k); g.scale(z, z); g.rotate(-.03); g.font = `${size}px Brush`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, 0, 0); g.restore();
+}
+// isi meleset 5 px dari garis luar, seperti cetak saring
+function shape(g, path, fill, line, lw = 7) {
+  if (fill) { g.save(); g.translate(5, 4); g.fillStyle = fill; g.fill(path); g.restore(); }
+  g.strokeStyle = line; g.lineWidth = lw; g.lineJoin = g.lineCap = 'round'; g.stroke(path);
+}
+const P = s => new Path2D(s), circ = (x, y, r, ry = r) => { const p = new Path2D(); p.ellipse(x, y, r, ry, 0, 0, TAU); return p; };
+
+const OBJ = {
+  kopi: { draw(g, l, t) {
+    for (let i = 0; i < 3; i++) { const x = -48 + i * 32, s = Math.sin(t * 3 + i) * 8; g.beginPath(); g.moveTo(x, -62); g.bezierCurveTo(x - 16 + s, -80, x + 16 + s, -96, x + s, -116); g.strokeStyle = l; g.lineWidth = 6; g.lineCap = 'round'; g.stroke(); }
+    shape(g, circ(-10, 84, 96, 16), C.cream, l); shape(g, P('M56 -22 C104 -30 104 40 46 40'), null, l, 13);
+    shape(g, P('M-78 -42 L-70 44 Q-66 80 -34 82 L16 82 Q46 80 50 44 L58 -42 Z'), C.cream, l); shape(g, circ(-10, -42, 68, 15), C.brown, l);
+  }, math(g, k, m) { // 15 g kopi : 225 ml air
+    pl(g, [[-112, -42], [-122, -42], [-122, -26], [-112, -26]], prog(k, 0, .3), m, 7); pl(g, [[-112, -18], [-122, -18], [-122, 80], [-112, 80]], prog(k, .25, .4), m, 7);
+    label(g, '1', -146, -34, 46, prog(k, .3, .3), m); label(g, '15', -154, 32, 46, prog(k, .6, .3), m);
+  } },
+  musik: { draw(g, l) {
+    shape(g, P('M-86 26 C-104 -130 104 -130 86 26'), null, l, 15); shape(g, P('M-104 8 Q-104 -8 -88 -8 L-62 -8 L-62 84 L-88 84 Q-104 84 -104 68 Z'), C.teal, l); shape(g, P('M104 8 Q104 -8 88 -8 L62 -8 L62 84 L88 84 Q104 84 104 68 Z'), C.teal, l);
+  }, math(g, k, m) { // satu gelombang sinus = satu birama 4 ketuk
+    pl(g, Array.from({ length: 81 }, (_, i) => [-56 + i * 1.4, 38 - 40 * Math.sin(i / 80 * TAU * 2)]), prog(k, 0, .8), m, 8);
+    for (let i = 0; i < 4; i++) { const q = prog(k, .15 + i * .2, .15); if (q > 0) { g.fillStyle = m; g.beginPath(); g.arc(-42 + i * 28, 104, 8 * outBack(q), 0, TAU); g.fill(); } }
+  } },
+  bola: { draw(g, l) {
+    shape(g, circ(0, 0, 84), C.yellow, l); g.save(); g.clip(circ(0, 0, 84)); g.strokeStyle = l; g.lineWidth = 6;
+    for (const d of ['M-90 0 L90 0', 'M0 -90 L0 90', 'M-66 -70 Q-14 0 -66 70', 'M66 -70 Q14 0 66 70']) g.stroke(P(d)); g.restore();
+  }, math(g, k, m) { // lintasan parabola
+    const f = x => -118 + (x / 128) ** 2 * 190; pl(g, Array.from({ length: 41 }, (_, i) => { const x = -140 + i * 7; return [x, f(x)]; }), k, m, 8, [16, 13]);
+  } },
+  jam: { draw(g, l) {
+    shape(g, circ(0, 0, 90), C.cream, l, 9); for (let i = 0; i < 12; i++) { const a = i * TAU / 12, r = i % 3 ? 72 : 64; g.beginPath(); g.moveTo(80 * Math.cos(a), 80 * Math.sin(a)); g.lineTo(r * Math.cos(a), r * Math.sin(a)); g.strokeStyle = l === C.cream ? C.ink : l; g.lineWidth = i % 3 ? 5 : 9; g.stroke(); }
+    const q = l === C.cream ? C.ink : l; pl(g, [[0, 0], [0, -56]], 1, q, 9); pl(g, [[0, 0], [40, 0]], 1, q, 9);
+  }, math(g, k, m) { // pukul 3 = sudut 90 derajat
+    pl(g, arcPts(0, 0, 30, -Math.PI / 2, 0, 14), prog(k, 0, .5), m, 8); pl(g, [[0, 0], [0, -128]], prog(k, .1, .5), m, 7); pl(g, [[0, 0], [128, 0]], prog(k, .1, .5), m, 7); label(g, '90°', 112, -92, 50, prog(k, .5, .4), m);
+  } },
+  layang: { draw(g, l) {
+    shape(g, P('M0 -112 L74 -30 L0 92 L-74 -30 Z'), C.red, l); g.save(); g.clip(P('M0 -112 L74 -30 L0 92 L-74 -30 Z')); g.fillStyle = C.yellow; g.fill(P('M5 -108 L79 -26 L5 -26 Z')); g.fill(P('M5 -26 L5 96 L-69 -26 Z')); g.restore(); shape(g, P('M0 -112 L74 -30 L0 92 L-74 -30 Z'), null, l);
+    shape(g, P('M0 92 Q30 108 6 122 Q-18 134 12 146'), null, l, 6);
+  }, math(g, k, m) { // diagonal saling tegak lurus
+    const c = m === C.red ? C.ink : m; pl(g, [[0, -112], [0, 92]], prog(k, 0, .4), c, 7); pl(g, [[-74, -30], [74, -30]], prog(k, .3, .4), c, 7); pl(g, [[20, -30], [20, -10], [0, -10]], prog(k, .7, .3), c, 6);
+    pl(g, [[-100, -30], [-124, -30]], prog(k, .6, .2), m, 7); pl(g, [[100, -30], [124, -30]], prog(k, .6, .2), m, 7);
+  } },
+  bunga: { draw(g, l) {
+    for (let i = 0; i < 13; i++) { g.save(); g.rotate(i * TAU / 13); shape(g, circ(0, -82, 17, 34), C.yellow, l, 6); g.restore(); }
+    shape(g, circ(0, 0, 54), C.brown, l);
+  }, math(g, k, m) { // biji bunga: tiap biji berputar 137,5 derajat
+    const n = Math.floor(70 * k); g.fillStyle = m === C.red ? C.cream : m; for (let i = 0; i < n; i++) { const r = 5.7 * Math.sqrt(i), a = i * 137.508 * Math.PI / 180; g.beginPath(); g.arc(r * Math.cos(a), r * Math.sin(a), 3.1, 0, TAU); g.fill(); }
+    pl(g, arcPts(0, 0, 130, -Math.PI / 2, -Math.PI / 2 + 137.5 * Math.PI / 180, 40), k, m, 8);
+  } },
+  koin: { draw(g, l) {
+    shape(g, circ(0, 0, 86), C.yellow, l, 9); shape(g, circ(0, 0, 68), null, l, 4); g.fillStyle = l === C.cream ? C.ink : l; g.font = '800 54px Jakarta'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('500', 0, 4);
+  }, math(g, k, m) { // keliling : diameter = pi
+    pl(g, arcPts(0, 0, 108, Math.PI, Math.PI + TAU, 60), prog(k, 0, .7), m, 8); pl(g, [[-86, 44], [86, 44]], prog(k, .4, .3), m, 7); label(g, 'π', 0, -52, 58, prog(k, .6, .3), m);
+  } },
+  payung: { draw(g, l) {
+    shape(g, P('M0 -20 L0 78 Q0 104 24 104 Q44 104 44 84'), null, l, 10); shape(g, P('M-108 -8 C-100 -120 100 -120 108 -8 Q90 -30 72 -8 Q54 -30 36 -8 Q18 -30 0 -8 Q-18 -30 -36 -8 Q-54 -30 -72 -8 Q-90 -30 -108 -8 Z'), C.blue, l);
+    for (const x of [-36, 36]) shape(g, P(`M0 -92 Q${x * 1.1} -70 ${x} -8`), null, l, 5);
+  }, math(g, k, m) { // kubah payung = busur lingkaran, dibagi sama besar
+    pl(g, arcPts(0, 0, 124, Math.PI, TAU, 40, 118), prog(k, 0, .6), m, 8); for (let i = 1; i < 6; i++) { const a = Math.PI + i * Math.PI / 6; pl(g, [[112 * Math.cos(a), 107 * Math.sin(a)], [136 * Math.cos(a), 129 * Math.sin(a)]], prog(k, .3 + i * .1, .15), m, 7); }
+  } },
+  hp: { draw(g, l) {
+    shape(g, P('M-52 -92 Q-52 -108 -36 -108 L36 -108 Q52 -108 52 -92 L52 92 Q52 108 36 108 L-36 108 Q-52 108 -52 92 Z'), C.ink, l, 8); g.fillStyle = C.teal; g.fillRect(-40, -84, 84, 162); g.strokeStyle = l; g.lineWidth = 5; g.strokeRect(-42, -86, 84, 162);
+  }, math(g, k, m) { // layar 9 : 16
+    const c = C.cream; pl(g, [[-40, 74], [40, -84]], prog(k, 0, .5), c, 7); pl(g, [[-52, 128], [52, 128]], prog(k, .3, .3), m, 7); pl(g, [[74, -106], [74, 106]], prog(k, .3, .4), m, 7); label(g, '9', 0, 152, 44, prog(k, .6, .3), m); label(g, '16', 108, 0, 44, prog(k, .7, .3), m);
+  } },
+  kupu: { draw(g, l) {
+    for (const s of [-1, 1]) { g.save(); g.scale(s, 1); shape(g, P('M6 -10 C30 -96 116 -108 108 -38 C104 0 50 12 6 6 Z'), C.yellow, l); shape(g, P('M6 8 C60 8 92 40 74 74 C52 104 14 62 6 22 Z'), C.red, l); shape(g, circ(74, -48, 13), C.cream, l, 5); shape(g, P('M3 -34 Q14 -72 34 -78'), null, l, 5); g.restore(); }
+    shape(g, circ(0, 6, 9, 42), l === C.cream ? C.brown : C.ink, l, 5);
+  }, math(g, k, m) { // simetri lipat
+    pl(g, [[0, -126], [0, 126]], prog(k, 0, .5), m, 8, [18, 13]); for (const s of [-1, 1]) pl(g, [[0, -112], [s * 40, -112], [s * 28, -122]], prog(k, .5, .4), m, 6);
+  } },
+};
+const RING = ['jam', 'kopi', 'layang', 'bola', 'bunga', 'koin', 'musik', 'payung', 'hp', 'kupu'];
+function obj(g, name, x, y, s, o = {}) {
+  const { rot = 0, sx = 1, line = C.ink, k = 0, math = C.red, t = 0 } = o; if (s <= .01) return;
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s * sx, s); OBJ[name].draw(g, line, t); if (k > 0) OBJ[name].math(g, k, math); g.restore();
+}

@@ -55,6 +55,10 @@ Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`.
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
 
+## `films/kapan-terakhir/` — film pesan 24 detik (kinetik, loop)
+
+Hasil bedah reel "Visual Test 01 – Change": `BEDAH.md` (peta waktu dan tujuh aturan), `TREATMENT.md`, `FACTS.md`. Berdiri sendiri: Canvas 2D (`film.js`, `objects.js`), `render.mjs`, `mix.py`; tidak butuh Lemo-Opuscar.
+
 Gaya rumah dan CPNS butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 
 ```
