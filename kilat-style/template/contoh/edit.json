@@ -1,0 +1,46 @@
+{
+ "size": [1080, 1920], "fps": 24, "bpm": 140, "beats": 32, "music": "auto",
+ "clips": {
+  "senja": {"file": "klip/senja.mp4", "grade": "senja",
+   "masks": {"lampu": {"all": [{"spots": 0.12}, {"box": [0, 0.42, 1, 0.66]}]}}},
+  "jalan": {"file": "klip/jalan.mp4", "grade": "kota",
+   "masks": {
+    "sinyal": {"box": [0.443, 0.430, 0.557, 0.522]},
+    "orang": {"all": [{"luma": [0.8, 1]}, {"box": [0.456, 0.437, 0.545, 0.514]}]},
+    "panah": {"poly": [[0.269, 0.1667], [0.614, 0.171], [0.612, 0.221], [0.2676, 0.2167]]},
+    "papan": {"poly": [[0.4328, 0.086], [0.7326, 0.0911], [0.7302, 0.1369], [0.4304, 0.1318]]},
+    "huruf_i": {"all": [{"luma": [0, 0.4]}, {"box": [0.55, 0.29, 0.622, 0.35]}]},
+    "hati": {"all": [{"color": "#d3161f", "tol": 0.35}, {"box": [0.62, 0.285, 0.73, 0.352]}]},
+    "huruf_jkt": {"all": [{"luma": [0, 0.4]}, {"box": [0.712, 0.285, 0.96, 0.352]}, {"not": "hati"}]},
+    "awning": {"poly": [[0.5, 0.375], [0.5185, 0.2917], [0.5556, 0.2667], [0.611, 0.25], [0.676, 0.2401], [0.7407, 0.2354], [1, 0.2292], [1, 0.378]]},
+    "tiang": {"poly": [[0.398, 0.031], [0.435, 0.031], [0.428, 0.833], [0.387, 0.833]]}}},
+  "malam": {"file": "klip/malam.mp4", "grade": "malam",
+   "masks": {"orang": {"all": [{"luma": [0.88, 1]}, {"box": [0.44, 0.42, 0.56, 0.53]}]}}},
+  "kafe": {"file": "klip/kafe.mp4", "grade": "teduh",
+   "masks": {
+    "huruf": {"all": [{"luma": [0.55, 1]}, {"box": [0.2, 0.395, 0.735, 0.455]}]},
+    "pohon": {"file": "masks/pohon.png", "grow": 2},
+    "tembok": {"any": [{"poly": [[0, 0.104], [0.139, 0.135], [0.15, 0.373], [0, 0.373]]}, {"poly": [[1, 0.125], [0.861, 0.156], [0.856, 0.373], [1, 0.373]]}]},
+    "atas": {"minus": [{"box": [0, 0, 1, 0.3729]}, "pohon", "tembok"]}}},
+  "merah": {"file": "klip/merah.mp4", "grade": "bata",
+   "masks": {
+    "j1": {"box": [0.2963, 0.3688, 0.3944, 0.4885]}, "j2": {"box": [0.437, 0.3688, 0.5352, 0.4885]}, "j3": {"box": [0.5778, 0.3688, 0.6759, 0.4885]},
+    "j4": {"box": [0.5778, 0.5667, 0.6759, 0.6865]}, "j5": {"box": [0.437, 0.5667, 0.5352, 0.6865]}, "j6": {"box": [0.2963, 0.5667, 0.3944, 0.6865]}}},
+  "danau": {"file": "klip/danau.mp4", "grade": "danau"}
+ },
+ "scenes": [
+  {"clip": "senja", "beat": 0, "move": {"type": "grid", "lines": 7},
+   "fx": [{"type": "twinkle", "mask": "lampu", "beats": [2.5, 5, 7], "stay": true}]},
+  {"clip": "jalan", "beat": 8, "move": {"type": "build", "full": 10, "objects": [
+    "sinyal", "panah", "papan", {"mask": "huruf_i", "tint": "#f4efe4", "flash": ""}, "hati", {"mask": "huruf_jkt", "tint": "#f4efe4", "flash": ""},
+    {"mask": {"any": ["awning", "tiang"]}, "beat": 9.5}]}},
+  {"clip": "malam", "beat": 11, "move": {"type": "anchor", "old": "orang", "new": "orang"},
+   "fx": [{"type": "walker", "replace": "orang", "blink": [12, 14], "walk": [14, 16]}]},
+  {"clip": "kafe", "beat": 16, "move": {"type": "whip", "dir": "left", "hold": "walker"},
+   "fx": [{"type": "sequence", "split": "huruf", "from": 16.25, "step": 0.25, "rest": 0.35}]},
+  {"clip": "merah", "beat": 19, "move": {"type": "peel", "regions": [[19, "atas"], [20, {"not": "pohon"}]], "full": 20.25},
+   "fx": [{"type": "sequence", "masks": ["j1", "j2", "j3", "j4", "j5", "j6"], "from": 20.75, "step": 0.25, "hold": 1, "tint": "#fff0b8"}]},
+  {"clip": "danau", "beat": 24, "move": {"type": "strips"}}
+ ],
+ "close": {"beat": 30, "morph": 31}
+}

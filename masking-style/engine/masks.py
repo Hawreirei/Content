@@ -9,6 +9,7 @@ mengubah crop tidak merusak masker.
   {"auto": "subject"}                           benda utama, tanpa petunjuk
   {"color": "#ff2010", "tol": 0.25}             kunci warna: kabel, neon
   {"luma": [lo, hi]}                            kunci terang: lampu, jendela menyala
+  {"spots": 0.12}                               titik terang kecil: lampu kota, jendela malam (nilai = beda terang dari sekitarnya)
   {"file": "masks/x.png"}
   {"any": [a,b]}  {"all": [a,b]}  {"minus": [a,b]}  {"not": a}     gabungan; string = nama masker lain
 Tambahan di spec mana pun: "grow": px, "feather": px, "refine": true (tepi ikut foto),
@@ -167,6 +168,9 @@ class MaskSet:
             L = cv2.cvtColor(self.rgb8, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255
             lo, hi = s["luma"]
             m = np.clip((L - lo) / .06 + .5, 0, 1) * np.clip((hi - L) / .06 + .5, 0, 1)
+        elif "spots" in s:
+            L = cv2.cvtColor(self.rgb8, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255; r = max(5, max(h, w) // 90) | 1
+            m = np.clip((L - cv2.morphologyEx(L, cv2.MORPH_OPEN, np.ones((r, r))) - s["spots"]) / .06 + .5, 0, 1)
         elif "file" in s:
             m = cv2.imread(os.path.join(self.root, s["file"]), 0)
             m = cv2.resize(m, (w, h)).astype(np.float32) / 255
