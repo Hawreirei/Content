@@ -22,10 +22,10 @@ CAPS = [
     (24, 26, ["Sampai!"], 150, 450, 0),
     (26, 28, ["Hariri baru muncul."], 104, 450, 0),
     (28, 31, ["Sempat dadah dulu."], 104, 450, 0),
-    (31, 35, ["Uka nunggu", "dari tadi."], 116, 440, 0),
+    (31, 35, ["Uka nunggu", "dari tadi."], 116, 456, 0),
     (35, 37, ["Gas lagi."], 130, 450, 0),
     (37, 39, ["Uka lagi."], 140, 450, 0),
-    (39, 43, ["Uka sudah santai,", "Hariri baru sampai."], 104, 450, 0),
+    (39, 43, ["Uka sudah santai,", "Hariri baru sampai."], 104, 458, 0),
     (43, 46, ["Istirahat dulu."], 118, 450, 0),
     (46, 49, ["Ngobrol sebentar,"], 108, 450, 0),
     (49, 52, ["bersihin kacamata,"], 104, 420, 0),
@@ -34,13 +34,13 @@ CAPS = [
     (56, 58, ["Kejar!"], 150, 450, 0),
     (58, 60, ["Tetap Uka."], 134, 450, 0),
     (60, 63, ["Hariri nyaris!"], 126, 440, 0),
-    (63, 66, ["Tipis, tapi", "tetap tiga kosong."], 104, 430, 0),
+    (63, 66, ["Tipis, tapi", "tetap tiga kosong."], 104, 456, 0),
     (66, 68, ["Terakhir!"], 140, 450, 0),
-    (68, 71, ["Uka sudah jauh.", "Hariri?"], 108, 440, 0),
+    (68, 71, ["Uka sudah jauh.", "Hariri?"], 108, 456, 0),
     (71, 73, ["Nah, jalan."], 130, 450, 0),
     (73, 75, ["Dikit lagi..."], 130, 450, 0),
     (75, 77, ["Uka finis!"], 146, 450, 0),
-    (77, 81, ["Hariri finis juga.", "Ngos-ngosan."], 108, 430, 0),
+    (77, 81, ["Hariri finis juga.", "Ngos-ngosan."], 108, 456, 0),
     (81, 84, ["Yang penting sampai."], 98, 450, 0),
 ]
 
@@ -54,12 +54,12 @@ def word(s, size, color, path=FAT, ext=True):
     """Satu kata: isi warna, tebal ke bawah (seperti pelampung), bayangan lembut."""
     f = font(path, size); x0, y0, x1, y1 = f.getbbox(s, anchor="ls"); p = 34; k = max(3, size // 17) if ext else 0
     w, h = x1 - x0 + 2 * p, int(size * 1.2) + 2 * p; at = (p - x0, p + int(size * .86))
-    sh = Image.new("L", (w, h), 0); ds = ImageDraw.Draw(sh); ds.text((at[0], at[1] + k + 5), s, 190, f, "ls"); sh = sh.filter(ImageFilter.GaussianBlur(11))
+    sh = Image.new("L", (w, h), 0); ds = ImageDraw.Draw(sh); ds.text((at[0], at[1] + k + 5), s, 190, f, "ls", features=["-liga"]); sh = sh.filter(ImageFilter.GaussianBlur(11))
     im = Image.new("RGBA", (w, h), (8, 34, 70, 0)); im.putalpha(sh); d = ImageDraw.Draw(im)
     if ext:
-        for i in range(k, 0, -1): d.text((at[0], at[1] + i), s, DEEP + (255,), f, "ls", stroke_width=3, stroke_fill=DEEP + (255,))
-        d.text(at, s, color + (255,), f, "ls", stroke_width=3, stroke_fill=DEEP + (255,))
-    d.text(at, s, color + (255,), f, "ls")
+        for i in range(k, 0, -1): d.text((at[0], at[1] + i), s, DEEP + (255,), f, "ls", stroke_width=3, stroke_fill=DEEP + (255,), features=["-liga"])
+        d.text(at, s, color + (255,), f, "ls", stroke_width=3, stroke_fill=DEEP + (255,), features=["-liga"])
+    d.text(at, s, color + (255,), f, "ls", features=["-liga"])
     a = np.asarray(im).astype(np.float32) / 255; a[..., :3] *= a[..., 3:]
     return a, x1 - x0, p, at[1]
 
@@ -138,7 +138,7 @@ def bug(uka, prev, fr, lap):
 
 @lru_cache(None)
 def laptag(l):
-    a = pill(236, 50, NAVY, sh=False); a *= .82; put(a, f"Putaran {l} dari 4", 148, 54, 27, CREAM, SANS); return a
+    a = pill(296, 60, NAVY, sh=False); a *= .86; put(a, f"Putaran {l} dari 4", 178, 59, 36, CREAM, SANS); return a
 
 
 def scorebug(dst, n):
@@ -148,13 +148,13 @@ def scorebug(dst, n):
     fr = round(min(1, k / 7), 2); fr = fr * fr * (3 - 2 * fr); lap = max(v for b, v in LAPS.items() if t >= b)
     a = bug(s, max(0, s - 1), round(fr, 3), lap); inn = ease_back((n - 15 * BEAT - 4) / 10); out = min(1, (84 * BEAT - n) / 6)
     sc = 1 + .13 * math.exp(-k / 5) * math.cos(k / 2.6) if b0 else 1.
-    stamp(dst, laptag(lap), 540, 196 + 78 + (1 - inn) * -150, 148, 55, min(1., inn), 0, min(1, max(0, inn)) * out)
-    stamp(dst, a, 540, 196 + (1 - inn) * -160, a.shape[1] / 2, a.shape[0] / 2, sc, 0, out)
     if b0 and k < 22:                      # percikan kecil saat angka naik
         for i in range(12):
             an = -math.pi * (i + .5) / 12 if i % 2 else math.pi * (i + .5) / 12; r = 70 + 230 * (1 - math.exp(-k / 6)) * (.6 + .4 * ((i * 7) % 5) / 4)
             x, y = 540 + math.cos(an) * r * 1.5, 196 + math.sin(an) * r * .55 + .35 * k * k * .5; q = max(0, 1 - k / 22)
             cv2.circle(dst, (int(x * 8), int(y * 8)), int((5 + (i * 5) % 7) * q * 8), (.9 * q, .98 * q, 1. * q, q), -1, cv2.LINE_AA, 3)
+    stamp(dst, laptag(lap), 540, 196 + 84 + (1 - inn) * -150, 178, 60, min(1., inn), 0, min(1, max(0, inn)) * out)
+    stamp(dst, a, 540, 196 + (1 - inn) * -160, a.shape[1] / 2, a.shape[0] / 2, sc, 0, out)
 
 
 @lru_cache(None)
@@ -185,7 +185,7 @@ def tags(dst, n, src, cam):
 @lru_cache(None)
 def board():
     w, h = 900, 250; a = pill(w, h, CREAM, 54); p = 30
-    put(a, "Skor akhir", p + w // 2, p + 46, 36, NAVY, SANS)
+    put(a, "Skor akhir", p + w // 2, p + 47, 46, NAVY, SANS)
     b = pill(420, 132, SUN, 40, False); c = pill(420, 132, CORAL, 40, False)
     for q, x in ((b, p + 22 - 30), (c, p + w - 442 - 30)):
         r = a[p + 92 - 30:p + 92 - 30 + q.shape[0], x:x + q.shape[1]]; r *= 1 - q[..., 3:]; r += q

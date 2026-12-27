@@ -23,7 +23,7 @@ def shot(n):
 def camera(n):
     k, (b0, b1, _, c0, c1) = shot(n); a, z = b0 * BEAT, b1 * BEAT; t = (n - a) / max(1, z - a - 1); t = .35 * t + .65 * ss(t)
     cx, cy, w = [p + (q - p) * t for p, q in zip(c0, c1)]
-    w *= 1 - .035 * math.exp(-(n - a) / 3.2) if n else 1          # hentakan kecil tiap potongan
+    w *= 1 - .035 * math.exp(-(n - a) / 3.2) if b0 else 1         # hentakan kecil tiap potongan
     if b0 == 84: w *= 1 - .05 * math.exp(-(n - a) / 4)
     h = w * OH / OW; x0 = min(max(cx - w / 2, 0), 576 - w); y0 = min(max(cy - h * .56, 0), 1024 - h); return x0, y0, w
 
