@@ -28,7 +28,7 @@ Trik 2 Detik, lanjutan 43 × 11. Jadwal: Senin 28 Desember 2026, 18.00 WIB. Dura
 | 18–28 | Angka panjang juga bisa. Dua belas ribu tiga ratus empat puluh lima kali sebelas: satu, tiga, lima, tujuh, sembilan, lima. | 12.345 × 11. Enam kotak menyala satu per satu mengikuti ucapan: 1 3 5 7 9 5. |
 | 28–31 | Seratus tiga puluh lima ribu tujuh ratus sembilan puluh lima! | Kartu hijau 135.795 jatuh, kamera berguncang. Ini puncak kedua. |
 | 33–40 | Kenapa bisa? Sebelas itu sepuluh tambah satu. Susun ke bawah, dan tiap angka bertemu tetangganya. | 3420 di atas 342, disusun per kolom. Kolom 4 + 3 dan 2 + 4 menyala, hasilnya 3762. |
-| 41–54 | Tapi hati-hati. Dua ratus enam puluh empat kali sebelas: tengahnya delapan, lalu sepuluh. Jangan ditulis sepuluh! Tulis nol, satunya naik ke delapan. Dua ribu sembilan ratus empat! | 4. Kotak 10 dicap SALAH. Angka 1 melompat ke kotak 8, menjadi 9. Hasil 2.904. |
+| 41–54 | Tapi hati-hati. Dua ratus enam puluh empat kali sebelas: tengahnya delapan, lalu sepuluh. Jangan ditulis sepuluh! Tulis nol, satunya naik ke delapan. Dua ribu sembilan ratus empat! | Kotak 2, 8, 10, 4. Kotak 10 disilang merah. Angka 1 melompat ke kotak 8, menjadi 9. Hasil 2.904. |
 | 55–59 | Sekarang giliranmu. Lima ratus dua puluh delapan kali sebelas. | Kartu TANTANGAN: 528 × 11 = ? |
 | 60–63 | Kirim ke temanmu, suruh jawab dalam dua detik! | Pesawat kertas terbang ke Ani, lalu stopwatch 2 detik berjalan. |
 

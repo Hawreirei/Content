@@ -24,7 +24,7 @@ Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Rabu 30 Desember 2026, 18.00 
 | 6–9 | Lihat jaraknya ke seratus: kurang dua, kurang tiga. | Label −2 dan −3 menempel di bawah 98 dan 97 |
 | 10–15 | Depannya, sembilan puluh delapan kurang tiga. Belakangnya, dua kali tiga. | 98 − 3 = 95 masuk kotak depan, 2 × 3 = 06 masuk kotak belakang |
 | 15–17 | Sembilan ribu lima ratus enam! | Kartu hijau 9.506 |
-| 18–32 | Coba lagi. Sembilan puluh tiga kali sembilan puluh enam: kurang tujuh, kurang empat. Depannya delapan puluh sembilan, belakangnya dua puluh delapan. Delapan ribu sembilan ratus dua puluh delapan! | 28, kartu hijau 8.928 |
+| 18–32 | Coba lagi. Sembilan puluh tiga kali sembilan puluh enam: kurang tujuh, kurang empat. Depannya delapan puluh sembilan, belakangnya dua puluh delapan. Delapan ribu sembilan ratus dua puluh delapan! | 93 × 96 dengan label −7 dan −4, kotak 89 dan 28, kartu hijau 8.928 |
 | 33–44 | Kenapa bisa? Bayangkan persegi seratus kali seratus. Potong tiga baris dan dua kolom: sisa sembilan ribu lima ratus. Pojoknya terpotong dua kali, jadi kembalikan enam. | Persegi 100 × 100, dua pita digunting, pojok 2 × 3 menyala lalu kembali: 9.500 + 6 |
 | 45–52 | Tapi hati-hati. Dua kali tiga itu enam, tapi tulisnya nol enam. Belakangnya harus dua angka! | 956 disilang merah, 9506 dicentang |
 | 53–57 | Sekarang giliranmu. Sembilan puluh enam kali sembilan puluh tujuh. | Kartu TANTANGAN: 96 × 97 = ? |
