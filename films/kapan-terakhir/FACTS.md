@@ -14,7 +14,7 @@ Diperiksa ulang 27 Des 2026: klaim teksnya dan gambarnya (koordinat garis merah 
 | Koin 500 berwarna perak | Benar | Yang masih berlaku emisi 2003 dan 2016, aluminium ([Wikipedia](https://en.wikipedia.org/wiki/Indonesian_500-rupiah_coin)); melati 1991 dan 1997 dicabut 1 Des 2023 ([BI](https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2532223.aspx)) |
 | Layar 9 : 16 | Benar untuk video ini | Rasio layar HP sendiri beragam |
 | 4 ketuk | Benar | Musik film 120 ketuk per menit, birama 4 |
-| "Di akun ini kita bahas" soal cerita, trik hitung, pecahan, logika | Benar | `fpb-bazar`, `pecahan-sisa-pizza`; `trik-*`, `kali-11`; `pecahan-senilai`; `silogisme-cpns`, `penalaran-analitis-cpns` |
+| "Di akun ini kita bahas" soal cerita, trik hitung, pecahan, logika, dan berbagai hal menarik lainnya | Benar | `fpb-bazar`, `pecahan-sisa-pizza`; `trik-*`, `kali-11`; `pecahan-senilai`; `silogisme-cpns`, `penalaran-analitis-cpns`; lainnya: `desimal-cpns`, `kuadrat-5`, `mana-lebih-besar-pangkat`, `digital-root-3d` |
 
 ## Yang dibetulkan pada pemeriksaan ini
 | Sebelumnya | Masalah | Sekarang |

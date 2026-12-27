@@ -1,5 +1,5 @@
-// "Kapan terakhir" — 38 dtk, 24 fps, 120 BPM (1 ketuk = 12 frame). Semua waktu film ada di T; mix.py membaca T yang sama dari berkas ini.
-const W = 1080, H = 1920, FPS = 24, DUR = 38;
+// "Kapan terakhir" — 40,5 dtk, 24 fps, 120 BPM (1 ketuk = 12 frame). Semua waktu film ada di T; mix.py membaca T yang sama dari berkas ini.
+const W = 1080, H = 1920, FPS = 24, DUR = 40.5;
 const T = {
   q: [0, .5, 1, 1.25, 1.5, 2], fokus: 3.5, iris: 4,             // Kapan / terakhir / kali / kamu / pakai / matematika?
   barusan: 4.5, ingat: [6, 6.25, 6.5, 7], rumus: 7.25, buka: 9, // Barusan. / Waktu kamu mengira-ngira "kapan". / sekarang - dulu
@@ -7,7 +7,7 @@ const T = {
   kata: [13, 16, 18.5], putar: [15.5, 18],                      // di takaran. / di irama. / di jarak.
   jari: [21, 21.5, 22, 22.5, 23],                               // Selama / ini / kamu / menyebutnya / (5)
   hidup: [23.5, 24, 24.5, 25, 25.5], hening: 26.75, star5: 27, eja: .4,
-  intro: 29.5, akun: [29.5, 30.25, 30.75], topik: [31.5, 32.25, 33, 33.75], ajak: 35, keluar: 36.45, runtuh: 36.75,   // Di akun ini / kita bahas / matematika. + 4 topik / ikuti, ya!
+  intro: 29.5, akun: [29.5, 30.25, 30.75], topik: [31.5, 32.25, 33, 33.75], lain: 35, ajak: 37.5, keluar: 38.95, runtuh: 39.25,   // Di akun ini / kita bahas / matematika. + 4 topik / dan berbagai hal menarik lainnya. / ikuti, ya!
 };
 const KATA = [['kopi', 'di takaran.'], ['musik', 'di irama.'], ['bola', 'di jarak.']];
 const FLIP = [['jam', C.paper, C.ink, C.red], ['layang', C.ink, C.cream, C.red], ['bunga', C.red, C.ink, C.cream], ['payung', C.yellow, C.ink, C.red], ['kupu', C.ink, C.cream, C.red]];
@@ -183,15 +183,19 @@ function sHening(t, f) {
 }
 // ------------------------------------------------------------ pengenalan akun
 const TOPIK = [['soal cerita', '?'], ['trik hitung', '×'], ['pecahan', '½'], ['logika', '⇒']]   // semuanya sudah punya film di films/;
+const SEBAR = [[150, 185], [930, 185], [205, 405], [970, 372], [842, 508], [905, 668], [940, 822], [138, 1372], [286, 1370], [432, 1372]];   // tempat 10 benda cincin di "berbagai hal menarik lainnya"
 function sIntro(t, f) {
   const a = outBack(prog(t, T.intro, .42), 1.3), z = inQuad(prog(t, T.keluar, .22)), im = IMG.halo, beat = Math.abs(Math.sin((t - T.intro) * Math.PI * 2)), h = 920, w = h * im.width / im.height;
   spiky(790, 1560, 545 * outExpo(prog(t, T.intro, .5)) * (1 - z), 385 * outExpo(prog(t, T.intro, .5)) * (1 - z), 13, t * .12, C.yellow);
+  RING.forEach((n, i) => { const t0 = T.lain + .25 + i * .07, k = prog(t, t0, .3), o = inQuad(prog(t, T.ajak - .22 + i * .01, .14)); if (k <= 0 || o >= 1) return; const [x, y] = SEBAR[i], b = .06 * Math.exp(-((t - T.lain) % .5) * 8); obj(g, n, x, y, .66 * outBack(k) * (1 - o) * (1 + b), { rot: .09 * Math.sin(t * 2.4 + i * 1.7), t }); if (k < .6) burst(x, y, 70 + 90 * k, 90 + 130 * k, 8, C.red, 6, i + 3); });
   g.save(); g.translate(752, H + 18 + 1100 * (1 - a) + 1200 * z); g.rotate(.022 * Math.sin((t - T.intro) * Math.PI * 2)); g.drawImage(im, -w / 2, -h - 10 * beat, w, h); g.restore();
   g.save(); g.translate(-1100 * z, 0);
   [['di akun ini', C.ink], ['kita bahas', C.ink], ['matematika.', C.red]].forEach(([s, c], i) => { const k = prog(t, T.akun[i], .16); if (k > 0) text(s, 80 - 40 * (1 - outBack(k)), 700 + i * 128, 132, c, { a: k }); });
-  TOPIK.forEach(([s, m], i) => { const k = prog(t, T.topik[i], .22), o = inQuad(prog(t, T.ajak - .2 + i * .03, .16)); if (k <= 0 || o >= 1) return; const W0 = wid(s, 52) + 124, y = 1070 + i * 104, q = outBack(k);
+  TOPIK.forEach(([s, m], i) => { const k = prog(t, T.topik[i], .22), o = inQuad(prog(t, T.lain - .2 + i * .03, .16)); if (k <= 0 || o >= 1) return; const W0 = wid(s, 52) + 124, y = 1070 + i * 104, q = outBack(k);
     g.save(); g.translate(80 - 620 * o, y); g.rotate([-.018, .014, -.01, .018][i]); g.scale(q, q); g.beginPath(); g.roundRect(0, -42, W0, 84, 42); g.fillStyle = C.ink; g.fill(); text(s, 94, 17, 52, C.cream);
     if (m === '⇒') { pl(g, [[34, -8], [66, -8]], 1, C.red, 7); pl(g, [[34, 8], [66, 8]], 1, C.red, 7); pl(g, [[58, -22], [78, 0], [58, 22]], 1, C.red, 7); } else label(g, m, 56, 2, 74, 1, C.red); g.restore(); });
+  const lo = inQuad(prog(t, T.ajak - .2, .16)); if (t >= T.lain && lo < 1) { g.save(); g.translate(-640 * lo, 0);
+    [['dan berbagai', 0], ['hal menarik', .25], ['lainnya.', .5]].forEach(([s, d], i) => { const k = prog(t, T.lain + d, .16); if (k > 0) text(s, 80 - 40 * (1 - outBack(k)), 1092 + i * 88, 76, C.ink, { a: k }); }); g.restore(); }
   const aj = prog(t, T.ajak, .22); if (aj > 0) { const s = 'ikuti, ya!', w = wid(s, 70) + 84, q = outBack(aj) * (1 + .035 * Math.exp(-((t - T.ajak) % .5) * 9));   // ajakan: panahnya menunjuk nama akun
     g.save(); g.translate(80 + w / 2, 1185); g.rotate(-.03); g.scale(q, q); g.beginPath(); g.roundRect(-w / 2, -60, w, 120, 60); g.fillStyle = C.red; g.fill(); text(s, -w / 2 + 42, 24, 70, C.cream); g.restore();
     const p = prog(t, T.ajak + .2, .3); pl(g, [[232, 1278], [226, 1350], [262, 1424], [330, 1474]], p, C.ink, 11); if (p >= 1) pl(g, [[272, 1488], [336, 1478], [318, 1416]], 1, C.ink, 11); }

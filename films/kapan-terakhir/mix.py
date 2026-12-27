@@ -95,9 +95,12 @@ for d, m in ((.5, 84), (.75, 81), (1, 77)): put("mus", H[4] + d, bell(m, 2)[:int
 # hening: lima denting: nada H-I-D-U-P dari adegan sebelumnya, lalu pulang ke F
 for k, m in enumerate((65, 69, 72, 76, 79, 77)): put("fx", T["star5"] + T["eja"] * k, bell(m, 2), .045, .5 * np.sin(k * 2 * 2 * np.pi / 5), .8)
 # pengenalan akun: irama cincin kembali, satu nada per kata dan per topik; lalu gulungan balik ke detik 0
-put("fx", I - .3, whoosh(.45), .26); put("fx", I, boom(), .26); groove(I, T["ajak"], (41, 38, 34, 36, 41, 36), g=.85)
+put("fx", I - .3, whoosh(.45), .26); put("fx", I, boom(), .26); groove(I, T["ajak"], (41, 38, 34, 36, 41, 38, 34, 36), g=.85)
 for t, m in zip(T["akun"], (60, 65, 69)): put("fx", t, paper(.1), .18); [put("mus", t, piano(m + d, 1.5), g, 0, .3) for d, g in ((0, .20), (-12, .12), (4 if m == 65 else 3, .09))]
 for i, (t, m) in enumerate(zip(T["topik"], (72, 74, 77, 81))): put("fx", t, pop(420 + 70 * i), .15, -.3); put("mus", t, bell(m, 1.5), .12, -.25, .45); put("mus", t, piano(m - 12, 1.1), .16, -.1, .2)
+V = T["lain"]; put("fx", V - .2, whoosh(.25), .16); put("fx", T["ajak"] - .2, paper(.12), .16)                      # berbagai hal lain: 10 benda = 10 nada cincin, naik berurutan
+for d, m in ((0, 65), (.25, 69), (.5, 72)): put("fx", V + d, paper(.1), .16); put("mus", V + d, piano(m, 1.5), .17, -.2, .3)
+for i in range(10): put("fx", V + .25 + i * .07, pop(480 + 45 * i), .09, .7 * np.sin(i * 1.9)); put("mus", V + .25 + i * .07, bell(SCALE[i], 1.1), .07, .7 * np.sin(i * 1.9), .45)
 A = T["ajak"]; groove(A, A + 1.5, (41,), g=.85)                                                                   # ajakan: pulang ke F, goresan panah, denting di nama akun
 for m in (53, 60, 65, 69, 72): put("mus", A, piano(m, 1.5), .11, (m - 62) / 14, .3)
 put("fx", A - .2, whoosh(.25), .16); put("fx", A, pop(620), .18, -.3); put("fx", A + .2, scratch(.3, 2), .14); put("mus", A + .5, bell(84, 1.2), .11, 0, .4)
