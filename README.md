@@ -51,6 +51,21 @@ Beberapa foto jadi satu video 9:16 yang berputar mulus. Foto tempat/benda: benda
 
 Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`. Contoh jadi: `edits/kamar-kaset/`. Proyek disimpan di `edits/<slug>/`; foto dan render tidak ikut commit.
 
+## `kilat-style/` — gaya Kilat (klip → video)
+
+Tiga sampai enam klip berkamera diam jadi satu video ±14 detik yang berputar mulus. Setiap adegan dibangun di atas adegan sebelumnya: kisi 3×3, benda muncul satu per satu sambil latar kehilangan warna, zoom-blur mengitari benda yang sama di dua klip, sapuan kamera, kupasan, dan lajur negatif, semuanya di ¼ ketukan.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Enam jurus, irama, warna, cara merekam bahan, format `edit.json`, resep edit manual (CapCut/Premiere/AE), jebakan |
+| `engine/` | `render.py` (perintah utama), `klip.py` (baca klip, HDR → SDR, kunci kamera), `warna.py` (6 preset), `pejalan.py` (orang lampu berjalan), `nada.py` (musik orisinal yang mengikuti kejadian). Masker memakai `masking-style/engine/masks.py` |
+| `tools/` | `setup.sh`, `new_edit.sh` (klip → draf + peta koordinat), `contoh.sh` (contoh Jakarta) |
+| `template/contoh/` | Enam klip contoh yang digambar kode, dan `edit.json` lengkapnya |
+| `notes/referensi.md` | Bedah reel referensi per frame |
+| `demo/sheet.jpg` | Still contoh, satu per kejadian |
+
+Cara pakai: buka sesi Claude Code di repo ini, lampirkan klip, tulis `/kilat`. Proyek disimpan di `edits/<slug>/`; klip dan render tidak ikut commit.
+
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
