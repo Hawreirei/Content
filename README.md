@@ -51,6 +51,21 @@ Beberapa foto jadi satu video 9:16 yang berputar mulus. Foto tempat/benda: benda
 
 Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`. Contoh jadi: `edits/kamar-kaset/`. Proyek disimpan di `edits/<slug>/`; foto dan render tidak ikut commit.
 
+## `garis-merah-style/` — gaya Garis Merah (kinetik cetak saring, untuk membahas soal)
+
+Satu soal, satu benda sehari-hari, satu garis merah: matematika yang tersembunyi di benda itu. Kertas, tinta, merah, kuning; host halftone; potongan di ketukan; berputar mulus. Lahir dari `films/kapan-terakhir/`.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Kapan dipakai, alur soal (soal → jebakan → kunci → langkah → jawaban → cek → tantangan → loop), tampilan, benda + ide soal, tempo baca, suara, narasi, jebakan |
+| `template/` | Film contoh "Pukul 3.15, berapa sudut antara kedua jarumnya?" yang bisa langsung dirender: `gaya.js` (mesin), `objects.js` (benda), `film.js`, `render.mjs`, `suara.py` + `mix.py`, `cek.py` |
+| `template/vo/susun.py` | mp3 narasi → potongan suara di waktu yang tepat + `.srt`; `--cek` memeriksa posisinya |
+| `template/duotone.py` | Stiker host → halftone merah-kuning tanpa pinggir putih |
+| `tools/` | `setup.sh`, `new_film.sh` |
+| `demo/sheet.jpg` | Still film contoh |
+
+Cara pakai: buka sesi Claude Code di repo ini, tulis `/garis-merah <soal atau topik>`.
+
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
