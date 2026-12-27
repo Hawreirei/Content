@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Outfit;font-weight:700;src:url(fonts/outfit-latin-700-normal.woff2)}@font-face{font-family:Outfit;font-weight:800;src:url(fonts/outfit-latin-800-normal.woff2)}@font-face{font-family:Lilita;src:url(fonts/Lilita.woff2)}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas>
+<script type=module>
+await Promise.all([document.fonts.load('700 40px Outfit'),document.fonts.load('800 40px Outfit'),document.fonts.load('40px Lilita')]);
+const m=await import('./'+(new URLSearchParams(location.search).get('f')||'film.js'));const cv=document.getElementById('c'),x=cv.getContext('2d');
+const img=u=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=u});
+window.shot=async(t,q=.95)=>{const n=m.srcFrame(t);const f=n?await img(`/frames/${String(n).padStart(5,'0')}.jpg`):null;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;m.draw(x,t,f);return cv.toDataURL('image/jpeg',q)};window.DUR=m.DUR;window.ready=1;
+</script>

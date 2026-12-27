@@ -51,6 +51,16 @@ Beberapa foto jadi satu video 9:16 yang berputar mulus. Foto tempat/benda: benda
 
 Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`. Contoh jadi: `edits/kamar-kaset/`. Proyek disimpan di `edits/<slug>/`; foto dan render tidak ikut commit.
 
+## `edits/pohon-natal-25/` — gaya Panel Piktogram (rekaman bicara)
+
+Rekaman orang bicara + panel putih yang turun dari atas (40% layar) berisi piktogram hitam-putih, caption per kata, dan mode teks besar untuk kalimat kunci. `engine.js` = panel, tokoh, label, caption, teks besar; `film.js` = cerita, potongan, dan waktu kata; `mix.py` = musik dan efek suara.
+
+```
+sh edits/pohon-natal-25/buat.sh <rekaman.mp4>
+```
+
+Rekaman, frame, dan hasil render tidak ikut commit.
+
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
