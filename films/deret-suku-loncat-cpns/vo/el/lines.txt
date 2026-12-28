@@ -1,0 +1,21 @@
+Sukunya loncat-loncat: ketiga, kelima, kedelapan, kesepuluh, ketiga belas. Suku kelima belas berapa?
+Biasanya kita cari selisih. Coba dulu.
+Enam puluh enam, seratus lima puluh sembilan, seratus empat puluh enam, dua ratus tujuh puluh sembilan. Acak!
+Wajar acak, karena loncatan sukunya beda-beda. Selisih biasa tidak bisa dipakai.
+Lihat besarnya: nilainya naik cepat, curigai kuadrat. Bandingkan nilai dengan n kuadrat.
+Tiga kuadrat sembilan, nilainya tiga puluh enam, empat kali. Sepuluh kuadrat seratus, nilainya empat ratus tujuh, sekitar empat kali juga.
+Jadi intinya empat n kuadrat. Kurangi setiap nilai dengan empat n kuadrat.
+Sisanya nol, dua, lima, tujuh, sepuluh. Selalu tiga kurangnya dari n!
+Rumusnya: empat n kuadrat, tambah n, kurang tiga. Cek suku ketiga belas: enam ratus tujuh puluh enam tambah sepuluh, enam ratus delapan puluh enam. Cocok.
+Suku kelima belas: sembilan ratus, tambah dua belas, sembilan ratus dua belas.
+A. Delapan ratus tujuh puluh dua. Itu kalau kenaikan terakhir diteruskan. Coret!
+B. Delapan ratus sembilan puluh tujuh. Lupa tambah n. Coret!
+C. Sembilan ratus. Cuma empat n kuadrat. Coret!
+D. Sembilan ratus dua belas. Cocok!
+E. Sembilan ratus lima belas. Lupa kurang tiga. Coret!
+Jawabannya D.
+Ingat: suku loncat, jangan pakai selisih biasa. Bagi dengan n kuadrat, kurangi, lalu cek sisanya.
+Giliranmu! Soalnya di layar, polanya mirip. Tulis hurufnya di komentar.
+Follow, kalau mau trik cepat soal CPNS lainnya!
+Kalau mau belajar persiapan CPNS, pakai SKORIN.
+Sekarang coba lagi, sepuluh detik saja.
