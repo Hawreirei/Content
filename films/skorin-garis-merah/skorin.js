@@ -1,0 +1,15 @@
+// Produk SKORIN sebagai benda: logo, sampul PDF (digambar ulang dari poster), halaman asli (potongan dari carousel). Birunya hanya dipakai di sini.
+const SK = { biru: '#2259BD', kuning: '#FFC93C', navy: '#0B1B45', putih: '#FFFFFF', muda: '#3A6BC4' };
+function logo(q, x, y, cap, col, titik = SK.kuning) { // y = garis dasar, cap = tinggi huruf besar; mengembalikan lebar
+  const s = cap / .70, o = { ls: .035 }, a = huruf(q, 'SK', x, y, s, col, o), r = cap * .53, cx = x + a + r + cap * .03, cy = y - cap / 2; q.beginPath(); q.arc(cx, cy, r * .78, 0, TAU); q.strokeStyle = col; q.lineWidth = r * .44; q.stroke(); q.beginPath(); q.arc(cx, cy, r * .34, 0, TAU); q.fillStyle = titik; q.fill(); return cx + r + cap * .12 + huruf(q, 'RIN', cx + r + cap * .12, y, s, col, o) - x;
+}
+function sampul(q) { // 860 x 1214 (A4), isi dan daftar isinya mengikuti poster
+  const w = 860, h = 1214; q.save(); q.beginPath(); q.roundRect(6, 6, w - 12, h - 12, 44); q.clip(); q.fillStyle = SK.biru; q.fillRect(0, 0, w, h); q.beginPath(); q.arc(700, 120, 300, 0, TAU); q.fillStyle = SK.kuning; q.fill(); q.beginPath(); q.arc(60, 1080, 190, 0, TAU); q.strokeStyle = SK.muda; q.lineWidth = 92; q.stroke();
+  logo(q, 80, 152, 48, SK.putih); huruf(q, 'a² − b² =', 556, 176, 38, SK.navy); huruf(q, '(a + b)(a − b)', 556, 224, 38, SK.navy); huruf(q, 'Rumus', 76, 500, 104, SK.putih); huruf(q, 'Mutlak TIU', 76, 600, 104, SK.putih);
+  ['Cheatsheet 190+ rumus dan aturan, ditambah', 'bonus 1 set soal TIU dan pembahasannya, untuk', 'SKD CPNS dan sekolah kedinasan.'].forEach((s, i) => huruf(q, s, 80, 668 + i * 32, 23, SK.putih, { w: 500, ls: 0 }));
+  q.beginPath(); q.roundRect(64, 768, 732, 312, 36); q.fillStyle = SK.putih; q.fill();
+  [['Peta rumus', '2'], ['Hafalan angka', '3'], ['Berhitung', '4'], ['Deret dan tabel angka', '5'], ['Perbandingan kuantitatif', '6'], ['Bonus: 35 soal TIU', '12'], ['Harga dan perbandingan', '7'], ['Kerja, kran, dan data', '8'], ['Jarak dan bangun', '9'], ['Penalaran verbal', '10'], ['Penalaran figural', '11'], ['Kunci dan pembahasan', '16']].forEach(([s, n], i) => { const x = i < 6 ? 100 : 448, y = 818 + i % 6 * 46, bonus = i % 6 === 5; huruf(q, s, x, y, 20, SK.navy, { w: 700, ls: 0 }); if (bonus) { q.beginPath(); q.roundRect(x + 262, y - 20, 46, 28, 14); q.fillStyle = SK.kuning; q.fill(); } huruf(q, n, x + 285, y, 19, bonus ? SK.navy : SK.biru, { w: 700, ls: 0, align: 'center' }); if (!bonus) { q.fillStyle = '#DCE5F6'; q.fillRect(x, y + 14, 308, 2); } });
+  huruf(q, 'Satu web, semua latihan.', 80, 1150, 21, SK.putih, { w: 600, ls: 0 }); huruf(q, 'skorin.pages.dev', 780, 1150, 21, SK.putih, { w: 600, ls: 0, align: 'right' }); q.restore();
+  q.beginPath(); q.roundRect(6, 6, w - 12, h - 12, 44); q.strokeStyle = C.ink; q.lineWidth = 10; q.stroke();
+}
+const halaman = (nama, w, h, r = 40) => q => { q.save(); q.beginPath(); q.roundRect(5, 5, w - 10, h - 10, r); q.clip(); q.fillStyle = SK.putih; q.fillRect(0, 0, w, h); q.imageSmoothingQuality = 'high'; q.drawImage(IMG[nama], 0, 0, w, h); q.restore(); q.beginPath(); q.roundRect(5, 5, w - 10, h - 10, r); q.strokeStyle = C.ink; q.lineWidth = 8; q.stroke(); };

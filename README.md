@@ -107,6 +107,8 @@ Satu soal, satu benda sehari-hari, satu garis merah: matematika yang tersembunyi
 
 Cara pakai: buka sesi Claude Code di repo ini, tulis `/garis-merah <soal atau topik>`.
 
+Versi promosi tanpa narasi dengan kamera perspektif dan musik yang bercerita: `films/skorin-garis-merah/` (`TREATMENT.md` berisi daftar shot, kamera, dan musiknya).
+
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
 Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Narator: host Hawreirei. Videonya dianimasikan dengan `/blok3d`. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
