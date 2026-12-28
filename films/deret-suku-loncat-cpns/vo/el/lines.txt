@@ -1,21 +1,22 @@
 Sukunya loncat-loncat: ketiga, kelima, kedelapan, kesepuluh, ketiga belas. Suku kelima belas berapa?
 Biasanya kita cari selisih. Coba dulu.
 Enam puluh enam, seratus lima puluh sembilan, seratus empat puluh enam, dua ratus tujuh puluh sembilan. Acak!
-Wajar acak, karena loncatan sukunya beda-beda. Selisih biasa tidak bisa dipakai.
-Lihat besarnya: nilainya naik cepat, curigai kuadrat. Bandingkan nilai dengan n kuadrat.
-Tiga kuadrat sembilan, nilainya tiga puluh enam, empat kali. Sepuluh kuadrat seratus, nilainya empat ratus tujuh, sekitar empat kali juga.
-Jadi intinya empat n kuadrat. Kurangi setiap nilai dengan empat n kuadrat.
-Sisanya nol, dua, lima, tujuh, sepuluh. Selalu tiga kurangnya dari n!
-Rumusnya: empat n kuadrat, tambah n, kurang tiga. Cek suku ketiga belas: enam ratus tujuh puluh enam tambah sepuluh, enam ratus delapan puluh enam. Cocok.
-Suku kelima belas: sembilan ratus, tambah dua belas, sembilan ratus dua belas.
-A. Delapan ratus tujuh puluh dua. Itu kalau kenaikan terakhir diteruskan. Coret!
-B. Delapan ratus sembilan puluh tujuh. Lupa tambah n. Coret!
-C. Sembilan ratus. Cuma empat n kuadrat. Coret!
+Acak karena loncatannya beda-beda. Jadi pakai laju: selisih dibagi loncatan.
+Cukup tiga kolom terakhir. Delapan ke sepuluh: seratus empat puluh enam bagi dua, tujuh puluh tiga.
+Sepuluh ke tiga belas: dua ratus tujuh puluh sembilan bagi tiga, sembilan puluh tiga.
+Lajunya beda, berarti polanya kuadrat. Jumlahkan nomor sukunya: delapan belas, lalu dua puluh tiga.
+Laju naik dua puluh, jumlah suku naik lima. Jadi tiap satu, naik empat.
+Ke suku kelima belas, jumlahnya dua puluh delapan, naik lima lagi. Lajunya naik dua puluh lagi: seratus tiga belas.
+Loncat dua kali: seratus tiga belas kali dua, dua ratus dua puluh enam. Tambah enam ratus delapan puluh enam, sembilan ratus dua belas.
+Cek besaran: empat kali lima belas kuadrat, sembilan ratus. Dekat, cocok.
+A. Tujuh ratus sembilan puluh sembilan. Cuma loncat sekali. Coret!
+B. Delapan ratus tujuh puluh dua. Lajunya tidak dinaikkan. Coret!
+C. Sembilan ratus. Itu cuma taksiran. Coret!
 D. Sembilan ratus dua belas. Cocok!
-E. Sembilan ratus lima belas. Lupa kurang tiga. Coret!
+E. Sembilan ratus lima puluh dua. Lajunya dinaikkan dua kali. Coret!
 Jawabannya D.
-Ingat: suku loncat, jangan pakai selisih biasa. Bagi dengan n kuadrat, kurangi, lalu cek sisanya.
-Giliranmu! Soalnya di layar, polanya mirip. Tulis hurufnya di komentar.
+Ingat: tiga kolom terakhir. Hitung laju, lihat kenaikannya, teruskan ke suku yang ditanya.
+Giliranmu! Soalnya di layar, pakai jurus yang sama. Tulis hurufnya di komentar.
 Follow, kalau mau trik cepat soal CPNS lainnya!
 Kalau mau belajar persiapan CPNS, pakai SKORIN.
 Sekarang coba lagi, sepuluh detik saja.
