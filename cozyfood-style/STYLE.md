@@ -1,4 +1,4 @@
-# Gaya Cozyfood — animasi masak yang hangat (v1)
+# Gaya Cozyfood — animasi masak yang hangat (v2)
 
 Adegan masak pendek di dapur kayu tepi kolam: bahan segar, api, uap, tangan yang bekerja. Tampilannya seperti **sel anime di atas latar cat gouache**, tetapi setiap benda adalah model 3D yang dihitung kode. Karena itu bentuk, warna, dan jumlah benda tetap sama dari frame ke frame.
 
@@ -14,33 +14,52 @@ Lahir dari satu video referensi buatan AI (`notes/referensi.md`). Yang diambil: 
 
 ## Tampilan (nilai terkunci)
 
+Urutan satu frame, semuanya di `engine.js`:
+
+bayangan matahari 2048² → tampak cermin untuk pantulan → warna + normal + kedalaman → bayangan sentuh (SSAO) → tinta → cairan → api, uap, percikan → cahaya volumetrik → kabur jarak → pendar → kabut, LUT warna, vinyet, serat kertas.
+
 | Bagian | Nilai | Di mana |
 |---|---|---|
-| Bayangan | 3 nada: terang, bayangan, bayangan dalam; batas terang selebar 0,05 dengan goyangan kuas 0,10 | `FRAG` di `engine.js` |
-| Sorot | satu bidang tegas, batas 0,62–0,66; kilap `spec` pangkat 38 | `FRAG` |
-| Warna bayangan | warna benda × `sh`, dijenuhkan 1,18 + pantulan toska `sky` | `LIGHT` di `film.js` |
-| Tinta | 1,4 px, tekanan 0,72–1,28; warna = campuran 55 % gelapnya permukaan itu sendiri + `#1B1210` | `COMP` |
-| Garis muncul di | batas benda, lompatan kedalaman, lipatan > ±70° | `COMP` |
-| Cahaya api | 2 lampu titik, dibulatkan 5 tingkat | `U.uFire` |
-| Pendar | 0,8, hanya dari bagian yang memancar (api, bara) | `bloom` |
-| Akhir | jenuh 1,08 · vinyet 0,32 · serat kertas 3 % | `FINAL` |
+| Bayangan | 3 nada dengan goyangan kuas, ditambah celah gelap di antara benda | `FRAG`, `AO` |
+| Tinta | 1,12 px; warna = gelapnya permukaan itu sendiri + `#1A110E` | `COMP` |
+| Kabur jarak | mulai 2,6 satuan dari titik fokus, penuh di 11, paling banyak 0,34 | `dof` |
+| Kabut | mulai 10 satuan, 0,055 per satuan, paling banyak 0,34, `#B9D6C8` | `haze` |
+| Vinyet | 0,34; adegan api 0,40 | `vig` |
 | Render | 1080×1920, 30 fps, `ss` 1,5 lalu diperkecil | `render.mjs` |
 
-### Cahaya
+### Enam teknik inti
 
-| Nama | Dipakai untuk | Terang | Bayangan | Langit |
+1. **Instancing prosedural.** Semua yang banyak jumlahnya memakai `inst(geo, mat, n, fn)`: rumput tepi kolam (3.200 helai), alang-alang, bunga, batu, atap gubuk, kerikil, arang, irisan bawang, cabai, lada, daun bawang, percikan. Satu bentuk, ribuan salinan, letaknya dari `rng`. Irisan yang jatuh digerakkan satu per satu lewat `userData.at(i, p, r, s)`.
+2. **Tekstur PBR.** 13 bahan di `maps.js`: kayu dek, talenan, kulit kayu, tanah liat, batu, besi, tanah, bambu, anyaman, baja, cangkang, daun, kulit tangan. Tiap bahan punya warna, normal, kekasaran, tinggi, dan celah, dihitung sekali pada 1024² saat pertama dipakai. Tidak ada berkas gambar. Kilapnya GGX yang **dipotong tegas**, jadi tetap terlihat seperti anime.
+3. **Pantulan datar.** Adegan dirender ulang dari kamera yang dicerminkan di permukaan air, paling banyak 3 cairan per adegan, setengah resolusi. Kuatnya mengikuti sudut pandang (Fresnel) dan bergelombang mengikuti riak. Pantulan kolam dicampur 62 % ke `#2A8C9A` supaya airnya tetap toska walau yang dipantulkan rumput kuning.
+4. **Pendar dari yang menyala saja.** Kanal alfa menyimpan `glow`. Api, bara, dan kilau asli masuk ke piramida 5 tingkat; kain putih dan piring tidak ikut bersinar. Bagian yang terlalu terang dibulatkan, jadi api tetap oranye dan tidak menjadi putih.
+5. **Cahaya volumetrik.** 26 langkah per piksel menembus bayangan matahari dan celah daun, pada seperempat resolusi. Cahaya api di dalam asap dihitung dengan rumus, bukan langkah. Nilainya kecil (`shafts` 0,03–0,055): terasa, tidak menutupi makanan.
+6. **Color grading.** Satu LUT 33³ per suasana, dihitung di `grade.js`: lift/gamma/gain → kontras → warna bayangan dan terang → jenuh per rona. Warna kuat ditekan lebih dulu, tetapi api tidak.
+
+### Suasana
+
+| Nama | Dipakai untuk | Terang | Bayangan |
+|---|---|---|---|
+| `day` | dapur, meja | `#FFF1D8` | `#696771` |
+| `close` | makanan dari dekat | `#FFF2DC` | `#706C74` |
+| `fire` | kendi, panggangan | `#FFEBCB` | `#5E606C` |
+| `dusk` | kebun, pembuka | `#FFE0B4` | `#776A72` |
+
+### Sasaran warna
+
+Diukur dari referensi. Bandingkan lembar still dengan angka ini sebelum render penuh.
+
+| Terang rata-rata | Gelap (< 0,2) | Jenuh rata-rata | Piksel sangat jenuh | Toska |
 |---|---|---|---|---|
-| `day` | dapur, panggangan | `#FFF6E2` | `#8D8792` | `#2F8F94` |
-| `sunset` | kebun, pembuka | `#FFE6B8` | `#9A8088` | `#8A5A60` |
-| `close` | makanan dari dekat | `#FFF6E4` | `#948D98` | `#2F8F94` |
+| 0,37–0,45 | 11–27 % | 0,34–0,46 | 4–9 % | 10–15 % |
 
 ### Palet
 
 Dunia dingin, makanan hangat: mata langsung jatuh ke makanan.
 
-- **Dunia**: kolam `#0D545C` → `#1B8488`, papan dek abu-kuning, bambu, gubuk jerami.
+- **Dunia**: kolam `#115A68` → `#4A9EA6`, papan dek abu-cokelat `#A0947E`, bambu, gubuk jerami.
 - **Alat**: tanah liat, tungku batu berbintik, besi hitam, enamel putih berlis merah-oranye.
-- **Makanan**: hijau daun `#3F6E33`, batang `#93BE58`, udang mentah biru-hitam → oranye-merah, mentega krem → cokelat, kuah `#B4B88C`.
+- **Makanan**: hijau daun `#3F6E33`, batang `#93BE58`, udang mentah biru-hitam → oranye-merah, mentega krem → cokelat, kuah keruh `#C2A478`, sup bening `#98AE86`.
 
 ## Tata bahasa adegan
 
@@ -48,15 +67,19 @@ Dunia dingin, makanan hangat: mata langsung jatuh ke makanan.
 - **Perbuatan sudah berjalan di frame pertama.** Jangan menunggu tangan masuk.
 - **Kamera nyaris diam**: maju 2–5 % selama adegan, tidak bergoyang. Potongan keras, tanpa transisi.
 - **Sudut**: 40–50° dari atas untuk panci, piring, dan talenan; 15–25° untuk panggangan supaya apinya kelihatan. FOV 36–37.
-- **Kolam selalu mengintip** di atas bingkai (15–35 % tinggi), kecuali saat makanan memenuhi layar.
+- **Kolam selalu mengintip** di atas bingkai (15–35 % tinggi), kecuali saat makanan memenuhi layar. Tepi seberang jauh dan tipis (`bank` z −13 sampai −14,6 untuk sudut rendah); kalau rumputnya mengisi latar, tepinya terlalu dekat.
 - **9:16 itu sempit.** Pada jarak 7 satuan hanya ±2,6 satuan yang muat. Tiga udang butuh jarak antar-udang ≤ 0,75.
+- **Semua benda panjang diletakkan diagonal**: papan dek, talenan, udang, panggangan, piring. Mendatar atau tegak lurus terlihat kaku.
+- **Kendi**: bibirnya selebar bingkai, tungku hanya sepertiga bawah, dek di kanan atas, batu beriak di kiri atas.
+- **Alat menghadap kamera di sisi yang bercerita**: cekungan sendok, sisi dalam tutup yang basah, mata pisau. Tidak pernah tipis dari samping.
 - **Alur**: panen → tangkap → cuci → potong → masak hidangan 1 → siapkan hidangan 2 → bakar → tata → uap → meja tersaji.
 
 ## Gerak
 
 - **Jatuh** memakai `hop` (percepatan gravitasi), 0,15–0,3 dtk, lalu ayunan kecil yang padam.
 - **Pisau** memakai `chop(t, hz, ph)`: 2,5 Hz untuk batang, 3–3,6 Hz untuk bawang. Bilah berhenti 10 % ketukan di talenan; di situlah bunyinya.
-- **Air** adalah aliran tetap yang permukaannya mengalir, dengan percikan di titik jatuh. Percikan daging hanya butiran (`lobes: false`).
+- **Air** (`stream`) keluar dari bibir wadah, menyempit saat jatuh, dan berakhir di buih datar + butiran (`splash`). Kuah kental memakai `strands` kecil (1,8); kalau besar, terlihat seperti sisir.
+- **Benda tenggelam** benar-benar di bawah permukaan: cairan membiaskan dan menggelapkannya menurut kedalaman.
 - **Uap** pelan, tepi lembut, menutupi garis di belakangnya.
 - **Antena udang** berayun kecil lewat `sway(t, k)`, tidak pernah berganti jumlah.
 
@@ -94,11 +117,13 @@ Yang sudah ada untuk dipakai lagi:
 
 | Berkas | Isi |
 |---|---|
-| `props.js` | dek, bambu, talenan, tungku, kendi + tutup, panggangan, baskom, baki, keranjang, mangkuk, piring, pisau, sendok, sendok kuah, kuas, penjepit, gunting, botol, wastafel |
-| `food.js` | sawi, daun, batang, bawang merah, bawang putih, cabai, daging cincang, udang galah (mentah → matang → gosong), mentega, kuah |
-| `hand.js` | tangan kiri/kanan dengan 6 genggaman: `relaxed`, `claw`, `fist`, `pinch`, `rim`, `flat` |
-| `fx.js` | kolam, ladang senja, api, pendar, uap, aliran, tetes, percikan |
-| `shapes.js`, `engine.js` | bentuk putar, tabung, bidang, SDF, 20-an pola permukaan |
+| `props.js` | kendi, tutup, tungku, arang, kayu bakar, panggangan, wajan, baskom, tampah, keranjang, mangkuk, baki, talenan, pisau, sendok, sendok kuah, kuas, penjepit, gunting, botol, wastafel |
+| `food.js` | kuah + air, sawi, daun, batang, bawang merah, bawang putih, cabai, lada, daging cincang, udang galah (mentah → matang → gosong), mentega |
+| `hand.js` | tangan kiri/kanan dengan 6 genggaman; `hold()` meletakkan tangan di satu titik, `gripRod()` melingkarkannya di gagang |
+| `set.js` | kolam, tepi seberang + gubuk + pisang, dek, bambu, bangku, tanaman dekat |
+| `fx.js` | api, bara, pendar, uap, aliran, percikan, tetes, langit senja |
+| `maps.js`, `grade.js` | 13 bahan PBR, 4 LUT warna |
+| `shapes.js`, `engine.js` | bentuk putar, tabung, bidang, potongan, SDF, `inst`, `liquid`, semua lintasan render |
 
 `node render.mjs . --film katalog --at 0.5,1.5,2.5,3.5` menampilkan alat, udang, dan semua genggaman.
 
@@ -106,14 +131,18 @@ Yang sudah ada untuk dipakai lagi:
 
 - Jangan memunculkan benda dengan `visible` saat ia ada di bingkai. Bawa masuk dari luar layar, naikkan dari bawah kuah, atau tenggelamkan. `cek.py` menandai pasangan frame terburuk; pisau dan kuas yang cepat memang ikut tertandai, jadi lihat gambarnya.
 - Bilah jatuh **di antara** sisa bahan dan irisannya. Bahan yang diiris punya bidang potong (`userData.clip`) dan irisannya jatuh ke arah kamera.
+- Peta `leaf` tidak berulang, jadi jangan digeser acak per benda; hasilnya garis-garis di seluruh daun. Mesin sudah melewatinya lewat `MAPOFF`.
+- Mesh buatan tangan yang memakai `raw({ blend })` wajib `layers.set(2)` dan `castShadow = false`.
+- `liquid` memotret apa yang sudah digambar. Benda tembus pandang di bawah air tidak akan terlihat.
 - Rumus acak bersudut emas + jari-jari emas membentuk spiral. Pakai `rng` untuk keduanya.
 - `smoothstep(besar, kecil, x)` tidak terdefinisi di GLSL. Mesin menggantinya dengan `sstep`; pertahankan.
 - Bayangan bawaan three.js berbintik. Pakai bayangan mesin ini.
 - Daun, bilah, dan kertas tipis butuh `DoubleSide`.
 - Benda transparan wajib `alpha`/`raw`, kalau tidak tinta di belakangnya tembus.
-- Tidak ada GPU di sini: ±0,65 dtk per frame pada `ss` 1,5 dengan 4 proses, jadi 30 dtk film ≈ 10 menit. Periksa still pada `--ss 1` dulu.
+- Tidak ada GPU di sini: ±1,3 dtk per frame pada `ss` 1,5 dengan 4 proses, jadi 30 dtk film ≈ 20 menit. Periksa still pada `--ss 1` dulu.
 - Render yang terputus dilanjutkan dari frame terakhir. **Setelah mengubah kode, pakai `--clean`**, atau frame lama ikut terpakai.
 
 ## Riwayat versi
 
+- **v2**: mesin baru (instancing, PBR, pantulan datar, pendar terpilih, cahaya volumetrik, LUT), semua benda dimodel ulang, 30 adegan disusun ulang. Alasannya ada di `notes/v2.md`.
 - **v1**: film "Udang galah mentega bawang + sup sawi daging", 30 adegan, 29,6 dtk.

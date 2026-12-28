@@ -47,9 +47,9 @@ fx(1, .02, S.rustle(.30), .26, -.2); fx(1, .30, S.snap(), .62); fx(1, .33, S.scr
 seed(32)  # 2 bubu naik: air tumpah lalu menetes, udang mengentak
 fx(2, 0, S.pour(.80, .8, .7) * curve(.80, (0, .55), (.45, 1), (.80, .25)), .46); fx(2, .12, S.splash(.5, .8), .34); fx(2, .60, S.drips(.55, 30), .30, .1)
 for t, p in ((.52, -.2), (.60, .2), (.80, 0), (.95, .25)): fx(2, t, S.crack(), .22, p)
-seed(33)  # 3 udang masuk baki kaleng
-for i in range(7): fx(3, .24 + i * .035, S.clink(.42 + .05 * (i % 3)) * .5 + np.pad(S.splash(.3, .6), (0, S.N(.55) - S.N(.3))) * .7, .30 - .02 * i, -.3 + .1 * i)
-fx(3, .50, S.crack(), .22, .2); fx(3, .62, S.crack(), .16, -.2); fx(3, .12, S.scrape(.6, 300, 2600, 40), .08, -.3)
+seed(33)  # 3 udang jatuh ke tampah anyaman: ketuk kering, gesek cangkang
+for i in range(4): t = .22 + i * .035; fx(3, t, S.knock(1.25 + .08 * i), .30 - .03 * i, -.25 + .16 * i); fx(3, t, S.splash(.26, .5), .14, -.2 + .14 * i)
+fx(3, .26, S.rustle(.40), .26); fx(3, .50, S.crack(), .22, .2); fx(3, .62, S.crack(), .16, -.2); fx(3, .10, S.scrape(.6, 300, 2600, 40), .08, -.3)
 seed(34); fx(4, -.03, S.pour(.84, 1.15), .50); fx(4, .05, S.rustle(.6), .12)  # 4 cuci sayur
 seed(35)  # 5 potong pangkal
 fx(5, .16, S.crunch(.6, 26, .13), .52, .1); fx(5, .275, S.knock(.92), .60); fx(5, .40, S.scrape(.20, 400, 3000), .08, .2)

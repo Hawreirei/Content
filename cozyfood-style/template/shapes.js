@@ -1,5 +1,6 @@
 // Geometry helpers shared by props and food. All return prepped BufferGeometry (aCol, aPid, uv).
 import { THREE, V, prep, merge, xf, rng, lerp, clamp } from './engine.js';
+export { prep };
 export const spline = (pts, n) => { const c = new THREE.CatmullRomCurve3(pts.map(p => V(p[0], p[1], p[2] || 0)), false, 'centripetal'); return c.getPoints(n); };
 // surface of revolution; pts [[r,y]…]; uv = (around, along)
 export function lathe(pts, { seg = 72, n = 48, sharp = false } = {}) {
@@ -28,11 +29,11 @@ export function surf(f, nu, nv, q = (u, v) => [u, v]) {
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, c = a + nu + 1; idx.push(a, a + 1, c, c, a + 1, c + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return prep(g);
 }
-// bevelled box lying in XZ; uv.x runs along the grain (x), uv.y across
+// bevelled box lying in XZ; uv in world units: x along the grain, y across (sides continue the top)
 export function slab(w, h, d, { r = .06, b = .02, c = [1, 1, 1], pid = 0, grain = 1 } = {}) {
   const s = new THREE.Shape(), x = w / 2 - b, z = d / 2 - b; r = Math.min(r, x, z); s.moveTo(-x + r, -z); s.lineTo(x - r, -z); s.quadraticCurveTo(x, -z, x, -z + r); s.lineTo(x, z - r); s.quadraticCurveTo(x, z, x - r, z); s.lineTo(-x + r, z); s.quadraticCurveTo(-x, z, -x, z - r); s.lineTo(-x, -z + r); s.quadraticCurveTo(-x, -z, -x + r, -z);
   let g = new THREE.ExtrudeGeometry(s, { depth: Math.max(.001, h - 2 * b), bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 6 }); g.rotateX(Math.PI / 2); g.translate(0, h - b, 0);
-  const p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) / grain; uv[i * 2 + 1] = (p.getZ(i) + p.getY(i) * .9) / Math.max(d, .3) + .5; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return prep(g, c, pid);
+  const p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) / grain; uv[i * 2 + 1] = p.getZ(i) + p.getY(i) * .9; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return prep(g, c, pid);
 }
 export function extrude(pts, depth, bevel = .01, seg = 2) { // closed outline [[x,y]…] → plate centred on z=0
   const s = new THREE.Shape(pts.map(p => new THREE.Vector2(...p))); const g = new THREE.ExtrudeGeometry(s, { depth, bevelThickness: bevel, bevelSize: bevel, bevelSegments: seg }); g.translate(0, 0, -depth / 2); return prep(g);
@@ -41,5 +42,5 @@ export function extrude(pts, depth, bevel = .01, seg = 2) { // closed outline [[
 export function cut(r, h, { seg = 20, top = r, bend = 0 } = {}) { const g = new THREE.CylinderGeometry(top, r, h, seg, 1), n = g.attributes.position.count, c = new Float32Array(n * 3).fill(1), N = g.attributes.normal; for (let i = 0; i < n; i++) if (Math.abs(N.getY(i)) > .9) c[i * 3 + 2] = 0; g.setAttribute('aCol', new THREE.BufferAttribute(c, 3)); return prep(g); }
 // round: 0 faceted … 1 smooth
 export function chunk(r, seed, squash = .7, round = .25) { const R = rng(seed), g0 = new THREE.IcosahedronGeometry(r, 1), k = new Map(), p = g0.attributes.position; for (let i = 0; i < p.count; i++) { const h = [p.getX(i), p.getY(i), p.getZ(i)].map(v => v.toFixed(3)).join(); if (!k.has(h)) k.set(h, .72 + R() * .5); const q = k.get(h); p.setXYZ(i, p.getX(i) * q, p.getY(i) * q * squash, p.getZ(i) * q); } g0.computeVertexNormals(); const N = g0.attributes.normal, A = new Map(), kk = i => [p.getX(i), p.getY(i), p.getZ(i)].map(v => v.toFixed(4)).join(); for (let i = 0; i < p.count; i++) { const a = A.get(kk(i)) || [0, 0, 0]; a[0] += N.getX(i); a[1] += N.getY(i); a[2] += N.getZ(i); A.set(kk(i), a); } for (let i = 0; i < p.count; i++) { const a = A.get(kk(i)), l = Math.hypot(...a) || 1, v = V(lerp(N.getX(i), a[0] / l, round), lerp(N.getY(i), a[1] / l, round), lerp(N.getZ(i), a[2] / l, round)).normalize(); N.setXYZ(i, v.x, v.y, v.z); } return prep(g0); }
-export const tint = (g, c, pid) => { const n = g.attributes.position.count, a = g.attributes.aCol.array; for (let i = 0; i < n; i++) { a[i * 3] = c[0]; a[i * 3 + 1] = c[1]; if (c[2] !== null) a[i * 3 + 2] = c[2]; } if (pid !== undefined) g.attributes.aPid.array.fill(pid); return g; };
+export const tint = (g, c, pid) => { prep(g); const n = g.attributes.position.count, a = g.attributes.aCol.array; for (let i = 0; i < n; i++) { a[i * 3] = c[0]; a[i * 3 + 1] = c[1]; if (c[2] !== null) a[i * 3 + 2] = c[2]; } if (pid !== undefined) g.attributes.aPid.array.fill(pid); return g; };
 export { merge, xf };

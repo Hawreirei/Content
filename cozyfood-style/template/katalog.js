@@ -1,17 +1,21 @@
-import { THREE, makeWorld, aim, group, put, U, cel, mesh } from './engine.js';
-import * as P from './props.js'; import * as F from './food.js'; import * as X from './fx.js'; import { hand, GRIP } from './hand.js';
-export const DURATION = 10;
+// Isi kotak alat: node render.mjs . --film katalog --at 0.5,1.5,2.5,3.5 --ss 1 --sheet katalog
+import { THREE, makeWorld, aim, group, put, U, col } from './engine.js';
+import * as P from './props.js'; import * as F from './food.js'; import * as X from './fx.js'; import * as S from './set.js'; import { hand, GRIP } from './hand.js';
+export const DURATION = 4;
+const PI = Math.PI, base = () => { const s = new THREE.Scene(); s.add(S.pond({ y: -1.5 }), put(S.deck({ n: 16, len: 11 }), [0, -.02, 0], [0, .12, 0])); return s; };
+const P0 = [
+  () => { // 0 alat besar: tungku + kendi, panggangan, keranjang, baskom
+    const s = base(), st = P.stove(), p = put(P.pot(), [0, P.POTY, 0]), k = group(st, p, put(F.soup(.86), [0, P.LV, 0]), put(X.fireRing(.86, .3, 1), [0, .55, 0])); s.add(put(k, [-1.25, 0, -.6], [0, .5, 0], .72));
+    s.add(put(P.grill(2.2, 1.3, .6), [1.35, .72, -1.2], [0, .4, 0], .72), put(P.basket(1.0, .7, .9), [1.35, 0, 1.0], null, .62), put(P.basin(1.0, .5), [-1.25, 0, 1.5], null, .85), put(P.lid(), [0, .02, 2.3], null, .5)); return [s, [0, 6.6, 6.6], [0, .3, .1], 34]; },
+  () => { // 1 alat tangan dan wadah
+    const s = base(); s.add(put(P.board(2.2, 1.5, .16), [-.95, 0, -1.3], [0, .2, 0]), put(P.knife(1.5, .5), [-.3, .22, -1.2], [-PI / 2, 0, .1]), put(P.spoon(1.5, .22, {}), [-1.6, .16, .5], [0, -.3, 0]), put(P.ladle(.34), [.4, .3, .5], [0, -.2, 0], .7), put(P.brush(), [1.6, .16, 1.0], [-PI / 2, 0, .3], .6), put(P.tongs(.3), [-1.7, .12, 1.5], [0, .15, 0], .7), put(P.bottle(), [1.6, 0, -1.4]), put(P.bowl(.5, .4, {}), [.7, 0, 1.9]), put(P.plate(1.3, .9), [-.7, 0, 2.5], null, .8)); return [s, [0, 6.8, 6.4], [0, .1, .4], 36]; },
+  () => { // 2 udang: mentah, dikupas, matang, gosong + sayur
+    const s = base(); [[0, 0], [.5, 0], [1, .1], [1, .8]].forEach(([c, g], i) => { const p = F.prawn({ seed: 3 + i, meat: i > 0, claws: i === 0, bend: .5 }); p.userData.set(c, g); if (i) { const b = F.butter(p.userData.S, i); p.add(b); b.userData.grow(1); b.userData.brown(g); } s.add(put(p, [.1, .34, -1.9 + i * .92], [0, .12, 0], .82)); });
+    s.add(put(F.choysum({}), [-1.9, .3, 2.2], [0, 0, -PI / 2], .6)); return [s, [0, 6.4, 6.0], [0, .2, -.1], 38]; },
+  () => { // 3 enam genggaman
+    const s = base(); Object.keys(GRIP).forEach((g, i) => s.add(put(hand(g, { arm: 1.0 }), [-1.0 + (i % 2) * 2.1, .9, -1.9 + Math.floor(i / 2) * 1.8], [.35, .2, 0], .8))); return [s, [.2, 6.8, 5.6], [.1, .5, 0], 38]; },
+];
 export async function build(canvas, o) {
-  const w = makeWorld(canvas, o), S = [];
-  { const s = new THREE.Scene(); s.add(X.pond({ y: -.5 })); const st = P.stove(), p = P.pot(); p.position.y = .86; s.add(st, p, put(F.soup(.875), [0, 1.52, 0])); s.add(put(P.deck({ n: 7 }), [3.2, .1, -3.2], [0, .5, 0]), put(P.deck({ n: 12, len: 9 }), [0, -.02, .6], [0, .12, 0]));
-    const l = P.log(1.9, .2, 2); put(l, [-.75, .32, 1.35], [0, 1.05, .12]); const l2 = P.log(1.7, .15, 5); put(l2, [-.25, .26, 1.5], [0, 1.35, .10]); s.add(l, l2); for (let i = 0; i < 5; i++) s.add(put(X.flame(.8, .85, i), [-.9 + i * .35, .15, .55 + (i % 2) * .15])); s.add(put(X.glow(2.6, 1.6), [-.4, .5, 1.1]));
-    const h = hand('claw', { arm: 3 }); put(h, [1.6, 3.2, -.4], [0, Math.PI - .5, -.5], .85); s.add(h);
-    S.push([s, () => { aim(w, [0, 5.2, 5.0], [0, .95, .15], 33); U.uFire.value[0].set(-.3, .5, .9, 1.1); }, [0, .6, 0]]); }
-  { const s = new THREE.Scene(); s.add(X.pond({ y: -1.5 }), put(P.deck({ n: 12, len: 9 }), [0, 0, 0])); const a = F.prawn({ meat: false }), b = F.prawn({ seed: 2, meat: true }), c = F.prawn({ seed: 3, claws: false }); const bt = F.butter(1); c.add(bt); bt.userData.brown(.8); c.userData.set(1, .7); put(a, [0, .5, -1.1], [0, -.2, 0]); put(b, [0, .5, 0], [0, -.2, 0]); put(c, [0, .5, 1.1], [0, -.2, 0]); s.add(a, b, c);
-    S.push([s, () => { aim(w, [1.2, 4.2, 4.6], [0, .3, 0], 34); U.uFire.value[0].w = 0; }, [0, 0, 0]]); }
-  { const s = new THREE.Scene(); s.add(X.pond({ y: -1.5 }), put(P.deck({ n: 12, len: 9 }), [0, 0, 0])); Object.keys(GRIP).forEach((g, i) => { const h = hand(g, { arm: 1.0 }); put(h, [-1.5 + (i % 2) * 2.3, 1.0, -2.2 + Math.floor(i / 2) * 1.9], [.35, .2, 0], .85); s.add(h); });
-    S.push([s, () => { aim(w, [.6, 6.5, 5.0], [.3, .6, 0], 38); }, [0, 0, 0]]); }
-  { const s = new THREE.Scene(); s.add(X.pond({ y: -1.5 }), put(P.deck({ n: 12, len: 9 }), [0, 0, 0])); const g = P.grill(); put(g, [.2, .1, -2.6], [0, .4, 0], .8); const c = F.choysum({}); put(c, [-.4, .35, 1.6], [-1.45, 0, 0]); const k = P.knife(); put(k, [-.6, .2, 2.4]); const b = P.bowl(.6, .42, { out: '#EEE', pat: 'delft' }); put(b, [1.3, 0, .4]); const br = P.brush(); put(br, [1.6, .5, 1.8], [0, 0, -.4], .7); s.add(g, c, k, b, br, put(P.bamboo(7), [-2.6, -1, -4]), put(P.bench(), [-3.4, -1, -3.2]));
-    S.push([s, () => { aim(w, [0, 4.2, 6.6], [0, .6, 0], 36); U.uFire.value[0].set(.2, .8, -2.6, .7); }, [0, 0, 0]]); }
-  return t => { const [s, f, l] = S[Math.floor(t) % S.length]; f(t); w.render(s, t, l); };
+  const w = makeWorld(canvas, o), C = []; U.uSun.value.set(.55, .78, .26).normalize(); U.uLit.value.copy(col('#FFF1D8')); U.uShT.value.copy(col('#696771'));
+  return t => { const i = Math.floor(t) % P0.length, [s, p, l, f] = C[i] = C[i] || P0[i](); aim(w, p, l, f); U.uTime.value = t; U.uFire.value.forEach(q => q.w = 0); s.updateMatrixWorld(true); w.render(s, t, { lut: 'close', look: [0, .3, 0], box: 4.2, dof: [30, 60, 0], haze: [40, .01, 0] }); };
 }

@@ -14,11 +14,12 @@ const jobs = Number(opt('jobs', 3)), fps = Number(opt('fps', 30));
 let work, DUR; const t00 = Date.now();
 async function open() {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  p.on('pageerror', e => console.error('page error:', e.message)); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning' && /shader|program|THREE/i.test(m.text())) console.error('console:', m.text().slice(0, 1500)); });
-  await p.goto(url); await p.waitForFunction(() => window.__ready === true, null, { timeout: 180000 }); DUR = await p.evaluate(() => window.DURATION); return [b, p];
+  let bad; const dead = new Promise((_, no) => bad = no); dead.catch(() => {}); p.on('pageerror', e => { console.error('page error:', e.stack || e.message); bad(e); }); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning' && /shader|program|THREE/i.test(m.text())) console.error('console:', m.text().slice(0, 1500)); });
+  await p.goto(url); await Promise.race([dead, p.waitForFunction(() => window.__ready === true, null, { timeout: 60000 })]); DUR = await p.evaluate(() => window.DURATION); return [b, p];
 }
 const grab = (p, t) => p.evaluate(t => { window.renderAt(t); return document.getElementById('gl').toDataURL('image/jpeg', .97); }, t);
-const first = await open();
+process.on('unhandledRejection', e => { console.error(String(e).slice(0, 600)); process.exit(1); });
+const first = await open().catch(e => { console.error('page failed to start'); process.exit(1); });
 if (opt('at')) work = opt('at').split(',').map(Number).map(t => [t, path.join(out, `at_${t.toFixed(2)}.jpg`)]);
 else { const a = Math.round(Number(opt('from', 0)) * fps), z = Math.round(Number(opt('to', DUR)) * fps); if (argv.includes('--clean')) { fs.rmSync(fdir, { recursive: true, force: true }); fs.mkdirSync(fdir); }
   work = []; for (let i = a; i < z; i++) { const f = path.join(fdir, String(i).padStart(5, '0') + '.jpg'); if (!fs.existsSync(f)) work.push([i / fps, f]); } }
