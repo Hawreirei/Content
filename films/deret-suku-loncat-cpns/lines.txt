@@ -1,0 +1,21 @@
+Sukunya loncat-loncat. Suku kelima belas berapa?
+Coba selisih biasa: enam puluh enam, seratus lima puluh sembilan, seratus empat puluh enam, dua ratus tujuh puluh sembilan. Acak!
+Acak karena loncatannya beda-beda. Pakai laju: selisih dibagi loncatan.
+Cukup tiga kolom terakhir. Delapan ke sepuluh: seratus empat puluh enam bagi dua, tujuh puluh tiga.
+Sepuluh ke tiga belas: dua ratus tujuh puluh sembilan bagi tiga, sembilan puluh tiga.
+Lajunya beda, jadi bukan aritmetika. Di pola kuadrat, laju ditentukan jumlah nomor suku: delapan belas, lalu dua puluh tiga.
+Jumlahnya naik lima, lajunya naik dua puluh. Dua puluh dibagi lima, empat. Jadi setiap jumlah suku naik satu, laju naik empat.
+Cek di kolom awal: tiga tambah lima, delapan, sepuluh di bawah delapan belas. Laju harus tujuh puluh tiga kurang sepuluh kali empat, tiga puluh tiga. Enam puluh enam bagi dua, memang tiga puluh tiga.
+Ke suku kelima belas, jumlahnya dua puluh delapan, naik lima. Laju naik lima kali empat, dua puluh: seratus tiga belas.
+Loncat dua suku: seratus tiga belas kali dua, dua ratus dua puluh enam. Tambah enam ratus delapan puluh enam, sembilan ratus dua belas.
+A. Tujuh ratus sembilan puluh sembilan. Cuma loncat satu suku. Coret!
+B. Delapan ratus tujuh puluh dua. Lajunya tidak dinaikkan. Coret!
+C. Sembilan ratus. Cuma empat kali lima belas kuadrat. Coret!
+D. Sembilan ratus dua belas. Cocok!
+E. Sembilan ratus lima puluh dua. Lajunya dinaikkan dua kali. Coret!
+Jawabannya D.
+Ingat: tiga kolom terakhir. Hitung laju, bagi kenaikan laju dengan kenaikan jumlah suku, lalu teruskan.
+Giliranmu! Soalnya di layar, pakai jurus yang sama. Tulis hurufnya di komentar.
+Follow, kalau mau trik cepat soal CPNS lainnya!
+Kalau mau belajar persiapan CPNS, pakai SKORIN.
+Sekarang coba lagi, sepuluh detik saja.
