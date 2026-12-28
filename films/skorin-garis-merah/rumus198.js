@@ -1,4 +1,4 @@
-// 194 kartu di dinding (ditambah 4 rumus film = 198). Semuanya benar secara matematika, tetapi ini ilustrasi, bukan salinan isi PDF-nya.
+// Cadangan 194 kartu bila isi-pdf.js tidak ada (lihat FACTS.md). Semuanya benar secara matematika, tetapi bukan isi PDF-nya.
 const KARTU = (() => {
   const id = n => n.toLocaleString('id-ID'), A = [];
   for (let n = 11; n <= 30; n++) A.push(`${n}² = ${id(n * n)}`);

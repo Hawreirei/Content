@@ -9,3 +9,7 @@ edits/*/masks/
 edits/*/.cache/
 edits/*/kerja/
 edits/*/klip/
+
+# isi PDF SKORIN berbayar: repo ini publik
+films/skorin-garis-merah/isi-pdf.js
+films/skorin-garis-merah/assets/pdf/
