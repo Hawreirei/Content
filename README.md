@@ -92,6 +92,20 @@ Orang bicara ke kamera lalu suaranya jalan di atas b-roll; kata besar berdiri di
 
 Contoh jadi: `edits/lampu-pohon-natal/` (naskah, waktu kata, dan `film.js`). Rekaman, potongan orang, dan video tidak ikut commit. Langkahnya ada di `STYLE.md` bagian 11.
 
+## `cozyfood-style/` — gaya Cozyfood (animasi masak yang hangat, v1)
+
+Adegan masak ±1 detik di dapur kayu tepi kolam: garis tinta, bayangan sel, latar cat, api, uap, dan suara dapur dari dekat. Semua gambar, musik, dan suara dihitung kode. **Tanpa ElevenLabs dan tanpa layanan AI pembuat gambar, video, atau suara.**
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Aturan tetap, nilai tampilan terkunci, palet, tata bahasa adegan, gerak, suara, cara membuat film baru, jebakan |
+| `template/` | Film contoh "Udang galah mentega bawang + sup sawi daging" (30 adegan, 29,6 dtk): `engine.js` (mesin), `props.js` (alat), `food.js` (bahan), `hand.js` (tangan), `fx.js` (air, api, uap), `film.js` (adegan), `mix.py` (lembar suara), `selesai.sh` (render → `out/final.mp4`) |
+| `tools/` | `new_film.sh`, `suara.py` (alat musik + suara dapur dari rumus), `cek.py` (cari benda yang loncat) |
+| `notes/referensi.md` | Bedah video referensi dan daftar cacat yang diperbaiki |
+| `demo/sheet.jpg` | Satu still per adegan |
+
+Film baru: `sh cozyfood-style/tools/new_film.sh films/<slug>`. Butuh Node + Playwright (Chromium), Python + numpy, ffmpeg.
+
 ## `garis-merah-style/` — gaya Garis Merah (kinetik cetak saring, untuk membahas soal)
 
 Satu soal, satu benda sehari-hari, satu garis merah: matematika yang tersembunyi di benda itu. Kertas, tinta, merah, kuning; host halftone; potongan di ketukan; berputar mulus. Lahir dari `films/kapan-terakhir/`.
