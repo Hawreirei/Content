@@ -1,6 +1,6 @@
 # 16% × 25 dalam 2 detik
 
-Trik 2 Detik, jalur SKD, ajakan kirim. Jadwal: Selasa 29 Desember 2026, 18.00 WIB (dimajukan sehari). Draf visual 62 detik, kartu jawaban pertama jatuh di detik 15. Tempo santai: jeda satu detik sesudah tiap jawaban.
+Trik 2 Detik, jalur SKD, ajakan kirim. Jadwal: Selasa 29 Desember 2026, 18.00 WIB (dimajukan sehari). Video 66 detik, kartu jawaban pertama jatuh di detik 17. Tempo santai: jeda satu detik sesudah tiap jawaban.
 
 ## Naskah rekaman
 
@@ -65,3 +65,7 @@ node films/kuadrat-115/render_draf.mjs RAKITAN KELUARAN --cek   # cek teks
 node films/kuadrat-115/render_draf.mjs RAKITAN KELUARAN
 python3 films/kuadrat-115/suara_draf.py KELUARAN
 ```
+
+## Video jadi
+
+66 detik. Rekaman asli 56 detik, ditambah 7,95 detik jeda (`vo/jeda.json`), paling lama sesudah jawaban. Musik dan bunyi: `mix.py`. Diunggah manual dari aplikasi Instagram.

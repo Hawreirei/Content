@@ -63,4 +63,4 @@ Sematkan komentar "Kunci: 9.312" setelah 24 jam.
 
 ## Video jadi
 
-68 detik. Rekaman asli 59,1 detik, ditambah 6,8 detik jeda (`vo/jeda.json`), paling lama sesudah jawaban. Musik dan bunyi: `mix.py`. Diunggah manual dari aplikasi Instagram sebagai Trial Reel.
+68 detik. Rekaman asli 59,1 detik, ditambah 6,8 detik jeda (`vo/jeda.json`), paling lama sesudah jawaban. Musik dan bunyi: `mix.py`. Diunggah manual dari aplikasi Instagram sebagai reel biasa.
