@@ -8,7 +8,11 @@
 
 # Klaim produk (semuanya dari materi carousel yang dikirim)
 
-198 rumus dan aturan · 35 soal + pembahasan · PDF, siap dicetak · Rp10.500 · "Materi latihan, bukan produk resmi BKN."
+198 rumus dan aturan · 35 soal + pembahasan · PDF, siap dicetak · Rp10.500
+
+**"disusun dari kisi-kisi SKD"** (permintaan pemilik produk, menggantikan kalimat penafian). Dasarnya: judul bagian di halaman "Peta rumus" (berhitung, deret, perbandingan kuantitatif, soal cerita, verbal) dan bagian figural di halaman soal sama dengan pembagian materi TIU di kisi-kisi SKD.
+- Jangan ditulis "soal resmi", "bocoran", atau "dari BKN": kisi-kisi hanya memuat daftar materi, bukan rumus atau soal.
+- Jangan menyebut tahun sebelum isinya dicek. Menurut beberapa situs persiapan CPNS, kisi-kisi 2026 (KepmenPANRB 674/2026) mengganti analogi kata dengan **penalaran induktif** dan ketidaksamaan gambar dengan **penalaran matriks**. Dokumen aslinya belum saya baca, dan kedua materi itu tidak terlihat di halaman carousel.
 
 # Catatan kejujuran
 

@@ -32,7 +32,7 @@
 | 27–28,5 | Kartu menjadi PDF SKORIN, "semua di satu PDF." | Sampul berputar ke depan, lalu kamera menembusnya | Drop: seluruh band masuk | Jawabannya: produk ini |
 | 28,5–30,5 | Halaman "Peta rumus"; garis merah menandai rumus 2 dan 3 yang baru ditonton | **Makro**, menyusur halaman, fokus sempit | Dua goresan, dua nada | Bukti: yang tadi memang ada di dalamnya |
 | 30,5–32,5 | "bonus 35 soal + pembahasan." | Sudut samping, geser masuk | Melodi utama | Nilai tambah |
-| 32,5–34,5 | Sampul, isi singkat, **Rp10.500** distempel dan digarisi merah | Diam | Stempel, dua lonceng | Harga jelas |
+| 32,5–34,5 | Sampul, isi singkat, label "disusun dari kisi-kisi SKD", lalu **Rp10.500** distempel dan digarisi merah | Diam | Stempel, dua lonceng | Harga jelas |
 | 34,5–37,25 | Garis merah menekuk ke tombol **link di bio** yang berdenyut | Diam: tidak ada yang mengalihkan | Satu ping tiap ketuk, seirama denyut tombol | Tujuan |
 | 37,25–38 | Kembali ke soal | Terbang balik ke meja | Detak jam lagi | Loop tanpa sambungan |
 
