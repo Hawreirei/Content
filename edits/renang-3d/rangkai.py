@@ -29,13 +29,15 @@ def _butir(n=256):      # satu gelembung: tengah bening, tepi terang, dua kilau
     a = np.maximum(a, .95 * np.exp(-(((x + .38) / .20) ** 2 + ((y + .46) / .12) ** 2))); return np.maximum(a, .55 * np.exp(-(((x - .42) / .13) ** 2 + ((y - .52) / .08) ** 2)) * tepi)
 _b = _butir(); _r = np.random.default_rng(3); GB = [(_r.uniform(-40, W + 40), _r.uniform(-60, H + 420), 26 + 190 * _r.random() ** 2.2, _r.random(), _r.uniform(-140, 140)) for _ in range(230)]
 def penutup(a, b, t):    # semburan gelembung kendangan kaki menutup lensa: a = 3D sebelum, b = asli sesudah
-    d = t - KIPAS; q = ss(-.38, -.04, d) if d <= 0 else 1 - ss(.0, .34, d); m = np.zeros((H // 2, W // 2), np.float32)
+    d = t - KIPAS; q = ss(-.38, -.04, d) if d <= 0 else 1 - ss(.0, .34, d); return busa(a if d <= 0 else b, q, d)
+def busa(dasar, q, d):   # q 0..1 = seberapa tertutup
+    m = np.zeros((H // 2, W // 2), np.float32)
     for x, y, r, f, vx in GB:
         R = int(r * (.55 + .75 * q)); k = min(1, max(0, (q * 1.5 - f) * 4))
         if k <= 0 or R < 4: continue
         cx, cy = int((x + vx * d) / 2), int((y - (d + .38) * (380 + 900 * r / 216)) / 2); s_ = cv2.resize(_b, (R, R), interpolation=cv2.INTER_AREA); x0, y0 = cx - R // 2, cy - R // 2; X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(W // 2, x0 + R), min(H // 2, y0 + R)
         if X1 > X0 and Y1 > Y0: z = m[Y0:Y1, X0:X1]; z[:] = 1 - (1 - z) * (1 - k * .8 * s_[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0])
-    m = cv2.GaussianBlur(m, (0, 0), .8 + 2.5 * q); m = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]; dasar = a if d <= 0 else b; dasar = cv2.GaussianBlur(dasar, (0, 0), 1 + 26 * q) if q > .02 else dasar
+    m = cv2.GaussianBlur(m, (0, 0), .8 + 2.5 * q); m = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]; dasar = cv2.GaussianBlur(dasar, (0, 0), 1 + 26 * q) if q > .02 else dasar
     y = np.linspace(0, 1, H)[:, None, None]; air = np.float32([246, 240, 196]) * (1 - y) + np.float32([214, 196, 92]) * y; dasar = dasar * (1 - .97 * ss(.35, .92, q)) + air * .97 * ss(.35, .92, q); return dasar + (np.float32([255, 254, 246]) - dasar) * np.clip(m, 0, 1)
 # waktu kata: panjang kata dibobot suku kata
 def kata():
@@ -86,6 +88,8 @@ def gambar(n):
         a = tiga(min(257, i3))
         if i3 < 9: q = ss(1, 8, i3); s = .05 * np.sin(np.pi * min(1, i3 / 8)); a = kabur_zum(asli(A1) * (1 - q) + a * q, s) if i3 else asli(A1); a = a + 60 * np.exp(-i3 * .9)
         if t > KIPAS - .40: a = penutup(a, None, t)
+        e = t - (BEKU + 154.5 / FPS)                     # kamera menembus permukaan air
+        if -.10 < e < .30: a = busa(a, .80 * (ss(-.10, -.01, e) if e < 0 else 1 - ss(.0, .30, e)), e * 1.5 - .2)
     else:
         a = nyata_akhir(t)
         if t >= FINIS - .1: k = 1 + .16 * ss(FINIS - .1, FINIS + .55, t) * (1 - ss(LANJUT, LANJUT + .3, t)); cx, cy = 560, 1230; a = zum(a, k, cx, cy); K = lambda x, y: (cx + (x - cx) * k, cy + (y - cy) * k)
@@ -98,6 +102,6 @@ _g = [cv2.GaussianBlur(np.random.default_rng(i).normal(0, 3.4, (H, W)).astype(np
 if __name__ == "__main__":
     if len(sys.argv) > 6 and sys.argv[6] == "foto":
         P = [gambar(round(float(x) * FPS)).resize((360, 640), Image.LANCZOS) for x in sys.argv[7:]]; k = 6; S = Image.new("RGB", (360 * k, 640 * ((len(P) + k - 1) // k))); [S.paste(p, (360 * (i % k), 640 * (i // k))) for i, p in enumerate(P)]; S.save(KELUAR, quality=88); sys.exit()
-    a, b = (int(x) for x in sys.argv[6:8]) if len(sys.argv) > 7 else (0, round(DUR * FPS)); p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-threads", "2", KELUAR], stdin=subprocess.PIPE)
+    a, b = (int(x) for x in sys.argv[6:8]) if len(sys.argv) > 7 else (0, round(DUR * FPS)); p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "2", KELUAR], stdin=subprocess.PIPE)
     for n in range(a, b): p.stdin.write(gambar(n).tobytes())
     p.stdin.close(); sys.exit(p.wait())
