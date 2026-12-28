@@ -102,7 +102,7 @@ Kalau kurang jelas: tambah waktu tahan di kalimat itu saja. Jangan melambatkan s
 
 ## 8. Narasi kreator
 
-1. `vo/naskah.txt`: satu baris per potongan suara, `kunci T | ucapan | subtitle`. Kreator merekam sesuai urutan, dengan jeda jelas antarbaris.
+1. `vo/naskah.txt`: satu baris per potongan suara, `kunci T | ucapan | subtitle`. Versi bertagnya (`vo/naskah-bertag.txt`) satu tag per baris, mengikuti gambar di detik itu: soal penasaran, jebakan percaya diri lalu "Bukan." datar, kunci usil, langkah cepat dan puas di hasilnya, menahan napas sebelum jawaban, jawaban satu kata per ketuk, tantangan menggoda. Kreator merekam sesuai urutan, dengan jeda jelas antarbaris.
 2. `python3 vo/susun.py NARASI.mp3` memotong di jeda, menaruh tiap baris di waktu `T`-nya, menyamakan volume (bisikan tetap lebih pelan), dan menulis `.srt`. Baris yang tidak muat dilaporkan; longgarkan `T`.
 3. `python3 mix.py vo/el/susun.wav`, lalu `python3 vo/susun.py --cek`.
 4. Suara tidak pernah diregangkan. Kata di dalam baris disetel dengan menggeser `T` (contoh kerja: `films/kapan-terakhir/vo/kata.py`).

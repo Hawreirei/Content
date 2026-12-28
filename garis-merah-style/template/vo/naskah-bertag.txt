@@ -1,33 +1,33 @@
 [curious] Pukul tiga lima belas,
 [pause]
-berapa sudut antara kedua jarumnya?
+[intrigued] berapa sudut antara kedua jarumnya?
 [pause]
-[skeptical] Nol derajat?
+[confident] Nol derajat, kan?
 [pause]
 [deadpan] Bukan.
 [pause]
-Jarum panjang tepat di angka tiga.
+[matter-of-fact] Jarum panjang tepat di angka tiga.
 [pause]
-[softly] Jarum pendek... sudah jalan.
+[mischievously] Jarum pendek... SUDAH jalan.
 [pause]
-Jarak antarangka:
+[energetic] Jarak antarangka:
 [pause]
-tiga ratus enam puluh dibagi dua belas,
+[quickly] tiga ratus enam puluh dibagi dua belas,
 [pause]
-tiga puluh derajat.
+[satisfied] tiga puluh derajat.
 [pause]
-Lima belas menit
+[energetic] Lima belas menit
 [pause]
-itu seperempat jam.
+[satisfied] itu seperempat jam.
 [pause]
-Berarti, seperempat dari tiga puluh:
+[suspenseful] Berarti... seperempat dari tiga puluh:
 [pause]
-[excited] tujuh koma lima derajat.
+[excited] Tujuh, koma, lima, derajat!
 [pause]
-[cheerfully] Giliranmu.
+[playfully] Giliranmu.
 [pause]
-[curious] Kapan saja, sudut antara kedua jarumnya...
+[curious] Kapan saja, sudut antara kedua jarumnya
 [pause]
-nol derajat?
+[teasing] nol derajat?
 [pause]
-[warmly] Jawab di komentar.
+[cheerfully] Jawab di komentar.

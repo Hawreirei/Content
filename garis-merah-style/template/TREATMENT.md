@@ -7,7 +7,7 @@
 | Detik | Layar | Narasi |
 |---|---|---|
 | 0–6 | Soal utuh di frame 0; jarum berputar ke 3.15; soal dibangun lagi per baris lalu ditahan 3 dtk; jarumnya dilingkari | Pukul tiga lima belas, / berapa sudut antara kedua jarumnya? |
-| 6–9,5 | "0°?" + "kelihatannya menumpuk", dicoret, "bukan." | Nol derajat? / Bukan. |
+| 6–9,5 | "0°?" + "kelihatannya menumpuk", dicoret, "bukan." | Nol derajat, kan? / Bukan. |
 | 9,5–12,5 | 15 detak, jarum panjang mendarat di 3 | Jarum panjang tepat di angka tiga. |
 | 12,5–15,5 | Kamera masuk: jarum pendek melewati 3, juring merah + "?" | Jarum pendek sudah jalan. |
 | 15,5–21,5 | Jari 1; 12 jari-jari merah; 360° ÷ 12 = 30° | Jarak antarangka: / tiga ratus enam puluh dibagi dua belas, / tiga puluh derajat. |

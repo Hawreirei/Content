@@ -1,7 +1,7 @@
 # waktu di T | yang diucapkan | teks subtitle (kosong = sama). Satu baris = satu potongan suara yang ditaruh tepat di waktunya. Rekam berurutan, jeda jelas antarbaris.
 q.0 | Pukul tiga lima belas, | Pukul 3.15,
 q.1 | berapa sudut antara kedua jarumnya?
-nol | Nol derajat? | 0 derajat?
+nol | Nol derajat, kan? | 0 derajat, kan?
 bukan | Bukan.
 panjang | Jarum panjang tepat di angka tiga. | Jarum panjang tepat di angka 3.
 pendek | Jarum pendek sudah jalan.
