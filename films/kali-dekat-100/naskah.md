@@ -1,6 +1,6 @@
 # 98 × 97 dalam 2 detik
 
-Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Selasa 29 Desember 2026, 18.00 WIB. Draf visual 65 detik, kartu jawaban pertama jatuh di detik 15. Tempo santai: jeda satu detik sesudah tiap jawaban.
+Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Senin 28 Desember 2026, 18.00 WIB (dimajukan sehari). Draf visual 65 detik, kartu jawaban pertama jatuh di detik 15. Tempo santai: jeda satu detik sesudah tiap jawaban.
 
 ## Naskah rekaman
 
@@ -60,3 +60,7 @@ Sematkan komentar "Kunci: 9.312" setelah 24 jam.
 ## Membangun
 
 `film.js` memakai mesin dan folder rakitan yang sama dengan `films/persen-seperdelapan`. Tanpa `vo/el/align.json`, waktunya mengikuti tempo draf.
+
+## Video jadi
+
+68 detik. Rekaman asli 59,1 detik, ditambah 6,8 detik jeda (`vo/jeda.json`), paling lama sesudah jawaban. Musik dan bunyi: `mix.py`. Diunggah manual dari aplikasi Instagram sebagai Trial Reel.
