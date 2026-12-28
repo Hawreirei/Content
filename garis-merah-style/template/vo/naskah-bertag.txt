@@ -8,15 +8,13 @@ berapa sudut antara kedua jarumnya?
 [pause]
 Jarum panjang tepat di angka tiga.
 [pause]
-[softly] Jarum pendek sudah jalan.
+[softly] Jarum pendek... sudah jalan.
 [pause]
 Jarak antarangka:
 [pause]
-tiga ratus enam puluh derajat dibagi dua belas,
+tiga ratus enam puluh dibagi dua belas,
 [pause]
 tiga puluh derajat.
-[pause]
-Dari angka tiga ke empat, satu jam.
 [pause]
 Lima belas menit
 [pause]
@@ -24,13 +22,11 @@ itu seperempat jam.
 [pause]
 Berarti, seperempat dari tiga puluh:
 [pause]
-tiga puluh dibagi empat,
-[pause]
 [excited] tujuh koma lima derajat.
 [pause]
 [cheerfully] Giliranmu.
 [pause]
-[curious] Kapan saja, sudut antara kedua jarumnya
+[curious] Kapan saja, sudut antara kedua jarumnya...
 [pause]
 nol derajat?
 [pause]

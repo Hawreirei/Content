@@ -2,7 +2,8 @@
 const W = 1080, H = 1920, FPS = 24;
 const cv = document.getElementById('c'), X = cv.getContext('2d'), L = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = L.getContext('2d');
 const F = s => `800 ${s}px Jakarta`, IMG = {}, noise = [];
-document.getElementById('defs').innerHTML = [0, 1, 2, 3].map(i => `<filter id="r${i}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="${i * 7 + 3}"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('');
+document.getElementById('defs').innerHTML = [0, 1, 2, 3].map(i => `<filter id="r${i}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="${i * 7 + 3}"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('') + '<filter id="huruf" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>';
+const denyut = (t, a = .02) => 1 + a * Math.exp(-(t % .5) * 8);                              // gambar berdenyut di tiap ketuk; huruf tidak
 
 // ---------- latar dan huruf
 function fill(col, t = 0) {
@@ -21,7 +22,7 @@ function text(s, x, y, size, col, o = {}) { // o: a, align, rot, sx, sy, tepi (g
   g.restore();
 }
 // kata masuk: muncul keras pada waktunya, bergeser sedikit. baris: [[teks, warna, waktu], ...] ditumpuk rata kiri
-const kata = (s, x, y, size, col, t, t0, o = {}) => { const k = prog(t, t0, .12); if (k > 0) text(s, x - 14 * (1 - k) ** 3, y, size, col, { ...o, a: k }); };
+const kata = (s, x, y, size, col, t, t0, o = {}) => { const k = prog(t, t0, .12); if (k > 0) text(s, x - 60 * (1 - outBack(k)), y, size, col, { ...o, a: Math.min(1, k * 4) }); };
 const baris = (rows, x, y, size, t, lead = 1.08) => rows.forEach(([s, col, t0], i) => kata(s, x, y + i * size * lead, size, col, t, t0));
 // kata dengan kursor ketik (satu benda, satu kata)
 function ketik(s, x, y, size, col, u, f, bg) { if (u < 0) return; const w = wid(s, size), cw = lerp(w, 12, outExpo(prog(u, 0, .22))); if (bg) text(s, x, y, size, col, { tepi: bg }); text(s, x, y, size, col); if (u < .9 && (u < .3 || f % 12 < 7)) { g.fillStyle = col; g.fillRect(u < .22 ? x + w - cw : x + w + 16, y - size * .78, cw, size * .9); } }
@@ -57,7 +58,7 @@ function tutup(x, y, k) { const r = 1700 * (1 - inQuad(k) * .4 - .6 * outExpo(k 
 const kilat = (f, t0, a, b) => f === Math.round(t0 * FPS) ? a : b;                                                                  // satu frame warna lain di potongan
 
 // ---------- host (assets dari duotone.py)
-function kepala(n, t, t0, o = {}) { const im = IMG[n], e = outBack(prog(t, t0, .34), 1.6), w = (o.w || 1030) * lerp(.86, 1, e), h = w * im.height / im.width; g.save(); g.translate(o.x ?? 540, H + 68 + 260 * (1 - e)); g.rotate(.018 * Math.sin((t - t0) * 2.2)); g.drawImage(im, -w / 2, -h + 6 * Math.sin(t * 3), w, h); g.restore(); }
+function kepala(n, t, t0, o = {}) { const im = IMG[n], e = outBack(prog(t, t0, .34), 1.6), w = (o.w || 1030) * lerp(.86, 1, e), h = w * im.height / im.width; g.save(); g.translate(o.x ?? 540, H + 68 + 260 * (1 - e)); g.rotate(.018 * Math.sin((t - t0) * 2.2)); g.drawImage(im, -w / 2, -h + 6 * Math.sin(t * 3) - 16 * Math.exp(-(t % .5) * 7), w, h); g.restore(); }
 function badan(n, t, t0, o = {}) { const im = IMG[n], a = outBack(prog(t, t0, .42), 1.3), z = inQuad(prog(t, o.keluar ?? 1e9, .22)), h = o.h || 920, w = h * im.width / im.height, x = o.x ?? 752, s = outExpo(prog(t, t0, .5)) * (1 - z); spiky(x + 38, 1560, 545 * s, 385 * s, 13, t * .12, o.bg || C.yellow);
   g.save(); g.translate(x, H + 18 + 1100 * (1 - a) + 1200 * z); g.rotate(.022 * Math.sin((t - t0) * Math.PI * 2)); g.drawImage(im, -w / 2, -h - 10 * Math.abs(Math.sin((t - t0) * Math.PI * 2)), w, h); g.restore(); }
 function tangan(n, u, o = {}) { // o: x, s, angka (false = tanpa nomor), alas (warna cakram di belakang tangan kecil)
@@ -65,13 +66,14 @@ function tangan(n, u, o = {}) { // o: x, s, angka (false = tanpa nomor), alas (w
 
 // ---------- keluaran
 function wm(t) { const [a0, a1] = FILM.wm, a = .4 * smooth(prog(t, a0, .6)) * (1 - smooth(prog(t, a1, .3))) * (1 + 1.5 * smooth(prog(t, FILM.wmTebal ?? 1e9, .4))); if (a <= 0) return; X.save(); X.globalAlpha = Math.min(1, a); X.font = '40px Lilita'; X.letterSpacing = '10px'; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 7; X.strokeStyle = C.cream; X.fillStyle = C.ink; X.strokeText('HAWREIREI', W / 2 + 5, 1530); X.fillText('HAWREIREI', W / 2 + 5, 1530); X.restore(); }
-function finish(f, t) { // tajam: tanpa blur, ukuran 1:1, tepi cetak hanya berganti sekali per ketuk (dulu tiap 2 frame, hurufnya tidak pernah diam)
-  X.drawImage(L, 0, 0); X.filter = `url(#r${Math.floor(f / 12) % 4})`; X.drawImage(L, 0, 0); X.filter = 'none'; wm(t);
-  const R = rng(f + 5); X.globalCompositeOperation = 'overlay'; X.globalAlpha = .16; X.drawImage(noise[f % 4], -Math.floor(R() * 200), -Math.floor(R() * 200), 1300, 2140); X.globalCompositeOperation = 'source-over'; X.globalAlpha = 1;
+function finish(f, t) { // tajam: tanpa blur, ukuran 1:1. Gambar bergetar seperti animasi tangan (tiap 2 frame), HURUF diam: kotak tiap teks digambar ulang dengan satu tekstur tetap
+  X.drawImage(L, 0, 0); X.filter = `url(#r${(f >> 1) % 4})`; X.drawImage(L, 0, 0); const K = window.__TXT || [];
+  if (K.length) { X.save(); X.beginPath(); for (const q of K) X.rect(q.x - 14, q.y - q.px * 1.02, q.w + 28, q.px * 1.62); X.clip(); X.filter = 'none'; X.drawImage(L, 0, 0); X.filter = 'url(#huruf)'; X.drawImage(L, 0, 0); X.restore(); } X.filter = 'none'; wm(t);
+  const R = rng(f + 5); X.globalCompositeOperation = 'overlay'; X.globalAlpha = .20; X.drawImage(noise[f % 4], -Math.floor(R() * 200), -Math.floor(R() * 200), 1300, 2140); X.globalCompositeOperation = 'source-over'; X.globalAlpha = 1;
   if (f % 12 < 2) for (let i = 0; i < 2; i++) { X.fillStyle = i ? 'rgba(20,14,10,.5)' : 'rgba(255,250,235,.55)'; X.beginPath(); X.ellipse(R() * W, R() * H, 2 + R() * 4, 1 + R() * 2, R() * 3, 0, TAU); X.fill(); }
 }
 const bersih = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; };
-window.renderAt = t => { const f = Math.round(t * FPS) % Math.round(DUR * FPS); t = f / FPS; bersih(); FILM.scene(t, f); finish(f, t); };
+window.renderAt = t => { const f = Math.round(t * FPS) % Math.round(DUR * FPS); t = f / FPS; bersih(); window.__TXT = []; FILM.scene(t, f); finish(f, t); window.__TXT = null; };
 window.renderCover = () => { bersih(); FILM.cover(); finish(8, 0); };
 window.layoutAt = t => { window.__TXT = []; bersih(); FILM.scene(t, Math.round(t * FPS)); const r = window.__TXT; window.__TXT = null; return r; };
 addEventListener('load', async () => {

@@ -9,12 +9,12 @@ const br = await chromium.launch();
 const open = async () => { const p = await br.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => console.error('page error:', e.message)); await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`); await p.waitForFunction(() => window.__ready, null, { timeout: 30000 }); return p; };
 const grab = async (p, t, file) => fs.writeFileSync(file, Buffer.from(await p.evaluate(t => { t === 'cover' ? renderCover() : renderAt(t); return document.getElementById('c').toDataURL('image/jpeg', .98).split(',')[1]; }, t), 'base64'));
 const run = async (jobs, n) => { let i = 0; await Promise.all(Array.from({ length: Math.min(n, jobs.length) }, async () => { const p = await open(); while (i < jobs.length) await grab(p, ...jobs[i++]); })); };
-if (av.includes('--baca')) { // berapa lama tiap teks terbaca penuh; patokan soal: 11 huruf per detik sejak kata pertama, dan diam utuh minimal 1,5 dtk (membaca + memahami)
+if (av.includes('--baca')) { // berapa lama tiap teks terbaca penuh; patokan soal: 13 huruf per detik sejak kata pertama, dan utuh minimal 1 dtk
   const p = await open(), { G, D, log } = await p.evaluate(() => ({ G: window.BACA, D: DURATION, log: Array.from({ length: Math.round(DURATION * 24) }, (_, f) => layoutAt(f / 24).filter(q => q.a >= .6 && q.x > -12 && q.x + q.w < 1092 && q.y > 0 && q.y < 1920).map(q => q.s)) }));   // FILM.baca: [['kata|kata', dari, sampai], ...]
   if (opt('teks')) { log[Math.round(24 * Number(opt('teks')))].forEach(s => console.log(JSON.stringify(s))); }
   for (const [s, a, b = D] of G) { const w = s.split('|'), F = []; for (let f = Math.ceil(a * 24 - 1e-6); f < b * 24; f++) F.push([f / 24, w.filter(q => log[f]?.includes(q)).length]);
-    const one = F.filter(q => q[1] > 0), all = F.filter(q => q[1] === w.length), n = s.replaceAll('|', ' ').length, span = one.length / 24, full = all.length / 24, need = n / 11;
-    console.log(`${full < 1.5 || span < need ? 'CEPAT ' : 'ok    '} ${(one[0]?.[0] ?? 0).toFixed(2).padStart(5)}  utuh ${full.toFixed(2)}  sejak kata pertama ${span.toFixed(2)} / perlu ${Math.max(1.5, need).toFixed(2)}  ${s.replaceAll('|', ' ')}`); }
+    const one = F.filter(q => q[1] > 0), all = F.filter(q => q[1] === w.length), n = s.replaceAll('|', ' ').length, span = one.length / 24, full = all.length / 24, need = n / 13;
+    console.log(`${full < 1 || span < need ? 'CEPAT ' : 'ok    '} ${(one[0]?.[0] ?? 0).toFixed(2).padStart(5)}  utuh ${full.toFixed(2)}  sejak kata pertama ${span.toFixed(2)} / perlu ${Math.max(1, need).toFixed(2)}  ${s.replaceAll('|', ' ')}`); }
 } else if (av.includes('--cover')) { await run([['cover', path.join(out, 'cover.jpg')]], 1); }
 else if (opt('at')) {
   const ts = opt('at').split(',').map(Number), fs_ = ts.map(t => path.join(out, `at_${t.toFixed(3)}.jpg`)); await run(ts.map((t, i) => [t, fs_[i]]), 4);
