@@ -8,6 +8,8 @@ mp4 = Path(sys.argv[1]) if len(sys.argv) > 1 else F / "out/video.mp4"; buruk = [
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vf", "scale=90:160", "-pix_fmt", "gray", "-f", "rawvideo", "-"], capture_output=True).stdout; g = np.frombuffer(raw, np.uint8).reshape(-1, 160, 90).astype(float)
 d = np.abs(np.diff(g, axis=0)).mean((1, 2)); cuts = [(i + 1) / 24 for i in range(len(d)) if d[i] > 25 and d[i] == d[max(0, i - 2):i + 3].max()]
 print(f"frame {len(g)} (harus {n}), hitam {(g.mean((1, 2)) < 6).sum()}, loop: beda akhir->awal {np.abs(g[-1] - g[0]).mean():.1f} (gerak biasa {np.median(d[-10:]):.1f})")
+jarak = len(g) / 24 / (len(cuts) + 1); print(f"tempo: {len(cuts)} potongan, rata-rata tiap {jarak:.1f} dtk (soal: minimal 4)")
+if jarak < 4: buruk.append("terlalu banyak potongan untuk soal")
 if len(g) != n: buruk.append("jumlah frame")
 if (g.mean((1, 2)) < 6).any(): buruk.append("frame hitam")
 if np.abs(g[-1] - g[0]).mean() > 6: buruk.append("loop melompat")

@@ -24,9 +24,9 @@ Tulis `TREATMENT.md` (tabel detik/layar/narasi + audit 5 pertanyaan) dan `FACTS.
 
 ## 4. Cek (semua wajib)
 - [ ] `--at` untuk tiap adegan: tidak ada yang menabrak atau terpotong, benda dan angka benar.
-- [ ] `--baca`: 0 CEPAT.
+- [ ] `--baca`: 0 CEPAT (11 huruf per detik, diam utuh ≥ 1,5 dtk). `cek.py`: jarak potongan ≥ 4 dtk. Tanpa blur, tanpa kilat di tiap potongan; langkah-langkahnya satu gambar yang tumbuh (STYLE.md bagian 6).
 - [ ] `python3 cek.py out/<judul>.mp4`: LOLOS.
-- [ ] Lihat lembar seluruh film: tiap ide ganti latar, garis merah selalu berarti matematika, jawaban ditahan ≥ 1,5 dtk.
+- [ ] Lihat lembar seluruh film: tiap ide ganti latar, garis merah selalu berarti matematika, jawaban ditahan ≥ 2,5 dtk.
 - [ ] Soal dibaca tanpa gambar: tidak bermakna ganda.
 
 ## 5. Kirim

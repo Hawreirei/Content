@@ -1,6 +1,6 @@
 # Gaya Garis Merah
 
-Gaya kinetik cetak saring untuk video matematika 9:16. Lahir dari film pesan `films/kapan-terakhir/`, disimpan sebagai gaya supaya bisa dipakai membahas soal. Contoh soal lengkap: `template/` ("Pukul 3.15, berapa sudut antara kedua jarumnya?", 41,5 dtk).
+Gaya kinetik cetak saring untuk video matematika 9:16. Lahir dari film pesan `films/kapan-terakhir/`, disimpan sebagai gaya supaya bisa dipakai membahas soal. Contoh soal lengkap: `template/` ("Pukul 3.15, berapa sudut antara kedua jarumnya?", 58,5 dtk).
 
 **Satu aturan yang tidak boleh hilang: garis merah = matematika yang tersembunyi di dalam benda.** Benda digambar tinta hitam. Begitu matematikanya ditemukan, ia digambar merah di atas benda itu (sudut, busur, jari-jari, juring, sumbu). Merah tidak dipakai sebagai hiasan benda.
 
@@ -14,17 +14,17 @@ Gaya kinetik cetak saring untuk video matematika 9:16. Lahir dari film pesan `fi
 
 Uji cepat sebelum menulis: *benda apa? garis merahnya apa? tebakan salahnya berapa?* Kalau satu saja tidak terjawab, ganti soal atau ganti gaya.
 
-## 2. Alur soal (35–45 dtk)
+## 2. Alur soal (50–60 dtk)
 
 | Bagian | Isi | Latar | Kunci di `T` | Fungsi |
 |---|---|---|---|---|
-| **Soal** 0–5 | Frame 0 = soal utuh + benda (sampul sekaligus titik loop). Dua frame kilat merah/kuning, lalu soal dibangun baris demi baris. Yang dicari dilingkari merah, layar menyempit ke sana | kertas | `q cari lingkar iris` | `kata`, `loopy`, `tutup` |
-| **Jebakan** 3–3,5 dtk | Tebakan yang wajar, dicoret, lalu "bukan." Host kaget | tinta | `nol bukan` | `kepala`, `silang`, `ketik` |
-| **Kunci** 5 dtk | Satu kejadian di benda yang membantah tebakan. Kamera masuk, garis merah pertama muncul | kertas → kuning | `panjang … jalan` | `cam`, `juring`, `busur` |
-| **Langkah** 9–12 dtk | Paling banyak 3 (paling mentok 5). Jari = nomor langkah + 1–3 kata, lalu gambar + rumus | tinta, lalu ganti-ganti | `l1 l2 l3` | `tangan`, `rumus`, `pecahan` |
-| **Jawaban** 3,5 dtk | Satu tanda per ketuk, latar berganti tiap ketuk, lalu ditahan ≥ 1,5 dtk | 4 latar | `jawab` | `spiky`, `hentak()` |
-| **Cek** 4 dtk | Hampir hening. Jawaban dihitung ulang **dengan cara lain** di benda yang sama | kertas, terbuka dari benda | `cek busur rumus` | `buka`, `centang` |
-| **Tantangan** 5–7 dtk | "giliranmu." + **jebakannya dibalik** (kapan tebakan tadi benar?), satu contoh digambar, tombol "jawab di komentar" | kertas + kuning | `giliran kapan tulis` | `badan`, `pil` |
+| **Soal** 0–6,5 | Frame 0 = soal utuh + benda (sampul sekaligus titik loop), dan **soalnya tidak pergi sampai habis dibaca**. Yang bergerak hanya penunjuk merah: benda yang disebut memerah, lalu yang dicari dilingkari | kertas | `q jarum cari iris` | `papan()`, `loopy`, `tutup` |
+| **Jebakan** 4,5 dtk | Tebakan yang wajar, dicoret, lalu "bukan." Host kaget | tinta | `nol bukan` | `kepala`, `silang`, `ketik` |
+| **Kunci** 7,5 dtk | Satu kejadian di benda yang membantah tebakan. Kamera **masuk pelan ke gambar yang sama** (±1 dtk, tanpa potongan), garis merah pertama muncul | kertas → kuning | `panjang … jalan` | `cam`, `juring`, `busur` |
+| **Langkah** ±20 dtk | Paling banyak 3 (paling mentok 5), **semuanya di satu gambar yang tumbuh**: langkah berikutnya dimulai dari hasil langkah sebelumnya. Tangan kecil di kanan bawah = nomor langkah | satu warna per langkah | `l1 l2 l3` | `sLangkah`, `tangan(n, u, {s: .46})`, `rumus`, `pecahan` |
+| **Jawaban** 4,5 dtk | Satu tanda per ketuk di latar yang tetap, lalu ditahan ≥ 2,5 dtk | kuning | `jawab` | `spiky`, `hentak()` |
+| **Cek** 6 dtk | Hampir hening. Jawaban dihitung ulang **dengan cara lain** di benda yang sama | kertas, terbuka dari benda | `cek busur rumus` | `buka`, `centang` |
+| **Tantangan** 8 dtk | "giliranmu." + **jebakannya dibalik** (kapan tebakan tadi benar?), satu contoh digambar, tombol "jawab di komentar" | kertas + kuning | `giliran kapan tulis` | `badan`, `pil` |
 | **Loop** 1,5 dtk | Benda bergerak balik ke keadaan awal, soal kembali. Frame akhir = frame 0 | kertas | `keluar pulang soal` | `papan()` |
 
 - Aturan pedagogis `/vmath` tetap berlaku: jangan menyebut cara yang sah "salah"; tiap video berdiri sendiri; jangan menjanjikan video lain; kunci jawaban tantangan ditaruh di `FACTS.md` untuk komentar yang di-pin.
@@ -41,7 +41,7 @@ Uji cepat sebelum menulis: *benda apa? garis merahnya apa? tebakan salahnya bera
 - **Huruf:** Plus Jakarta Sans 800 huruf kecil semua (`text`), Caveat Brush untuk catatan spidol (`label`, ≥ 66 px), Lilita hanya untuk watermark. Belum ada di font: → √ π ⅓; pakai `panah()`, `sym()`, `pecahan()`.
 - **Ukuran:** kalimat 128–165 px, jawaban selebar layar (±850 px), rumus 150–180 px.
 - **Tata letak:** isi x 60–940, y 160–1420; watermark y 1530; di bawah y 1560 tidak ada yang penting; x > 900 pada y 900–1500 kosong (tombol aplikasi). Pola yang aman: benda di y 300–1100, kata atau rumus di y 1130–1400.
-- **Tekstur** otomatis dari `finish()`: tepi bergetar tiap 2 frame, butir film, isi benda meleset 5 px dari garis. Blur singkat di tiap potongan lewat `FILM.blur`.
+- **Tekstur** otomatis dari `finish()`: tepi cetak kasar, berganti sekali per ketuk, butir film tipis, isi benda meleset 5 px dari garis. Hurufnya tetap diam dan tajam.
 
 ## 4. Host dan tangan
 
@@ -79,11 +79,26 @@ Benda baru: `draw(g, garis, t)` + `math(g, k, merah, skala)` dalam kotak ±120 p
 
 ## 6. Tempo baca
 
-`node render.mjs --baca` mengukur daftar `FILM.baca`. Setiap teks harus lolos dua syarat: **15 huruf per detik** sejak kata pertamanya muncul, dan **utuh ≥ 0,8 dtk**. Kalau ada yang CEPAT, longgarkan `T`, jangan mengecilkan hurufnya.
+`node render.mjs --baca` mengukur daftar `FILM.baca`. Setiap teks harus lolos dua syarat: **11 huruf per detik** sejak kata pertamanya muncul, dan **diam utuh ≥ 1,5 dtk**. Patokan lama (15 huruf per detik) hanya cukup untuk membaca, tidak untuk memahami. Kalau ada yang CEPAT, longgarkan `T`, jangan mengecilkan hurufnya.
+
+### Tempo soal ≠ tempo film pesan
+
+Draf pertama film contoh dibuat dengan tempo "Kapan terakhir" dan ditolak kreator: "blur sekali dan kurang jelas karena terlalu cepat". Yang dulu salah, jangan diulang:
+
+| Dulu | Sekarang |
+|---|---|
+| Blur 14–20 px di tiap potongan, tepat saat teks muncul | Tanpa blur sama sekali |
+| Tepi huruf bergetar tiap 2 frame, geser ±3,5 px | Tekstur tepi ±1,5 px, berganti sekali per ketuk |
+| Gambar diperbesar 3% di `finish()` (lunak) | 1 : 1 |
+| Kilat warna 1 frame di tiap potongan | Hanya di "bukan." |
+| 17 potongan dalam 41,5 dtk (tiap 2,3 dtk) | 9 potongan dalam 58,5 dtk (tiap 5,8 dtk) |
+| Tiap langkah: layar jari, potong, layar gambar | Satu gambar yang tumbuh untuk semua langkah |
+
+Aturan: rata-rata jarak potongan ≥ 4 dtk (`cek.py` memeriksanya). Kalau ragu, tahan gambarnya lebih lama; jangan menambah gambar.
 
 ## 7. Suara
 
-- `suara.py` = instrumen + pola (`groove`, `akor`, `hentak`, `lepas`, `mundur`) + `master`; `mix.py` = musik film ini, ditulis baru tiap film. Motifnya diambil dari bendanya (jam → detak; 15 menit = 15 detak).
+- `suara.py` = instrumen + pola (`santai` untuk bagian yang menjelaskan, `groove` untuk film pesan, `akor`, `hentak`, `lepas`, `mundur`) + `master`; `mix.py` = musik film ini, ditulis baru tiap film. Motifnya diambil dari bendanya (jam → detak; 15 menit = 15 detak).
 - Tangga suasana: soal bertanya (nada tidak selesai) → jebakan hampir kosong → kunci → langkah naik satu nada tiap langkah → jawaban paling ramai → akor dilepas 0,9 dtk → cek hampir hening → tantangan → piano terbalik ke frame 0.
 - Master −14 LUFS, puncak ≤ −1 dBFS. **AAC 320k**; di 192k puncaknya naik ±2 dB.
 

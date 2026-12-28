@@ -45,6 +45,11 @@ def groove(a, b, roots, g=1.):
         if i % 2: put("mus", t, clap(), .15 * g, .1, .15)
         for j in range(4): put("mus", t + j * .125, hat(.05 if j != 2 else .11), (.05, .025, .07, .03)[j] * g, .3)
         r = roots[int(t - a) % len(roots)]; put("mus", t, bass(r, .3), .26 * g); put("mus", t + .25, bass(r + 12, .18), .17 * g)
+def santai(a, b, roots, g=1.):  # setengah tempo: untuk bagian yang menjelaskan, supaya musiknya tidak mendesak
+    for i, t in enumerate(np.arange(a, b - 1e-6, 1.)):
+        r = roots[(i // 2) % len(roots)]; put("mus", t, kick(), .40 * g); put("mus", t, bass(r, .8), .24 * g)
+        if t + .5 < b: put("mus", t + .5, snap(), .10 * g, .1, .25); put("mus", t + .5, hat(.08), .05 * g, .3); put("mus", t + .75, bass(r + 12, .2), .10 * g)
+        put("mus", t + .25, hat(), .025 * g, .3)
 def akor(t, ms, g=.12, d=1.6, rev=.3, b="mus"): [put(b, t, piano(m, d), g, (m - 62) / 16, rev) for m in ms]
 def hentak(t, m, r, g=1.): put("fx", t, boom(.3), .32 * g); put("mus", t, piano(m, 1.4), .22 * g, rev=.35); put("mus", t, piano(m - 12, 1.2), .16 * g); put("mus", t, bell(m, 1.2), .07 * g, rev=.3); put("mus", t, clap(), .20 * g); put("fx", t, paper(.08), .2 * g); put("mus", t, kick(), .5 * g); put("mus", t, bass(r, .42), .28 * g)   # satu tanda jawaban
 def lepas(t, ms, hold, g=.16):  # akor puncak yang dilepas pelan 0,9 dtk ke hening
