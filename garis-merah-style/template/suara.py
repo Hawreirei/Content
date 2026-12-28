@@ -64,8 +64,8 @@ def master(hening=None):  # hening = (mulai, selesai): gema ikut turun
     if len(sys.argv) > 1:
         with wave.open(sys.argv[1]) as w: assert w.getframerate() == SR, "narasi harus 48 kHz (vo/susun.py)"; ch = w.getnchannels(); v = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, ch).mean(1) / 32768
         v = np.pad(v, (0, max(0, N - len(v))))[:N]; env = np.convolve(np.abs(v), np.ones(4800) / 4800, "same"); duck = 1 - .5 * np.clip(env / .02, 0, 1); v = v / np.sqrt(np.mean(v[env > .01] ** 2)) * .16
-        ucap = lambda s: s - .6 * (2 - 2 * duck[:, None]) * sosfiltfilt(butter(2, np.array([300, 4000]) / (SR / 2), "band", output="sos"), s, axis=0); mus, fx = ucap(mus), ucap(fx)   # pita ucapan turun 8 dB lagi di bawah suara
-        mus, fx, name = mus * duck[:, None] * .75, fx * (.5 + .5 * duck[:, None]) * .8 + v[:, None], "mix.wav"
+        ucap = lambda s: s - .45 * (2 - 2 * duck[:, None]) * sosfiltfilt(butter(2, np.array([300, 4000]) / (SR / 2), "band", output="sos"), s, axis=0); mus, fx = ucap(mus), ucap(fx)   # pita ucapan turun 5 dB lagi di bawah suara
+        mus, fx, name = mus * duck[:, None] * 1.0, fx * (.5 + .5 * duck[:, None]) * .95 + v[:, None], "mix.wav"
     out = np.tanh((mus + fx) * 1.1); (HERE / "out").mkdir(exist_ok=True); tmp = HERE / "out/_raw.wav"; out[-480:] *= np.linspace(1, 0, 480)[:, None]; out[:96] *= np.linspace(0, 1, 96)[:, None]   # titik putar tanpa klik
     with wave.open(str(tmp), "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out / np.abs(out).max() * .9, -1, 1) * 32767).astype("<i2").tobytes())
     m = json.loads(re.search(r"\{[^{}]*\}\s*$", subprocess.run(["ffmpeg", "-hide_banner", "-i", str(tmp), "-af", "loudnorm=I=-14:TP=-1.2:LRA=20:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr).group(0)); gain = min(-14 - float(m["input_i"]), 6)   # satu gain + limiter: momen hening tidak ikut dinaikkan

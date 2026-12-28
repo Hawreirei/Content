@@ -1,6 +1,6 @@
 # Gaya Garis Merah
 
-Gaya kinetik cetak saring untuk video matematika 9:16. Lahir dari film pesan `films/kapan-terakhir/`, disimpan sebagai gaya supaya bisa dipakai membahas soal. Contoh soal lengkap: `template/` ("Pukul 3.15, berapa sudut antara kedua jarumnya?", 47,5 dtk).
+Gaya kinetik cetak saring untuk video matematika 9:16. Lahir dari film pesan `films/kapan-terakhir/`, disimpan sebagai gaya supaya bisa dipakai membahas soal. Contoh soal lengkap: `template/` ("Pukul 3.15, berapa sudut antara kedua jarumnya?", 49,5 dtk).
 
 **Satu aturan yang tidak boleh hilang: garis merah = matematika yang tersembunyi di dalam benda.** Benda digambar tinta hitam. Begitu matematikanya ditemukan, ia digambar merah di atas benda itu (sudut, busur, jari-jari, juring, sumbu). Merah tidak dipakai sebagai hiasan benda.
 
@@ -104,7 +104,7 @@ Kalau kurang jelas: tambah waktu tahan di kalimat itu saja. Jangan melambatkan s
 
 1. `vo/naskah.txt`: satu baris per potongan suara, `kunci T | ucapan | subtitle`. Versi bertagnya (`vo/naskah-bertag.txt`) satu tag per baris, mengikuti gambar di detik itu: soal penasaran, jebakan percaya diri lalu "Bukan." datar, kunci usil, langkah cepat dan puas di hasilnya, menahan napas sebelum jawaban, jawaban satu kata per ketuk, tantangan menggoda. Kreator merekam sesuai urutan, dengan jeda jelas antarbaris.
 2. `python3 vo/susun.py NARASI.mp3` memotong di jeda, menaruh tiap baris di waktu `T`-nya, menyamakan volume (bisikan tetap lebih pelan), dan menulis `.srt`. Baris yang tidak muat dilaporkan; longgarkan `T`.
-3. `python3 mix.py vo/el/susun.wav`, lalu `python3 vo/susun.py --cek`.
+3. `python3 mix.py vo/el/susun.wav`, lalu `python3 vo/susun.py --cek`. Suara 9–21 dB di atas musik di pita ucapan; di atas itu musiknya terlalu tertekan dan filmnya terasa mati.
 4. Suara tidak pernah diregangkan. Kata di dalam baris disetel dengan menggeser `T` (contoh kerja: `films/kapan-terakhir/vo/kata.py`).
 
 Diuji dengan rekaman "Kapan terakhir": hasilnya berbeda paling banyak 0,03 dtk dari penempatan manual.

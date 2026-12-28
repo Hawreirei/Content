@@ -22,15 +22,15 @@ for i in range(15): put("fx", A + .2 + 1.25 * (i + 1) / 15, tick(i % 2 == 0), .1
 put("mus", T["tepat"] + .75, bell(81, 1.4), .13, .2, .4); put("fx", T["tepat"] + .75, scratch(.25, 1), .14)
 put("fx", B - .05, whoosh(.5), .30); put("mus", B, bass(36, 1.6), .34); akor(B, (58, 62, 67), .12, 2.2, .4); put("mus", T["jalan"] - .5, geser(60, 67, 1.2), .10, 0, .6); detak(B + .5, L1[0], .10); put("fx", T["jalan"] + .6, pop(700), .16, .2); put("mus", T["jalan"] + .6, bell(79, 1.4), .09, .2, .5); put("fx", L1[0] - .28, whoosh(.32), .26)
 # TIGA LANGKAH: jari = tepukan, gambar = groove yang naik satu tangga tiap langkah
-for n, (L, g0, root, ch) in enumerate(((L1, 2, (41, 41, 38, 34), (57, 60, 65)), (L2, 1, (43, 43, 38), (58, 62, 67)), (L3, 2, (45, 48), (60, 64, 69)))):
+for n, (L, g0, root, ch) in enumerate(((L1, 2, (41, 41, 38, 34), (57, 60, 65)), (L2, 1, (43, 43, 38), (58, 62, 67)), (L3, 3, (45, 48), (60, 64, 69)))):
     put("mus", L[0], clap(), .34, rev=.35); put("mus", L[0], kick(), .55); put("fx", L[0], pop(380 + 90 * n), .14); akor(L[0], ch, .13, .9, .2); put("mus", L[0], bass(root[0], .42), .30); [put("mus", t, hat(), .05, .3) for t in np.arange(L[0] + .25, L[g0], .25)]
     put("fx", L[g0] - .05, whoosh(.25), .16); groove(L[g0], (L2[0], L3[0], J[0])[n], root, .7 + .1 * n); akor(L[g0], [m + 12 for m in ch], .08)
     for t in L[1:]: put("fx", t, paper(.1), .15)
 put("fx", L1[2] + .05, scratch(.85, 1), .10)                                                        # keliling 360
 for i in range(12): put("mus", L1[3] + i * .0625, bell((65, 67, 69, 72, 74, 77, 79, 81, 84, 86, 89, 91)[i], .7), .055, .7 * np.sin(i * .52), .3)   # 12 jari-jari
-put("mus", L1[4], bell(81, 1.4), .11, 0, .4); put("mus", L2[1] + .15, geser(62, 69, .85), .08, 0, .5); put("mus", L2[2], bell(82, 1.4), .11, 0, .4); put("mus", L3[2] + .5, piano(76, 1.4), .16, .2, .5)
+put("mus", L1[4], bell(81, 1.4), .11, 0, .4); put("mus", L2[1] + .15, geser(62, 69, .85), .08, 0, .5); put("mus", L2[2], bell(82, 1.4), .11, 0, .4); put("mus", L3[3] + .5, piano(76, 1.4), .16, .2, .5)
 # JAWABAN: satu tanda per ketuk, lalu akor dilepas ke hening
-for t, m, r in zip(J, (65, 69, 72, 77), (41, 45, 48, 41)): hentak(t, m, r)
+for t, m, r in zip(J, (65, 69, 72, 77), (41, 45, 48, 41)): hentak(t, m, r, .85)
 for t in np.arange(J[0], J[3], .125): put("mus", t, hat(), .06, .3)
 lepas(J[3], (41, 53, 57, 60, 65, 69, 72), T["cek"] - J[3]); [put("mus", J[3] + d, bell(m, 2), .05, .2, .3) for d, m in ((.5, 84), (.75, 81), (1, 77))]
 # CEK: dua busur, tiga suku, satu centang

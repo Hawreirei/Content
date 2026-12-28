@@ -1,17 +1,17 @@
 // Contoh gaya Garis Merah untuk SOAL: "Pukul 3.15, berapa sudut antara kedua jarumnya?" 24 fps, 120 BPM (1 ketuk = ,5 dtk = 12 frame).
 // Semua waktu ada di T; mix.py dan vo/susun.py membaca T dan DUR dari berkas ini. Film baru: tulis ulang T, adegan, dan FILM; gaya.js + objects.js biarkan.
-const DUR = 47.5;
-const T = {
-  q: [0, 1.5, 2, 2.5], cari: 2.75, lingkar: 4.25, iris: 5.5, // SOAL      Pukul 3.15. / Berapa sudut / antara kedua / jarumnya?
-  nol: 6, bukan: 8,                                          // JEBAKAN   Nol derajat? / Bukan.
-  panjang: 9.5, tepat: 10.25, pendek: 12.5, jalan: 13.25,    // KUNCI     Jarum panjang / tepat di tiga. / Jarum pendek / sudah jalan.
-  l1: [15.5, 16, 17, 18.5, 19.5],                            // LANGKAH 1 Jarak / antarangka: / 360 derajat / dibagi dua belas, / tiga puluh derajat.
+const DUR = 49.5;
+const T = { // dikunci ke narasi kreator (vo/susun.py): tulisan muncul di kata yang sama
+  q: [0, 2, 2.75, 3.375], cari: 3.375, lingkar: 4.5, iris: 5.5,  // SOAL      Pukul 3.15. / Berapa sudut / antara kedua / jarumnya?
+  nol: 6, bukan: 8,                                          // JEBAKAN   Nol derajat, kan? / Bukan.
+  panjang: 9.5, tepat: 10.5, pendek: 12.5, jalan: 13.875,    // KUNCI     Jarum panjang / tepat di tiga. / Jarum pendek / sudah jalan.
+  l1: [15.5, 16, 17, 18.25, 19.5],                           // LANGKAH 1 Jarak / antarangka: / 360 / dibagi dua belas, / tiga puluh derajat.
   l2: [21.5, 23, 24.5],                                      // LANGKAH 2 Lima belas menit / (gambar) / itu seperempat jam.
-  l3: [26.5, 27, 28],                                        // LANGKAH 3 Berarti seperempat / dari tiga puluh. / (30 : 4 = ?)
-  jawab: [30, 30.5, 31, 31.5],                               // JAWABAN   Tujuh / koma / lima / derajat.
-  cek: 34, busur: [34.5, 35.25], rumus: 36.5,                // CEK       (hening, tanpa suara)
-  giliran: 39, kapan: [40, 40.75, 41.5, 42.5], tulis: 44,    // TANTANGAN Giliranmu. / Kapan saja / sudut antara / kedua jarumnya / nol derajat? / Jawab di komentar.
-  keluar: 45.9, pulang: 46, soal: 46.4,                      // LOOP      jam berjalan dari 12.00 ke 3.15, pertanyaannya kembali
+  l3: [26.5, 27.25, 28.125, 29.5],                           // LANGKAH 3 Berarti... / seperempat / dari tiga puluh / (30 : 4 = ?)
+  jawab: [31.5, 32, 32.375, 32.75],                          // JAWABAN   Tujuh / koma / lima / derajat.
+  cek: 35.5, busur: [36, 36.75], rumus: 38,                  // CEK       (hening, tanpa suara)
+  giliran: 40.5, kapan: [41.5, 42.5, 43.25, 44.5], tulis: 46, // TANTANGAN Giliranmu. / Kapan saja / sudut antara / kedua jarumnya / nol derajat? / Jawab di komentar.
+  keluar: 47.9, pulang: 48, soal: 48.4,                      // LOOP      jam berjalan dari 12.00 ke 3.15, pertanyaannya kembali
 };
 const JAM = [540, 1130, 265], M0 = 195;                      // jam di papan soal; 3.15 = 195 menit
 let S0;                                                      // ukuran huruf papan soal, diisi FILM.siap
@@ -76,7 +76,7 @@ function sL2(t, f) { // 15 menit = 1/4 jam
   rumus([['15 menit', C.ink, a1 + .4]], 80, 1130, 160, t); const w = rumus([['= ', C.ink, a2]], 80, 1360, 160, t), q = pecahan('1', '4', 80 + w, 1360, 200, C.ink, prog(t, a2, .2)); kata('jam', 80 + w + q + 34, 1360, 160, C.ink, t, a2);
 }
 function sL3(t, f) { // 1/4 dari 30
-  const [a0, a1, a2] = T.l3; if (t < a2) return jariKata(3, t, f, a0, [['seperempat', a0], ['dari 30°', a1]]);
+  const [a0, k1, k2, a2] = T.l3; if (t < a2) return jariKata(3, t, f, a0, [['seperempat', k1], ['dari 30°', k2]]);
   fill(kilat(f, a2, C.red, C.ink), t); baji(t, 1, '#3A332B', C.cream, 0); const [x, y, r] = BAJI; label(g, '30°', x + 330, y + 118, 96, prog(t, a2 + .1, .2), C.cream); pl(g, busur(x, y, r * .34, 90, 120), prog(t, a2 + .1, .3), C.cream, 9);
   rumus([['30°', C.cream, a2], [' ÷ 4', C.cream, a2 + .25]], 80, 1130, 180, t); rumus([['= ', C.cream, a2 + .5], ['?', C.red, a2 + .5]], 80, 1335, 180, t);
 }
@@ -116,5 +116,5 @@ const FILM = {
   scene(t, f) { (t < T.nol ? sSoal : t < T.panjang ? sTebak : t < T.l1[0] ? sKunci : t < T.l2[0] ? sL1 : t < T.l3[0] ? sL2 : t < T.jawab[0] ? sL3 : t < T.cek ? sJawab : t < T.giliran ? sCek : sGiliran)(t, f); },
   cover() { fill(C.ink, 1); spiky(540, 1640, 1020, 640, 15, .1, C.red); g.save(); g.translate(540, H + 20); g.scale(.8, .8); g.translate(-540, -H); kepala('mikir', 9, 1); g.restore(); text('pukul 3.15', 80, 330, 170, C.yellow); text('sudutnya', 80, 520, 170, C.cream); text('0°?', 80, 800, 300, C.cream); },
   baca: [['pukul |3.15|berapa sudut|antara kedua|jarumnya?', .2, T.nol], ['yang dicari: sudut terkecilnya', 1, T.nol], ['0°|?', T.nol, T.bukan], ['kelihatannya menumpuk', T.nol, T.bukan], ['bukan.', T.bukan, T.panjang], ['jarum panjang|tepat di 3.', T.panjang, T.pendek], ['jarum pendek|sudah jalan.', T.pendek, T.l1[0]],
-    ['jarak|antarangka', T.l1[0], T.l1[2]], ['360°| ÷ 12|= |30°', T.l1[2], T.l2[0]], ['15 menit', T.l2[0], T.l3[0]], ['= |1|4|jam', T.l2[1], T.l3[0]], ['seperempat|dari 30°', T.l3[0], T.l3[2]], ['30°| ÷ 4|= |?', T.l3[2], T.jawab[0]], ['7|,|5|°', T.jawab[0], T.cek], ['3 ke 4 = satu jam', T.l2[1], T.l3[0]], ['90°|97,5°', T.cek, T.giliran], ['jarum pendek: 3,25 × 30° = 97,5°', T.cek, T.giliran], ['97,5°| − 90°| = 7,5°', T.rumus, T.giliran], ['giliranmu.|kapan saja|sudut antara|kedua jarumnya|0°?', T.giliran, T.pulang], ['dalam 12 jam', T.giliran, T.pulang], ['12.00, lalu?', T.giliran, T.pulang], ['jawab di komentar', T.giliran, T.pulang]],
+    ['jarak|antarangka', T.l1[0], T.l1[2]], ['360°| ÷ 12|= |30°', T.l1[2], T.l2[0]], ['15 menit', T.l2[0], T.l3[0]], ['= |1|4|jam', T.l2[1], T.l3[0]], ['seperempat|dari 30°', T.l3[0], T.l3[3]], ['30°| ÷ 4|= |?', T.l3[3], T.jawab[0]], ['7|,|5|°', T.jawab[0], T.cek], ['3 ke 4 = satu jam', T.l2[1], T.l3[0]], ['90°|97,5°', T.cek, T.giliran], ['jarum pendek: 3,25 × 30° = 97,5°', T.cek, T.giliran], ['97,5°| − 90°| = 7,5°', T.rumus, T.giliran], ['giliranmu.|kapan saja|sudut antara|kedua jarumnya|0°?', T.giliran, T.pulang], ['dalam 12 jam', T.giliran, T.pulang], ['12.00, lalu?', T.giliran, T.pulang], ['jawab di komentar', T.giliran, T.pulang]],
 };
