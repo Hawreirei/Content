@@ -100,7 +100,7 @@ def masuk(a_, b, u, s=.05):         # beku asli -> 3D di titik kamera yang sama
 def dasar(n):
     if n < mulai(1): return zum(asli(340 + n), 1 + .025 * np.exp(-((n % (BR / 4)) / FPS) * 9), 540, 1200)
     if n < S_["duet"]:
-        u = n - mulai(1); a = masuk(asli(396), tiga(TIGA, min(257, u + 29)), u); e = (u + 29 - 154.5) / FPS
+        u = n - mulai(1); a = masuk(asli(396), tiga(TIGA, u + 29) if u < 126 else tiga(f"{BARU}/selam", min(99, u - 126)), u); e = (u + 29 - 154.5) / FPS
         if -.10 < e < .30: a = busa(a, .80 * (ss(-.10, -.01, e) if e < 0 else 1 - ss(0, .30, e)), e * 1.5 - .2)
         j = (n - KT(11)) / FPS; a = zum(a, 1 + .06 * np.exp(-9 * j) * np.cos(30 * j), 760, 960) if 0 <= j < .5 else a; return pindah(a, a, n, S_["duet"])
     if n < S_["nyata"]: u = n - S_["duet"]; a = tiga(f"{BARU}/duet", u); a = pindah(a, a, n, S_["duet"]) if u < 11 else a; return pindah(a, a, n, S_["nyata"]) if u > 156 else a

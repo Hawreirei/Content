@@ -1,5 +1,5 @@
 """Adegan bermain (tanpa lomba): duet bawah air, ciprat-cipratan, senyum dari atas, tos.
-python adegan2.py <keluar> <pelat> <duet|ciprat|senyum|tos> <foto|video> ..."""
+python adegan2.py <keluar> <pelat> <selam|duet|ciprat|senyum|tos> <foto|video> ..."""
 from adegan import *
 V3 = Vector; TAU = 2 * np.pi
 def lintas(K):          # titik kunci [(t, nilai...)] -> fungsi halus tanpa melewati batas
@@ -66,6 +66,23 @@ class Duet(Adegan):
             o.ekspresi(None, senyum=.6 + .3 * k, buka=.10 * k, alis_naik=.3 * k)
     def kamera(s, t):
         y = s.letak(t, 0)[1] + 1.62; K = getattr(s, "K", None) or lintas([(0, (-1.42, .80, -.66), (0, -.36, -.62), 15, 5), (.7, (-1.28, .98, -.68), (0, -.30, -.62), 15, 9), (1.5, (-.88, 1.20, -.68), (0, -.22, -.62), 15, 0), (2.4, (-.15, 1.34, -.62), (0, -.12, -.62), 16, -26), (3.3, (.55, 1.36, -.60), (.0, -.05, -.62), 16.5, 12), (4.1, (.12, 1.60, -.66), (.07, 0, -.60), 17, 0), (5.1, (.07, 1.52, -.64), (.07, 0, -.57), 17.3, 0), (5.7, (.07, 1.05, -.62), (.07, 0, -.57), 17.3, 0)]); s.K = K; q = K(t); return V3((s.CX + q[0], y + q[1], q[2])), V3((s.CX + q[3], y + q[4], q[5])), q[6], 1.7, 16., q[7]
+DADA = [(0., (-.09, -.05, .50), (-.02, .0, .2), (0, -1, 0)), (.20, (.26, -.07, .40), (.10, -.03, .17), (.45, -.5, -.75)), (.38, (.35, -.22, .16), (.10, -.12, .12), (.1, -.35, -1)), (.52, (.10, -.27, .10), (-.13, -.05, .13), (-.7, -.1, -.7)), (.63, (-.05, -.20, .16), (-.05, .02, .19), (-.5, -.8, -.1)), (.80, (-.08, -.10, .38), (-.02, .0, .2), (0, -1, 0))]
+def pose_dada(o, ph, dongak=-46.):
+    """Gaya dada di dalam air: kedua tangan membuka, merapat di dada, lalu meluncur ke depan. Satu kayuhan per ph."""
+    from scipy.interpolate import CubicSpline
+    if not hasattr(pose_dada, "f"): t = [k[0] for k in DADA] + [1.]; pose_dada.f = [CubicSpline(t, [k[j] for k in DADA] + [DADA[0][j]], bc_type="periodic") for j in (1, 2, 3)]
+    f = ph % 1; pose_lumba(o, 2 * ph + .15, dongak=dongak - 8 * np.exp(-((f - .55) / .14) ** 2)); W_, jr, tl = (g(f) for g in pose_dada.f)
+    for s_, q in (("L", 1), ("R", -1)):
+        m = np.array([q, 1, 1]); o.putar(f"clavicle.{s_}", y=-q * 12 * abs(np.cos(np.pi * f)) ** 2); bpy.context.view_layer.update(); A = o.rig.pose.bones[f"upperarm01.{s_}"].matrix.translation.copy(); tangan(o, s_, A + V3(W_ * m), jr * m, tl * m, (q * .8, .10, -.25), (7, 7, 9, 11), 7)
+class Selam(Duet):
+    """Uka sendiri, seluruh badan tetap di bawah permukaan (lengan yang keluar dari air tampak putus dari bawah), berenang mendekat sambil tersenyum."""
+    CX = .40; LAMA = 3.34
+    def letak(s, t, w): return s.CX + (-.30, .32, 0.)[w], 4.5 + 1.0 * t, -.60 + .025 * np.sin(TAU * (t / 1.35 + .5)), 0.          # w 0/1 = jalur gelembung di kiri/kanan, 2 = badan
+    def gerak(s, D, h, u, t):
+        sc["waktu"] = t; x, y, z, _ = s.letak(t, 2); k = float(ss(1.6, 2.6, t)); u.rig.matrix_world = Matrix.Translation((x, y, z)) @ Matrix(((-1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1))); h.rig.matrix_world = Matrix.Translation((0, -40, -9)); bpy.context.view_layer.update()
+        pose_dada(u, t / 1.35 + .75, dongak=-44 - 26 * k); u.ekspresi(None, senyum=.5 + .4 * k, buka=.10 * k, alis_naik=.3 * k)
+    def kamera(s, t):
+        y = s.letak(t, 2)[1] + 1.55; K = getattr(s, "K", None) or lintas([(0, (1.42, -.05, -.60), (0, -.30, -.60), 15.5, -6), (.8, (1.40, .35, -.62), (0, -.18, -.60), 15.5, -3), (1.6, (1.12, .92, -.63), (0, -.06, -.60), 16, 3), (2.4, (.42, 1.28, -.62), (0, .0, -.58), 17, 4), (3.4, (.04, 1.10, -.60), (0, .0, -.57), 17.3, 0)]); s.K = K; q = K(t); return V3((s.CX + q[0], y + q[1], q[2])), V3((s.CX + q[3], y + q[4], q[5])), q[6], 1.5, 16., q[7]
 class Ciprat(Adegan):
     """Uka menciprat, waktu berhenti di udara, kamera mengitari; lalu airnya kena."""
     dahi = True; tau = staticmethod(waktu_lambat([(.90, 4.18, .03)])); U = (-.44, 2.92, -.80, 68); Hh = (.50, 2.98, -.885, -66)
@@ -171,7 +188,7 @@ def susun2(A, D, h, u, dari, sampai):
     for o in vis: o.hide_viewport = False
 
 if __name__ == "__main__":
-    keluar, pelat, nama, mode, *a = sys.argv[1:]; a = [int(v) for v in a]; x, y, spp = (int(v) for v in os.environ.get("UKURAN", "270,480,6").split(",")); siapkan(sc, x, y, spp); D = bangun(sc, pelat); A = {"duet": Duet, "ciprat": Ciprat, "senyum": Senyum, "tos": Tos}[nama](); h, u = hariri(), uka(); kacamata(h, di_dahi=A.dahi); kacamata(u, di_dahi=A.dahi)
+    keluar, pelat, nama, mode, *a = sys.argv[1:]; a = [int(v) for v in a]; x, y, spp = (int(v) for v in os.environ.get("UKURAN", "270,480,6").split(",")); siapkan(sc, x, y, spp); D = bangun(sc, pelat); A = {"duet": Duet, "ciprat": Ciprat, "senyum": Senyum, "tos": Tos, "selam": Selam}[nama](); h, u = hariri(), uka(); kacamata(h, di_dahi=A.dahi); kacamata(u, di_dahi=A.dahi)
     basahi(D["air"], *h.koleksi.objects, *u.koleksi.objects); c = sc.cycles; c.use_adaptive_sampling = True; c.adaptive_threshold = .08; c.adaptive_min_samples = min(4, spp); c.denoising_prefilter = "FAST"; c.denoising_quality = "BALANCED"; daftar = a if mode == "foto" else list(range(a[0], a[1], a[2] if len(a) > 2 else 1)); os.makedirs(keluar, exist_ok=True)
     if mode == "ukur":
         for f in daftar: A.f = f; A.gerak(D, h, u, f / FPS); print(f, [tuple(round(v, 3) for v in (o.rig.matrix_world @ o.rig.pose.bones[b].matrix.translation)) for o, b in ((h, "wrist.R"), (h, "finger3-1.R"), (u, "wrist.L"), (u, "finger3-1.L"), (h, "upperarm01.R"), (u, "upperarm01.L"))])

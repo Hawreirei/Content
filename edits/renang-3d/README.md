@@ -5,7 +5,7 @@ Film 45 detik (1080x1920, 30 fps, 24 birama 128 BPM), hanya gambar dan musik, ta
 | Birama | Detik | Isi |
 | --- | --- | --- |
 | 0 | 0,0 | asli: judul, lalu beku |
-| 1-4 | 1,9 | 3D: Hariri memasang kacamata (jepret!), kamera menyelam ke Uka |
+| 1-4 | 1,9 | 3D: Hariri memasang kacamata (jepret!), lalu `selam`: Uka berenang gaya dada di bawah air |
 | 5-7 | 9,4 | 3D `duet`: berenang berdua, berputar saling melilit, melambai |
 | 8 | 15,0 | asli: berdua di tepi kolam |
 | 9-11 | 16,9 | 3D `ciprat`: waktu berhenti, kamera mengitari butir air (byur!), Hariri membalas |
@@ -18,8 +18,8 @@ Film 45 detik (1080x1920, 30 fps, 24 birama 128 BPM), hanya gambar dan musik, ta
 | --- | --- |
 | `orang.py` | tokoh 3D: tubuh, tulang, ekspresi, gigi, rambut, baju renang, kacamata |
 | `dunia.py` | kamera rekaman, latar dari pelat foto, air, bak kolam, cahaya |
-| `adegan.py` | adegan pertama (kacamata, menyelam) |
-| `adegan2.py` | empat adegan bermain: `duet`, `ciprat`, `senyum`, `tos` |
+| `adegan.py` | adegan pertama (kacamata; bagian menyelam lamanya diganti `selam`) |
+| `adegan2.py` | lima adegan bermain: `selam`, `duet`, `ciprat`, `senyum`, `tos` |
 | `musik.py` | musik dan efek 45 detik, semuanya disintesis |
 | `rangkai45.py` | penyuntingan: peralihan, tulisan, coretan, foto cetak |
 | `uji_wajah.py`, `uji_orang.py` | lembar periksa ekspresi dan tokoh |
@@ -29,8 +29,8 @@ Film 45 detik (1080x1920, 30 fps, 24 birama 128 BPM), hanya gambar dan musik, ta
 
 1. `python -m venv v && v/bin/pip install bpy==5.1.2 numpy opencv-python-headless scipy`
 2. Data tubuh: paket npm `makehuman-data@0.0.2`; `export MH=<folder package>`
-3. `UKURAN=540,960,8 v/bin/python adegan.py <3d/> plat.png video 0 258`
-4. `UKURAN=540,960,8 v/bin/python adegan2.py <3d2/>/duet plat.png duet video 0 169` (juga `ciprat 169`, `tos 169`, `senyum 225`; bisa dilanjutkan bila terputus)
+3. `UKURAN=540,960,8 v/bin/python adegan.py <3d/> plat.png video 0 158` (hanya frame 29-154 yang dipakai)
+4. `UKURAN=540,960,8 v/bin/python adegan2.py <3d2/>/duet plat.png duet video 0 169` (juga `selam 100`, `ciprat 169`, `tos 169`, `senyum 225`; bisa dilanjutkan bila terputus)
 5. `python musik.py musik.wav`
 6. `python rangkai45.py <frame asli/> <3d/> <3d2/> bagian.mp4 0 1350`, lalu gabungkan dengan `musik.wav` lewat ffmpeg
 
