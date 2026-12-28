@@ -99,7 +99,7 @@ Kiriman adalah sinyal untuk menjangkau orang baru, dan belum pernah diminta di n
 - [ ] Ganti satu kalimat penutup, jangan ditambah.
 - [ ] Trik umum: 'Kirim ke temanmu, suruh jawab dalam dua detik.'
 - [ ] CPNS: 'Kirim ke temanmu yang ikut SKD Februari.'
-- [ ] Sampai 7 Januari, selang-seling dengan 'Tulis jawabanmu di komentar', supaya terbukti mana yang lebih baik.
+- [ ] Sampai 6 Januari, selang-seling dengan 'Tulis jawabanmu di komentar', supaya terbukti mana yang lebih baik.
 
 ### 6. Pendekkan penutup CPNS
 
@@ -133,7 +133,7 @@ Kata kunci membantu pencarian, dan hashtag dibatasi lima.
 
 ## Jadwal harian dan ujinya
 
-Satu video per hari sampai 7 Januari. 27 Desember ada dua video: 115² pukul 05.13 sebagai reel biasa dan 342 × 11 pukul 18.01. 28 Desember juga dua video: 12,5% × 640 pukul 05.27 dan 98 × 97 pukul 18.19. Mulai 342 × 11 semuanya Trial Reel, kecuali 98 × 97 yang tercatat sebagai reel biasa. Sejak 28 Desember semua video diunggah manual dari aplikasi. 115² dan 342 × 11 diunggah lewat API dan tertahan, sedangkan 12,5% × 640 dan 98 × 97 dari aplikasi langsung jalan. Pengaruh API belum terbukti, karena satu video lain dari aplikasi juga tertahan. Untuk sementara hasil dua video API itu tidak dipakai untuk menilai format. Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari lima video, putuskan Selasa 12 Januari dari sebelas video.
+Satu video per hari sampai 6 Januari. 27 Desember ada dua video: 115² pukul 05.13 sebagai reel biasa dan 342 × 11 pukul 18.01. 28 Desember juga dua video: 12,5% × 640 pukul 05.27 dan 98 × 97 pukul 18.19. Mulai 342 × 11 semuanya Trial Reel, kecuali 98 × 97 yang tercatat sebagai reel biasa. Sejak 28 Desember semua video diunggah manual dari aplikasi. 115² dan 342 × 11 diunggah lewat API dan tertahan, sedangkan 12,5% × 640 dan 98 × 97 dari aplikasi langsung jalan. Pengaruh API belum terbukti, karena satu video lain dari aplikasi juga tertahan. Untuk sementara hasil dua video API itu tidak dipakai untuk menilai format. Dua hal diuji sekaligus: jalur (Umum atau SKD) dan ajakan (kirim atau komentar). Setiap video dibaca pada umur 72 jam. Lihat sementara Selasa 5 Januari dari lima video, putuskan Selasa 12 Januari dari sebelas video.
 
 | Tanggal | Konten | Jalur | Ajakan |
 |---|---|---|---|
@@ -141,15 +141,15 @@ Satu video per hari sampai 7 Januari. 27 Desember ada dua video: 115² pukul 05.
 | Minggu 27 Des (sudah tayang) | 342 × 11 | Umum | kirim |
 | Senin 28 Des (sudah tayang) | 12,5% × 640 | SKD | komentar |
 | Senin 28 Des (sudah tayang) | 98 × 97 | Umum | komentar |
-| Rabu 30 Des | 16% × 25 | SKD | kirim |
-| Kamis 31 Des | 47² | Umum | komentar |
-| Jumat 1 Jan | 36 × 25 | SKD | komentar |
-| Sabtu 2 Jan | 1000 − 487 | Umum | kirim |
-| Minggu 3 Jan | 18 × 35 | SKD | kirim |
-| Senin 4 Jan | 104 × 107 | Umum | kirim |
-| Selasa 5 Jan | 0,45 atau 4/9? | SKD | komentar |
-| Rabu 6 Jan | 234 : 5 | Umum | komentar |
-| Kamis 7 Jan | 26 × 36 dan 24 × 39: sama? | SKD | kirim |
+| Selasa 29 Des | 16% × 25 | SKD | kirim |
+| Rabu 30 Des | 47² | Umum | komentar |
+| Kamis 31 Des | 36 × 25 | SKD | komentar |
+| Jumat 1 Jan | 1000 − 487 | Umum | kirim |
+| Sabtu 2 Jan | 18 × 35 | SKD | kirim |
+| Minggu 3 Jan | 104 × 107 | Umum | kirim |
+| Senin 4 Jan | 0,45 atau 4/9? | SKD | komentar |
+| Selasa 5 Jan | 234 : 5 | Umum | komentar |
+| Rabu 6 Jan | 26 × 36 dan 24 × 39: sama? | SKD | kirim |
 
 ## Cetakan naskah: 12,5% × 640 (±55 detik)
 

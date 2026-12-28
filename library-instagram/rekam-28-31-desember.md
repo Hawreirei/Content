@@ -48,16 +48,16 @@ Tag dalam kurung siku adalah arahan nada, bukan untuk dibaca. Satu tag berlaku s
 [warmly] Tulis jawabanmu di komentar!
 ```
 
-## 4. 16% × 25 (Rabu 30 Desember)
+## 4. 16% × 25 (Selasa 29 Desember)
 
 ```
-[curious] Enam belas persen dari dua puluh lima. Bisa jawab dalam dua detik?
-[confident] Tukar saja angkanya. Jadi dua puluh lima persen dari enam belas.
-[confident] Dua puluh lima persen itu seperempat. Enam belas dibagi empat...
-[excited] Empat!
-[playful] Coba lagi. Tiga puluh enam persen dari lima puluh. Tukar: lima puluh persen dari tiga puluh enam. Separuhnya, delapan belas!
-[warmly] Kenapa boleh ditukar? Persen itu dibagi seratus. Enam belas kali dua puluh lima, atau dua puluh lima kali enam belas, hasilnya sama. Dibagi seratusnya juga sama.
-[serious] Tapi hati-hati. Tukar hanya kalau jadi lebih mudah: cari dua puluh lima, lima puluh, atau tujuh puluh lima.
-[curious] Ini berguna untuk TIU. Giliranmu: dua belas persen dari tujuh puluh lima.
-[warmly] Kirim ke temanmu, suruh jawab dalam dua detik!
+[curious] Enam belas persen dari dua puluh lima. [playful] Bisa jawab dalam dua detik? [pause]
+[confident] [slowly] Tukar saja angkanya. [pause] Jadi dua puluh lima persen dari enam belas. [pause]
+[slowly] Dua puluh lima persen itu seperempat. [pause] Enam belas dibagi empat...
+[excited] Empat! [pause]
+[playful] Coba lagi. Tiga puluh enam persen dari lima puluh. [confident] Tukar: lima puluh persen dari tiga puluh enam. [excited] Separuhnya, delapan belas! [pause]
+[curious] Kenapa boleh ditukar? [warmly] [slowly] Persen itu dibagi seratus. [pause] Enam belas kali dua puluh lima, atau dua puluh lima kali enam belas, hasilnya sama. [pause] Dibagi seratusnya juga sama. [pause]
+[serious] Tapi hati-hati. [slowly] Tukar hanya kalau jadi lebih mudah: cari dua puluh lima, lima puluh, atau tujuh puluh lima. [pause]
+[confident] Ini berguna untuk TIU. [curious] Giliranmu: [slowly] dua belas persen dari tujuh puluh lima. [pause]
+[playful] Kirim ke temanmu, suruh jawab dalam dua detik!
 ```
