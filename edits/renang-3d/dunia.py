@@ -48,7 +48,7 @@ def basahi(g, *obj):    # sisipkan simpul Air di semua bahan milik objek
     for o in obj:
         for m in getattr(o.data, "materials", []):
             if m is None or m.name in sudah or m.get("air"): continue
-            sudah.add(m.name); m["air"] = 1; t = m.node_tree; O = next(n for n in t.nodes if n.type == "OUTPUT_MATERIAL"); l = O.inputs[0].links[0]; s = l.from_socket; q = t.nodes.new("ShaderNodeGroup"); q.node_tree = g; b = t.nodes.get("Principled BSDF"); q.inputs[1].default_value = tuple(b.inputs[0].default_value) if b and not b.inputs[0].links else (.45, .32, .25, 1)
+            sudah.add(m.name); m["air"] = 1; t = m.node_tree; O = next(n for n in t.nodes if n.type == "OUTPUT_MATERIAL"); l = O.inputs[0].links[0]; s = l.from_socket; q = t.nodes.new("ShaderNodeGroup"); q.node_tree = g; b = t.nodes.get("Principled BSDF"); q.inputs[1].default_value = tuple(b.inputs[0].default_value) if b and not b.inputs[0].links else (.012, .010, .010, 1) if any(x.type == "BSDF_HAIR_PRINCIPLED" for x in t.nodes) else (.45, .32, .25, 1)
             if b and b.inputs[0].links: t.links.new(b.inputs[0].links[0].from_socket, q.inputs[1])
             t.links.new(s, q.inputs[0]); t.links.new(q.outputs[0], O.inputs[0])
 
@@ -60,7 +60,7 @@ def jala(nama, V, F, m, uv=None, halus=False):
 
 def bangun(sc, pelat):
     """Buat seluruh dunia. pelat = PNG 576x1024 rekaman tanpa orang."""
-    sc["bawah"] = 0.; sc["waktu"] = 0.; sc["ux"] = -.55; sc["uy"] = 3.2; g = grup_air(sc); D = {"air": g}
+    sc["bawah"] = 0.; sc["waktu"] = 0.; sc["ux"] = -.55; sc["uy"] = 3.2; sc["buih"] = 1.; g = grup_air(sc); D = {"air": g}
     im = bpy.data.images.load(pelat)
     # latar melingkar: pelat foto diproyeksikan dari kamera asli, di luar bingkai dicerminkan
     R = 17.; na, nz = 288, 60; A = np.linspace(-np.pi, np.pi, na + 1); tz = np.tan(np.linspace(np.radians(-6), np.radians(62), nz + 1)); V, UV = [], []; hal = np.arctan(288 / FPX); cp, sp_ = np.cos(PITCH), np.sin(PITCH)
@@ -81,9 +81,9 @@ def bangun(sc, pelat):
     badan = n("Emission", n.mix(1., tn, kil, "MULTIPLY"), .92).outputs[0]; bening = n("BsdfTransparent", (.45, .88, .92, 1)).outputs[0]; ld = n("LayerWeight", .5, bu).outputs[1]; isi = n("MixShader", n.mt("MINIMUM", n.mt("ADD", .42, n.mt("MULTIPLY", ld, .75)), .96), bening, badan).outputs[0]; gl = n("BsdfGlossy", (.95, .97, 1., 1), .045, ("Normal", bu)).outputs[0]; atas = n("MixShader", n.mt("MULTIPLY", fr, .42), isi, gl).outputs[0]
     cs = n.mt("ABSOLUTE", n("VectorMath", geo.outputs["Incoming"], bu, operation="DOT_PRODUCT").outputs[1]); dalam = n.ramp(cs, (.0, (.02, .30, .42)), (.30, (.03, .42, .52)), (.52, (.10, .66, .72)), (.66, (.55, .95, .95)), (.9, (.95, 1.05, 1.05))); bw = n("Emission", n.mix(.75, dalam, n.mix(1., dalam, kil, "MULTIPLY")), 1.05).outputs[0]
     pos = []
-    for kunci_ in ("ux", "uy"): vv = n("Value"); dr = m.node_tree.driver_add(f'nodes["{vv.name}"].outputs[0].default_value').driver; dr.type = "AVERAGE"; q = dr.variables.new(); q.type = "SINGLE_PROP"; q.targets[0].id_type = "SCENE"; q.targets[0].id = sc; q.targets[0].data_path = f'["{kunci_}"]'; pos.append(vv.outputs[0])
+    for kunci_ in ("ux", "uy", "buih"): vv = n("Value"); dr = m.node_tree.driver_add(f'nodes["{vv.name}"].outputs[0].default_value').driver; dr.type = "AVERAGE"; q = dr.variables.new(); q.type = "SINGLE_PROP"; q.targets[0].id_type = "SCENE"; q.targets[0].id = sc; q.targets[0].data_path = f'["{kunci_}"]'; pos.append(vv.outputs[0])
     dx = n.mt("MULTIPLY", n.mt("SUBTRACT", s[0], pos[0]), 1.7); dy = n.mt("SUBTRACT", s[1], pos[1]); jk = n.mt("SQRT", n.mt("ADD", n.mt("MULTIPLY", dx, dx), n.mt("MULTIPLY", dy, dy))); bn = n("TexNoise", ("Vector", p), ("Scale", 26.), ("Detail", 4.), ("Roughness", .7)).outputs[0]
-    busa = n.mt("MINIMUM", n.mt("MAXIMUM", n.mt("MULTIPLY", n.mt("SUBTRACT", n.mt("ADD", bn, n.mt("MULTIPLY", n.mt("EXPONENT", n.mt("MULTIPLY", jk, -2.6)), .75)), .80), 6.), 0.), .95); putih = n("Emission", (.90, .98, 1., 1.), .95).outputs[0]
+    busa = n.mt("MINIMUM", n.mt("MAXIMUM", n.mt("MULTIPLY", n.mt("SUBTRACT", n.mt("ADD", bn, n.mt("MULTIPLY", n.mt("EXPONENT", n.mt("MULTIPLY", jk, -2.6)), n.mt("MULTIPLY", pos[2], .75))), .80), 6.), 0.), .95); putih = n("Emission", (.90, .98, 1., 1.), .95).outputs[0]
     n.keluar(n("MixShader", busa, n("MixShader", geo.outputs["Backfacing"], atas, bw).outputs[0], putih).outputs[0]); NX, NY = 90, 120; X, Y = np.linspace(-9, 9, NX), np.linspace(TEPI, 17.05, NY); o = jala("air", [(x, y, 0) for y in Y for x in X], [(j*NX+i, j*NX+i+1, (j+1)*NX+i+1, (j+1)*NX+i) for j in range(NY-1) for i in range(NX-1)], m, halus=True); o.visible_shadow = False; o.visible_diffuse = False; basahi(g, o); D["muka_air"] = o
     # bak kolam: dasar, dinding, garis lintasan
     m = bpy.data.materials.new("keramik"); n = N(m); geo = n("NewGeometry"); s = n("SeparateXYZ", geo.outputs["Position"]).outputs; nr = n("SeparateXYZ", geo.outputs["Normal"]).outputs

@@ -14,9 +14,9 @@ T = lambda n: _B[_IX[n]].astype(float) / 1000
 S = lambda V: np.stack([V[:, 0], -V[:, 2], V[:, 1]], 1) * .1      # dm, Y-atas -> m, Z-atas
 UNIT = "expression/units/asian/"
 EKSPRESI = {  # nama -> gabungan otot wajah
-    "senyum": {"mouth-corner-puller": 1, "mouth-elevation": .25, "eye-left-slit": .35, "eye-right-slit": .35}, "buka": {"mouth-open": 1}, "sipit_L": {"eye-left-slit": .8, "eyebrows-left-down": .7}, "sipit_R": {"eye-right-slit": .8, "eyebrows-right-down": .7},
+    "senyum": {"mouth-corner-puller": 1, "mouth-parling": .5, "mouth-elevation": .2, "eye-left-slit": .2, "eye-right-slit": .2, "eyebrows-left-inner-up": .3, "eyebrows-right-inner-up": .3}, "buka": {"mouth-open": 1}, "sipit_L": {"eye-left-slit": .8, "eyebrows-left-down": .7}, "sipit_R": {"eye-right-slit": .8, "eyebrows-right-down": .7},
     "alis_naik": {"eyebrows-left-up": 1, "eyebrows-right-up": 1, "eye-left-opened-up": .5, "eye-right-opened-up": .5}, "kesal": {"eyebrows-left-down": 1, "eyebrows-right-down": 1, "nose-compression": .4, "mouth-compression": .5}, "manyun": {"mouth-protusion": .8, "mouth-pursing": .5, "mouth-depression": .4}, "meringis": {"mouth-retraction": .9, "mouth-parling": .6, "mouth-upward-retraction": .5, "nose-left-elevation": .5, "nose-right-elevation": .5},
-    "kedip": {"eye-left-closure": 1, "eye-right-closure": 1}, "bingung": {"eyebrows-left-inner-up": 1, "eyebrows-right-inner-up": 1, "mouth-depression": .5}}
+    "kedip": {"eye-left-closure": 1, "eye-right-closure": 1}, "tawa": {"mouth-corner-puller": .8, "mouth-retraction": .6, "mouth-open": .35, "eye-left-slit": .15, "eye-right-slit": .15, "eyebrows-left-inner-up": .6, "eyebrows-right-inner-up": .6, "eyebrows-left-up": .5, "eyebrows-right-up": .5}, "bingung": {"eyebrows-left-inner-up": 1, "eyebrows-right-inner-up": 1, "mouth-depression": .5}}
 
 def bahan(nama, warna, kasar=.5, **k):
     m = bpy.data.materials.new(nama); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*warna, 1); b.inputs["Roughness"].default_value = kasar
@@ -87,7 +87,7 @@ class Orang:
             if tepi is not None: P = tepi(P, G)
             if ubah is not None: P = ubah(P, n)
         o = self.jaring(nama, P, G, self.bobot(ix), bahan_, _UV[U].reshape(-1, 2), {n: d[ix] for n, d in self.ek.items()} if ek else None, halus); o["ix"] = ix.tolist(); return o
-    def proksi(self, jalur, bahan_, halus=0, nama=None):
+    def proksi(self, jalur, bahan_, halus=0, nama=None, hanya=None):
         d = J(f"public/data/proxies/{jalur}/{jalur.split('/')[-1]}.json"); md = d["metadata"]; R = np.array(d["ref_vIdxs"]).reshape(-1, 3); W = np.array(d["weights"], float).reshape(-1, 3); O = np.array(d["offsets"], float).reshape(-1, 3)
         sk = np.ones(3)
         for i, a in enumerate("xyz"):
@@ -109,7 +109,7 @@ class Orang:
             for v, a in zip(r, w):
                 for s_, z in zip(_SI[v], _SW[v]): g[_BN[s_]] = g.get(_BN[s_], 0) + a * z
             b.append((list(g), list(g.values())))
-        return self.jaring(nama or jalur.split("/")[-1], P, F, b, bahan_, np.array(U), {n: (d_[R] * W[..., None]).sum(1) for n, d_ in self.ek.items()}, halus)
+        return self.jaring(nama or jalur.split("/")[-1], P, F, b, bahan_, np.array(U), {n: (d_[R] * W[..., None]).sum(1) for n, d_ in self.ek.items() if hanya is None or n in hanya}, halus)
     # ---- gerak ----
     def ekspresi(self, frame=None, **k):
         for o in self.koleksi.objects:
@@ -178,11 +178,12 @@ def hariri():
 
 def uka():
     o = Orang("Uka", {"macrodetails/asian-female-young": 1, "macrodetails/universal-female-young-averagemuscle-averageweight": 1}, (.80, .64, .54), os.path.join(MH, "public/data/skins/young_asian_female/textures/young_lightskinned_female_diffuse3.png")); j = o.jt; o.pus = (j["head____head"] + j["head____tail"]) / 2
+    me_ = (j["eye.L____head"] + j["eye.R____head"]) / 2; x, dz = abs(o.P[:, 0]), abs(o.P[:, 2] - me_[2] + .015); telinga = np.clip((x - .062) / .006, 0, 1) * np.clip((.060 - dz) / .012, 0, 1) * (o.P[:, 1] > me_[1] + .045); o.P[:, 0] -= np.sign(o.P[:, 0]) * telinga * np.maximum(0, x - .064) * .85          # telinga rata di balik tudung
     k = bahan("baju_renang", (.009, .009, .012), .55, Specular_IOR_Level=.32); benjol(k, 8, .7, .016, 3, .5, regang=(1, 1, .45)); benjol(k, 1400, .18, .0005); w = [j[f"wrist.{s}____head"] for s in "LR"]; ab = j["foot.L____head"][2] + .02; leher = j[RIG["bones"]["neck01"]["head"]][2] + .03
     o.kelompok("badan", "body", o.mk); ujung = lambda C: (np.linalg.norm(C - w[0], axis=1) > .03) & (np.linalg.norm(C - w[1], axis=1) > .03) & (abs(C[:, 0]) < abs(w[0][0]) + .004)
     o.kelompok("baju", "helper-tights", k, lambda C: (C[:, 2] < leher) & (C[:, 2] > ab) & ujung(C), .013, ek=False, lembut=14)
     pg = j["upperleg01.L____head"][2]; pinggul = lambda P: 1 + .10 * np.clip((pg + .22 - P[:, 2]) / .30, 0, 1) ** 1.2
-    def tunik(P, n): q = P.copy(); s_ = pinggul(P)[:, None]; cy = P[:, 1:2].mean(); q[:, 0:1] = P[:, 0:1] * s_; q[:, 1:2] = cy + (P[:, 1:2] - cy) * s_; return q
+    def tunik(P, n): q = P.copy(); s_ = pinggul(P)[:, None]; cy = P[:, 1:2].mean(); q[:, 0:1] = P[:, 0:1] * s_; q[:, 1:2] = cy + (P[:, 1:2] - cy) * s_; b = np.clip((abs(P[:, 0]) - .140) / .050, 0, 1) * np.clip((P[:, 2] - pg - .28) / .06, 0, 1); return q - n * (.024 * b * b * (3 - 2 * b))[:, None]          # tepi lengan menyatu ke baju dalam
     o.kelompok("tunik", "helper-tights", k, lambda C: (C[:, 2] < leher - .02) & (C[:, 2] > pg + .02) & (abs(C[:, 0]) < .205), .026, ek=False, lembut=70, ubah=tunik)
     o.kelompok("rok", "helper-skirt", k, lambda C: (C[:, 2] < pg + .16) & (C[:, 2] > pg - .24), .014, ek=False, lembut=20)
     mt = (j["eye.L____head"] + j["eye.R____head"]) / 2; leh = j["neck01____head"]
@@ -191,11 +192,15 @@ def uka():
         q = P.copy(); b = np.clip((leh[2] + .05 - P[:, 2]) / .12, 0, 1)[:, None]; a = np.stack([P[:, 0], P[:, 1] - leh[1], 0 * P[:, 0]], 1); a /= np.linalg.norm(a, axis=1, keepdims=True) + 1e-9; return q + a * b * .016 + np.array([0, 0, .010]) * b
     o.kelompok("tudung", "body", k, lambda C: (C[:, 2] > leh[2] - .055) & (np.hypot(C[:, 0], C[:, 1] - leh[1]) < .165) & ~oval(C), .012, ek=False, lembut=45, ubah=jatuh); wajah(o); return o
 
+GIGI = ([.80, .92, .96], [0, -.002, 0])      # rahang dirampingkan supaya gusi tidak menembus pipi
+def mulut(o):
+    g = bahan(o.nama + "_gigi", (.80, .76, .68), .22, Coat_Weight=.6, Coat_Roughness=.08); q = o.proksi("teeth/Teeth_Base", g, 0, "gigi", {"buka": 1., "tawa": 1.}); P = np.array([v.co for v in q.data.vertices]); tg = P.mean(0); f = lambda X: tg + (X - tg) * GIGI[0] + GIGI[1]; q.data.vertices.foreach_set("co", f(P).ravel()); [k.data.foreach_set("co", f(np.array([v.co for v in k.data])).ravel()) for k in q.data.shape_keys.key_blocks]; o.kelompok("lidah", "helper-tongue", bahan(o.nama + "_lidah", (.42, .13, .12), .4, Coat_Weight=.4))
+
 def tepi_leher(P, G, bidang, leh):      # titik tepi kerah ditarik tepat ke garis kerah
     E = np.sort(np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 3]], G[:, [3, 0]]]), 1); u, c = np.unique(E, axis=0, return_counts=True); t = np.unique(u[c == 1]); t = t[(P[t, 2] > leh[2] - .03) & (np.hypot(P[t, 0], P[t, 1] - leh[1]) < .12)]; P[t, 2] = bidang(P)[t]; return P
 
 def wajah(o):
-    e = bpy.data.materials.new(o.nama + "_mata"); e.use_nodes = True; t = e.node_tree; b = t.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = .08; b.inputs["Coat Weight"].default_value = 1; i = t.nodes.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(os.path.join(MH, "public/data/proxies/eyes/HighPolyEyes/textures/brown_eye.png"), check_existing=True); t.links.new(i.outputs[0], b.inputs[0]); t.links.new(i.outputs[1], b.inputs["Alpha"]); o.proksi("eyes/HighPolyEyes", e, 1, "mata")
+    mulut(o); e = bpy.data.materials.new(o.nama + "_mata"); e.use_nodes = True; t = e.node_tree; b = t.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = .08; b.inputs["Coat Weight"].default_value = 1; i = t.nodes.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(os.path.join(MH, "public/data/proxies/eyes/HighPolyEyes/textures/brown_eye.png"), check_existing=True); t.links.new(i.outputs[0], b.inputs[0]); t.links.new(i.outputs[1], b.inputs["Alpha"]); o.proksi("eyes/HighPolyEyes", e, 1, "mata")
     for jalur, n in (("eyebrows/eyebrow010" if o.nama == "Hariri" else "eyebrows/eyebrow001", "alis"), ("eyelashes/" + sorted(os.listdir(os.path.join(MH, "public/data/proxies/eyelashes")))[0], "bulumata")):
         tx = os.path.join(MH, "public/data/proxies", jalur, "textures"); g = [x for x in sorted(os.listdir(tx)) if "diffuse" in x or x.endswith(".png")][0]; m = bahan(o.nama + n, (.01, .008, .007), .6); q = m.node_tree.nodes.new("ShaderNodeTexImage"); q.image = bpy.data.images.load(os.path.join(tx, g), check_existing=True); m.node_tree.links.new(q.outputs[1], m.node_tree.nodes["Principled BSDF"].inputs["Alpha"]); o.proksi(jalur, m, 0, n)
 
@@ -204,17 +209,17 @@ def kacamata(o, warna=(.05, .55, .42), warna2=(.03, .16, .60), karet=(.012, .012
     from mathutils.bvhtree import BVHTree
     j = o.jt; k = np.isin(_FM, [0]); tudung = [x for x in o.koleksi.objects if x.name.endswith("_tudung")]; pohon = BVHTree.FromPolygons(o.P.tolist(), _FV[k].tolist())
     if tudung: d = tudung[0].data; ptd = BVHTree.FromPolygons([v.co[:] for v in d.vertices], [p.vertices[:] for p in d.polygons])
-    mt = {s: j[f"eye.{s}____head"] for s in "LR"}; tg = (mt["L"] + mt["R"]) / 2; K = bahan(o.nama + "_karet", karet, .45); benjol(K, 700, .1, .0004); hasil = []
+    mt = {s: j[f"eye.{s}____head"] + (np.array([0, .012 if tudung else .016, .066 if tudung else .056]) if di_dahi else 0) for s in "LR"}; tg = (mt["L"] + mt["R"]) / 2; dasar_ = ptd if di_dahi and tudung else pohon; miring = .50 if di_dahi else .02; K = bahan(o.nama + "_karet", karet, .45); benjol(K, 700, .1, .0004); hasil = []
     L = bpy.data.materials.new(o.nama + "_lensa"); L.use_nodes = True; t = L.node_tree; b = t.nodes["Principled BSDF"]; b.inputs["Metallic"].default_value = .85; b.inputs["Roughness"].default_value = .06; b.inputs["Coat Weight"].default_value = 1; lw = t.nodes.new("ShaderNodeLayerWeight"); lw.inputs[0].default_value = .45; r = t.nodes.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].color = (*warna, 1); r.color_ramp.elements[1].color = (.35, .10, .55, 1); e = r.color_ramp.elements.new(.45); e.color = (*warna2, 1); t.links.new(lw.outputs[1], r.inputs[0]); t.links.new(r.outputs[0], b.inputs["Base Color"])
     for s, q in (("L", 1), ("R", -1)):
-        c = mt[s]; nx = Vector((q * .30, -1, .02)).normalized(); ux = Vector((0, 0, 1)).cross(nx).normalized(); uz = nx.cross(ux); n = 40; V, F = [], []
+        c = mt[s]; nx = Vector((q * .30, -1, miring)).normalized(); ux = Vector((0, 0, 1)).cross(nx).normalized(); uz = nx.cross(ux); n = 40; V, F = [], []
         cin = [(1.16, None, 0), (1.17, .006, 0), (1.08, .010, 0), (1.02, .0105, 0), (.90, .0125, 1), (.62, .0148, 1), (.30, .0160, 1)]
         def lingkar(sk, a): x = .0265 * np.sign(np.cos(a)) * abs(np.cos(a)) ** .82; z = .0185 * np.sign(np.sin(a)) * abs(np.sin(a)) ** .86 * (1 + .12 * q * np.cos(a)); return x * sk, z * sk
         muka = c[1] - .022
         for sk, h, _ in cin:
             for i in range(n):
                 x, z = lingkar(sk, 2 * np.pi * i / n); p = Vector((c[0], muka, c[2])) + ux * x + uz * z + nx * (h or 0) + Vector((q * .004, 0, 0))
-                if h is None: hit = pohon.ray_cast(p + nx * .06, -nx); p = hit[0] + nx * .0005 if hit[0] and (hit[0] - p).length < .035 else p - nx * .008
+                if h is None: hit = dasar_.ray_cast(p + nx * .06, -nx); p = hit[0] + nx * .0005 if hit[0] and (hit[0] - p).length < .035 else p - nx * .008
                 V.append(p)
         V.append(Vector((c[0] + q * .004, muka, c[2])) + nx * .0163); m = len(cin)
         for a in range(m - 1):
@@ -237,8 +242,8 @@ def kacamata(o, warna=(.05, .55, .42), warna2=(.03, .16, .60), karet=(.012, .012
     jb = [((x, mt["L"][1] - .0335 + 6 * x * x, mt["L"][2] + .004 - 5*x*x), (0, -1, .25)) for x in np.linspace(-.0135, .0135, 9)]; pita("jembatan", jb, lambda u: .0075, .003)
     J_, T_ = [], []; N = 72
     for i in range(N):       # dari sisi luar lensa kiri, ke belakang kepala, ke lensa kanan
-        a = np.radians(lerp(33, 327, i / (N-1))); ar = Vector((np.sin(a), -np.cos(a), 0)); z = tg[2] + .030 * np.sin(np.clip((a - .6) / 1.2, 0, 1) * np.pi / 2) * np.clip((2*np.pi - .6 - a) / 1.2, 0, 1); pus = Vector((0, o.pus[1] - .005, z)); tepi = min(i, N-1-i)
-        hit = (ptd if tudung and tepi > 5 else pohon).ray_cast(pus + ar * .25, -ar); p = hit[0] if hit[0] else pus + ar * .09; p = Vector(p) + ar * .0022
+        a = np.radians(lerp(33, 327, i / (N-1))); ar = Vector((np.sin(a), -np.cos(a), 0)); z = tg[2] + (-.040 if di_dahi else .030) * np.sin(np.clip((a - .6) / 1.2, 0, 1) * np.pi / 2) * np.clip((2*np.pi - .6 - a) / 1.2, 0, 1); pus = Vector((0, o.pus[1] - .005, z)); tepi = min(i, N-1-i)
+        hit = (ptd if tudung and (tepi > 5 or di_dahi) else pohon).ray_cast(pus + ar * .25, -ar); p = hit[0] if hit[0] else pus + ar * .09; p = Vector(p) + ar * .0022
         if tepi < 6: q = 1 if i < N/2 else -1; s = "L" if q > 0 else "R"; ujung = Vector((mt[s][0] + q * .0325, mt[s][1] - .019, mt[s][2])); w = 1 - tepi / 6; p = ujung * w + p * (1 - w)
         J_.append((p[:], ar[:])); 
     ix = min(range(N // 2), key=lambda i: abs(J_[i][0][1] - tg[1] - .030)); o.jepit = {"L": Vector(J_[ix][0]) - Vector(tg)}; iy = min(range(N // 2, N), key=lambda i: abs(J_[i][0][1] - tg[1] - .004)); o.jepit["R"] = Vector(J_[iy][0]) - Vector(tg)
