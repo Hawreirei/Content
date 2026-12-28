@@ -65,6 +65,7 @@ Semua di `objects.js`; `k` 0 → 1 menggambar garis merahnya. `jamBesar(g, x, y,
 | Benda | Garis merah | Contoh soal (tebakan → jawaban) |
 |---|---|---|
 | `jam` | sudut | Sudut jarum pukul 3.15 (0° → 7,5°) — **sudah: template** |
+| `semangka()` + `timbangan()`, `matahari()` | satu titik merah = bagian yang tetap (1 titik = 1 kg) | Semangka 100 kg, 99% air, dijemur sampai 98% (99 → 50 kg) — **sudah: `films/semangka-99-persen/`** |
 | `koin` | keliling, π | Koin menggelinding mengelilingi koin yang sama besar: berapa putaran? (1 → 2) |
 | `kopi` | batang rasio | Kopi : air = 1 : 15, airnya 300 gram: kopinya? (18,75 → 20 gram) |
 | `bola` | lintasan | Jatuh dari 8 m, tiap pantulan setengahnya: total jarak? (16 → 24 m) |

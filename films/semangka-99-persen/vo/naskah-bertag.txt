@@ -1,0 +1,41 @@
+[curious] Semangka seratus kilo,
+[pause]
+[intrigued] sembilan puluh sembilan persen air.
+[pause]
+[matter-of-fact] Dijemur, sampai sembilan puluh delapan persen.
+[pause]
+[curious] Beratnya jadi berapa?
+[pause]
+[confident] Sembilan puluh sembilan kilo, kan?
+[pause]
+[deadpan] Bukan.
+[pause]
+[matter-of-fact] Yang menguap cuma airnya.
+[pause]
+[mischievously] Yang bukan air... TETAP.
+[pause]
+[energetic] Yang bukan air:
+[pause]
+[quickly] satu persen dari seratus kilo,
+[pause]
+[satisfied] satu kilo.
+[pause]
+[energetic] Sesudah dijemur,
+[pause]
+[intrigued] bukan airnya jadi dua persen,
+[pause]
+[mischievously] tapi tetap satu kilo.
+[pause]
+[confident] Dua persen itu satu kilo.
+[pause]
+[suspenseful] Berarti... seratus persennya:
+[pause]
+[excited] Lima, puluh, kilo!
+[pause]
+[playfully] Giliranmu.
+[pause]
+[curious] Kalau tinggal dua puluh lima kilo,
+[pause]
+[teasing] airnya berapa persen?
+[pause]
+[cheerfully] Jawab di komentar.

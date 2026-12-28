@@ -1,0 +1,22 @@
+# waktu di T | yang diucapkan | teks subtitle (kosong = sama). Satu baris = satu potongan suara yang ditaruh tepat di waktunya. Rekam berurutan, jeda jelas antarbaris.
+q.0 | Semangka seratus kilo, | Semangka 100 kg,
+q.1 | sembilan puluh sembilan persen air. | 99% air.
+q.2 | Dijemur, sampai sembilan puluh delapan persen. | Dijemur sampai 98% air.
+q.3 | Beratnya jadi berapa?
+nol | Sembilan puluh sembilan kilo, kan? | 99 kg, kan?
+bukan | Bukan.
+uap | Yang menguap cuma airnya.
+kering | Yang bukan air, tetap.
+l1.0 | Yang bukan air:
+l1.1 | satu persen dari seratus kilo, | 1% dari 100 kg,
+l1.2 | satu kilo. | 1 kg.
+l2.0 | Sesudah dijemur,
+l2.1 | bukan airnya jadi dua persen, | bukan airnya jadi 2%,
+l2.2 | tapi tetap satu kilo. | tapi tetap 1 kg.
+l3.0 | Dua persen itu satu kilo. | 2% itu 1 kg.
+l3.2 | Berarti, seratus persennya: | Berarti, 100%-nya:
+jawab.0 | lima puluh kilo. | 50 kg.
+giliran | Giliranmu.
+kapan.0 | Kalau tinggal dua puluh lima kilo, | Kalau tinggal 25 kg,
+kapan.2 | airnya berapa persen?
+tulis | Jawab di komentar.

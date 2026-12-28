@@ -105,3 +105,26 @@ function obj(g, name, x, y, s, o = {}) {
   const { rot = 0, sx = 1, line = C.ink, k = 0, math = C.red, t = 0 } = o; if (s <= .01) return;
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(s * sx, s); OBJ[name].draw(g, line, t); if (k > 0) OBJ[name].math(g, k, math, s); g.restore();
 }
+
+// ---------- semangka: tiap titik = 1 kg. Letak titik ke-i tidak bergantung jumlahnya (pola biji bunga matahari), jadi saat titik luar menguap titik dalam tidak bergeser dan luas semangka selalu sebanding beratnya
+const TITIK_MERAH = 4, titikDi = (i, R) => { const r = R * .086 * Math.sqrt(i + .5), a = i * 2.399963 + 1; return [r * Math.cos(a), r * .82 * Math.sin(a)]; };
+function semangka(g, x, y, R, o = {}) { // R = setengah lebar saat 100 kg; o: n (berat, kg), titik (true = tembus pandang), tampil (jumlah titik), redup (0..1 untuk titik biru), nyala(i), lepas(i) 0..1, garis, lw
+  const rx = R * Math.sqrt((o.n ?? 100) / 100), ry = rx * .82, l = o.garis || C.ink, lw = o.lw || 9, badan = circ(x, y, rx, ry);
+  pl(g, Array.from({ length: 13 }, (_, i) => { const a = i / 12; return [x - rx * (.985 + .17 * Math.sin(a * 2.6)), y - rx * (.01 + .25 * a * a)]; }), 1, l, lw * 1.5);   // tangkai
+  if (!o.titik) {
+    g.save(); g.translate(5, 4); g.fillStyle = C.green; g.fill(badan); g.clip(badan); g.lineJoin = 'miter'; g.strokeStyle = '#2C5A2A'; g.lineWidth = rx * .085;
+    for (const j of [-.95, -.63, -.31, .02, .35, .67, .97]) { g.beginPath(); for (let s = 0; s <= 22; s++) { const a = Math.PI * (1 - s / 22); g.lineTo(x + rx * Math.cos(a), y + ry * j * Math.sin(a) + (s % 2 ? 1 : -1) * rx * .032); } g.stroke(); }
+    g.restore(); pl(g, arcPts(x, y, rx * .8, Math.PI * 1.14, Math.PI * 1.36, 14, ry * .8), 1, 'rgba(251,243,223,.6)', rx * .05); g.strokeStyle = l; g.lineWidth = lw; g.stroke(badan); return;
+  }
+  g.save(); g.translate(4, 3); g.fillStyle = C.green; g.fill(badan); g.restore(); g.fillStyle = C.cream; g.fill(circ(x, y, rx * .94, ry * .94)); g.strokeStyle = l; g.lineWidth = lw; g.stroke(badan);
+  const c = R * .086, m = o.tampil ?? Math.ceil(o.n ?? 100);
+  for (let i = m - 1; i >= 0; i--) { const k = o.lepas ? o.lepas(i) : 0; if (k >= 1) continue; const [a, b] = titikDi(i, R), merah = i === TITIK_MERAH, v = o.nyala ? o.nyala(i) : 1; if (v <= 0) continue;
+    g.save(); g.globalAlpha *= (merah ? 1 : 1 - (o.redup || 0)) * (1 - k) * Math.min(1, v); g.fillStyle = merah ? C.red : C.blue; g.beginPath(); g.arc(x + a + Math.sin(k * 7 + i) * R * .07 * k, y + b - k * k * R * 1.5 - k * R * .2, c * (merah ? .72 : .54) * (1 - .45 * k) * (o.nyala ? .4 + .6 * outBack(v) : 1), 0, TAU); g.fill(); g.restore(); }
+}
+const bayangSemangka = (g, x, y, R, col, k = 1, lw = 7) => pl(g, arcPts(x, y, R, -2.6, -2.6 + TAU, 90, R * .82), k, col, lw, [22, 20]);   // garis putus-putus: ukuran semula
+function matahari(g, x, y, r, t, k = 1, isi = C.yellow, l = C.ink) { if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); g.rotate(t * .25); for (let i = 0; i < 12; i++) { const a = i * TAU / 12, q = 1 + .06 * Math.sin(t * 6 + i * 2); pl(g, [[r * 1.24 * Math.cos(a), r * 1.24 * Math.sin(a)], [r * (i % 2 ? 1.5 : 1.7) * q * Math.cos(a), r * (i % 2 ? 1.5 : 1.7) * q * Math.sin(a)]], 1, l, r * .1); } shape(g, circ(0, 0, r), isi, l, Math.max(6, r * .09)); g.restore(); }
+function timbangan(g, x, y, w, teks, o = {}) { // y = permukaan piringan; badannya setinggi .44 w
+  const l = o.garis || C.ink, lw = o.lw || 9, kotak = (a, b, p, q, r) => { const d = new Path2D(); d.roundRect(a, b, p, q, r); return d; };
+  shape(g, P(`M${x - w * .36} ${y + w * .12} L${x + w * .36} ${y + w * .12} L${x + w * .46} ${y + w * .44} L${x - w * .46} ${y + w * .44} Z`), o.isi || C.silver, l, lw); shape(g, kotak(x - w * .5, y, w, w * .07, w * .03), C.cream, l, lw); g.fillStyle = l; g.fillRect(x - w * .06, y + w * .07, w * .12, w * .05);
+  g.fillStyle = C.ink; g.fill(kotak(x - w * .27, y + w * .165, w * .54, w * .22, w * .035)); text(teks, x, y + w * .335, w * .165, C.cream, { align: 'center' });
+}
