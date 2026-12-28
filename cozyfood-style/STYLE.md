@@ -133,6 +133,7 @@ Yang sudah ada untuk dipakai lagi:
 - Jangan memunculkan benda dengan `visible` saat ia ada di bingkai. Bawa masuk dari luar layar, naikkan dari bawah kuah, atau tenggelamkan. `cek.py` menandai pasangan frame terburuk; pisau dan kuas yang cepat memang ikut tertandai, jadi lihat gambarnya.
 - Bilah jatuh **di antara** sisa bahan dan irisannya. Bahan yang diiris punya bidang potong (`userData.clip`) dan irisannya jatuh ke arah kamera.
 - Lebar garis di shader (`smoothstep(tebal, tipis, jarak)`) jangan sampai `tebal` lebih kecil dari `tipis`. Hasilnya terbalik: seluruh permukaan memutih, lalu hilang mendadak satu frame kemudian. Ini pernah terjadi pada riak kolam; `cek.py` yang menemukannya.
+- Benda yang muncul bertahap (`grow`, `clip`) tetap menjatuhkan bayangan penuh. Matikan `castShadow` pada bagian itu; kalau tidak, permukaan di bawahnya mendadak gelap (adegan 5 dan 20).
 - Api berada di lintasan partikel dan bisa menembus kendi. Tinggi lidah api di bawah kendi ≤ 0,45.
 - Peta `leaf` tidak berulang, jadi jangan digeser acak per benda; hasilnya garis-garis di seluruh daun. Mesin sudah melewatinya lewat `MAPOFF`.
 - Mesh buatan tangan yang memakai `raw({ blend })` wajib `layers.set(2)` dan `castShadow = false`.
