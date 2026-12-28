@@ -359,7 +359,7 @@ void main(){ vec2 h=tx*.5; vec3 c=(texture(t,vUv+vec2(-h.x,-h.y)).rgb+texture(t,
   c*=.982+.036*n2(gl_FragCoord.xy*.45); c+=(h1(gl_FragCoord.xy)-.5)/255.;                                                              // paper tooth: fixed to the sheet
   o=vec4(c*fade,1.); }`;
 
-const DEF = { lut: 'day', expo: 1, vig: .34, bloom: .85, focus: null, dof: [2.6, 11, .34], haze: [10, .055, .34], hazeC: '#B9D6C8', shafts: .055, shaftY: 1.2, smoke: .012, sunC: '#FFE9B8', dap: 0, box: 3.6, look: [0, 0, 0] };
+const DEF = { lut: 'day', expo: 1, vig: .34, bloom: .85, focus: null, dof: [2.6, 11, .34], haze: [11, .045, .24], hazeC: '#B4D8CE', shafts: .045, shaftY: 1.2, smoke: .012, sunC: '#FFE9B8', dap: 0, box: 3.6, look: [0, 0, 0] };
 export function makeWorld(canvas, { ss = 1.5 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.autoClear = false;

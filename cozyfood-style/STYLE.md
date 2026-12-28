@@ -23,8 +23,9 @@ bayangan matahari 2048² → tampak cermin untuk pantulan → warna + normal + k
 | Bayangan | 3 nada dengan goyangan kuas, ditambah celah gelap di antara benda | `FRAG`, `AO` |
 | Tinta | 1,12 px; warna = gelapnya permukaan itu sendiri + `#1A110E` | `COMP` |
 | Kabur jarak | mulai 2,6 satuan dari titik fokus, penuh di 11, paling banyak 0,34 | `dof` |
-| Kabut | mulai 10 satuan, 0,055 per satuan, paling banyak 0,34, `#B9D6C8` | `haze` |
-| Vinyet | 0,34; adegan api 0,40 | `vig` |
+| Kabut | mulai 11 satuan, 0,045 per satuan, paling banyak 0,24, `#B4D8CE` | `haze` |
+| Bercak daun | `dap` 0,24 dapur · 0,14 dekat · 0,20 api. Lebih dari 0,3 membuat makanan kusam | `LIGHT` |
+| Vinyet | 0,34 | `vig` |
 | Render | 1080×1920, 30 fps, `ss` 1,5 lalu diperkecil | `render.mjs` |
 
 ### Enam teknik inti
@@ -33,8 +34,8 @@ bayangan matahari 2048² → tampak cermin untuk pantulan → warna + normal + k
 2. **Tekstur PBR.** 13 bahan di `maps.js`: kayu dek, talenan, kulit kayu, tanah liat, batu, besi, tanah, bambu, anyaman, baja, cangkang, daun, kulit tangan. Tiap bahan punya warna, normal, kekasaran, tinggi, dan celah, dihitung sekali pada 1024² saat pertama dipakai. Tidak ada berkas gambar. Kilapnya GGX yang **dipotong tegas**, jadi tetap terlihat seperti anime.
 3. **Pantulan datar.** Adegan dirender ulang dari kamera yang dicerminkan di permukaan air, paling banyak 3 cairan per adegan, setengah resolusi. Kuatnya mengikuti sudut pandang (Fresnel) dan bergelombang mengikuti riak. Pantulan kolam dicampur 62 % ke `#2A8C9A` supaya airnya tetap toska walau yang dipantulkan rumput kuning.
 4. **Pendar dari yang menyala saja.** Kanal alfa menyimpan `glow`. Api, bara, dan kilau asli masuk ke piramida 5 tingkat; kain putih dan piring tidak ikut bersinar. Bagian yang terlalu terang dibulatkan, jadi api tetap oranye dan tidak menjadi putih.
-5. **Cahaya volumetrik.** 26 langkah per piksel menembus bayangan matahari dan celah daun, pada seperempat resolusi. Cahaya api di dalam asap dihitung dengan rumus, bukan langkah. Nilainya kecil (`shafts` 0,03–0,055): terasa, tidak menutupi makanan.
-6. **Color grading.** Satu LUT 33³ per suasana, dihitung di `grade.js`: lift/gamma/gain → kontras → warna bayangan dan terang → jenuh per rona. Warna kuat ditekan lebih dulu, tetapi api tidak.
+5. **Cahaya volumetrik.** 26 langkah per piksel menembus bayangan matahari dan celah daun, pada seperempat resolusi. Cahaya api di dalam asap dihitung dengan rumus, bukan langkah. Nilainya kecil (`shafts` 0,03–0,045): terasa, tidak menutupi makanan.
+6. **Color grading.** Satu LUT 33³ per suasana, dihitung di `grade.js`: lift/gamma/gain → kontras → warna bayangan dan terang → jenuh per rona. `vib` memberi **kontras warna**: kayu dan batu dibuat lebih tenang, makanan dan air lebih kuat. Itu yang memisahkan makanan dari latar; menaikkan `sat` saja membuat semuanya oranye.
 
 ### Suasana
 
@@ -131,6 +132,8 @@ Yang sudah ada untuk dipakai lagi:
 
 - Jangan memunculkan benda dengan `visible` saat ia ada di bingkai. Bawa masuk dari luar layar, naikkan dari bawah kuah, atau tenggelamkan. `cek.py` menandai pasangan frame terburuk; pisau dan kuas yang cepat memang ikut tertandai, jadi lihat gambarnya.
 - Bilah jatuh **di antara** sisa bahan dan irisannya. Bahan yang diiris punya bidang potong (`userData.clip`) dan irisannya jatuh ke arah kamera.
+- Lebar garis di shader (`smoothstep(tebal, tipis, jarak)`) jangan sampai `tebal` lebih kecil dari `tipis`. Hasilnya terbalik: seluruh permukaan memutih, lalu hilang mendadak satu frame kemudian. Ini pernah terjadi pada riak kolam; `cek.py` yang menemukannya.
+- Api berada di lintasan partikel dan bisa menembus kendi. Tinggi lidah api di bawah kendi ≤ 0,45.
 - Peta `leaf` tidak berulang, jadi jangan digeser acak per benda; hasilnya garis-garis di seluruh daun. Mesin sudah melewatinya lewat `MAPOFF`.
 - Mesh buatan tangan yang memakai `raw({ blend })` wajib `layers.set(2)` dan `castShadow = false`.
 - `liquid` memotret apa yang sudah digambar. Benda tembus pandang di bawah air tidak akan terlihat.

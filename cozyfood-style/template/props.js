@@ -20,7 +20,7 @@ export function pot() {
   return g;
 }
 export function lid() { const m = mat('lid', () => cel('#A96E40', { map: 'clay', tri: true, ms: .6, spec: .45, rough: .45, extra: 'float r=length(vLP.xz); base = mix(base, base*.72, .8*(ln(r-.80,.008)+ln(r-.48,.006))); base=mix(base,base*vec3(.6,.5,.45),smoothstep(.02,-.03,vLP.y));' })), id = newId(8);
-  const under = mat('lidu', () => cel('#B39A86', { map: 'clay', tri: true, ms: .6, wet: .1, spec: .7, rough: .3, extra: 'float r=length(vLP.xz); base = mix(base, vec3(.86,.84,.80), .62*smoothstep(.95,.2,r)*(.6+.7*fb(vLP*3.))); base = mix(base, base*.62, smoothstep(.86,.98,r));' }));
+  const under = mat('lidu', () => cel('#D6C3B0', { map: 'clay', tri: true, ms: .6, wet: .1, spec: .7, rough: .3, extra: 'float r=length(vLP.xz); base = mix(base, vec3(.86,.84,.80), .62*smoothstep(.95,.2,r)*(.6+.7*fb(vLP*3.))); base = mix(base, base*.62, smoothstep(.86,.98,r));' }));
   const R = rng(4), g = group(mesh(lathe([[.93, .0], [.955, .02], [.95, .06], [.90, .10], [.78, .19], [.54, .29], [.25, .36], [.16, .375], [0, .38]], { seg: 90, n: 60 }), m, { id }), mesh(lathe([[.93, .0], [.885, .03], [.86, .06], [.74, .15], [.52, .245], [.25, .31], [0, .33]], { seg: 90, n: 40 }), under, { id: id + 2 }), mesh(lathe([[.13, .36], [.125, .42], [.19, .46], [.215, .51], [.19, .555], [.10, .57], [0, .575]], { seg: 40, n: 40 }), m, { id: id + 1 }));
   const L = [...Array(70)].map(() => { const a = R() * 6.283, q = .80 * Math.sqrt(R()), y = .33 - .25 * Math.pow(q / .8, 2.1) - .012; return [Math.cos(a) * q, y, Math.sin(a) * q, .012 + R() * R() * .026]; }); g.add(beads(L)); return g; }
 // bucket stove of rough concrete: three iron lugs, a fire mouth, ember bed inside
