@@ -132,7 +132,7 @@ class Senyum(Adegan):
             o.ekspresi(None, senyum=.8); q = s.kaki[w]; q.location = (*(a + d * .10), .010); q.rotation_euler = (0, 0, hd); q.scale = (.8 - .79 * k, .8 - .79 * k, 1); q.keyframe_insert("location", frame=s.f); q.keyframe_insert("rotation_euler", frame=s.f); q.keyframe_insert("scale", frame=s.f)
         kd = max(np.exp(-((t - 5.16) / .085) ** 4), np.exp(-((t - 5.625) / .085) ** 4)); q = s.mata[1]; q.scale = (1 + .12 * kd, 1 - .86 * kd, 1); q.keyframe_insert("scale", frame=s.f)
     def kamera(s, t):
-        cx, cy = s.C; y0 = cy - s.RM; K = getattr(s, "K", None) or lintas([(0, (cx, cy + 1.75, 4.7), 74., 17.34), (.9, (cx, cy + 1.65, 5.2), 46., 17.34), (2.3, (cx, cy + .35, 7.2), 10., 17.34), (3.3, (cx, cy, 7.7), 0., 17.34), (4.3, (cx, cy, 7.8), 0., 17.34), (6.45, (cx, cy + .02, 7.5), -3., 17.34), (7.0, (cx, y0 + .7, 3.8), -24., 17.34), (7.5, (cx, y0 + .05, .75), -62., 17.34)]); s.K = K; q = K(t); return V3(q[:3]), None, q[4], 9., 22., q[3] + 5. * np.sin(np.pi * t / .46875) * ss(4.25, 4.7, t) * (1 - ss(6.2, 6.6, t))
+        cx, cy = s.C; y0 = cy - s.RM; K = getattr(s, "K", None) or lintas([(0, (cx, cy + 1.45, 6.7), 74., 17.34), (.9, (cx, cy + 1.25, 6.9), 46., 17.34), (2.3, (cx, cy + .35, 7.5), 10., 17.34), (3.3, (cx, cy, 7.7), 0., 17.34), (4.3, (cx, cy, 7.8), 0., 17.34), (6.45, (cx, cy + .02, 7.5), -3., 17.34), (7.0, (cx, y0 + .7, 3.8), -24., 17.34), (7.5, (cx, y0 + .05, .75), -62., 17.34)]); s.K = K; q = K(t); return V3(q[:3]), None, q[4], 9., 22., q[3] + 5. * np.sin(np.pi * t / .46875) * ss(4.25, 4.7, t) * (1 - ss(6.2, 6.6, t))
 class Tos(Adegan):
     """Tos: percikan melingkar dibekukan, lalu berdua melambai ke kamera."""
     dahi = True; tau = staticmethod(waktu_lambat([(.955, 2.70, .035)])); T = V3((.10, 2.84, .835))
