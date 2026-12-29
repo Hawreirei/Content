@@ -129,6 +129,10 @@ Film cerita bergaya figur blok (aset orisinal, terinspirasi format animasi "In T
 sh .claude/skills/blok3d/scripts/new_film.sh /tmp/<judul>
 ```
 
+## `films/skorin-kurang-satu/` — promosi SKORIN, 45 detik, satu ambilan 3D tanpa narasi
+
+Pengembangan gaya Garis Merah: ambang batas SKD menjadi garis merah sungguhan, bola kuning adalah peserta sekaligus titik di huruf O SKORIN. Berdiri sendiri (three.js): `mesin.js` (kamera satu ambilan, shader tinta + raster), `film.js` (adegan dan tabel waktu), `mix.py` (gamelan sintetis yang mengikuti benturan bola). Baca `TREATMENT.md`, `FACTS.md`, `CAPTION.md`.
+
 ## `films/kapan-terakhir/` — film pesan 43,5 detik + pengenalan akun (kinetik, loop)
 
 Hasil bedah reel "Visual Test 01 – Change": `BEDAH.md` (peta waktu dan tujuh aturan), `TREATMENT.md`, `FACTS.md`. Berdiri sendiri: Canvas 2D (`film.js`, `objects.js`), `render.mjs`, `mix.py`; tidak butuh Lemo-Opuscar.
