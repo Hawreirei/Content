@@ -224,6 +224,7 @@ export function inst(geo, mat, n, f, { seed = 1, shadow = true, id } = {}) {
   for (let i = 0; i < n; i++) { const o = f(i, R); if (!o) continue; const s = o.s ?? 1; M.compose(V(...o.p), o.q || Q.setFromEuler(E.set(...(o.r || [0, 0, 0]))), Array.isArray(s) ? V(...s) : V(s, s, s)); m.setMatrixAt(k, M); const c = o.c; m.setColorAt(k, c ? (c.isColor ? c : C.setRGB(...c)) : C.setRGB(1, 1, 1)); k++; }
   m.count = k; m.castShadow = shadow; m.userData.id = id ?? newId(97); m.onBeforeRender = (r, s, c, g, mt) => { if (mt.uniforms && mt.uniforms.uId) { mt.uniforms.uId.value = m.userData.id; if (mt.uniforms.uCl) mt.uniforms.uCl.value = m.userData.clip || NOCLIP; mt.uniformsNeedUpdate = true; } };
   m.userData.at = (i, p, r, s) => { M.compose(V(...p), Q.setFromEuler(E.set(...(r || [0, 0, 0]))), Array.isArray(s) ? V(...s) : V(s ?? 1, s ?? 1, s ?? 1)); m.setMatrixAt(i, M); m.instanceMatrix.needsUpdate = true; };
+  m.userData.set = (i, p, q, s) => { M.compose(V(...p), q, Array.isArray(s) ? V(...s) : V(s, s, s)); m.setMatrixAt(i, M); m.instanceMatrix.needsUpdate = true; };
   m.frustumCulled = false; return m;
 }
 
@@ -359,7 +360,7 @@ void main(){ vec2 h=tx*.5; vec3 c=(texture(t,vUv+vec2(-h.x,-h.y)).rgb+texture(t,
   c*=.982+.036*n2(gl_FragCoord.xy*.45); c+=(h1(gl_FragCoord.xy)-.5)/255.;                                                              // paper tooth: fixed to the sheet
   o=vec4(c*fade,1.); }`;
 
-const DEF = { lut: 'day', expo: 1, vig: .34, bloom: .85, focus: null, dof: [2.6, 11, .34], haze: [11, .045, .24], hazeC: '#B4D8CE', shafts: .045, shaftY: 1.2, smoke: .012, sunC: '#FFE9B8', dap: 0, box: 3.6, look: [0, 0, 0] };
+const DEF = { lut: 'day', expo: 1, vig: .34, bloom: .85, focus: null, dof: [5, 9, .30], haze: [11, .045, .16], hazeC: '#B4D8CE', shafts: .045, shaftY: 1.2, smoke: .012, sunC: '#FFE9B8', dap: 0, box: 3.6, look: [0, 0, 0] };
 export function makeWorld(canvas, { ss = 1.5 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.autoClear = false;

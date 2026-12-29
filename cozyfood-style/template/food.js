@@ -1,13 +1,13 @@
 // Ingredients. Colours live here; every cooked/raw/charred state is one shader parameter so it can change smoothly.
 import { THREE, V, cel, mesh, merge, group, put, inst, liquid, sdf, smin, xf, rng, lerp, clamp, newId, PAT } from './engine.js';
 import { lathe, tube, surf, extrude, chunk, cut, tint, prep, spline } from './shapes.js';
-import { mat, pal } from './set.js';
+import { mat, pal } from './set.js'; import { merahM } from './potong.js';
 
 // ---------- broth: a real liquid. uP = [foam, swirl speed, bubbles, radius] ----------
 export function soup(r = .87, c = '#B9965E', p = [.4, .25, .3], o = {}) { const g = new THREE.CircleGeometry(r, 90); g.rotateX(-Math.PI / 2);
   return liquid(g, { body: c, tint: '#F2E6C4', dens: 9, refr: .035, refl: 1.35, bump: .34, p: [...p, r], spec: .8, fdecl: 'vec2 swl(vec2 q){ float R=uP.w, r=length(q)/R; float an=-uTime*uP.y*(1.3-r)+r*2.2; return mat2(cos(an),-sin(an),sin(an),cos(an))*q/R; }',
-    height: '.06*n2(swl(p)*5.+T*.3)+.035*n2(p*14.+vec2(T*.8,-T*.6))+.05*uP.z*n2(p*9.-T*1.2)', surf: `vec2 q=vLP.xz; float R=uP.w, r=length(q)/R; vec2 k=swl(q); c*=.94+.14*fb(k*2.4);
-    float arc=smoothstep(.10,.02,abs(fract(r*4.2+.9*n2(k*1.7))-.5))*smoothstep(.52,.62,n2(k*2.7+4.))*clamp(uP.y*1.4,.12,1.); c=mix(c,c*1.22+.05*lt,arc*.55);
+    height: '.06*n2(swl(p)*5.+T*.3)+.035*n2(p*14.+vec2(T*.8,-T*.6))+.05*uP.z*n2(p*9.-T*1.2)', surf: `vec2 q=vLP.xz; float R=uP.w, r=length(q)/R; vec2 k=swl(q); c*=.97+.07*fb(k*2.0);
+    float arc=smoothstep(.10,.02,abs(fract(r*4.2+.9*n2(k*1.7))-.5))*smoothstep(.52,.62,n2(k*2.7+4.))*smoothstep(.35,1.2,uP.y); c=mix(c,c*1.14+.04*lt,arc*.45);
     float fm=smoothstep(.0,.05,r-(1.01-.14*uP.x)-.10*(fb(k*7.)-.5)); vec3 fc=mix(uBody*1.35+.10,vec3(.88,.84,.72),.5)*lt; float cells=smoothstep(.10,.34,n2(q*30.)); c=mix(c,fc*(.86+.18*cells),fm*.80); a=max(a,fm*.7);
     vec2 bc=q*9.+vec2(0.,1.), bi=floor(bc), bf=fract(bc)-.5; float h0=h1(bi), ph=fract(uTime*(.6+h0)+h0*7.); vec2 bo=(vec2(h1(bi+3.),h1(bi+9.))-.5)*.45; float br=(.08+.26*h0)*smoothstep(0.,.35,ph), bd=length(bf-bo), on=step(1.-uP.z*.5,h1(bi+17.))*step(ph,.93)*step(r,.96);
     c=mix(c,c*1.14+.05*lt,on*smoothstep(br,br-.05,bd)*.6); c=mix(c,c*.66,on*smoothstep(.045,.015,abs(bd-br))*.7); c=mix(c,vec3(1.,1.,.96)*lt,on*smoothstep(.07,.045,length(bf-bo+vec2(br*.4,-br*.4))));`, ...o }); }
@@ -16,8 +16,8 @@ export const water = (r, c = '#7FA3A6', o = {}) => soup(r, c, [0, .15, .12], { t
 // ---------- alliums, garlic, herbs ----------
 const shm = () => mat('sh', () => cel('#6E2C54', { pat: 'shallot', spec: .55, rough: .28, sss: .3 }));
 export const shallotGeo = (h = .045) => cut(1, h, { seg: 28, top: .97 });
-export const shallotRing = (r = .17, h = .045) => mesh(cut(r, h, { seg: 28, top: r * .97 }), shm());
-export const shallots = (n, f, o) => inst(cut(1, .24, { seg: 28, top: .96 }), shm(), n, f, o);
+export const shallotRing = (r = .17, h = .045) => mesh(cut(r, h, { seg: 36, top: r * .97 }), merahM());
+export const shallots = (n, f, o) => inst(cut(1, .24, { seg: 36, top: .96 }), merahM(), n, f, o);
 export function shallotHalf(r = .34) { const g = new THREE.SphereGeometry(r, 40, 24, 0, Math.PI); g.scale(1.25, 1, 1); const c = new THREE.CircleGeometry(r, 40); c.scale(-1.25, 1, 1); const face = merge([c]); tint(face, [1, 1, 0], 1); return mesh(merge([merge([g]), face]), shm()); }
 const gam = () => mat('ga', () => cel('#E8DCB4', { pat: 'none', spec: .5, rough: .3, sss: .45, extra: 'base *= .90+.18*fb(vLP*9.); float rr=length(vUv-.5); base = mix(base, base*vec3(.93,.88,.70), smoothstep(.30,.0,rr)*.6); base = mix(base, base*vec3(.86,.82,.70), smoothstep(.40,.5,rr)*.5);' }));
 const cloveOut = (k = 1, seed = 1) => { const r = rng(seed), P = []; for (let i = 0; i < 20; i++) { const a = i / 20 * 6.2832, c = Math.cos(a), s = Math.sin(a); P.push([c * (1 + (c > 0 ? .28 * Math.pow(c, 4) : 0)) * k, s * (.62 + (s < 0 ? -.16 : .05)) * k * (1 - .25 * Math.max(0, c)) + (r() - .5) * .04]); } return P; };
@@ -64,9 +64,9 @@ export const stalkMesh = (pts, rad, c = '#9DBB68', o = {}) => mesh(tube(pts, rad
 
 // ---------- minced pork: a crumb of many small beads ----------
 export function mince(r = .5, n = 34, seed = 1, h = .62, cell) {
-  const R = rng(seed), B = [], m = Math.max(20, Math.round(n * 2.4)), br = r * .92 / Math.sqrt(m) * 1.62; for (let i = 0; i < m; i++) { const y = 1 - (i + .5) / m * 1.25, q = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.39996 + R() * .9, k = .74 + R() * .34; if (y < -.2) continue; B.push([Math.cos(a) * q * r * k, y * r * h * k, Math.sin(a) * q * r * k, br * (.55 + R() * R() * .95)]); }
-  const N = B.length, f = (x, y, z) => { let d = (Math.hypot(x, y / h, z) - r * .72) * h; for (let i = 0; i < N; i++) { const b = B[i], e = Math.hypot(x - b[0], y - b[1], z - b[2]) - b[3]; if (e < br) d = smin(d, e, br * .16); } return Math.max(d, -y - r * .16); };
-  return mesh(sdf(f, [-r * 1.4, -r * .22, -r * 1.4], [r * 1.4, r * h * 1.6, r * 1.4], cell || Math.max(.012, br * .30)), cel('#C8766E', { pat: 'none', p: [0, 0, 0, 0], spec: .30, rough: .38, sss: .5, extra: 'float n=fb(vLP*14.); vec3 raw_=mix(vec3(.78,.44,.42), vec3(.94,.67,.62), smoothstep(.32,.68,n)), done_=mix(vec3(.68,.55,.51), vec3(.90,.80,.74), smoothstep(.32,.68,n)); base=mix(raw_,done_,uP.x); base *= .90+.22*n3(vLP*46.);' })); }
+  const R = rng(seed), B = [], m = Math.max(16, Math.round(n * 1.7)), br = r * .92 / Math.sqrt(m) * 1.75; for (let i = 0; i < m; i++) { const y = 1 - (i + .5) / m * 1.25, q = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.39996 + R() * .9, k = .74 + R() * .34; if (y < -.2) continue; B.push([Math.cos(a) * q * r * k, y * r * h * k, Math.sin(a) * q * r * k, br * (.62 + R() * .62)]); }
+  const N = B.length, f = (x, y, z) => { let d = (Math.hypot(x, y / h, z) - r * .80) * h; for (let i = 0; i < N; i++) { const b = B[i], e = Math.hypot(x - b[0], y - b[1], z - b[2]) - b[3]; if (e < br) d = smin(d, e, br * .42); } return Math.max(d, -y - r * .16); };
+  return mesh(sdf(f, [-r * 1.4, -r * .22, -r * 1.4], [r * 1.4, r * h * 1.6, r * 1.4], cell || Math.max(.012, br * .30)), cel('#C8766E', { pat: 'none', p: [0, 0, 0, 0], spec: .30, rough: .38, sss: .5, extra: 'float n=fb(vLP*14.); float n5=fb(vLP*30.); vec3 raw_=mix(vec3(.82,.46,.43), vec3(.95,.66,.60), smoothstep(.34,.62,n)), done_=mix(vec3(.80,.62,.56), vec3(.93,.80,.73), smoothstep(.34,.62,n)); raw_=mix(raw_,vec3(.98,.78,.72),smoothstep(.60,.66,n5)*.6); done_=mix(done_,vec3(.97,.89,.83),smoothstep(.60,.66,n5)*.6); base=mix(raw_,done_,uP.x); base *= .90+.22*n3(vLP*46.);' })); }
 
 // ---------- river prawn ----------
 // The body follows a spine: s < 0 abdomen, s > 0 carapace; `bend` = how far the tail curls under (radians).

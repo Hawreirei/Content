@@ -3,7 +3,7 @@
 import { THREE, sdf, smin, rcone, cel, mesh, merge, group, prep, newId, clamp } from './engine.js';
 const D = Math.PI / 180;
 // phalanx lengths and joint radii, index → little finger
-const LEN = [[.52, .33, .27], [.57, .37, .28], [.53, .34, .27], [.41, .26, .23]], RAD = [[.142, .126, .112, .090], [.146, .130, .115, .092], [.139, .124, .110, .088], [.120, .106, .095, .078]];
+const LEN = [[.52, .33, .27], [.57, .37, .28], [.53, .34, .27], [.41, .26, .23]], RAD = [[.150, .136, .122, .100], [.154, .140, .126, .102], [.147, .134, .120, .098], [.128, .116, .105, .088]];
 const MCP = [[1.00, .03, .33], [1.05, .06, .11], [1.0, .04, -.11], [.89, -.01, -.315]];
 // f: per finger [splay, mcp, pip, dip] in degrees (curl is toward the palm); th: thumb segment directions [yaw, pitch] ×3
 export const GRIP = {
@@ -29,11 +29,11 @@ function build(name, arm) {
   const { F, T } = chain(GRIP[name]), TR = [.175, .150, .138, .104];
   const f = (x, y, z) => {
     // wrist: narrow and flat, forearm swelling toward the elbow
-    let d = rcone(x, y * 1.30, z, [.06, 0, 0], [-.75, .02, 0], .225, .250); d = smin(d, rcone(x, y * 1.12, z, [-.75, .02, 0], [-arm, .06, 0], .250, .43), .35);
+    let d = rcone(x, y * 1.30, z, [.06, 0, 0], [-.75, .02, 0], .250, .262); d = smin(d, rcone(x, y * 1.12, z, [-.75, .02, 0], [-arm, .06, 0], .262, .42), .35);
     for (let i = 0; i < 4; i++) d = smin(d, rcone(x, y * 1.12, z, [.10, .02, (1.5 - i) * .105], [MCP[i][0], MCP[i][1] * 1.12, MCP[i][2]], .165, RAD[i][0] * 1.08), .11);
     d = smin(d, rcone(x, y, z, [.2, -.11, .18], [.60, -.13, .25], .185, .135), .18); d = smin(d, rcone(x, y, z, [.2, -.10, -.18], [.66, -.12, -.24], .165, .12), .18);
     // tendons fan out over the back of the hand; knuckles stand up when the fingers bend
-    for (let i = 0; i < 4; i++) { const m = MCP[i]; d = smin(d, rcone(x, y, z, [.22, .165, (1.5 - i) * .075], [m[0] - .06, m[1] + RAD[i][0] * .92, m[2]], .012, .026), .075); d = smin(d, Math.hypot(x - m[0] - .02, y - m[1] - RAD[i][0] * .34, z - m[2]) - RAD[i][0] * .86, .07); }
+    for (let i = 0; i < 4; i++) { const m = MCP[i]; d = smin(d, rcone(x, y, z, [.22, .165, (1.5 - i) * .075], [m[0] - .06, m[1] + RAD[i][0] * .80, m[2]], .010, .022), .09); d = smin(d, Math.hypot(x - m[0] - .02, y - m[1] - RAD[i][0] * .34, z - m[2]) - RAD[i][0] * .86, .07); }
     let t = 9; for (let k = 0; k < 3; k++) t = smin(t, rcone(x, y, z, T[k], T[k + 1], TR[k], TR[k + 1]), .05); t = smin(t, Math.hypot(x - T[2][0], y - T[2][1], z - T[2][2]) - TR[2] * 1.03, .04); d = smin(d, t, .13);
     let e = 9; for (let i = 0; i < 4; i++) { let q = 9; const P = F[i].P, R = RAD[i]; for (let k = 0; k < 3; k++) q = smin(q, rcone(x, y, z, P[k], P[k + 1], R[k] * (k ? .97 : 1), R[k + 1] * .95), .03); for (const k of [1, 2]) q = smin(q, Math.hypot(x - P[k][0], y - P[k][1], z - P[k][2]) - R[k] * 1.06, .035); e = e < 9 ? smin(e, q, .012) : q; }
     return smin(d, e, .055);
@@ -54,12 +54,12 @@ function build(name, arm) {
 // where things sit inside each grip, in local units: centre of a held handle (axis = local Z), or the pinch point between thumb and fingers
 export const GRIPC = { fist: [1.13, -.30, 0], knife: [1.13, -.28, 0], pinch: [1.62, -.92, .18], rim: [1.55, -.55, .1], claw: [1.75, -.95, 0], relaxed: [1.6, -.5, 0], flat: [1.6, -.3, 0] };
 const M = {}; const mats = () => M.skin || Object.assign(M, {
-  skin: cel('#C98E62', { map: 'skin', tri: true, ms: .7, mk: [1, .35], sss: .55, spec: .16, rough: .52, extra: `float s=vUv.x, up=smoothstep(.15,.65,vUv.y);
-    base = mix(base, base*vec3(1.02,.80,.72), .55*up*(smoothstep(.30,.0,abs(s-1.))+.7*smoothstep(.26,.0,abs(s-2.))+.5*smoothstep(.30,.0,abs(s+.0))*step(-.5,s)));                    // blood in the knuckles
+  skin: cel('#D99463', { map: 'skin', tri: true, ms: .7, mk: [.7, .10], sss: .50, spec: .10, rough: .55, extra: `float s=vUv.x, up=smoothstep(.15,.65,vUv.y);
+    base = mix(base, base*vec3(1.02,.86,.80), .45*up*(smoothstep(.30,.0,abs(s-1.))+.7*smoothstep(.26,.0,abs(s-2.))+.5*smoothstep(.30,.0,abs(s+.0))*step(-.5,s)));                    // blood in the knuckles
     base = mix(base, base*vec3(1.05,.86,.80), .5*smoothstep(2.5,3.,s)); base = mix(base, base*vec3(1.08,1.02,.98), .5*smoothstep(-.2,-.8,vUv.y)*step(-.5,s));
-    float w=.02*(n2(vLP.xz*14.)-.5); float cr=max(max(ln(s-.95+w,.006),ln(s-1.06-w,.006)),max(ln(s-1.95-w,.006),.7*ln(s-2.04+w,.005))); base = mix(base, base*vec3(.60,.46,.40), .60*cr*smoothstep(.62,.86,vUv.y));
-    float pc=max(ln(s-1.+w,.006),ln(s-2.+w,.006)); base = mix(base, base*vec3(.66,.52,.46), .45*pc*smoothstep(-.55,-.8,vUv.y));` }),
-  nail: cel('#D39A78', { pat: 'none', spec: .55, rough: .25, sss: .4 }), sleeve: cel('#6A6B46', { map: 'skin', tri: true, ms: 1.6, mk: [1, .8], spec: .03, rough: .9, extra: 'base *= .86+.24*fb(vLP*vec3(3.,1.,1.)); base *= .94+.06*sin(vLP.x*160.)*sin((vLP.y+vLP.z)*160.);' }) });
+    float w=.02*(n2(vLP.xz*14.)-.5); float cr=max(max(ln(s-.95+w,.006),ln(s-1.06-w,.006)),max(ln(s-1.95-w,.006),.7*ln(s-2.04+w,.005))); base = mix(base, base*vec3(.60,.46,.40), .34*cr*smoothstep(.62,.86,vUv.y));
+    float pc=max(ln(s-1.+w,.006),ln(s-2.+w,.006)); base = mix(base, base*vec3(.66,.52,.46), .30*pc*smoothstep(-.55,-.8,vUv.y));` }),
+  nail: cel('#DFA57C', { pat: 'none', spec: .55, rough: .25, sss: .4 }), sleeve: cel('#6A6B46', { map: 'skin', tri: true, ms: 1.6, mk: [1, .8], spec: .03, rough: .9, extra: 'base *= .86+.24*fb(vLP*vec3(3.,1.,1.)); base *= .94+.06*sin(vLP.x*160.)*sin((vLP.y+vLP.z)*160.);' }) });
 // side 'L' or 'R'; sleeve: distance of the rolled cuff from the wrist
 export function hand(grip = 'claw', { side = 'L', arm = 2.6, sleeve = 0 } = {}) {
   mats(); const b = build(grip, arm), id = newId(8), g = group(mesh(b.skin, M.skin, { id }), mesh(b.nails, M.nail, { id: id + 1 }));
