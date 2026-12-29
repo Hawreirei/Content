@@ -12,7 +12,8 @@ export const ease = (t, a, b) => s5((t - a) / (b - a));
 
 // ---------- 1 · slice of a swept surface ----------
 // O: { S(u,s)→[x,y,z], face(u,s)→[x,y] in unit section coordinates (rim = length 1), mid(s)→[x,y,z] }. a, b: number or u→s
-export function irisan(O, a, b, { nu = 40, nv = 10, pid = 0, tone = 1, kind = 1, capA = true, capB = true } = {}) {
+export function irisan(O, a, b, { nu = 40, nv = 10, pid = 0, tone = 1, kind = 1, capA = true, capB = true, bulat = 0 } = {}) {
+  if (bulat) return irisanBulat(O, a, b, { nu, pid, tone, kind, r: bulat });
   const A = typeof a === 'function' ? a : () => a, B = typeof b === 'function' ? b : () => b, e = 1e-3, pos = [], nor = [], uv = [], co = [], pi = [], idx = [];
   const face = O.face || (u => [Math.cos(u * TAU), Math.sin(u * TAU)]);
   for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, s = lerp(A(u), B(u), j / nv), p = O.S(u, s), p0 = O.S((u - e + 1) % 1, s), p1 = O.S((u + e) % 1, s), q0 = O.S(u, Math.max(O.s0 ?? -1e9, s - e)), q1 = O.S(u, Math.min(O.s1 ?? 1e9, s + e));
@@ -24,6 +25,18 @@ export function irisan(O, a, b, { nu = 40, nv = 10, pid = 0, tone = 1, kind = 1,
     pos.push(c.x, c.y, c.z); nor.push(n.x, n.y, n.z); uv.push(.5 + .5 * (O.faceC ? O.faceC[0] : 0), .5 + .5 * (O.faceC ? O.faceC[1] : 0)); co.push(tone, kind, 0); pi.push(pid + 1);
     for (let i = 0; i <= nu; i++) { const u = i / nu, f = face(u % 1, F(u)); pos.push(R[i].x, R[i].y, R[i].z); nor.push(n.x, n.y, n.z); uv.push(.5 + .5 * f[0], .5 + .5 * f[1]); co.push(tone, kind, 0); pi.push(pid + 1); if (i < nu) idx.push(o, o + 1 + i, o + 2 + i); } }
   const g = new THREE.BufferGeometry(), at = (k, v, n) => g.setAttribute(k, new THREE.Float32BufferAttribute(v, n)); at('position', pos, 3); at('normal', nor, 3); at('uv', uv, 2); at('aCol', co, 3); at('aPid', pi, 1); g.setIndex(idx); return g;
+}
+// the same slice with soft rims: the outline draws in toward the middle over the last r of its thickness, like a peeled clove
+function irisanBulat(O, a, b, { nu, pid, tone, kind, r }) {
+  const face = O.face || (u => [Math.cos(u * TAU), Math.sin(u * TAU)]), pos = [], uv = [], co = [], pi = [], idx = [], K = 5, rows = []; r = Math.min(r, (b - a) * .48);
+  for (let i = 0; i <= K; i++) { const f = i / K * Math.PI / 2; rows.push([a + r - r * Math.cos(f), 1 - Math.sin(f)]); } for (let i = 0; i <= K; i++) { const f = i / K * Math.PI / 2; rows.push([b - r + r * Math.sin(f), 1 - Math.cos(f)]); }
+  const ring = (s, inn) => { const m = O.mid ? O.mid(s) : [0, 0, s]; return [...Array(nu + 1)].map((_, i) => { const p = O.S((i / nu) % 1, s), d = Math.hypot(p[0] - m[0], p[1] - m[1]) || 1e-6, k = 1 - Math.min(.75, inn * r / d); return [m[0] + (p[0] - m[0]) * k, m[1] + (p[1] - m[1]) * k, s]; }); };
+  rows.forEach(([s, inn], j) => ring(s, inn).forEach((p, i) => { pos.push(...p); uv.push(i / nu, s); co.push(tone, kind, 1); pi.push(pid); if (j < rows.length - 1 && i < nu) { const q = j * (nu + 1) + i, c = q + nu + 1; idx.push(q, q + 1, c, c, q + 1, c + 1); } }));
+  for (const [s, inn, up] of [[a, 1, -1], [b, 1, 1]]) { const o = pos.length / 3, m = O.capC ? O.capC(s) : O.mid ? O.mid(s) : [0, 0, s]; pos.push(m[0], m[1], s + up * r * .22); uv.push(.5 + .5 * (O.faceC ? O.faceC[0] : 0), .5 + .5 * (O.faceC ? O.faceC[1] : 0)); co.push(tone, kind, 0); pi.push(pid + 1); ring(s, inn).forEach((p, i) => { const f = face((i / nu) % 1, s); pos.push(...p); uv.push(.5 + .5 * f[0], .5 + .5 * f[1]); co.push(tone, kind, 0); pi.push(pid + 1); if (i < nu) up > 0 ? idx.push(o, o + 1 + i, o + 2 + i) : idx.push(o, o + 2 + i, o + 1 + i); }); }
+  const g = new THREE.BufferGeometry(), at = (k, v, n) => g.setAttribute(k, new THREE.Float32BufferAttribute(v, n)); at('position', pos, 3); at('uv', uv, 2); at('aCol', co, 3); at('aPid', pi, 1); g.setIndex(idx); g.computeVertexNormals();
+  // the outline must run outward: flip everything if it came out inside-out
+  { const n = g.attributes.normal, q = g.attributes.position, i = Math.floor(nu / 4) + (nu + 1) * K, m = O.mid ? O.mid(rows[K][0]) : [0, 0, 0]; if (n.getX(i) * (q.getX(i) - m[0]) + n.getY(i) * (q.getY(i) - m[1]) < 0) { const t = (K * 2 + 1) * nu * 6; for (let k = 0; k < t; k += 3) { const x = idx[k]; idx[k] = idx[k + 1]; idx[k + 1] = x; } g.setIndex(idx); g.computeVertexNormals(); } }
+  return g;
 }
 // where a plane n·p = d crosses the surface, for every u (bisection along s). Slices on both sides use the same curve, so they match exactly
 export function sayat(O, n, d, lo, hi) { const c = new Map(), f = (u, s) => { const p = O.S(u, s); return p[0] * n[0] + p[1] * n[1] + p[2] * n[2] - d; }; return u => { u = u % 1; const k = Math.round(u * 1e5); if (c.has(k)) return c.get(k); let a = lo, b = hi, fa = f(u, a); for (let i = 0; i < 26; i++) { const m = (a + b) / 2, fm = f(u, m); if ((fm < 0) === (fa < 0)) { a = m; fa = fm; } else b = m; } c.set(k, (a + b) / 2); return (a + b) / 2; }; }
@@ -39,9 +52,10 @@ export function irama({ t0 = 0, hz = 2.8, z0 = 0, th = .1, lift = .45 }) {
 }
 // one slice through its whole life. rest: place in the whole · end: place in the pile · tc: moment of the cut · blade: irama.at(t)
 // free → rides up on the blade → peels off → lies on the pile. A single continuous curve
-export function hidup(t, tc, hz, rest, end, qEnd, y, o, { hold = .42, dur = .85, hop = .16, qRest } = {}) {
-  const a0 = tc + hold / hz, d = dur / hz, a = s5((t - a0) / d), on = t > tc ? 1 : 0, ride = on * y * (1 - a), k = 4 * a * (1 - a);
-  o.p = [lerp(rest[0], end[0], a), lerp(rest[1], end[1], Math.pow(a, 1.35)) + ride + hop * k * .6, lerp(rest[2] + on * .012, end[2], Math.pow(a, .85)) + hop * k * .25]; o.q = (o.q || new THREE.Quaternion()); if (qRest) o.q.copy(qRest); else o.q.identity(); o.q.slerp(qEnd, a); return o;
+const _z = new THREE.Quaternion(), _zz = V(0, 0, 1);
+export function hidup(t, tc, hz, rest, end, qEnd, y, o, { hold = .42, dur = .85, hop = .16, qRest, th = 0, ikut = 1 } = {}) {
+  const a0 = tc + hold / hz, d = dur / hz, a = s5((t - a0) / d), on = t > tc ? 1 : 0, ride = on * ikut * (y - rest[0] * th) * (1 - a), k = 4 * a * (1 - a);
+  o.p = [lerp(rest[0], end[0], a), lerp(rest[1], end[1], Math.pow(a, 1.35)) + ride + hop * k * .6, lerp(rest[2] + on * .012, end[2], Math.pow(a, .85)) + hop * k * .25]; o.q = (o.q || new THREE.Quaternion()); if (qRest) o.q.copy(qRest); else o.q.identity(); o.q.slerp(qEnd, a); if (th) o.q.premultiply(_z.setFromAxisAngle(_zz, -th * on * ikut * (1 - a))); return o;
 }
 // pile: pieces pushed apart like marbles until nothing overlaps, seen from above it is an even heap
 export function tumpuk(n, { r = .1, spread = [.6, .4], seed = 1, layers = 1, floor = 0, loose = 0 } = {}) {
@@ -75,7 +89,7 @@ export const batangPotong = (n, f, o) => { const O = { S: (u, s) => { const c = 
 
 // shallot, halved: flat side on the board, rings around the middle of that flat side, axis along z. front face at s = 0
 export const merahM = () => mat('mrh', () => cel('#FFFFFF', { pat: 'none', spec: .55, rough: .28, sss: .3, extra: `if (vC.b < .5) { vec2 q=vUv*2.-1.; float a=atan(q.y,q.x), r=length(q)*(1.+.012*sin(a*5.)); base=mix(vec3(.93,.88,.92),vec3(.97,.94,.90),smoothstep(.6,.1,r)); float k=fract(r*6.5), w=smoothstep(.10,.16,k)*smoothstep(.34,.28,k)*step(.16,r); base=mix(base,vec3(.70,.44,.66),w*.85); base=mix(base,vec3(.86,.72,.84),.45*smoothstep(.55,1.,r)); base=mix(base,vec3(.93,.92,.78),smoothstep(.17,.10,r)); base=mix(base,vec3(.47,.15,.38),smoothstep(.90,.935,r)); }
-  else { float s=fb(vec2(vUv.x*26.,vUv.y*2.)); base=mix(vec3(.40,.13,.34),vec3(.58,.24,.48),smoothstep(.35,.65,s)); }` }));
+  else { float s=fb(vec2(vUv.x*26.,vUv.y*2.)); base=mix(vec3(.40,.13,.34),vec3(.58,.24,.48),smoothstep(.35,.65,s)); } base*=vIC;` }));
 export function merah(R = .42, len = .95) { const rad = s => R * Math.pow(clamp(1 - Math.pow(clamp((-s + .12) / (len + .12)), 2.3)), .55), arc = u => u < .74 ? [u / .74 * Math.PI, 1] : [0, 0]; const S = (u, s) => { const r = rad(s); if (u < .74) { const a = u / .74 * Math.PI; return [Math.cos(a) * r, Math.sin(a) * r * .98 + .012, s]; } const k = (u - .74) / .26; return [lerp(-r, r, k), .0, s]; };
   return { S, s1: .0, mid: s => [0, rad(s) * .4, s], capC: s => [0, .012, s], face: (u, s) => { const r = rad(s), p = S(u, s); return [p[0] / r, p[1] / r]; }, rad }; }
 
