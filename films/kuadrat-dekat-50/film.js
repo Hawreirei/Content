@@ -55,7 +55,7 @@ function buildTimes() {
     pull: e('v01') + .02, lab: at('v02', 1), dA: at('v02', 5) - .1, dB: at('v02', 6), box: at('v03', 0) - .05, f0: at('v03', 1) - .1, f1: at('v03', 6) - .3, b0: at('v03', 7) - .1, b1: e('v03') + .02, merge: at('v04') - .12, res: at('v04') + .12,
     toTwo: Math.max(e('v04') + .3, at('v05') - .6), twoCard: Math.max(e('v04') + .65, at('v05') - .25), lab2: at('v05', 5) - .1, d2A: at('v05', 6) - .1, d2B: at('v05', 7) + .1, box2: at('v05', 8) - .05, f20: at('v05', 9) - .1, f21: at('v05', 14) - .3, b20: at('v05', 15) - .1, b21: at('v05', 18) - .38, merge2: at('v05', 18) - .12, tRes: at('v05', 18) + .12,
     toWhy: Math.max(e('v05') + .2, at('v06') - .7), sq: at('v06', 4), hun: at('v06', 10), rows: at('v06', 15), cols: at('v06', 18), lost: at('v06', 21) - .1, rest: at('v06', 22) + .3, corner: at('v06', 23), twice: at('v06', 25), back: at('v06', 28), six: at('v06', 29), sum: e('v06') + .15,
-    toTrap: Math.max(e('v06') + 1.1, at('v07') - .55), pill: at('v07') + .1, tq: at('v07', 2), tSix: at('v07', 4), wrong: at('v07', 8) + .3, two: at('v07', 11), zero: at('v07', 13), right: at('v07', 14) + .1, nRes: e('v07') + .1,
+    toTrap: Math.max(e('v06') + 1.1, at('v07') - .55), pill: at('v07') + .1, tq: at('v07', 1), tSix: at('v07', 4), wrong: at('v07', 8) + .3, two: at('v07', 11), zero: at('v07', 13), right: at('v07', 14) + .1, nRes: at('v07', 14) + .4,
     toBonus: Math.max(e('v07') + .1, at('v08') - .6), bonus: at('v08') + .15, from: at('v08', 2), upto: at('v08', 8) + .1, turn: at('v08', 9) - .05, bonusQ: at('v08', 9) + .2, slots: at('v08', 13), send: at('v09'), watch: at('v09', 3),
   };
   T.pull0 = T.pull; T.fix = T.zero; T.toBig = T.toTwo; T.bRes = T.tRes;   // pull0: watermark fades; fix, toBig, bRes: names the draft music uses
@@ -277,6 +277,7 @@ function whyScene(g, t) {
   const [x, y] = P.why; card(g, PAT.why, x, y, .6, t, T.toWhy + .3);
   onCard(g, x, y, .6, t, T.toWhy + .3, () => {
     pill(g, 'w-pill', 'KENAPA 25?', 0, -425, 46);
+    if (t < T.sq) { const a = clamp((T.sq - t) / .15, 0, 1); g.save(); g.globalAlpha *= a; popRich(g, 'w-q', [['25', YEL], [' dari mana?', C.ink]], 0, 40, 120, t, T.toWhy + .55); g.restore(); }   // the question, until the square lands
     const x0 = -378, y0 = -304, D = 520, cw = 96, x1 = x0 + D, y1 = y0 + D, k = popIn(t, T.sq, .26); if (k <= 0) return;
     const r = EASE.io(clamp((t - T.rows) / .4, 0, 1)), c = EASE.io(clamp((t - T.cols) / .4, 0, 1));
     g.save(); g.translate(x0 + D / 2, y0 + D / 2); g.scale(k, k); g.translate(-x0 - D / 2, -y0 - D / 2);

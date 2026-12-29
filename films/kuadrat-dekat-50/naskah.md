@@ -1,6 +1,6 @@
 # 47² dalam 2 detik
 
-Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Rabu 30 Desember 2026, 18.00 WIB. Draf visual 64 detik, kartu jawaban pertama jatuh di detik 13. Tempo santai: jeda satu detik sesudah tiap jawaban.
+Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Rabu 30 Desember 2026, 18.00 WIB. Video 69 detik, kartu jawaban pertama jatuh di detik 15. Tempo santai: jeda satu detik sesudah tiap jawaban.
 
 ## Naskah rekaman
 
@@ -18,6 +18,8 @@ Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Rabu 30 Desember 2026, 18.00 
 
 ## Naskah dan layar
 
+Detik mengikuti draf; di video jadi sedikit lebih lambat.
+
 | Detik | Narasi | Layar |
 |---|---|---|
 | 0–4 | Empat puluh tujuh kuadrat. Bisa jawab dalam dua detik? | Kartu pembuka utuh: TRIK 2 DETIK, 47² = ?, tanpa kalkulator, bisa dalam 2 detik? |
@@ -25,7 +27,7 @@ Trik 2 Detik, jalur Umum, ajakan komentar. Jadwal: Rabu 30 Desember 2026, 18.00 
 | 8–12 | Depannya, dua puluh lima kurang tiga. Belakangnya, tiga kali tiga. | "25 − 3" jatuh ke kotak depan dan membalik jadi 22; "3 × 3" jatuh ke kotak belakang dan membalik jadi 09 |
 | 13–15 | Dua ribu dua ratus sembilan! | Kartu hijau 2.209 |
 | 16–28 | Coba lagi. Lima puluh delapan kuadrat: lebih delapan. Depannya, dua puluh lima tambah delapan. Belakangnya, delapan kali delapan. Tiga ribu tiga ratus enam puluh empat! | 58²: delapan lompatan dari 50 ke 58, label +8; 25 + 8 = 33, 8 × 8 = 64; kartu hijau 3.364 |
-| 29–43 | Kenapa dua puluh lima? Lima puluh kali lima puluh itu dua puluh lima ratusan. Potong tiga baris dan tiga kolom: hilang tiga ratusan. Pojoknya terpotong dua kali, jadi kembalikan sembilan. | Persegi 50 × 50 (tidak sesuai skala) = 25 ratusan. Tiga baris merah 150 dan tiga kolom biru 150: 25 − 3 = 22 ratusan. Pojok 3 × 3 terkena dua warna, lalu kembali: 2.200 + 9 = 2.209 |
+| 29–43 | Kenapa dua puluh lima? Lima puluh kali lima puluh itu dua puluh lima ratusan. Potong tiga baris dan tiga kolom: hilang tiga ratusan. Pojoknya terpotong dua kali, jadi kembalikan sembilan. | "25 dari mana?", lalu persegi 50 × 50 (tidak sesuai skala) = 25 ratusan. Tiga baris merah 150 dan tiga kolom biru 150: 25 − 3 = 22 ratusan. Pojok 3 × 3 terkena dua warna, lalu kembali: 2.200 + 9 = 2.209 |
 | 44–52 | Tapi hati-hati, jangan tulis dua ratus dua puluh sembilan. Belakangnya harus dua angka: nol sembilan! | Kotak 22 dan 9 disilang merah, "dua angka", 9 membalik jadi 09 dan dicentang, kartu hijau 2.209 |
 | 53–59 | Berlaku dari empat puluh satu sampai lima puluh sembilan. Giliranmu: empat puluh enam kuadrat. | Semua angka 41–49 dan 51–59 menyala satu per satu, lalu TANTANGAN: 46² = ? dengan dua kotak kosong |
 | 60–64 | Tulis jawabanmu di komentar! | Balon komentar kosong berkedip, lalu stopwatch 2 detik |
@@ -67,3 +69,7 @@ node films/kuadrat-115/render_draf.mjs RAKITAN KELUARAN --cek   # cek teks
 node films/kuadrat-115/render_draf.mjs RAKITAN KELUARAN
 python3 films/kuadrat-115/suara_draf.py KELUARAN
 ```
+
+## Video jadi
+
+69 detik. Rekaman asli 60 detik, ditambah 7 detik jeda (`vo/jeda.json`), paling lama sesudah jawaban. Musik dan bunyi: `mix.py`. Diunggah manual dari aplikasi Instagram.

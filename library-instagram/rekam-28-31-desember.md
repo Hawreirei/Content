@@ -62,7 +62,7 @@ Tag dalam kurung siku adalah arahan nada, bukan untuk dibaca. Satu tag berlaku s
 [playful] Kirim ke temanmu, suruh jawab dalam dua detik!
 ```
 
-## 5. 47² (Rabu 30 Desember)
+## 5. 47² (sudah direkam, tayang Rabu 30 Desember)
 
 ```
 [curious] Empat puluh tujuh kuadrat. [playful] Bisa jawab dalam dua detik? [pause]
