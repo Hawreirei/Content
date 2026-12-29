@@ -74,7 +74,7 @@ seed(44); fx(14, 0, S.boil(1.18), .24); fx(14, .08, S.pour(.86, .6, .65), .36); 
 seed(45); fx(15, -.02, S.pour(.84, 1.2, 1.1), .46); fx(15, .1, S.drips(.6, 34), .20, .3); fx(15, .30, S.clink(.5), .06, -.2)  # 15 bilas udang
 seed(46)  # 16 gunting cangkang
 for i, t in enumerate((.277, .647)): fx(16, t - .085, S.snip(), .42, .12); fx(16, t - .01, S.crack(), .36, .05)
-seed(47); fx(17, .16, S.squish(1.0) * curve(1.0, (0, .3), (.45, 1), (.85, .3), (1, 0)), .55); fx(17, 1.02, S.plop(420), .14); fx(17, .3, S.drips(.8, 9), .10, .3)  # 17 tarik urat
+seed(47); fx(17, .16, S.squish(1.1) * curve(1.1, (0, .3), (.55, 1), (1.0, .3), (1.1, 0)), .55); fx(17, 1.16, S.plop(420), .14); fx(17, .3, S.drips(.8, 9), .10, .3)  # 17 tarik urat
 seed(48)  # 18 cincang bawang putih
 for i, t in enumerate(potong(18, .16, 2.8)): fx(18, t - .02, S.chop(1.12 - .04 * (i % 2), .42), .56, -.06 + .06 * (i % 3))
 seed(49); fx(19, 0, S.squish(.78), .24)  # 19 aduk mentega
