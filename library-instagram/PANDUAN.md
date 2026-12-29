@@ -143,8 +143,8 @@ Satu video per hari sampai 6 Januari. 27 Desember ada dua video: 115² pukul 05.
 | Senin 28 Des (sudah tayang) | 98 × 97 | Umum | komentar |
 | Selasa 29 Des (sudah tayang) | 16% × 25 | SKD | kirim |
 | Rabu 30 Des | 47² | Umum | komentar |
-| Kamis 31 Des | 36 × 25 | SKD | komentar |
-| Jumat 1 Jan | 1000 − 487 | Umum | kirim |
+| Kamis 31 Des | Cerita: 1 juta atau Rp1 berlipat ganda? | Umum | follow |
+| Jumat 1 Jan | Cerita: Kalender 2027 di kepala | Umum | follow |
 | Sabtu 2 Jan | 18 × 35 | SKD | kirim |
 | Minggu 3 Jan | 104 × 107 | Umum | kirim |
 | Senin 4 Jan | 0,45 atau 4/9? | SKD | komentar |
