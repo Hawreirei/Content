@@ -141,7 +141,7 @@ Satu video per hari sampai 6 Januari. 27 Desember ada dua video: 115² pukul 05.
 | Minggu 27 Des (sudah tayang) | 342 × 11 | Umum | kirim |
 | Senin 28 Des (sudah tayang) | 12,5% × 640 | SKD | komentar |
 | Senin 28 Des (sudah tayang) | 98 × 97 | Umum | komentar |
-| Selasa 29 Des | 16% × 25 | SKD | kirim |
+| Selasa 29 Des (sudah tayang) | 16% × 25 | SKD | kirim |
 | Rabu 30 Des | 47² | Umum | komentar |
 | Kamis 31 Des | 36 × 25 | SKD | komentar |
 | Jumat 1 Jan | 1000 − 487 | Umum | kirim |

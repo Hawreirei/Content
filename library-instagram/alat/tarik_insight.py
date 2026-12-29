@@ -90,19 +90,21 @@ def main():
         da = p.submit(get, ins, metric="engaged_audience_demographics", **demo)
         semua = list(p.map(per_media, media.result()["data"]))
 
-    kat = {k["kode"]: k for k in json.loads((LIB / "data/catatan.json").read_text())["konten"]}
+    cat = json.loads((LIB / "data/catatan.json").read_text())
+    uji = {k["kode"] for k in cat.get("uji", [])}      # video jadwal harian: ikut dicatat, tidak ikut nilai tengah kelompok
+    kat = {k["kode"]: k for k in cat["konten"] + cat.get("uji", [])}
     dur = {k["slug"]: k["durasi"] for k in json.loads((LIB / "data/konten.json").read_text())["konten"]}
     for r in semua:
         if r["kode"] in kat:
             k = kat[r["kode"]]
-            r.update(slug=k["slug"], judul=k["judul"], kelompok=k["kelompok"], durasi=dur[k["slug"]])
+            r.update(slug=k["slug"], judul=k["judul"], kelompok=k["kelompok"], durasi=k["durasi"] if r["kode"] in uji else dur[k["slug"]], uji=r["kode"] in uji)
             r["persen"] = round(r["tonton"] / r["durasi"] * 100, 1)
     masuk = [r for r in semua if r.get("slug")]
     if len(masuk) != len(kat):
         print("Peringatan: ada reel di katalog yang tidak ditemukan di akun.", file=sys.stderr)
     med = lambda L, f: round(st.median(r[f] for r in L), 1)
     kel = {g: {"n": len(L), **{f: med(L, f) for f in ("jangkau", "geser", "persen", "tonton", "sukaR", "kirimR", "simpanR", "ulangR")}}
-           for g in ("trik", "konsep", "cpns") if (L := [r for r in masuk if r["kelompok"] == g])}
+           for g in ("trik", "konsep", "cpns") if (L := [r for r in masuk if r["kelompok"] == g and not r["uji"]])}
 
     # Dicocokkan dengan jam unggah: nilai bertanggal D mencakup D 15.00 WIB sampai D+1 15.00 WIB,
     # walau kolomnya bernama end_time. Hari terakhir belum lengkap, jadi dibuang.
@@ -127,11 +129,12 @@ def main():
                    temuan=temuan, media=semua), keluar.open("w"), ensure_ascii=False, indent=1)
     d = LIB / "data/insight"
     d.mkdir(exist_ok=True)
-    hari = datetime.now(WIB).date().isoformat()
+    sekarang = datetime.now(WIB)
+    hari = sekarang.date().isoformat()
     for r in masuk:
-        (d / f"{r['slug']}.json").write_text(json.dumps(dict(
+        (d / f"{'baru-' if r['uji'] else ''}{r['slug']}.json").write_text(json.dumps(dict(
             judul=r["judul"], kelompok=r["kelompok"], durasi=r["durasi"], tgl=r["terbit"][:10],
-            riwayat=[dict(tgl=hari, **{k: r[k] for k in ("tayang", "jangkau", "suka", "komen", "kirim", "simpan", "tonton")})]), ensure_ascii=False))
+            riwayat=[dict(tgl=hari, umur=round((sekarang - datetime.fromisoformat(r["terbit"])).total_seconds() / 3600, 1), **{k: r[k] for k in ("tayang", "jangkau", "suka", "komen", "kirim", "simpan", "tonton")})]), ensure_ascii=False))
     print(json.dumps(kel, ensure_ascii=False, indent=1))
     print(f"{len(semua)} postingan, {len(masuk)} cocok dengan katalog, {a['followers_count']} pengikut")
 

@@ -74,7 +74,8 @@ t = G["trik"]
 ring["uji"] = dict(n=len(t), durasi=round(spearman([d["durasi"] for d in t], [d["tayang"] for d in t]), 2),
                    jawab=round(spearman([d["jawab"] for d in t], [d["tayang"] for d in t]), 2))
 pan = json.loads((LIB / "data/panduan.json").read_text())
-hasil = json.dumps(dict(ringkasan=ring, konten=out, panduan=pan), ensure_ascii=False, indent=1)
+# "uji" = video jadwal harian. Dipisah, supaya angka beberapa hari tidak bercampur dengan statistik 21 reel lama.
+hasil = json.dumps(dict(ringkasan=ring, konten=out, uji=cat.get("uji", []), panduan=pan), ensure_ascii=False, indent=1)
 (LIB / "data/konten.json").write_text(hasil)
 (LIB / "web/konten.json").write_text(hasil)
 

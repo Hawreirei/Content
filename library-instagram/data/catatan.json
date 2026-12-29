@@ -65,5 +65,12 @@
   {"slug":"perpus-kpk","judul":"Ani dan Budi ke perpustakaan","label":"KELIPATAN","kelompok":"konsep","tayang":2819,"kode":"DgDPVX0C8yq","terbit":"2026-11-22T23:32:09+07:00","selesai":null,"cara":2,"jawab":4,"kunci":"Tanggal 13",
    "kuat":"Jebakan tanggal 13, bukan 12, bagus untuk komentar.",
    "perbaiki":"Kartu hook penuh teks dan soalnya terasa seperti PR. Pakai ulang untuk carousel guru."}
+ ],
+ "uji": [
+  {"slug":"kuadrat-115","judul":"115²","kelompok":"trik","kode":"DhbZgGUuETf","terbit":"2026-12-27T05:13:55+07:00","durasi":49.3},
+  {"slug":"kali-11-panjang","judul":"342 × 11","kelompok":"trik","kode":"DhcjTJBg4u3","terbit":"2026-12-27T18:01:16+07:00","durasi":64.3},
+  {"slug":"persen-seperdelapan","judul":"12,5% × 640","kelompok":"trik","kode":"Dhd_lqDi30e","terbit":"2026-12-28T05:27:38+07:00","durasi":61},
+  {"slug":"kali-dekat-100","judul":"98 × 97","kelompok":"trik","kode":"DhfX_T5CDsK","terbit":"2026-12-28T18:19:48+07:00","durasi":68.2},
+  {"slug":"persen-ditukar","judul":"16% × 25","kelompok":"trik","kode":"DhhQ1HJCmgg","terbit":"2026-12-29T12:15:18+07:00","durasi":66.2}
  ]
 }

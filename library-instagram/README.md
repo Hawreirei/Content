@@ -33,8 +33,8 @@ Katalog dan analisis reel @hawreirei. Versi yang enak dibaca di ponsel ada di ha
 
 ## Memperbarui
 
-1. Ubah `tayang` di `data/catatan.json`, atau tambahkan entri baru di urutan paling atas dengan `slug` = nama folder di `films/`.
-2. Untuk video baru, tambahkan jumlah kata di layar pertama ke `data/layar-pertama.json` dan gambar `web/img/<slug>.jpg` (420 × 560, potongan 3:4 dari frame pertama).
+1. Ubah `tayang` di `data/catatan.json`, atau tambahkan entri baru di urutan paling atas dengan `slug` = nama folder di `films/`. Video jadwal harian dicatat terpisah di bagian `uji` pada `data/catatan.json` (slug, judul, kelompok, kode, terbit, durasi) dan hanya butuh gambar `web/img/<slug>.jpg`. Angkanya tersimpan di halaman sebagai `angka/baru-<slug>` dan tidak ikut nilai tengah kelompok.
+2. Untuk video baru di `konten`, tambahkan jumlah kata di layar pertama ke `data/layar-pertama.json` dan gambar `web/img/<slug>.jpg` (420 × 560, potongan 3:4 dari frame pertama).
 3. Jalankan `python3 library-instagram/alat/bangun.py`.
 
 Untuk menarik Insights, jalankan sesi di environment "Content", yang menyimpan token untuk `graph.facebook.com` sebagai network secret, lalu:
