@@ -1,6 +1,6 @@
 # Naskah rekaman 27–30 Desember
 
-Empat naskah untuk satu kali rekam. Simpan satu mp3 per naskah.
+Simpan satu mp3 per naskah.
 
 Bicaralah santai, seperti menjelaskan ke satu anak di depanmu. Ambil napas di setiap baris baru, dan diam satu detik sesudah menyebut jawaban.
 
@@ -21,7 +21,7 @@ Tag dalam kurung siku adalah arahan nada, bukan untuk dibaca. Satu tag berlaku s
 [warmly] Kirim ke temanmu, suruh jawab dalam dua detik!
 ```
 
-## 2. 12,5% × 640 (Senin 28 Desember)
+## 2. 12,5% × 640 (sudah tayang Senin 28 Desember)
 
 ```
 [curious] Dua belas koma lima persen dari enam ratus empat puluh. [playful] Bisa jawab dalam dua detik? [pause]
@@ -34,7 +34,7 @@ Tag dalam kurung siku adalah arahan nada, bukan untuk dibaca. Satu tag berlaku s
 [warmly] Tulis jawabanmu di komentar!
 ```
 
-## 3. 98 × 97 (Selasa 29 Desember)
+## 3. 98 × 97 (sudah tayang Senin 28 Desember)
 
 ```
 [curious] Sembilan puluh delapan kali sembilan puluh tujuh. [playful] Bisa jawab dalam dua detik? [pause]
@@ -48,7 +48,7 @@ Tag dalam kurung siku adalah arahan nada, bukan untuk dibaca. Satu tag berlaku s
 [warmly] Tulis jawabanmu di komentar!
 ```
 
-## 4. 16% × 25 (Selasa 29 Desember)
+## 4. 16% × 25 (sudah direkam, tayang Selasa 29 Desember)
 
 ```
 [curious] Enam belas persen dari dua puluh lima. [playful] Bisa jawab dalam dua detik? [pause]
@@ -60,4 +60,18 @@ Tag dalam kurung siku adalah arahan nada, bukan untuk dibaca. Satu tag berlaku s
 [serious] Tapi hati-hati. [slowly] Tukar hanya kalau jadi lebih mudah: cari dua puluh lima, lima puluh, atau tujuh puluh lima. [pause]
 [confident] Ini berguna untuk TIU. [curious] Giliranmu: [slowly] dua belas persen dari tujuh puluh lima. [pause]
 [playful] Kirim ke temanmu, suruh jawab dalam dua detik!
+```
+
+## 5. 47² (Rabu 30 Desember)
+
+```
+[curious] Empat puluh tujuh kuadrat. [playful] Bisa jawab dalam dua detik? [pause]
+[confident] [slowly] Lihat jaraknya ke lima puluh: kurang tiga. [pause]
+[confident] [slowly] Depannya, dua puluh lima kurang tiga. [pause] Belakangnya, tiga kali tiga. [pause]
+[excited] Dua ribu dua ratus sembilan! [pause]
+[playful] Coba lagi. Lima puluh delapan kuadrat: [slowly] lebih delapan. [pause] [confident] Depannya, dua puluh lima tambah delapan. [pause] Belakangnya, delapan kali delapan. [pause] [excited] Tiga ribu tiga ratus enam puluh empat! [pause]
+[curious] Kenapa dua puluh lima? [warmly] [slowly] Lima puluh kali lima puluh itu dua puluh lima ratusan. [pause] Potong tiga baris dan tiga kolom: hilang tiga ratusan. [pause] [curious] Pojoknya terpotong dua kali, [warmly] jadi kembalikan sembilan. [pause]
+[serious] Tapi hati-hati, [slowly] jangan tulis dua ratus dua puluh sembilan. [pause] [confident] Belakangnya harus dua angka: nol sembilan! [pause]
+[excited] Berlaku dari empat puluh satu sampai lima puluh sembilan. [pause] [curious] Giliranmu: [slowly] empat puluh enam kuadrat. [pause]
+[warmly] Tulis jawabanmu di komentar!
 ```

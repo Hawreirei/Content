@@ -174,7 +174,7 @@ Semua hasil hitung sudah diperiksa.
 | 342 × 11 | Umum | Angka ujung tetap, tengahnya jumlah tetangga: 3 \| 3+4 \| 4+2 \| 2. | 3.762 | Lupa menyimpan saat jumlahnya 10 atau lebih. | 528 × 11 | 5.808 | 43 × 11 (139 ribu) |
 | 12,5% × 640 | SKD | 12,5% = 1/8, jadi bagi delapan. | 80 | Dibagi empat, padahal itu 25%. | 37,5% × 240 | 90 | Desimal + Trik 2 Detik |
 | 98 × 97 | Umum | Kurang 2 dan kurang 3 dari 100. Depan: 98 − 3 = 95. Belakang: 2 × 3 = 06. | 9.506 | Menulis 956. Bagian belakang harus dua angka. | 96 × 97 | 9.312 | 73 × 77 (49,6 ribu) |
-| 47² | Umum | Kurang 3 dari 50. Depan: 25 − 3 = 22. Belakang: 3² = 09. | 2.209 | Menulis 229. | 46² | 2.116 | 35² (24,6 ribu) |
+| 47² | Umum | Kurang 3 dari 50. Depan: 25 − 3 = 22. Belakang: 3 × 3 = 09. Berlaku dari 41 sampai 59. | 2.209 | Menulis 229. Bagian belakang harus dua angka. | 46² | 2.116 | 35² (24,6 ribu) |
 | 26 × 36 dan 24 × 39: sama? | SKD | Coret 13 di 26 dan 39: 2 × 36 dan 24 × 3, sama-sama 72. | Sama (936) | Langsung menghitung keduanya. | 22 × 15 dan 33 × 10 | Sama (330) | Pasangan sama |
 | 36 × 25 | SKD | Bagi empat, lalu kali seratus. | 900 | 37 × 25: sisa satu berarti tambah 25, jadi 925. | 84 × 25 | 2.100 | 4628 × 5 (17 ribu) |
 | 1000 − 487 | Umum | Semua dari 9, yang terakhir dari 10. | 513 | Memakai 10 untuk semua angka. | 1000 − 268 | 732 | Trik baru |

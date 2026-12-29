@@ -2416,9 +2416,9 @@
     "soal": "47²",
     "jalur": "Umum",
     "dari": "35² (24,6 ribu)",
-    "trik": "Kurang 3 dari 50. Depan: 25 − 3 = 22. Belakang: 3² = 09.",
+    "trik": "Kurang 3 dari 50. Depan: 25 − 3 = 22. Belakang: 3 × 3 = 09. Berlaku dari 41 sampai 59.",
     "jawab": "2.209",
-    "jebakan": "Menulis 229.",
+    "jebakan": "Menulis 229. Bagian belakang harus dua angka.",
     "tantangan": "46²",
     "kunci": "2.116"
    },
