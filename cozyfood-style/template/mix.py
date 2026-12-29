@@ -79,12 +79,12 @@ seed(48)  # 18 cincang bawang putih
 for i, t in enumerate(potong(18, .16, 2.8)): fx(18, t - .02, S.chop(1.12 - .04 * (i % 2), .42), .56, -.06 + .06 * (i % 3))
 seed(49); fx(19, 0, S.squish(.78), .24)  # 19 aduk mentega
 for i, t in enumerate((.10, .30, .52, .70)): fx(19, t, S.clink(.86 + .05 * (i % 3)), .15, .3 * (-1) ** i); fx(19, t - .05, S.scrape(.16, 700, 3600), .09)
-seed(50)  # 20 oles mentega: tiga sapuan
-for i, (a, d) in enumerate(((.02, .44), (.58, .38), (1.08, .40))): fx(20, a, S.swish(d, 700, 4200), .30, (0, -.3, .3)[i]); fx(20, a + .04, S.squish(d), .24, (0, -.3, .3)[i])
+seed(50)  # 20 oles mentega: dua sapuan panjang
+for i, (a, d) in enumerate(((.02, .52), (.90, .46))): fx(20, a, S.swish(d, 700, 4200), .28, (0, .3)[i]); fx(20, a + .04, S.squish(d), .24, (0, .3)[i])
 seed(51)  # 21–24 panggangan: satu bara menyambung, desis naik turun
 g0 = at(21); gd = at(25) - g0; d1 = at(22) - g0; d2 = at(23) - g0; d3 = at(24) - g0
 M.put("fx", g0 - .02, S.fire(gd + .10), .30); M.put("fx", g0 - .02, S.sizzle(gd + .06, curve(gd + .06, (0, .40), (.08, .45), (.16, 1), (.45, .55), (.62, .55), (.72, 1), (1.0, .60), (d1 + .3, .42), (d2, .50), (d2 + .20, .95), (d2 + .55, .7), (d3 + .2, .62), (gd, .55), (gd + .06, 0))), .44)
-fx(21, .09, S.clink(.35), .10, -.1); fx(21, .16, S.tongs(), .20, -.2); fx(21, .65, S.clink(.38), .10, .1); fx(21, .74, S.tongs(), .20, .3); fx(23, .14, S.swish(.40, 700, 4200), .20)
+fx(21, .09, S.clink(.35), .10, -.1); fx(21, .16, S.tongs(), .20, -.2); fx(21, .65, S.clink(.38), .10, .1); fx(21, .74, S.tongs(), .20, .3); [fx(22, t, S.swish(.42, 700, 4200), .16, -.3 + .2 * i) for i, t in enumerate((.16, .70))]; fx(23, .14, S.swish(.40, 700, 4200), .20)
 seed(52)  # 25 ditata di piring
 for i, t in enumerate((.36, .94)): fx(25, t + .02, S.clink(.62 + .04 * i), .20, .15 - .12 * i); fx(25, t + .01, S.knock(1.3), .20); fx(25, t + .10, S.tongs(), .16, -.2)
 seed(53)  # 26 tutup kendi dibuka, uap keluar
