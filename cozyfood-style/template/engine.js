@@ -86,7 +86,7 @@ export const PAT = {
   delft: `base = vec3(.86,.89,.88); float v = vUv.y; vec2 q = vec2(fract(vUv.x*7.)-.5,(v-.62)*4.2); float r = length(q*vec2(1.15,1.));
     float m = max(ln(r-.40,.045), max(ln(r-.25,.035), smoothstep(.12,.105,length(q)))); float pt = abs(fract(vUv.x*7.+.5)-.5); float p = max(ln(pt*1.5-.16-.4*abs(q.y),.028), ln(pt*1.5-.05-.3*abs(q.y),.022));
     m = max(m, p*step(abs(q.y),.46)); m = max(m, ln(v-.93,.022)); m = max(m, ln(v-.36,.018)); m = max(m, ln(v-.40,.006)); base = mix(base, vec3(.10,.20,.36), m*step(.3,v)*(.86+.3*fb(vUv*vec2(60.,12.))));`,
-  coal: `float n = fb(vLP*1.9+vC.g*9.); float c = fb(vLP*1.7+vec3(0.,uTime*.22,0.)+vC.g*9.+vPd*1.7); base = mix(vec3(.075,.070,.075), vec3(.36,.345,.335), smoothstep(.36,.66,n)*smoothstep(-.3,.7,N.y)); base *= .74+.5*fb(vLP*7.);
+  coal: `float n = fb(vLP*1.9+vC.g*9.); float c = fb(vLP*1.7+vec3(0.,uTime*.22,0.)+vC.g*9.+vPd*1.7); base = mix(vec3(.10,.095,.10), vec3(.58,.56,.55), smoothstep(.34,.60,n)*smoothstep(-.35,.5,N.y)); base *= .74+.5*fb(vLP*7.);
     float e = smoothstep(.50,.66,c)*smoothstep(.70,-.30,N.y+.5*n3(vLP*2.)-.2)*uP.x; base = mix(base, vec3(1.,.26,.04), e); base = mix(base, vec3(1.,.60,.18), smoothstep(.62,.76,c)*e); glow = e*(.75+.25*sin(uTime*3.+vPd*2.));`,
   log: `float hot = smoothstep(uP.x,uP.y,vLP.x+.30*(fb(vLP*6.)-.5)); base = mix(base, vec3(.05,.04,.04)*(.7+hgt), hot); float ck = smoothstep(.50,.34,hgt); float em = smoothstep(uP.x-.05,uP.y+.1,vLP.x+.2*(fb(vLP*4.)-.5))*smoothstep(.42,.62,fb(vLP*7.+vec3(uTime*.35,0.,0.))+.25*ck);
     base = mix(base, mix(vec3(1.,.26,.04),vec3(1.,.62,.18),ck), em); glow = em;`,
@@ -360,7 +360,7 @@ void main(){ vec2 h=tx*.5; vec3 c=(texture(t,vUv+vec2(-h.x,-h.y)).rgb+texture(t,
   c*=.982+.036*n2(gl_FragCoord.xy*.45); c+=(h1(gl_FragCoord.xy)-.5)/255.;                                                              // paper tooth: fixed to the sheet
   o=vec4(c*fade,1.); }`;
 
-const DEF = { lut: 'day', expo: 1, vig: .34, bloom: .85, focus: null, dof: [5, 9, .30], haze: [11, .045, .16], hazeC: '#B4D8CE', shafts: .045, shaftY: 1.2, smoke: .012, sunC: '#FFE9B8', dap: 0, box: 3.6, look: [0, 0, 0] };
+const DEF = { lut: 'day', expo: 1, vig: .34, bloom: .85, focus: null, dof: [5, 9, .20], haze: [11, .045, .09], hazeC: '#B4D8CE', shafts: .045, shaftY: 1.2, smoke: .012, sunC: '#FFE9B8', dap: 0, box: 3.6, look: [0, 0, 0] };
 export function makeWorld(canvas, { ss = 1.5 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.autoClear = false;
