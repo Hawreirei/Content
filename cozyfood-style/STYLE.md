@@ -160,6 +160,9 @@ Yang sudah ada untuk dipakai lagi:
 - Benda transparan wajib `alpha`/`raw`, kalau tidak tinta di belakangnya tembus.
 - Tidak ada GPU di sini: ±2 dtk per frame pada `ss` 1,5 dengan 4 proses, jadi 30 dtk film pada 60 fps ≈ 1 jam. Pratinjau: `--fps 15 --ss 1`, ≈ 10 menit. Periksa still pada `--ss 1` dulu.
 - Render yang terputus dilanjutkan dari frame terakhir. **Setelah mengubah kode, pakai `--clean`**, atau frame lama ikut terpakai.
+- Yang berubah hanya beberapa adegan? Hapus frame adegan itu saja dari `out/frames`, lalu render tanpa `--clean`.
+- Gambar diam per adegan tidak cukup. Sejajarkan ±7 momen per adegan dengan acuan: benda yang hilang atau muncul mendadak hanya terlihat di urutannya. Benda yang masuk harus mulai dari luar layar, dan yang diganti harus tenggelam dulu di balik benda lain.
+- Alat yang lewat dekat benda terang (kuas di atas mentega) jangan menjatuhkan bayangan; warnanya terbaca sebagai kotoran.
 
 ## Riwayat versi
 
