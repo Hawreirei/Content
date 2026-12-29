@@ -1,4 +1,4 @@
-# Gaya Cozyfood — animasi masak yang hangat (v2)
+# Gaya Cozyfood — animasi masak yang hangat (v3)
 
 Adegan masak pendek di dapur kayu tepi kolam: bahan segar, api, uap, tangan yang bekerja. Tampilannya seperti **sel anime di atas latar cat gouache**, tetapi setiap benda adalah model 3D yang dihitung kode. Karena itu bentuk, warna, dan jumlah benda tetap sama dari frame ke frame.
 
@@ -22,11 +22,11 @@ bayangan matahari 2048² → tampak cermin untuk pantulan → warna + normal + k
 |---|---|---|
 | Bayangan | 3 nada dengan goyangan kuas, ditambah celah gelap di antara benda | `FRAG`, `AO` |
 | Tinta | 1,12 px; warna = gelapnya permukaan itu sendiri + `#1A110E` | `COMP` |
-| Kabur jarak | mulai 2,6 satuan dari titik fokus, penuh di 11, paling banyak 0,34 | `dof` |
-| Kabut | mulai 11 satuan, 0,045 per satuan, paling banyak 0,24, `#B4D8CE` | `haze` |
+| Kabur jarak | mulai 5 satuan dari titik fokus, penuh di 9, paling banyak 0,20 | `dof` |
+| Kabut | mulai 11 satuan, 0,045 per satuan, paling banyak 0,09, `#B4D8CE` | `haze` |
 | Bercak daun | `dap` 0,24 dapur · 0,14 dekat · 0,20 api. Lebih dari 0,3 membuat makanan kusam | `LIGHT` |
 | Vinyet | 0,34 | `vig` |
-| Render | 1080×1920, 30 fps, `ss` 1,5 lalu diperkecil | `render.mjs` |
+| Render | 1080×1920, 60 fps, `ss` 1,5 lalu diperkecil | `render.mjs` |
 
 ### Enam teknik inti
 
@@ -66,9 +66,9 @@ Dunia dingin, makanan hangat: mata langsung jatuh ke makanan.
 
 - **Panjang 0,55–1,5 dtk, rata-rata ±1 dtk.** Satu adegan = satu perbuatan yang selesai: jatuh, potong, tuang, balik.
 - **Perbuatan sudah berjalan di frame pertama.** Jangan menunggu tangan masuk.
-- **Kamera nyaris diam**: maju 2–5 % selama adegan, tidak bergoyang. Potongan keras, tanpa transisi.
+- **Kamera nyaris diam**: maju paling banyak 2 % selama adegan, tidak bergoyang. Potongan keras, tanpa transisi.
 - **Sudut**: 40–50° dari atas untuk panci, piring, dan talenan; 15–25° untuk panggangan supaya apinya kelihatan. FOV 36–37.
-- **Kolam selalu mengintip** di atas bingkai (15–35 % tinggi), kecuali saat makanan memenuhi layar. Tepi seberang jauh dan tipis (`bank` z −13 sampai −14,6 untuk sudut rendah); kalau rumputnya mengisi latar, tepinya terlalu dekat.
+- **Kolam selalu mengintip** di atas bingkai (15–35 % tinggi), kecuali saat makanan memenuhi layar. Tepi seberang jauh dan tipis (`bank` z −12 sampai −14, skala 0,56–0,66); kalau rumputnya mengisi latar, tepinya terlalu dekat.
 - **9:16 itu sempit.** Pada jarak 7 satuan hanya ±2,6 satuan yang muat. Tiga udang butuh jarak antar-udang ≤ 0,75.
 - **Semua benda panjang diletakkan diagonal**: papan dek, talenan, udang, panggangan, piring. Mendatar atau tegak lurus terlihat kaku.
 - **Kendi**: bibirnya selebar bingkai, tungku hanya sepertiga bawah, dek di kanan atas, batu beriak di kiri atas.
@@ -78,11 +78,24 @@ Dunia dingin, makanan hangat: mata langsung jatuh ke makanan.
 ## Gerak
 
 - **Jatuh** memakai `hop` (percepatan gravitasi), 0,15–0,3 dtk, lalu ayunan kecil yang padam.
-- **Pisau** memakai `chop(t, hz, ph)`: 2,5 Hz untuk batang, 3–3,6 Hz untuk bawang. Bilah berhenti 10 % ketukan di talenan; di situlah bunyinya.
+- **Semua perpindahan** memakai `C.ease(t, a, b)` atau `keys5` (*smootherstep*): kecepatan **dan** percepatan nol di kedua ujung. Kurva lain terlihat patah.
+- **Pisau** memakai `irama({ t0, hz, z0, th, lift })` + `pisau()`: 2,55 Hz untuk batang, 2,8 Hz untuk bawang. Ujung bilah tetap di papan, tumitnya yang mengayun. Pisau menyentuh papan pada `t0 + k/hz`; `mix.py` memakai angka yang sama untuk bunyinya.
 - **Air** (`stream`) keluar dari bibir wadah, menyempit saat jatuh, dan berakhir di buih datar + butiran (`splash`). Kuah kental memakai `strands` kecil (1,8); kalau besar, terlihat seperti sisir.
 - **Benda tenggelam** benar-benar di bawah permukaan: cairan membiaskan dan menggelapkannya menurut kedalaman.
 - **Uap** pelan, tepi lembut, menutupi garis di belakangnya.
 - **Antena udang** berayun kecil lewat `sway(t, k)`, tidak pernah berganti jumlah.
+
+## Memotong: utuh → potongan → detail
+
+Semua ada di `potong.js`. Urutannya selalu begini, jangan dibalik:
+
+1. **Utuh.** Bahan didefinisikan sekali: `S(u, s)` (permukaan), `mid(s)` (sumbu), `face(u)` (koordinat penampang). Sumbunya searah z.
+2. **Potongan.** `irisan(O, a, b)` mengambil bagian `a..b` dari permukaan yang sama dan menutup kedua mukanya. `bulat` melembutkan tepinya. Kalau semua irisan dikembalikan ke tempatnya, bendanya utuh lagi.
+3. **Detail.** Cincin, serat, dan biji digambar di muka potong memakai koordinat penampang, jadi nyambung dari irisan ke irisan.
+4. **Bidang pisau = bidang potong.** Pisau, benda, dan irisan ditaruh di satu grup "meja potong" (`RAJANG`, `YAW`). Potongan ke-k ada di z = `z0 − k·th`; muka potong menghadap penonton.
+5. **Hidup satu irisan** dihitung `hidup()`: diam → ikut bilah → lepas → tumpukan, satu kurva tanpa lompatan. Tempat di tumpukan dihitung `tumpuk()` supaya tidak saling tembus.
+
+Cek hasilnya di `node render.mjs . --film aset --at 0.5,1.5,2.5,3.5,4.5,5.5`: tiap bahan tampil utuh, teriris rapat, dan terurai.
 
 ## Suara
 
@@ -101,7 +114,7 @@ cd films/<slug>
 # tulis ulang adegan di film.js, lalu lembar suaranya di mix.py
 node render.mjs . --at 0.5,1.4,2.2 --ss 1 --sheet cek   # still → out/cek.jpg
 sh selesai.sh                                            # render + musik → out/final.mp4
-python3 tools/cek.py .                                   # cari benda yang loncat → out/loncat.jpg
+python3 tools/cek.py . 60                                # cari benda yang loncat → out/loncat.jpg
 ```
 
 Satu adegan adalah satu `add(panjang, () => ({ scene, cam, tick }))`:
@@ -119,6 +132,8 @@ Yang sudah ada untuk dipakai lagi:
 | Berkas | Isi |
 |---|---|
 | `props.js` | kendi, tutup, tungku, arang, kayu bakar, panggangan, wajan, baskom, tampah, keranjang, mangkuk, baki, talenan, pisau, sendok, sendok kuah, kuas, penjepit, gunting, botol, wastafel |
+| `potong.js` | pisau, irama, irisan, tumpukan, batang, bawang merah, bawang putih, cabai |
+| `sayur.js` | sawi utuh dan terpotong, daun, tangkai, kembang |
 | `food.js` | kuah + air, sawi, daun, batang, bawang merah, bawang putih, cabai, lada, daging cincang, udang galah (mentah → matang → gosong), mentega |
 | `hand.js` | tangan kiri/kanan dengan 6 genggaman; `hold()` meletakkan tangan di satu titik, `gripRod()` melingkarkannya di gagang |
 | `set.js` | kolam, tepi seberang + gubuk + pisang, dek, bambu, bangku, tanaman dekat |
@@ -131,7 +146,7 @@ Yang sudah ada untuk dipakai lagi:
 ## Jebakan
 
 - Jangan memunculkan benda dengan `visible` saat ia ada di bingkai. Bawa masuk dari luar layar, naikkan dari bawah kuah, atau tenggelamkan. `cek.py` menandai pasangan frame terburuk; pisau dan kuas yang cepat memang ikut tertandai, jadi lihat gambarnya.
-- Bilah jatuh **di antara** sisa bahan dan irisannya. Bahan yang diiris punya bidang potong (`userData.clip`) dan irisannya jatuh ke arah kamera.
+- Bilah jatuh **di antara** sisa bahan dan irisannya, dan irisannya jatuh ke arah kamera. Irisan yang ikut naik terlalu tinggi terlihat seperti dua keping; kecilkan `ikut`.
 - Lebar garis di shader (`smoothstep(tebal, tipis, jarak)`) jangan sampai `tebal` lebih kecil dari `tipis`. Hasilnya terbalik: seluruh permukaan memutih, lalu hilang mendadak satu frame kemudian. Ini pernah terjadi pada riak kolam; `cek.py` yang menemukannya.
 - Benda yang muncul bertahap (`grow`, `clip`) tetap menjatuhkan bayangan penuh. Matikan `castShadow` pada bagian itu; kalau tidak, permukaan di bawahnya mendadak gelap (adegan 5 dan 20).
 - Api berada di lintasan partikel dan bisa menembus kendi. Tinggi lidah api di bawah kendi ≤ 0,45.
@@ -143,10 +158,11 @@ Yang sudah ada untuk dipakai lagi:
 - Bayangan bawaan three.js berbintik. Pakai bayangan mesin ini.
 - Daun, bilah, dan kertas tipis butuh `DoubleSide`.
 - Benda transparan wajib `alpha`/`raw`, kalau tidak tinta di belakangnya tembus.
-- Tidak ada GPU di sini: ±1,3 dtk per frame pada `ss` 1,5 dengan 4 proses, jadi 30 dtk film ≈ 20 menit. Periksa still pada `--ss 1` dulu.
+- Tidak ada GPU di sini: ±2 dtk per frame pada `ss` 1,5 dengan 4 proses, jadi 30 dtk film pada 60 fps ≈ 1 jam. Pratinjau: `--fps 15 --ss 1`, ≈ 10 menit. Periksa still pada `--ss 1` dulu.
 - Render yang terputus dilanjutkan dari frame terakhir. **Setelah mengubah kode, pakai `--clean`**, atau frame lama ikut terpakai.
 
 ## Riwayat versi
 
+- **v3**: bahan dibuat utuh lalu diiris dari bentuk yang sama, pisau mengayun, semua gerak *smootherstep*, 60 fps, 30 adegan disusun ulang mendekati acuan. Daftar kekurangannya ada di `notes/v3.md`.
 - **v2**: mesin baru (instancing, PBR, pantulan datar, pendar terpilih, cahaya volumetrik, LUT), semua benda dimodel ulang, 30 adegan disusun ulang. Alasannya ada di `notes/v2.md`.
 - **v1**: film "Udang galah mentega bawang + sup sawi daging", 30 adegan, 29,6 dtk.
