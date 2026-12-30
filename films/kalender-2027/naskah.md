@@ -1,6 +1,6 @@
 # Budi janji traktir (kalender 2027)
 
-Cerita Ani dan Budi, jadwal Jumat 1 Januari 2027. Pola: tantangan → tidak percaya → terbukti dua kali → rahasia → janji → tertipu → ajakan follow.
+Cerita Ani dan Budi, jadwal Jumat 1 Januari 2027. Draf ±92 detik. Pola: tantangan → tidak percaya → terbukti dua kali → rahasia → janji → tertipu → ajakan follow.
 
 ## Naskah siap rekam
 
