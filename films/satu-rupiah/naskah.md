@@ -5,22 +5,37 @@ Cerita Ani dan Budi. Pola: masalah → diremehkan → menunggu → menyalip → 
 ## Naskah siap rekam
 
 ```
-[curious] Pilih mana? Satu juta tiap hari... atau satu rupiah, tapi berlipat ganda tiap hari?
-[excited] Budi langsung ambil satu juta. [pause] [calm] Ani... pilih satu rupiah.
-[laughs] Budi sampai ketawa. "Satu rupiah, Ni? Serius?"
-[slowly] Hari pertama. Budi, satu juta. Ani... satu rupiah.
-Hari kedua, jadi dua rupiah. Hari ketiga, empat. Hari keempat... delapan rupiah. [sad] Mau beli permen... [sighs] belum bisa.
-[sad] Hari ketujuh. Enam puluh empat rupiah. Beli permen? [pause] Masih belum bisa.
-[playful] Hari kesepuluh. Lima ratus dua belas rupiah. [excited] Akhirnya cukup! [pause] [calm] Tapi... Ani nggak jadi beli. [playful] Mau nonton konser, katanya.
-[laughs] Budi? Sudah sepuluh juta.
-[teasing] Hari kedua puluh. Budi dua puluh juta, Ani baru lima ratus ribu. "Masih yakin, Ni?" [pause] [calm] Ani cuma senyum.
-[whispers] Lalu... hari kedua puluh enam. [pause] [surprised] Ani menyalip! Tiga puluh tiga juta!
-[dramatic] Hari ketiga puluh. Budi... tiga puluh juta. [pause] Ani... [long pause]
-[surprised] lima ratus tiga puluh enam juta rupiah!
-[curious] Kok bisa? [warmly] Berlipat ganda sepuluh kali itu kira-kira dikali seribu. Hari kesebelas, seribu. Hari kedua puluh satu, sejuta. Hari ketiga puluh satu, semiliar. [playful] Sehari sebelumnya... separuhnya. [excited] Lima ratus juta lebih!
-[deadpan] Budi baru sadar. [pause] Pantas saja kemarin Ani mengajak teman-temannya nonton konser K-Pop.
-[sad] Budi... nggak diajak.
-[playful] Follow, besok ada cerita Budi lagi!
+[curious] Pilih mana? [pause] Satu juta tiap hari... [mischievously] atau satu rupiah, tapi berlipat ganda tiap hari?
+
+[excited] Budi langsung ambil satu juta! [pause] [calm] Ani... [softly] pilih satu rupiah.
+
+[laughs] Budi sampai ketawa. [teasing] "Satu rupiah, Ni? [laughs] Serius?"
+
+[slowly] Hari pertama. [proudly] Budi, satu juta! [pause] [deadpan] Ani... satu rupiah.
+
+[calm] Hari kedua, jadi dua rupiah. Hari ketiga, empat. [slowly] Hari keempat... delapan rupiah. [hopeful] Mau beli permen... [sighs] [sad] belum bisa.
+
+[slowly] Hari ketujuh. Enam puluh empat rupiah. [hopeful] Beli permen? [pause] [sad] Masih belum bisa.
+
+[playful] Hari kesepuluh. Lima ratus dua belas rupiah. [excited] Akhirnya CUKUP! [pause] [calm] Tapi... Ani nggak jadi beli. [mischievously] Mau nonton konser, katanya.
+
+[curious] Budi? [proudly] Sudah sepuluh juta!
+
+[calm] Hari kedua puluh. Budi dua puluh juta, Ani baru lima ratus ribu. [teasing] "Masih yakin, Ni?" [long pause] [softly] Ani cuma senyum.
+
+[whispers] Lalu... hari kedua puluh enam. [pause] [gasps] [surprised] Ani MENYALIP! [excited] Tiga puluh tiga juta!
+
+[dramatic] Hari ketiga puluh. [slowly] Budi... tiga puluh juta. [pause] [whispers] Ani... [long pause]
+
+[amazed] LIMA RATUS tiga puluh enam juta rupiah!
+
+[curious] Kok bisa? [pause] [warmly] Berlipat ganda sepuluh kali itu kira-kira dikali seribu. [calm] Hari kesebelas, seribu. [excited] Hari kedua puluh satu, sejuta. [amazed] Hari ketiga puluh satu, semiliar. [pause] [playful] Sehari sebelumnya... separuhnya. [excited] Lima ratus juta lebih!
+
+[deadpan] Budi baru sadar. [long pause] [mischievously] Pantas saja kemarin Ani mengajak teman-temannya nonton konser K-Pop!
+
+[sad] Budi... [sighs] nggak diajak.
+
+[cheerfully] Follow, besok ada cerita Budi lagi!
 ```
 
 ## Angka (jumlah uang pada hari itu)
