@@ -47,6 +47,7 @@ def tema(a, b, bpm, mel, bas, g=1., up=0):   # marimba tune over a plucked bass
 CER = [72, 76, 79, 76, 77, 74, 71, 74]; BAS = [36, 43, 41, 43]
 tema(.2, T['toHome'], 96, CER, BAS); tema(T['toHome'] + .3, T['toShop'], 84, [67, 72, 76, 72, 69, 72, 77, 72], BAS, .85)
 tema(T['toShop'] + .3, T['no1'] - .2, 84, [64, 67, 72, 67], [36, 41], .8); tema(T['d7'] + .4, T['no2'] - .2, 84, [64, 67, 72, 67], [36, 41], .8); tema(T['d10'] + .4, T['yes'] - .7, 84, [64, 67, 72, 67], [36, 41], .8)
+tema(T['batal'] + .3, T['toHome2'] - .1, 90, [72, 76, 79, 76], [36, 41], .8)
 tema(T['toHome2'] + .3, T['senyum'] - .1, 90, CER, BAS, .9)
 r, w = T['toRace'], T['win']                      # suspense: low pad, a heartbeat that quickens, then one held breath
 put(mu, r + .2, pad([45, 52, 57], T['pass'] - r - .2), .14); put(mu, T['pass'] + 1.2, pad([45, 51, 57, 60], w - 1.1 - T['pass'] - 1.2), .15)

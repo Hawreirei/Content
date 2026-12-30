@@ -1,6 +1,6 @@
 # 1 juta tiap hari atau Rp1 yang berlipat ganda?
 
-Cerita Ani dan Budi. Pola: masalah → diremehkan → menunggu → menyalip → kejutan → trik → lelucon → ajakan follow. Draf ±118 detik.
+Cerita Ani dan Budi. Pola: masalah → diremehkan → menunggu → menyalip → kejutan → trik → lelucon → ajakan follow. Draf ±121 detik.
 
 ## Naskah siap rekam
 
@@ -11,7 +11,7 @@ Cerita Ani dan Budi. Pola: masalah → diremehkan → menunggu → menyalip → 
 [slowly] Hari pertama. Budi, satu juta. Ani... satu rupiah.
 Hari kedua, jadi dua rupiah. Hari ketiga, empat. Hari keempat... delapan rupiah. [sad] Mau beli permen... [sighs] belum bisa.
 [sad] Hari ketujuh. Enam puluh empat rupiah. Beli permen? [pause] Masih belum bisa.
-[playful] Hari kesepuluh. Lima ratus dua belas rupiah. [excited] Akhirnya... Ani beli permen!
+[playful] Hari kesepuluh. Lima ratus dua belas rupiah. [excited] Akhirnya cukup! [pause] [calm] Tapi... Ani nggak jadi beli. [playful] Mau nonton konser, katanya.
 [laughs] Budi? Sudah sepuluh juta.
 [teasing] Hari kedua puluh. Budi dua puluh juta, Ani baru lima ratus ribu. "Masih yakin, Ni?" [pause] [calm] Ani cuma senyum.
 [whispers] Lalu... hari kedua puluh enam. [pause] [surprised] Ani menyalip! Tiga puluh tiga juta!

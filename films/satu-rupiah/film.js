@@ -11,7 +11,7 @@ const LINES = {
   v04: 'Hari pertama. Budi, satu juta. Ani... satu rupiah.',
   v05: 'Hari kedua, jadi dua rupiah. Hari ketiga, empat. Hari keempat... delapan rupiah. Mau beli permen... belum bisa.',
   v06: 'Hari ketujuh. Enam puluh empat rupiah. Beli permen? Masih belum bisa.',
-  v07: 'Hari kesepuluh. Lima ratus dua belas rupiah. Akhirnya... Ani beli permen!',
+  v07: 'Hari kesepuluh. Lima ratus dua belas rupiah. Akhirnya cukup! Tapi... Ani nggak jadi beli. Mau nonton konser, katanya.',
   v08: 'Budi? Sudah sepuluh juta.',
   v09: 'Hari kedua puluh. Budi dua puluh juta, Ani baru lima ratus ribu. Masih yakin, Ni? Ani cuma senyum.',
   v10: 'Lalu... hari kedua puluh enam. Ani menyalip! Tiga puluh tiga juta!',
@@ -30,7 +30,7 @@ const SAY = {   // caption parts: [text, first word]
   v04: [['Hari pertama.', 0], ['Budi, 1 juta.', 2], ['Ani… Rp1.', 5]],
   v05: [['Hari kedua, jadi Rp2.', 0], ['Hari ketiga, Rp4.', 5], ['Hari keempat… Rp8.', 8], ['Mau beli permen…', 12], ['belum bisa.', 15]],
   v06: [['Hari ketujuh.', 0], ['Rp64.', 2], ['Beli permen?', 6], ['Masih belum bisa.', 8]],
-  v07: [['Hari kesepuluh.', 0], ['Rp512.', 2], ['Akhirnya… Ani beli permen!', 7]],
+  v07: [['Hari kesepuluh.', 0], ['Rp512.', 2], ['Akhirnya cukup!', 7], ['Tapi… Ani nggak jadi beli.', 9], ['Mau nonton konser, katanya.', 14]],
   v08: [['Budi?', 0], ['Sudah 10 juta.', 1]],
   v09: [['Hari kedua puluh.', 0], ['Budi 20 juta, Ani baru 500 ribu.', 3], ['“Masih yakin, Ni?”', 12], ['Ani cuma senyum.', 15]],
   v10: [['Lalu…', 0], ['Hari ke-26.', 1], ['Ani menyalip!', 5], ['33 juta!', 7]],
@@ -70,7 +70,7 @@ function buildTimes() {
   T = {
     pull0: -1, cards: at('v02', 2), aniPick: at('v02', 6), laugh: at('v03', 0) + .1, serius: at('v03', 3) - .1,
     toHome: Math.max(e('v03') + .55, at('v04') - .6), b1: at('v04', 3), a1: at('v04', 6), x2: at('v05', 0), d2: at('v05', 1), d3: at('v05', 6), d4: at('v05', 9),
-    toShop: at('v05', 12) - .45, no1: at('v05', 15), d7: at('v06', 0) + .1, no2: at('v06', 8), d10: at('v07', 0) + .1, yes: at('v07', 8),
+    toShop: at('v05', 12) - .45, no1: at('v05', 15), d7: at('v06', 0) + .1, no2: at('v06', 8), d10: at('v07', 0) + .1, yes: at('v07', 8), batal: at('v07', 11), tiket: at('v07', 15),
     toHome2: at('v08') - .55, ten: at('v08', 2), d20: at('v09', 1), yakin: at('v09', 12) - .1, senyum: at('v09', 15),
     toRace: Math.max(e('v09') + .8, at('v10') - 1.4), pass: at('v10', 6), sadB: at('v11', 3), win: at('v12'),
     toTrick: Math.max(e('v12') + 1.4, at('v13') - .9), dbl: at('v13', 2), dbl2: at('v13', 6), ribu: at('v13', 8), rows: [at('v13', 12), at('v13', 17), at('v13', 22), at('v13', 26)],
@@ -269,22 +269,25 @@ function kidsHome(g, t, s) {
   kid(g, 'budi_' + b[0], 195, FLOOR, 520, t, b[1], 0, { jump: s && t < T.d20 ? 14 : 0 }); kid(g, 'ani_' + a[0], 880, FLOOR, 520, t, a[1], 1.3);
   if (s && t > T.senyum) { const u = t - T.senyum; g.save(); g.translate(1000, 750); g.rotate(u * 1.2); g.fillStyle = '#FFF7D6'; g.strokeStyle = C.ink; g.lineWidth = 4; const r = 34 * Math.sin(Math.PI * clamp(u / 1.1, 0, 1)); g.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .3 : r; g.lineTo(Math.cos(i * Math.PI / 4) * q, Math.sin(i * Math.PI / 4) * q); } g.closePath(); if (r > 1) { g.fill(); g.stroke(); } g.restore(); }
 }
-// 3. the sweet shop: turned away twice, the third time it works
+// 3. the sweet shop: turned away twice; the third time she can pay, and changes her mind: the money is for a concert
 function shopScene(g, t) {
   room(g, '#CFE0D2', '#C6D9CA', '#C79C69'); const [d, td] = dayAt(t, [[4, 0], ...run(4, 7, T.d7, .25), ...run(7, 10, T.d10, .25)]), m = total(d);
   for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#FBF3DF' : RED; g.beginPath(); g.roundRect(396 + i * 80, 470, 80, 110, [0, 0, 39, 39]); g.fill(); } g.fillStyle = '#7A4E2C'; g.fillRect(388, 450, 656, 26); for (const x of [404, 1008]) g.fillRect(x, 470, 20, 700);
   { g.save(); g.fillStyle = '#7A4E2C'; g.beginPath(); g.roundRect(552, 380, 330, 84, 14); g.fill(); rich(g, 's-w', [['WARUNG', '#FBF3DF']], 717, 440, 60); g.restore(); }
-  const no = (t > T.no1 && t < T.d7) || (t > T.no2 && t < T.d10), sold = t > T.yes;
-  host(g, sold ? 'thumbs' : no ? 'crossed' : 'neutral', 805, 1200, 590, t);
+  const no = (t > T.no1 && t < T.d7) || (t > T.no2 && t < T.d10), ok = t > T.yes, off = t > T.batal;
+  host(g, ok && !off ? 'thumbs' : no ? 'crossed' : 'neutral', 805, 1200, 590, t);
   g.fillStyle = '#A8713F'; g.fillRect(440, 960, 570, 280); g.fillStyle = '#C58B52'; g.fillRect(420, 936, 610, 40); g.strokeStyle = 'rgba(43,34,25,.6)'; g.lineWidth = 5; g.strokeRect(440, 960, 570, 280); g.strokeRect(420, 936, 610, 40); g.beginPath(); for (const x of [725, 868]) { g.moveTo(x, 980); g.lineTo(x, 1238); } g.stroke();
   const candy = (x, y, c, k = 1, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(k, k); g.fillStyle = c; g.strokeStyle = C.ink; g.lineWidth = 3; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 14, 0); g.lineTo(s * 34, -13); g.lineTo(s * 34, 13); g.closePath(); g.fill(); g.stroke(); } g.beginPath(); g.arc(0, 0, 17, 0, 7); g.fill(); g.stroke(); g.restore(); };
   { const cs = [RED, YEL, '#5E9A5A', COLB, '#D779A8']; for (let i = 0; i < 13; i++) candy(500 + (i % 4) * 36 + (Math.floor(i / 4) % 2) * 14, 910 - Math.floor(i / 4) * 30, cs[i % 5], .8, i); g.fillStyle = 'rgba(255,255,255,.35)'; g.strokeStyle = C.ink; g.lineWidth = 6; g.beginPath(); g.roundRect(463, 780, 186, 156, 26); g.fill(); g.stroke(); g.fillStyle = RED; g.beginPath(); g.roundRect(477, 752, 158, 34, 10); g.fill(); g.stroke(); }
   g.save(); g.translate(582, 1090); g.rotate(-3 * D2R); g.fillStyle = '#FFFDF6'; g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); g.roundRect(-125, -62, 250, 124, 14); g.fill(); g.stroke(); rich(g, 's-p1', [['permen', C.ink]], 0, -10, 46); rich(g, 's-p2', [['Rp500', RED]], 0, 46, 60); g.restore();
   calendar(g, 'cal', 200, 330, .95, d, t, td); plate(g, 'pa', 205, 590, 'uang Ani', COLA, rp(m), t, td, 70);
-  const a = pose(t, [['give', 1], ['sad', T.no1], ['give', T.d7], ['sad', T.no2], ['give', T.d10], ['cheer', T.yes]]); kid(g, 'ani_' + a[0], 205, FLOOR, 480, t, a[1], 1.3, { jump: sold ? 22 : 0 });
-  if (!sold && !no) for (let i = 0; i < 3; i++) coin(g, 190 + i * 24, 1010 - i * 7, 23, '');
+  const a = pose(t, [['give', 1], ['sad', T.no1], ['give', T.d7], ['sad', T.no2], ['give', T.d10], ['cheer', T.yes], ['idea', T.batal], ['cheer', T.tiket]]); kid(g, 'ani_' + a[0], 205, FLOOR, 480, t, a[1], 1.3, { jump: (ok && !off) || t > T.tiket ? 18 : 0 });
+  if (!ok && !no) for (let i = 0; i < 3; i++) coin(g, 190 + i * 24, 1010 - i * 7, 23, '');
   balloon(g, 's-n1', ['Belum cukup!'], 540, 655, 52, [715, 775], t, T.no1, T.d7); balloon(g, 's-n2', ['Masih kurang…'], 535, 655, 52, [715, 775], t, T.no2, T.d10);
-  if (sold) { const u = EASE.io(clamp((t - T.yes) / .5, 0, 1)); candy(lerp(555, 335, u), lerp(860, 925, u) - Math.sin(Math.PI * u) * 170, RED, 1 + 1.3 * u, Math.sin(t * 6) * .3); flecks(g, t, T.yes + .4, [335, 925], [YEL, RED, COLB, CREAM], 26, 1.4); popRich(g, 's-y', [['Akhirnya!', GRN]], 700, 335, 112, t, T.yes); }
+  if (ok) { const u = EASE.io(clamp((t - T.yes) / .5, 0, 1)) * (1 - EASE.io(clamp((t - T.batal) / .5, 0, 1)));   // the sweet comes out of the jar, and goes back in
+    if (u > .01) candy(lerp(555, 385, u), lerp(860, 880, u) - Math.sin(Math.PI * u) * 150, RED, .8 + 1.4 * u, Math.sin(t * 6) * .25); flecks(g, t, T.yes + .1, [700, 335], [YEL, RED, COLB, CREAM], 22, 1.2);
+    if (!off) popRich(g, 's-y', [['Cukup!', GRN]], 700, 335, 120, t, T.yes); const q = popIn(t, T.tiket + .15, .25); if (q > 0) ticket(g, 700, 272, q * .98, (-6 + 3 * Math.sin(t * 3)) * D2R);
+    balloon(g, 's-t', ['Nggak jadi, deh!'], 500, 710, 46, [292, 905], t, T.batal, at('v07', 14) - .05); balloon(g, 's-k', ['Mau nonton', 'konser!'], 480, 700, 48, [292, 905], t, at('v07', 14)); }
 }
 // 5. the race: both piles at one scale. When Ani's pile no longer fits, everything shrinks together, Budi too
 function money(t) { const L = T.days; let i = 0; while (i < L.length - 1 && t >= L[i + 1][1]) i++; const [d, t0] = L[i], p = i ? L[i - 1][0] : d, u = i ? EASE.io(clamp((t - t0) / (d === 30 ? 1.5 : .38), 0, 1)) : 1; return { d, t0, b: lerp(p, d, u), a: Math.exp(lerp(Math.log(total(p)), Math.log(total(d)), u)) }; }
@@ -374,7 +377,7 @@ function buildEvents() {
   for (const [, t] of SC.slice(1)) E(t, 'swish', { d: WALK });
   E(T.cards, 'slap', { pan: -.4 }); E(T.aniPick, 'coin', { pan: .4 }); for (let i = 0; i < 6; i++) E(T.laugh + i * .2, 'hop', { pan: -.4 }); E(T.serius, 'pop');
   E(T.b1, 'slap', { pan: -.3 }); E(T.a1, 'coin', { pan: .4 }); for (const [t, n] of [[T.d2, 1], [T.d3, 2], [T.d4, 4]]) { E(t, 'page'); for (let j = 0; j < n; j++) E(t + .3 + j * .08, 'coin', { pan: .4 }); }
-  E(T.no1, 'stamp'); E(T.no1 + .15, 'wrong'); for (let i = 0; i < 3; i++) E(T.d7 + i * .25, 'page'); E(T.no2, 'stamp'); E(T.no2 + .15, 'wrong'); for (let i = 0; i < 3; i++) E(T.d10 + i * .25, 'page'); E(T.yes, 'pop'); E(T.yes + .4, 'chime', { m: 1 });
+  E(T.no1, 'stamp'); E(T.no1 + .15, 'wrong'); for (let i = 0; i < 3; i++) E(T.d7 + i * .25, 'page'); E(T.no2, 'stamp'); E(T.no2 + .15, 'wrong'); for (let i = 0; i < 3; i++) E(T.d10 + i * .25, 'page'); E(T.yes, 'pop'); E(T.yes + .1, 'chime', { m: 1 }); E(T.batal, 'pop'); E(T.tiket + .15, 'spark');
   E(T.ten, 'slap', { pan: -.3 }); for (let i = 0; i < 10; i++) E(T.d20 + i * .11, 'tick'); E(T.d20 + .4, 'slapS'); E(T.yakin, 'pop'); E(T.senyum, 'spark');
   T.days.slice(1).forEach(([d, t], i) => { E(t, 'page'); E(t + .1, 'note', { m: 55 + i * 2 }); }); E(T.pass, 'stamp'); E(T.pass + .05, 'chime', { m: 1 }); E(T.win, 'boom'); E(T.win + .05, 'chime', { m: 1 }); E(T.win + .5, 'chime', { m: 1 });
   E(T.toTrick + .57, 'slap'); for (let i = 0; i < 11; i++) E(lerp(T.dbl, T.dbl2, i / 10), 'note', { m: 60 + i * 2 }); E(T.ribu, 'slapS'); T.rows.forEach((t, i) => E(t, i === 3 ? 'stamp' : 'slapS'));
