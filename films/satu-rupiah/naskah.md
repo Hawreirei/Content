@@ -39,5 +39,5 @@ Kunci: 1 juta tiap hari (20 juta lawan Rp1.048.575).
 
 ## Catatan
 
-- Logo BTS digambar ulang di `logoBTS()` dari ingatan; cocokkan dengan logo resmi sebelum tayang (`INNER`/`OUTER` mengatur kemiringan). Merek milik HYBE/BigHit. Musik konser buatan sendiri.
+- Logo BTS digambar di `logoBTS()` dengan proporsi logo resmi 2017 (Wikimedia Commons). Logo itu merek dagang agensinya; izin merek tidak termasuk. Musik konser buatan sendiri.
 - Merakit: `template/` + berkas ini + `kids-sticker/`, lalu `films/kuadrat-115/render_draf.mjs` dan `suara_draf.py`.

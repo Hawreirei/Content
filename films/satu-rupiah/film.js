@@ -27,19 +27,19 @@ const SAY = {   // caption parts: [text, first word]
   v01: [['Pilih mana? 1 juta tiap hari,', 0], ['atau Rp1, tapi berlipat ganda tiap hari?', 6]],
   v02: [['Budi langsung ambil 1 juta.', 0], ['Ani… pilih Rp1.', 5]],
   v03: [['Budi sampai ketawa.', 0], ['“Satu rupiah, Ni? Serius?”', 3]],
-  v04: [['Hari pertama. Budi, 1 juta.', 0], ['Ani… Rp1.', 5]],
+  v04: [['Hari pertama.', 0], ['Budi, 1 juta.', 2], ['Ani… Rp1.', 5]],
   v05: [['Hari kedua, Ani dapat Rp2.', 0], ['Hari ketiga, Rp4.', 6], ['Totalnya… Rp7.', 9], ['Mau beli permen…', 12], ['belum bisa.', 15]],
-  v06: [['Hari ketujuh. Rp127.', 0], ['Beli permen?', 7], ['Masih belum bisa.', 9]],
-  v07: [['Hari kesepuluh. Rp1.023.', 0], ['Akhirnya… Ani beli permen!', 7]],
-  v08: [['Budi? Sudah 10 juta.', 0]],
+  v06: [['Hari ketujuh.', 0], ['Rp127.', 2], ['Beli permen?', 7], ['Masih belum bisa.', 9]],
+  v07: [['Hari kesepuluh.', 0], ['Rp1.023.', 2], ['Akhirnya… Ani beli permen!', 7]],
+  v08: [['Budi?', 0], ['Sudah 10 juta.', 1]],
   v09: [['Hari kedua puluh.', 0], ['Budi 20 juta, Ani baru 1 juta.', 3], ['“Masih yakin, Ni?”', 11], ['Ani cuma senyum.', 14]],
-  v10: [['Lalu… hari ke-25.', 0], ['Ani menyalip! 33 juta!', 5]],
-  v11: [['Hari ke-30. Budi… 30 juta.', 0], ['Ani…', 7]],
+  v10: [['Lalu…', 0], ['Hari ke-25.', 1], ['Ani menyalip!', 5], ['33 juta!', 7]],
+  v11: [['Hari ke-30.', 0], ['Budi… 30 juta.', 3], ['Ani…', 7]],
   v12: [['1 miliar, 73 juta rupiah!', 0]],
-  v13: [['Kok bisa?', 0], ['Berlipat ganda 10 kali itu kira-kira dikali 1.000.', 2], ['10 hari, seribu.', 10], ['20 hari, sejuta.', 13], ['30 hari… semiliar!', 17]],
+  v13: [['Kok bisa?', 0], ['Berlipat ganda 10 kali itu kira-kira dikali 1.000.', 2], ['10 hari, seribu.', 10], ['20 hari, sejuta.', 13], ['30 hari…', 17], ['Semiliar!', 20]],
   v14: [['Budi baru sadar.', 0]],
-  v15: [['Pantas saja kemarin', 0], ['Ani mengajak teman-temannya nonton BTS.', 3]],
-  v16: [['Budi… nggak diajak.', 0]],
+  v15: [['Pantas saja kemarin', 0], ['Ani mengajak teman-temannya', 3], ['nonton BTS!', 6]],
+  v16: [['Budi…', 0], ['nggak diajak.', 1]],
   v17: [['Follow, besok ada cerita Budi lagi!', 0]],
 };
 const syl = w => /bts/i.test(w) ? 3 : Math.max(1, (w.toLowerCase().match(/[aiueo]/g) || []).length - (/(ai|au|oi)$/.test(w.toLowerCase().replace(/[^a-z]/g, '')) ? 1 : 0));
@@ -74,9 +74,9 @@ function buildTimes() {
     toHome2: at('v08') - .55, ten: at('v08', 2), d20: at('v09', 1), yakin: at('v09', 11) - .1, senyum: at('v09', 14),
     toRace: Math.max(e('v09') + .8, at('v10') - 1.4), pass: at('v10', 6), sadB: at('v11', 3), win: at('v12'),
     toTrick: Math.max(e('v12') + 1.4, at('v13') - .9), dbl: at('v13', 2), dbl2: at('v13', 6), ribu: at('v13', 8), rows: [at('v13', 12), at('v13', 16), at('v13', 20)],
-    toSadar: Math.max(e('v13') + .7, at('v14') - .8), sadar: at('v14', 2), toKonser: at('v15', 3) - .4, toSepi: at('v16') - .85, sad: at('v16', 1), toFollow: at('v17') - .8, btn: at('v17') + .1, tap: e('v17') + .5,
+    toSadar: Math.max(e('v13') + .7, at('v14') - .8), sadar: at('v14', 2), toKonser: at('v15', 3) - .4, bts: at('v15', 7), toSepi: at('v16') - .85, sad: at('v16', 1), toFollow: at('v17') - .8, btn: at('v17') + .1, tap: e('v17') + .5,
   };
-  const r0 = T.toRace + 1, r1 = at('v10', 4), q0 = e('v10') + .7, q1 = at('v11', 1);
+  const r0 = T.toRace + 1, r1 = at('v10', 3), q0 = e('v10') + .7, q1 = at('v11', 1);
   T.days = [[20, 0], ...[21, 22, 23, 24].map((d, i) => [d, mid(r0, r1, i / 4)]), [25, r1], ...[26, 27, 28, 29].map((d, i) => [d, mid(q0, q1, i / 4)]), [30, q1]]; T.d30 = q1;
   DUR = Math.ceil((e('v17') + 2.6) * 24) / 24; window.DUR = DUR;
   CAPS = []; const ids = Object.keys(SAY);
@@ -185,7 +185,7 @@ function sceneAt(t) { let i = SC.length - 1; while (i > 0 && t < SC[i][1]) i--; 
 function camAt(t) {
   const i = sceneAt(t), t0 = SC[i][1], u = i ? EASE.io(clamp((t - t0) / WALK, 0, 1)) : 1, end = i + 1 < SC.length ? SC[i + 1][1] : DUR;
   const zi = j => 1 + .045 * clamp((Math.min(t, j + 1 < SC.length ? SC[j + 1][1] : DUR) - Math.max(0, SC[j][1])) / Math.max(1, (j + 1 < SC.length ? SC[j + 1][1] : DUR) - Math.max(0, SC[j][1])), 0, 1);   // a slow push-in while a scene plays
-  let sx = 0, sy = 0, sr = 0; for (const [a, m] of [[T.cards, 6], [T.no1, 8], [T.no2, 8], [T.pass, 14], [T.win, 20], [T.yes, 6]]) { const s = shake(t, a, m); sx += s[0]; sy += s[1]; sr += s[2]; }
+  let sx = 0, sy = 0, sr = 0; for (const [a, m] of [[T.cards, 6], [T.no1, 8], [T.no2, 8], [T.pass, 14], [T.win, 20], [T.bts, 8], [T.yes, 6]]) { const s = shake(t, a, m); sx += s[0]; sy += s[1]; sr += s[2]; }
   const z = i ? lerp(zi(i - 1), zi(i), u) : zi(0);
   return { z, f: [540 + GAPX * (i ? i - 1 + u : 0), 900], sx: sx, sy: sy - 60, sr };
 }
@@ -212,7 +212,7 @@ function bundles(g, x, y, n, w = 170, u = UNIT) {   // a pile of Rp1.000.000 bun
   const h = n * u; if (h < 1.2) { g.fillStyle = RED; g.fillRect(x - w / 2, y - 2, w, 2); return; }
   g.save(); g.shadowColor = 'rgba(30,18,6,.35)'; g.shadowBlur = 12; g.shadowOffsetX = 9; g.fillStyle = '#D4574B'; g.fillRect(x - w / 2, y - h, w, h); g.shadowColor = 'transparent';
   if (u > 5) for (let i = 0; i < Math.ceil(n); i++) { const hh = Math.min(1, n - i) * u, yy = y - i * u - hh, dx = (hash(i * 7 + Math.round(w)) - .5) * 8; g.fillStyle = i % 2 ? '#D4574B' : '#DE6A5C'; g.fillRect(x - w / 2 + dx, yy, w, hh); g.fillStyle = '#F7E7C6'; g.fillRect(x - w * .13 + dx, yy, w * .26, hh); g.strokeStyle = 'rgba(43,34,25,.75)'; g.lineWidth = 2.5; g.strokeRect(x - w / 2 + dx, yy, w, hh); }
-  else { g.fillStyle = '#F7E7C6'; g.fillRect(x - w * .13, y - h, w * .26, h); }
+  else { for (let q = 14; q < h; q += 14) { g.fillStyle = 'rgba(43,34,25,.3)'; g.fillRect(x - w / 2, y - q, w, 2.5); } g.fillStyle = '#F7E7C6'; g.fillRect(x - w * .13, y - h, w * .26, h); }
   g.lineWidth = u > 5 ? 0 : 5; if (u <= 5) { g.strokeStyle = C.ink; g.strokeRect(x - w / 2, y - h, w, h); } g.restore();
 }
 function coin(g, x, y, r, txt) {
@@ -234,87 +234,90 @@ function plate(g, id, x, y, name, col, txt, t, t0, size = 58) {   // whose money
 }
 function room(g, wall, wall2, floor) { g.fillStyle = wall; g.fillRect(-60, -200, 1200, 2300); g.fillStyle = wall2; for (let x = -60; x < 1140; x += 120) g.fillRect(x, -200, 60, 1400); g.fillStyle = floor; g.fillRect(-60, 1150, 1200, 950); g.fillStyle = 'rgba(43,34,25,.5)'; g.fillRect(-60, 1146, 1200, 8);
   g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = .45; g.fillStyle = PAT.paper; g.fillRect(-60, -200, 1200, 2300); g.restore(); }
+const run = (a, b, t0, dt) => Array.from({ length: b - a }, (_, i) => [a + 1 + i, t0 + i * dt]);   // the calendar runs through every day, it never jumps
 const dayAt = (t, L) => { let r = L[0]; for (const x of L) if (t >= x[1]) r = x; return r; };
 
 // 1. pick: two offers side by side (frame 1 is the cover)
 function pickScene(g, t) {
-  room(g, '#F1E6CB', '#EDE0C0', '#D9B98A');
-  rich(g, 'p-q', [['Pilih ', C.ink], ['mana?', RED]], 540, 300, 150);
-  const offer = (id, x, rot, a, b, c, col, t0, tb) => { const k = 1 + .07 * pulse(t, t0, 1.1) + .1 * pulse(t, tb, .6); g.save(); g.translate(x, 540); g.rotate(rot * D2R); g.scale(k, k);
-    g.shadowColor = 'rgba(30,18,6,.4)'; g.shadowBlur = 14; g.shadowOffsetX = 7; g.shadowOffsetY = 11; g.fillStyle = '#FFFDF6'; g.beginPath(); g.roundRect(-222, -165, 444, 330, 26); g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 9; g.strokeStyle = col; g.stroke();
-    rich(g, id + 'a', a, 0, -26, 104); rich(g, id + 'b', b, 0, 58, 54); rich(g, id + 'c', c, 0, 124, 54); g.restore(); };
-  offer('p-l', 286, -2, [['Rp1 juta', RED]], [['tiap hari', C.ink]], [['selama 30 hari', C.ink]], COLB, at('v01', 2), T.cards);
-  offer('p-r', 794, 2, [['Rp1', YEL]], [['× 2 tiap hari', C.ink]], [['selama 30 hari', C.ink]], COLA, at('v01', 6), T.aniPick);
-  const b = pose(t, [['think', 0], ['cheer', T.cards], ['idle', T.aniPick], ['cheer', T.laugh]]), a = pose(t, [['think', 0], ['idea', T.aniPick], ['idle', T.laugh]]);
-  if (t > T.cards) bundles(g, 470, FLOOR + 10, 1, 170, 56 * popIn(t, T.cards, .25)); if (t > T.aniPick) { const k = popIn(t, T.aniPick, .25); g.save(); g.translate(610, FLOOR - 32); g.scale(k, k); coin(g, 0, 0, 44, '1'); g.restore(); }
-  kid(g, 'budi_' + b[0], 245, FLOOR, 470, t, b[1], 0, { jump: t > T.laugh ? 16 : 0 }); kid(g, 'ani_' + a[0], 845, FLOOR, 470, t, a[1], 1.3);
-  nameTag(g, 'b', 'Budi', 245, FLOOR + 26, COLB); nameTag(g, 'a', 'Ani', 845, FLOOR + 26, COLA);
-  balloon(g, 'p-s', ['Satu rupiah, Ni?', 'Serius?'], 560, 740, 62, [345, 890], t, T.serius);
+  room(g, '#F1E6CB', '#EDE0C0', '#D9B98A'); const near = EASE.io(clamp((t - T.laugh + .3) / .6, 0, 1)); g.save(); g.translate(540, 1080); g.scale(1 + .1 * near, 1 + .1 * near); g.translate(-540, -1080);   // closer for the laugh
+  g.save(); g.globalAlpha = 1 - near; rich(g, 'p-q', [['Pilih ', C.ink], ['mana?', RED]], 540, 312, 140); g.restore();
+  const L = at('v01', 2), R = at('v01', 6), tl = T.cards, tr = T.aniPick;
+  const offer = (id, x, rot, a, sub, col, t0, tb, live, dim) => { const k = 1 + .06 * pulse(t, t0, .9) + .1 * pulse(t, tb, .6); g.save(); g.globalAlpha = 1 - .55 * dim; g.translate(x, 510); g.rotate(rot * D2R); g.scale(k * (1 - .12 * near), k * (1 - .12 * near));
+    g.shadowColor = 'rgba(30,18,6,.4)'; g.shadowBlur = 14; g.shadowOffsetX = 7; g.shadowOffsetY = 11; g.fillStyle = '#FFFDF6'; g.beginPath(); g.roundRect(-225, -150, 450, 300, 26); g.fill(); g.shadowColor = 'transparent'; g.lineWidth = live ? 16 : 8; g.strokeStyle = col; g.stroke();
+    rich(g, id + 'a', a, 0, -30, 108); sub(); g.restore(); };
+  const inL = t > L && t < R - .1, inR = t > R && t < tl - .2;
+  offer('p-l', 286, -2, [['Rp1 juta', RED]], () => { rich(g, 'p-lb', [['tiap hari', C.ink]], 0, 46, 58); if (t > L + .4) popRich(g, 'p-lc', [['+1 juta +1 juta …', RED]], 0, 118, 44, t, at('v01', 4)); else rich(g, 'p-lc', [['selama 30 hari', C.ink]], 0, 118, 50); }, COLB, L, tl, inL || t > tl, inR ? 1 : 0);
+  offer('p-r', 794, 2, [['Rp1', YEL]], () => { rich(g, 'p-rb', [['× 2 tiap hari', C.ink]], 0, 46, 58); if (t > at('v01', 10)) ['1', '2', '4', '8', '16', '…'].forEach((v, i) => popRich(g, 'p-r' + i, [[v, YEL]], -170 + i * 68, 122, 58, t, at('v01', 10) + i * .28)); else rich(g, 'p-rc', [['selama 30 hari', C.ink]], 0, 118, 50); }, COLA, R, tr, inR || t > tr, inL ? 1 : 0);
+  const b = pose(t, [['think', 0], ['cheer', tl], ['idle', tr], ['cheer', T.laugh]]), a = pose(t, [['think', 0], ['idea', tr], ['idle', T.laugh]]);
+  if (t > tl) bundles(g, 445, FLOOR + 10, 1, 160, 56 * popIn(t, tl, .25)); if (t > tr) { const k = popIn(t, tr, .25); g.save(); g.translate(655, FLOOR - 32); g.scale(k, k); coin(g, 0, 0, 44, '1'); g.restore(); }
+  kid(g, 'budi_' + b[0], 235, FLOOR, 500, t, b[1], 0, { jump: t > T.laugh ? 16 : 0 }); kid(g, 'ani_' + a[0], 850, FLOOR, 500, t, a[1], 1.3);
+  nameTag(g, 'b', 'Budi', 235, FLOOR + 24, COLB); nameTag(g, 'a', 'Ani', 850, FLOOR + 24, COLA);
+  balloon(g, 'p-s', ['Satu rupiah, Ni?', 'Serius?'], 530, 752, 50, [335, 900], t, T.serius); g.restore();
 }
 // 2 & 4. home: the calendar, Budi's pile, Ani's coins
 function homeScene(g, t, second) {
-  room(g, '#E9DDC0', '#E4D5B3', '#C99F6C'); const D = second ? [[10, 0], [20, T.d20]] : [[1, 0], [2, T.d2], [3, T.d3]], [d, td] = dayAt(t, D);
-  const cnt = (f, a) => second && d === 20 ? lerp(f(10), f(20), EASE.io(clamp((t - a) / .8, 0, 1))) : f(d), nb = cnt(x => x, T.d20), na = cnt(total, T.d20);
-  calendar(g, 'cal', 540, 330, 1, d, t, td);
-  const sb = second || t > T.b1, sa = second || t > T.a1;
-  plate(g, 'pb', 210, 350, 'Budi', COLB, sb ? rp(Math.round(nb * 1e6 / (second ? 1e5 : 1)) * (second ? 1e5 : 1)) : 'Rp0', t, second ? T.ten : Math.max(T.b1, td), 46); plate(g, 'pa', 870, 350, 'Ani', COLA, sa ? rp(na) : 'Rp0', t, Math.max(T.a1, td), na > 1e5 ? 46 : 56);
-  if (sb) bundles(g, 440, FLOOR, nb * (second ? 1 : popIn(t, T.b1, .25)), 170); kidsHome(g, t, second);
-  if (!second && sa) { let i = 0; for (const [k, t0] of [[1, T.a1], [2, T.d2], [4, T.d3]]) for (let j = 0; j < k; j++, i++) { const u = EASE.o(clamp((t - t0 - j * .08) / .3, 0, 1)); if (u > 0) coin(g, 640 + (i % 2) * 62, lerp(620, FLOOR - 26 - Math.floor(i / 2) * 50, u), 27, '1'); }
-    if (t > T.d2) { popRich(g, 'h-1', [['1', YEL]], 610, 610, 104, t, T.d2 - .3); popRich(g, 'h-2', [['+ 2', YEL]], 715, 610, 104, t, T.d2); popRich(g, 'h-4', [['+ 4', YEL]], 862, 610, 104, t, T.d3); popRich(g, 'h-7', [['= Rp7', GRN]], 760, 730, 112, t, T.sum7); }
-    if (t > T.x2 && t < T.sum7 + 9) { popRich(g, 'h-x', [['×2', RED]], 662, 505, 50, t, T.d2); popRich(g, 'h-y', [['×2', RED]], 800, 505, 50, t, T.d3); } }
-  if (second) { if (na < 9e5) for (let i = 0; i < 3; i++) coin(g, 640, FLOOR - 24 - i * 16, 30, i === 2 ? '' : null); else bundles(g, 650, FLOOR, na / 1e6, 170); balloon(g, 'h-s', ['Masih yakin, Ni?'], 420, 590, 66, [290, 770], t, T.yakin, T.senyum + 1.2); }
+  room(g, '#E9DDC0', '#E4D5B3', '#C99F6C'); const [d, td] = dayAt(t, second ? [[10, 0], ...run(10, 20, T.d20, .11)] : [[1, 0], [2, T.d2], [3, T.d3]]), sb = second || t > T.b1, sa = second || t > T.a1, na = total(d);
+  calendar(g, 'cal', 540, 330, 1, d, t, td); plate(g, 'pb', 205, 350, 'Budi', COLB, sb ? rp(d * 1e6) : 'Rp0', t, second ? Math.max(T.ten, td) : Math.max(T.b1, td), 46); plate(g, 'pa', 875, 350, 'Ani', COLA, sa ? rp(na) : 'Rp0', t, Math.max(T.a1, td), na > 1e5 ? 46 : 56);
+  rich(g, 'h-l', [['total uang yang didapat', C.ink]], 540, 512, 42);
+  kidsHome(g, t, second); if (sb) bundles(g, 452, FLOOR, d * (second ? 1 : popIn(t, T.b1, .25)), 140);
+  if (!second && sa) { let i = 0; for (const [k, t0] of [[1, T.a1], [2, T.d2], [4, T.d3]]) for (let j = 0; j < k; j++, i++) { const u = EASE.o(clamp((t - t0 - j * .08) / .3, 0, 1)); if (u > 0) coin(g, 590 + (i % 2) * 62, lerp(650, FLOOR - 28 - Math.floor(i / 2) * 54, u), 29, '1'); }
+    if (t > T.d2) { popRich(g, 'h-1', [['1', YEL]], 295, 635, 100, t, T.d2 - .3); popRich(g, 'h-2', [['+ 2', YEL]], 405, 635, 100, t, T.d2); popRich(g, 'h-4', [['+ 4', YEL]], 555, 635, 100, t, T.d3); popRich(g, 'h-7', [['= Rp7', GRN]], 765, 635, 100, t, T.sum7); } }
+  if (second) { if (d < 18) for (let i = 0; i < d - 7; i++) coin(g, 625, FLOOR - 24 - i * 14, 30, ''); else bundles(g, 625, FLOOR, na / 1e6, 140); balloon(g, 'h-s', ['Masih yakin, Ni?'], 400, 615, 62, [240, 715], t, T.yakin, T.senyum + 1.2); }
 }
 function kidsHome(g, t, s) {
   const b = s ? pose(t, [['cheer', 1], ['idea', T.d20], ['cheer', T.yakin]]) : pose(t, [['idle', 1], ['cheer', T.b1], ['idle', T.d2]]), a = s ? pose(t, [['idle', 1], ['idle', T.senyum]]) : pose(t, [['idle', 1], ['give', T.a1], ['idea', T.sum7]]);
-  kid(g, 'budi_' + b[0], 200, FLOOR, 460, t, b[1], 0, { jump: s && t < T.d20 ? 14 : 0 }); kid(g, 'ani_' + a[0], 890, FLOOR, 460, t, a[1], 1.3);
-  if (s && t > T.senyum) { const u = t - T.senyum; g.save(); g.translate(960, 790); g.rotate(u * 1.2); g.fillStyle = '#FFF7D6'; g.strokeStyle = C.ink; g.lineWidth = 4; const r = 34 * Math.sin(Math.PI * clamp(u / 1.1, 0, 1)); g.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .3 : r; g.lineTo(Math.cos(i * Math.PI / 4) * q, Math.sin(i * Math.PI / 4) * q); } g.closePath(); if (r > 1) { g.fill(); g.stroke(); } g.restore(); }
+  kid(g, 'budi_' + b[0], 195, FLOOR, 520, t, b[1], 0, { jump: s && t < T.d20 ? 14 : 0 }); kid(g, 'ani_' + a[0], 880, FLOOR, 520, t, a[1], 1.3);
+  if (s && t > T.senyum) { const u = t - T.senyum; g.save(); g.translate(1000, 750); g.rotate(u * 1.2); g.fillStyle = '#FFF7D6'; g.strokeStyle = C.ink; g.lineWidth = 4; const r = 34 * Math.sin(Math.PI * clamp(u / 1.1, 0, 1)); g.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .3 : r; g.lineTo(Math.cos(i * Math.PI / 4) * q, Math.sin(i * Math.PI / 4) * q); } g.closePath(); if (r > 1) { g.fill(); g.stroke(); } g.restore(); }
 }
 // 3. the sweet shop: turned away twice, the third time it works
 function shopScene(g, t) {
-  room(g, '#CFE0D2', '#C6D9CA', '#C79C69'); const [d, td] = dayAt(t, [[3, 0], [7, T.d7], [10, T.d10]]), m = total(d);
-  for (let i = 0; i < 9; i++) { g.fillStyle = i % 2 ? '#FBF3DF' : RED; g.beginPath(); g.roundRect(400 + i * 78, 470, 78, 120, [0, 0, 39, 39]); g.fill(); } g.fillStyle = '#7A4E2C'; g.fillRect(400, 450, 740, 26); for (const x of [420, 1040]) g.fillRect(x, 470, 20, 700);
-  { g.save(); g.fillStyle = '#7A4E2C'; g.beginPath(); g.roundRect(590, 380, 330, 84, 14); g.fill(); rich(g, 's-w', [['WARUNG', '#FBF3DF']], 755, 440, 60); g.restore(); }
+  room(g, '#CFE0D2', '#C6D9CA', '#C79C69'); const [d, td] = dayAt(t, [[3, 0], ...run(3, 7, T.d7, .22), ...run(7, 10, T.d10, .25)]), m = total(d);
+  for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#FBF3DF' : RED; g.beginPath(); g.roundRect(396 + i * 80, 470, 80, 110, [0, 0, 39, 39]); g.fill(); } g.fillStyle = '#7A4E2C'; g.fillRect(388, 450, 656, 26); for (const x of [404, 1008]) g.fillRect(x, 470, 20, 700);
+  { g.save(); g.fillStyle = '#7A4E2C'; g.beginPath(); g.roundRect(552, 380, 330, 84, 14); g.fill(); rich(g, 's-w', [['WARUNG', '#FBF3DF']], 717, 440, 60); g.restore(); }
   const no = (t > T.no1 && t < T.d7) || (t > T.no2 && t < T.d10), sold = t > T.yes;
-  host(g, sold ? 'thumbs' : no ? 'crossed' : 'neutral', 815, 1010, 370, t);
-  g.fillStyle = '#A8713F'; g.fillRect(470, 960, 670, 290); g.fillStyle = '#C58B52'; g.fillRect(450, 936, 700, 40); g.strokeStyle = 'rgba(43,34,25,.6)'; g.lineWidth = 5; g.strokeRect(450, 936, 700, 40); g.beginPath(); for (const x of [620, 790, 960]) { g.moveTo(x, 980); g.lineTo(x, 1246); } g.stroke();
+  host(g, sold ? 'thumbs' : no ? 'crossed' : 'neutral', 805, 1200, 590, t);
+  g.fillStyle = '#A8713F'; g.fillRect(440, 960, 570, 280); g.fillStyle = '#C58B52'; g.fillRect(420, 936, 610, 40); g.strokeStyle = 'rgba(43,34,25,.6)'; g.lineWidth = 5; g.strokeRect(440, 960, 570, 280); g.strokeRect(420, 936, 610, 40); g.beginPath(); for (const x of [725, 868]) { g.moveTo(x, 980); g.lineTo(x, 1238); } g.stroke();
   const candy = (x, y, c, k = 1, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(k, k); g.fillStyle = c; g.strokeStyle = C.ink; g.lineWidth = 3; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 14, 0); g.lineTo(s * 34, -13); g.lineTo(s * 34, 13); g.closePath(); g.fill(); g.stroke(); } g.beginPath(); g.arc(0, 0, 17, 0, 7); g.fill(); g.stroke(); g.restore(); };
-  { const cs = [RED, YEL, '#5E9A5A', COLB, '#D779A8']; for (let i = 0; i < 13; i++) candy(545 + (i % 4) * 36 + (Math.floor(i / 4) % 2) * 14, 910 - Math.floor(i / 4) * 30, cs[i % 5], .8, i); g.fillStyle = 'rgba(255,255,255,.35)'; g.strokeStyle = C.ink; g.lineWidth = 6; g.beginPath(); g.roundRect(508, 780, 186, 156, 26); g.fill(); g.stroke(); g.fillStyle = RED; g.beginPath(); g.roundRect(522, 752, 158, 34, 10); g.fill(); g.stroke(); }
-  g.save(); g.translate(600, 1070); g.rotate(-3 * D2R); g.fillStyle = '#FFFDF6'; g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); g.roundRect(-125, -62, 250, 124, 14); g.fill(); g.stroke(); rich(g, 's-p1', [['permen', C.ink]], 0, -10, 46); rich(g, 's-p2', [['Rp500', RED]], 0, 46, 60); g.restore();
+  { const cs = [RED, YEL, '#5E9A5A', COLB, '#D779A8']; for (let i = 0; i < 13; i++) candy(500 + (i % 4) * 36 + (Math.floor(i / 4) % 2) * 14, 910 - Math.floor(i / 4) * 30, cs[i % 5], .8, i); g.fillStyle = 'rgba(255,255,255,.35)'; g.strokeStyle = C.ink; g.lineWidth = 6; g.beginPath(); g.roundRect(463, 780, 186, 156, 26); g.fill(); g.stroke(); g.fillStyle = RED; g.beginPath(); g.roundRect(477, 752, 158, 34, 10); g.fill(); g.stroke(); }
+  g.save(); g.translate(582, 1090); g.rotate(-3 * D2R); g.fillStyle = '#FFFDF6'; g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); g.roundRect(-125, -62, 250, 124, 14); g.fill(); g.stroke(); rich(g, 's-p1', [['permen', C.ink]], 0, -10, 46); rich(g, 's-p2', [['Rp500', RED]], 0, 46, 60); g.restore();
   calendar(g, 'cal', 200, 330, .95, d, t, td); plate(g, 'pa', 205, 590, 'uang Ani', COLA, rp(m), t, td, 70);
-  const a = pose(t, [['give', 1], ['sad', T.no1], ['give', T.d7], ['sad', T.no2], ['give', T.d10], ['cheer', T.yes]]); kid(g, 'ani_' + a[0], 225, FLOOR, 470, t, a[1], 1.3, { jump: sold ? 22 : 0 });
-  if (!sold && !no) for (let i = 0; i < 3; i++) coin(g, 330 + i * 26, 985 - i * 12, 24, '');
-  balloon(g, 's-n1', ['Belum cukup!'], 560, 672, 56, [752, 745], t, T.no1, T.d7); balloon(g, 's-n2', ['Masih kurang…'], 555, 672, 56, [752, 745], t, T.no2, T.d10);
-  if (sold) { const u = EASE.io(clamp((t - T.yes) / .5, 0, 1)); candy(lerp(600, 390, u), lerp(860, 860, u) - Math.sin(Math.PI * u) * 170, RED, 1 + 1.3 * u, Math.sin(t * 6) * .3); flecks(g, t, T.yes + .4, [380, 860], [YEL, RED, COLB, CREAM], 26, 1.4); popRich(g, 's-y', [['Akhirnya!', GRN]], 555, 712, 92, t, T.yes); }
+  const a = pose(t, [['give', 1], ['sad', T.no1], ['give', T.d7], ['sad', T.no2], ['give', T.d10], ['cheer', T.yes]]); kid(g, 'ani_' + a[0], 205, FLOOR, 480, t, a[1], 1.3, { jump: sold ? 22 : 0 });
+  if (!sold && !no) for (let i = 0; i < 3; i++) coin(g, 190 + i * 24, 1010 - i * 7, 23, '');
+  balloon(g, 's-n1', ['Belum cukup!'], 540, 655, 52, [715, 775], t, T.no1, T.d7); balloon(g, 's-n2', ['Masih kurang…'], 535, 655, 52, [715, 775], t, T.no2, T.d10);
+  if (sold) { const u = EASE.io(clamp((t - T.yes) / .5, 0, 1)); candy(lerp(555, 335, u), lerp(860, 925, u) - Math.sin(Math.PI * u) * 170, RED, 1 + 1.3 * u, Math.sin(t * 6) * .3); flecks(g, t, T.yes + .4, [335, 925], [YEL, RED, COLB, CREAM], 26, 1.4); popRich(g, 's-y', [['Akhirnya!', GRN]], 540, 690, 78, t, T.yes); }
 }
 // 5. the race: both piles at one scale. When Ani's pile no longer fits, everything shrinks together, Budi too
 function money(t) { const L = T.days; let i = 0; while (i < L.length - 1 && t >= L[i + 1][1]) i++; const [d, t0] = L[i], p = i ? L[i - 1][0] : d, u = i ? EASE.io(clamp((t - t0) / (d === 30 ? 1.5 : .38), 0, 1)) : 1; return { d, t0, b: lerp(p, d, u), a: Math.exp(lerp(Math.log(total(p)), Math.log(total(d)), u)) }; }
 function raceScene(g, t) {
-  const nt = EASE.io(clamp((t - T.days[1][1] + .5) / 2.5, 0, 1)), M = money(t), s = Math.min(1, 670 / (UNIT * M.a / 1e6)), u = UNIT * s, kk = Math.max(.2, Math.pow(s, .55));
+  const nt = EASE.io(clamp((t - T.days[1][1] + .5) / 2.5, 0, 1)), M = money(t), s = Math.min(1, 540 / (UNIT * M.a / 1e6)), u = UNIT * s, kk = Math.max(.34, Math.pow(s, .5));
   room(g, '#E9DDC0', '#E4D5B3', '#C99F6C'); g.save(); g.globalAlpha = .82 * nt; g.fillStyle = '#1E2747'; g.fillRect(-60, -200, 1200, 2300); g.globalAlpha = nt; for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(255,244,205,${.35 + .4 * Math.abs(Math.sin(t * 1.3 + i))})`; g.beginPath(); g.arc(hash(i) * 1080, 140 + hash(i + 90) * 850, 2 + 3 * hash(i + 50), 0, 7); g.fill(); } g.restore();
+  g.save(); g.globalAlpha = nt; for (let i = -7; i <= 7; i++) { const x = 540 + (i + .5) * 560 * kk, w = 400 * kk, h = (430 + 170 * hash(i + 20)) * kk; g.fillStyle = '#2B3255'; g.fillRect(x - w / 2, FLOOR - h, w, h); g.beginPath(); g.moveTo(x - w * .62, FLOOR - h); g.lineTo(x, FLOOR - h - w * .5); g.lineTo(x + w * .62, FLOOR - h); g.fill(); g.fillStyle = 'rgba(255,214,120,.75)'; for (const q of [-.22, .22]) g.fillRect(x + q * w - w * .09, FLOOR - h * .75, w * .18, w * .2); } g.restore();
   g.fillStyle = `rgba(92,70,58,${nt})`; g.fillRect(-60, FLOOR - 6, 1200, 900);
-  if (t > T.win) { g.save(); g.translate(690, 800); for (let i = 0; i < 14; i++) { g.rotate(Math.PI / 7); g.fillStyle = `rgba(242,182,50,${.2 * clamp((t - T.win) / .3, 0, 1)})`; g.beginPath(); g.moveTo(0, 0); g.lineTo(-90, -1300); g.lineTo(90, -1300); g.fill(); g.rotate(Math.sin(t * .4) * .01); } g.restore(); }
-  bundles(g, 440, FLOOR, M.b, 170 * lerp(.55, 1, kk), u); bundles(g, 690, FLOOR, M.a / 1e6, 190, u);
+  if (t > T.win) { g.save(); g.translate(690, 950); for (let i = 0; i < 14; i++) { g.rotate(Math.PI / 7); g.fillStyle = `rgba(242,182,50,${.2 * clamp((t - T.win) / .3, 0, 1)})`; g.beginPath(); g.moveTo(0, 0); g.lineTo(-90, -1300); g.lineTo(90, -1300); g.fill(); g.rotate(Math.sin(t * .4) * .01); } g.restore(); }
+  const pw = 150 * Math.max(.62, kk), bx = lerp(330, 190, (kk - .34) / .66), ax = lerp(850, 890, (kk - .34) / .66), xb = lerp(440, 452, (kk - .34) / .66), xa = lerp(690, 640, (kk - .34) / .66);
   const b = pose(t, [['cheer', 1], ['scratch', T.days[2][1]], ['wow', T.pass], ['sad', T.sadB], ['wow', T.win]]), a = pose(t, [['idle', 1], ['cheer', T.pass], ['idle', T.d30], ['cheer', T.win]]);
-  const bx = lerp(365, 200, kk); kid(g, 'budi_' + b[0], bx, FLOOR, 430 * kk, t, b[1]); kid(g, 'ani_' + a[0], lerp(830, 910, kk), FLOOR, 430 * Math.max(.5, kk), t, a[1], 1.3, { jump: t > T.win || (t > T.pass && t < T.days[6][1]) ? 18 : 0 });
-  if (kk < .5) { const q = clamp((.5 - kk) / .15, 0, 1); g.save(); g.globalAlpha *= q; g.strokeStyle = CREAM; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(230, 1015); g.quadraticCurveTo(250, 1090, bx - 25, FLOOR - 100); g.stroke(); nameTag(g, 'kecil', 'Budi, di sini', 215, 980, COLB, 46); g.restore(); }
-  calendar(g, 'cal', 540, 330, M.d === 30 ? 1.12 : 1, M.d, t, M.t0);
+  kid(g, 'budi_' + b[0], bx, FLOOR, 520 * kk, t, b[1]); kid(g, 'ani_' + a[0], ax, FLOOR, 520 * kk, t, a[1], 1.3, { jump: t > T.win || (t > T.pass && t < T.days[6][1]) ? 18 : 0 });
+  bundles(g, xb, FLOOR, M.b, pw, u); bundles(g, xa, FLOOR, M.a / 1e6, pw, u);
+  if (kk < .6) { g.save(); g.globalAlpha *= clamp((.6 - kk) / .12, 0, 1); nameTag(g, 'b', 'Budi', bx, FLOOR - 520 * kk - 44, COLB, 42); nameTag(g, 'a', 'Ani', ax, FLOOR - 520 * kk - 44, COLA, 42); g.restore(); }
+  if (t < T.win - .25) rich(g, 'h-l', [['total uang yang didapat', nt > .5 ? CREAM : C.ink]], 540, 512, 42);
+  calendar(g, 'cal', 540, 330, M.d === 30 ? 1.06 : 1, M.d, t, M.t0);
   plate(g, 'pb', 205, 350, 'Budi', COLB, rp(M.d * 1e6), t, M.t0, 46); const hide = M.d === 30 && t < T.win;
   plate(g, 'pa', 875, 350, 'Ani', COLA, hide ? 'Rp ? ? ?' : M.d === 30 ? 'Rp1 miliar+' : rp(total(M.d)), t, M.d === 30 ? T.win : M.t0, M.d > 26 ? 44 : 46);
-  if (t > T.pass && t < T.days[6][1]) { const k = popIn(t, T.pass, .22); g.save(); g.translate(430, 620); g.rotate(-6 * D2R); g.scale(k, k); rich(g, 'r-m', [['MENYALIP!', YEL]], 0, 0, 118); g.restore(); }
-  if (t > T.win - .2) { const w = clamp((t - T.win + .16) / .16, 0, 1), h = 1 - EASE.i(w), k = 1 + .5 * h + (w >= 1 ? wob(t, T.win, .06, 6, 9) : 0); g.save(); g.globalAlpha = clamp(w * 3, 0, 1); g.translate(540, 640 - 160 * h); g.rotate((-3 - 6 * h) * D2R); g.scale(k, k); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 26; g.shadowOffsetY = 16; g.fillStyle = GRN; g.beginPath(); g.roundRect(-480, -92, 960, 184, 28); g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 7; g.strokeStyle = C.ink; g.stroke(); rich(g, 'r-w', [['Rp1.073.741.823', CREAM]], 0, 44, 120); g.restore(); flecks(g, t, T.win, [540, 640], [YEL, RED, COLB, CREAM, GRN], 60, 2.4); }
+  if (t > T.pass && t < T.days[6][1]) { const k = popIn(t, T.pass, .22); g.save(); g.translate(540, 655); g.rotate(-4 * D2R); g.scale(k, k); rich(g, 'r-m', [['MENYALIP!', YEL]], 0, 0, 110); g.restore(); }
+  if (t > T.win - .2) { const w = clamp((t - T.win + .16) / .16, 0, 1), h = 1 - EASE.i(w), k = 1 + .5 * h + (w >= 1 ? wob(t, T.win, .06, 6, 9) : 0); g.save(); g.globalAlpha = clamp(w * 3, 0, 1); g.translate(540, 605 - 160 * h); g.rotate((-3 - 6 * h) * D2R); g.scale(k, k); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 26; g.shadowOffsetY = 16; g.fillStyle = GRN; g.beginPath(); g.roundRect(-480, -92, 960, 184, 28); g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 7; g.strokeStyle = C.ink; g.stroke(); rich(g, 'r-w', [['Rp1.073.741.823', CREAM]], 0, 44, 120); g.restore(); flecks(g, t, T.win, [540, 605], [YEL, RED, COLB, CREAM, GRN], 60, 2.4); }
 }
 // 6. the trick: ten doublings are about × 1.000
 function trickScene(g, t) {
-  room(g, '#F1E6CB', '#EDE0C0', '#D9B98A'); card(g, PAT.board, 540, 715, .4, t, T.toTrick + .35);
-  onCard(g, 540, 715, .4, t, T.toTrick + .35, () => {
-    pill(g, 't-p', 'KOK BISA?', 0, -440, 50, RED); const V = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024];
-    for (let i = 0; i < 11; i++) { const t0 = lerp(T.dbl, T.dbl2, i / 10), r = i < 6 ? 0 : 1, x = r ? -330 + (i - 6) * 165 : -375 + i * 150; popRich(g, 't-v' + i, [[rp(V[i]).slice(2), i === 10 ? RED : C.ink]], x, -325 + r * 88, 66, t, t0); }
-    popRich(g, 't-k', [['× 2, sepuluh kali  ≈  ', C.ink], ['× 1.000', RED]], 0, -118, 72, t, T.ribu);
-    [['10 hari', 'seribu', 1], ['20 hari', 'sejuta', 2], ['30 hari', 'semiliar', 3]].forEach(([d, w, n], i) => { const y = 20 + i * 152, t0 = T.rows[i], k = popIn(t, t0, .22); if (k <= 0) return; g.save(); g.globalAlpha = clamp(k, 0, 1); g.fillStyle = ['#F8E7B4', '#F5D47C', '#F2B632'][i]; g.beginPath(); g.roundRect(-440, y - 62, 880 * clamp(k, 0, 1), 124, 22); g.fill(); g.lineWidth = 5; g.strokeStyle = C.ink; g.stroke(); g.restore();
-      popRich(g, 't-d' + i, [[d, C.ink]], -300, y + 24, 68, t, t0); popRich(g, 't-w' + i, [['≈ ' + w, i === 2 ? RED : C.ink]], 130, y + 28, i === 2 ? 100 : 80, t, t0 + .1);
-      if (i) { const q = popIn(t, t0 - .12, .2); g.save(); g.translate(375, y - 76); g.scale(q, q); g.fillStyle = RED; g.beginPath(); g.roundRect(-92, -30, 184, 60, 30); g.fill(); g.lineWidth = 4; g.strokeStyle = C.ink; g.stroke(); rich(g, 't-x' + i, [['× 1.000', CREAM]], 0, 15, 42); g.restore(); } });
+  room(g, '#F1E6CB', '#EDE0C0', '#D9B98A'); card(g, PAT.board, 540, 640, .4, t, T.toTrick + .35);
+  onCard(g, 540, 640, .4, t, T.toTrick + .35, () => {
+    pill(g, 't-p', 'KOK BISA?', 0, -385, 48, RED); const V = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024];
+    for (let i = 0; i < 11; i++) { const t0 = lerp(T.dbl, T.dbl2, i / 10), r = i < 6 ? 0 : 1, x = r ? -330 + (i - 6) * 165 : -375 + i * 150; popRich(g, 't-v' + i, [[rp(V[i]).slice(2), i === 10 ? RED : C.ink]], x, -278 + r * 84, 64, t, t0); }
+    popRich(g, 't-k', [['× 2, sepuluh kali', C.ink]], -160, -86, 66, t, T.dbl + .1); popRich(g, 't-k2', [['≈ × 1.000', RED]], 280, -86, 72, t, T.ribu);
+    [['10 hari', 'seribu'], ['20 hari', 'sejuta'], ['30 hari', 'semiliar']].forEach(([d, w], n) => { const y = 22 + n * 134, t0 = T.rows[n], on = t > t0; g.fillStyle = on ? ['#F8E7B4', '#F5D47C', '#F2B632'][n] : '#EFE8D6'; g.beginPath(); g.roundRect(-440, y - 56, 880, 112, 22); g.fill(); g.lineWidth = 5; g.strokeStyle = on ? C.ink : 'rgba(43,34,25,.35)'; g.stroke();
+      rich(g, 't-d' + n, [[d, C.ink]], -290, y + 22, 64); if (!on) { g.save(); g.globalAlpha *= .45; rich(g, 't-q' + n, [['?', C.ink]], 110, y + 28, 80); g.restore(); } else popRich(g, 't-w' + n, [['≈ ' + w, n === 2 ? RED : C.ink]], 110, y + 27, n === 2 ? 92 : 78, t, t0);
+      if (n) { const q = popIn(t, t0 - .12, .2); g.save(); g.translate(358, y - 67); g.scale(q, q); g.fillStyle = RED; g.beginPath(); g.roundRect(-88, -28, 176, 56, 28); g.fill(); g.lineWidth = 4; g.strokeStyle = C.ink; g.stroke(); rich(g, 't-x' + n, [['× 1.000', CREAM]], 0, 14, 40); g.restore(); } });
   });
-  const a = pose(t, [['idea', 1], ['idle', T.dbl], ['idea', T.ribu], ['cheer', T.rows[2]]]); kid(g, 'ani_' + a[0], 125, 1370, 235, t, a[1], 1.3); const b = pose(t, [['scratch', 1], ['wow', T.rows[2]]]); kid(g, 'budi_' + b[0], 955, 1370, 235, t, b[1]);
+  const a = pose(t, [['idea', 1], ['idle', T.dbl], ['idea', T.ribu], ['cheer', T.rows[2]]]); kid(g, 'ani_' + a[0], 120, 1330, 300, t, a[1], 1.3); const b = pose(t, [['scratch', 1], ['wow', T.rows[2]]]); kid(g, 'budi_' + b[0], 960, 1330, 300, t, b[1]);
 }
 // 7–10. the joke
 function ticket(g, x, y, k, r) { g.save(); g.translate(x, y); g.rotate(r); g.scale(k, k); g.fillStyle = UNGU; g.strokeStyle = C.ink; g.lineWidth = 6; g.beginPath(); g.roundRect(-165, -72, 330, 144, 14); g.fill(); g.stroke(); g.setLineDash([10, 9]); g.strokeStyle = CREAM; g.lineWidth = 4; g.beginPath(); g.moveTo(88, -66); g.lineTo(88, 66); g.stroke(); g.setLineDash([]); g.font = '58px Lilita'; g.fillStyle = CREAM; g.textAlign = 'center'; g.fillText('TIKET', -38, -2); g.font = '40px Lilita'; g.fillText('KONSER', -38, 46); g.beginPath(); g.arc(126, 0, 20, 0, 7); g.fill(); noteText(g, 'tiket', 'TIKET KONSER', -160, -60, 80, 60); g.restore(); }
@@ -322,34 +325,41 @@ function sadarScene(g, t) {
   room(g, '#E9DDC0', '#E4D5B3', '#C99F6C'); const b = pose(t, [['think', 1], ['wow', T.sadar]]); kid(g, 'budi_' + b[0], 540, FLOOR, 620, t, b[1]);
   const k = popIn(t, T.toSadar + .8, .3); if (k > 0) { g.save(); g.fillStyle = '#FFFDF6'; g.strokeStyle = C.ink; g.lineWidth = 7; for (const [x, y, r] of [[700, 640, 16], [740, 590, 26]]) { g.beginPath(); g.arc(x, y, r * k, 0, 7); g.fill(); g.stroke(); } g.translate(600, 400); g.scale(k, k); const p = new Path2D(); for (const [x, y, r] of [[-230, 10, 90], [-130, -60, 110], [20, -80, 125], [165, -50, 110], [245, 25, 90], [120, 75, 100], [-60, 85, 105], [-180, 70, 80]]) { p.moveTo(x + r, y); p.arc(x, y, r, 0, 7); } g.lineWidth = 14; g.stroke(p); g.fill(p); g.restore(); for (let i = 0; i < 3; i++) { const q = popIn(t, T.toSadar + 1 + i * .15, .2); if (q > 0) ticket(g, 600 + (i - 1) * 90, 400 + (i - 1) * 26, q * .95, (-12 + i * 11) * D2R); } }
 }
-function logoBTS(g, x, y, h, col) {   // two doors ajar. INNER / OUTER: height of the edges by the gap and at the sides
-  const INNER = 1, OUTER = .74, w = h * .4, gap = h * .07; g.fillStyle = col; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x + s * gap, y - h / 2 * INNER); g.lineTo(x + s * (gap + w), y - h / 2 * OUTER); g.lineTo(x + s * (gap + w), y + h / 2 * OUTER); g.lineTo(x + s * gap, y + h / 2 * INNER); g.closePath(); g.fill(); }
+function logoBTS(g, x, y, h, col) {   // two doors ajar, proportions measured on the 2017 logo (Wikimedia Commons, "BTS logo (2017).png"): tall outer edges, short inner ones
+  g.fillStyle = col; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x + s * .03 * h, y - .275 * h); g.lineTo(x + s * .302 * h, y - .5 * h); g.lineTo(x + s * .302 * h, y + .5 * h); g.lineTo(x + s * .03 * h, y + .4 * h); g.closePath(); g.fill(); }
 }
 function stick(g, x, y, k, t, ph) { g.save(); g.translate(x, y); g.rotate(Math.sin(t * 5 + ph) * .28); g.scale(k, k); g.fillStyle = '#2A2140'; g.fillRect(-7, -60, 14, 70); g.shadowColor = '#C58BFF'; g.shadowBlur = 40; g.fillStyle = '#D9B3FF'; g.beginPath(); g.arc(0, -92, 34, 0, 7); g.fill(); g.fill(); g.restore(); }
 function stage(g, t) {   // the show itself, also seen small on Budi's phone
   const gr = g.createLinearGradient(0, -100, 0, 1300); gr.addColorStop(0, '#150A2B'); gr.addColorStop(.7, '#4A1F7D'); gr.addColorStop(1, '#2A1250'); g.fillStyle = gr; g.fillRect(-60, -200, 1200, 2300);
   for (let i = 0; i < 6; i++) { const x = 90 + i * 180, a = Math.sin(t * 1.6 + i * 1.3) * .32; g.save(); g.translate(x, 120); g.rotate(a); const q = g.createLinearGradient(0, 0, 0, 900); q.addColorStop(0, i % 2 ? 'rgba(255,190,240,.5)' : 'rgba(190,160,255,.5)'); q.addColorStop(1, 'rgba(190,160,255,0)'); g.fillStyle = q; g.beginPath(); g.moveTo(-12, 0); g.lineTo(12, 0); g.lineTo(130, 900); g.lineTo(-130, 900); g.fill(); g.restore(); }
-  g.save(); g.shadowColor = '#B46CFF'; g.shadowBlur = 60; g.fillStyle = '#0D0719'; g.beginPath(); g.roundRect(220, 210, 640, 400, 24); g.fill(); g.restore(); g.lineWidth = 8; g.strokeStyle = '#C58BFF'; g.strokeRect(226, 216, 628, 388); logoBTS(g, 540, 372, 236, '#FFFFFF'); rich(g, 'k-b', [['BTS', '#FFFFFF']], 540, 580, 84);
+  g.save(); g.shadowColor = '#B46CFF'; g.shadowBlur = 60; g.fillStyle = '#0D0719'; g.beginPath(); g.roundRect(220, 210, 640, 400, 24); g.fill(); g.restore(); g.lineWidth = 8; g.strokeStyle = '#C58BFF'; g.strokeRect(226, 216, 628, 388); { const q = popIn(t, T.bts, .28); if (q > 0) { g.save(); g.translate(540, 410); g.scale(q, q); g.translate(-540, -410); logoBTS(g, 540, 362, 260, '#FFFFFF'); ['B', 'T', 'S'].forEach((c, i) => rich(g, 'k-b' + i, [[c, '#FFFFFF']], 540 + (i - 1) * 60, 582, 72)); g.restore(); const f = 1 - clamp((t - T.bts) / .35, 0, 1); if (f > 0) { g.fillStyle = `rgba(255,255,255,${.8 * f})`; g.fillRect(226, 216, 628, 388); } } else for (let i = 0; i < 9; i++) { const h = 40 + 150 * Math.abs(Math.sin(t * 6 + i * 1.1)); g.fillStyle = '#C58BFF'; g.fillRect(302 + i * 54, 410 - h / 2, 30, h); } }
   g.fillStyle = '#1B0E33'; g.fillRect(60, 850, 960, 60); g.fillStyle = '#F2B0FF'; g.fillRect(60, 850, 960, 6);
   for (let i = 0; i < 7; i++) { const x = 210 + i * 110, j = Math.abs(Math.sin(t * 5.2 + (i % 2) * 1.57)) * 14, a = Math.sin(t * 5.2 + i) * .5; g.save(); g.translate(x, 850 - j); g.fillStyle = '#0D0719'; g.strokeStyle = '#0D0719'; g.lineCap = 'round'; g.beginPath(); g.arc(0, -168, 21, 0, 7); g.fill(); g.beginPath(); g.roundRect(-24, -146, 48, 76, 14); g.fill(); g.lineWidth = 17; g.beginPath(); g.moveTo(-12, -76); g.lineTo(-20 - 6 * a, 0); g.moveTo(12, -76); g.lineTo(20 + 6 * a, 0); g.stroke(); g.lineWidth = 13; g.beginPath(); g.moveTo(-20, -134); g.lineTo(-46, -150 - 34 * a); g.moveTo(20, -134); g.lineTo(46, -150 + 34 * a); g.stroke(); g.restore(); }
 }
+function fan(g, x, y, k, t, ph) {   // Ani's friends, seen from behind: a boy, plaits, a headscarf, a bun
+  const hair = '#2B1C33', shirt = '#D8C8F0'; g.save(); g.translate(x, y); g.rotate(Math.sin(t * 2.5 + ph) * .04); const S = new Path2D(), H = new Path2D(), M = new Path2D(); S.roundRect(-64, -215, 128, 128, 36); const R = new Path2D(), L = new Path2D(); R.moveTo(-58, -100); R.lineTo(58, -100); R.lineTo(72, -40); R.lineTo(-72, -40); R.closePath(); L.rect(-38, -45, 24, 45); L.rect(14, -45, 24, 45);
+  if (k === 2) { H.ellipse(0, -262, 76, 84, 0, 0, 7); H.moveTo(-86, -140); H.quadraticCurveTo(-80, -250, 0, -300); H.quadraticCurveTo(80, -250, 86, -140); H.quadraticCurveTo(0, -95, -86, -140); } else H.ellipse(0, -270, 74, 80, 0, 0, 7);
+  if (k === 1) for (const q of [-1, 1]) { H.moveTo(q * 84 + 20, -200); H.ellipse(q * 80, -205, 20, 56, q * -.25, 0, 7); } if (k === 3) { H.moveTo(34, -362); H.arc(0, -362, 34, 0, 7); }
+  const ar = Math.sin(t * 5 + ph) * .28; M.moveTo(52, -182); M.lineTo(92, -235); M.lineTo(96, -312); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#F3EAFB'; g.lineWidth = 16; g.stroke(S); g.stroke(R); g.stroke(L); g.stroke(H); g.lineWidth = 44; g.stroke(M); g.fillStyle = '#C98F6B'; g.fill(L); g.fillStyle = '#231733'; g.fillRect(-46, -12, 36, 14); g.fillRect(10, -12, 36, 14); g.fillStyle = '#B23A5C'; g.fill(R); g.fillStyle = shirt; g.fill(S); g.strokeStyle = C.ink; g.lineWidth = 4; g.stroke(R); g.stroke(S);
+  if (k !== 2) { g.fillStyle = '#C98F6B'; g.fillRect(-24, -222, 48, 30); for (const q of [-74, 74]) { g.beginPath(); g.arc(q, -262, 17, 0, 7); g.fill(); } } g.fillStyle = k === 2 ? '#A67BE0' : hair; g.fill(H); g.strokeStyle = '#C98F6B'; g.lineWidth = 28; g.stroke(M); g.restore(); stick(g, x + 98, y - 325, .72, t, ph);
+}
 function konserScene(g, t) {
   stage(g, t); for (let i = 0; i < 26; i++) { const x = (i % 13) * 88 + (i > 12 ? 40 : 0), y = 960 + Math.floor(i / 13) * 75 + Math.abs(Math.sin(t * 5 + i)) * 10; g.fillStyle = '#1B0E33'; g.beginPath(); g.arc(x, y, 34, 0, 7); g.fill(); g.beginPath(); g.roundRect(x - 46, y + 30, 92, 200, 30); g.fill(); if (i % 2) stick(g, x + 34, y - 10, .5, t, i); } g.fillStyle = '#1B0E33'; g.fillRect(-60, 1160, 1200, 900);
-  const F = [[170, 'ani_wave', 380, 0], [360, 'ani_cheer', 360, 1], [735, 'ani_wow', 360, 0], [930, 'ani_cheer', 380, 1]]; F.forEach(([x, p, h, fl], i) => { const j = Math.abs(Math.sin(t * 5 + i)) * 24; kid(g, p, x, 1285, h, t, 0, i, { flip: fl, jump: 24, im: SPR['s_' + p] }); stick(g, x + (fl ? -110 : 110), 1050 - j, .8, t, i); });
-  kid(g, 'ani_cheer', 545, 1360, 500, t, T.toKonser + .9, .5, { jump: 30 }); stick(g, 405, 1060 - Math.abs(Math.sin(t * 5)) * 24, 1.05, t, 0); nameTag(g, 'a', 'Ani', 700, 905, COLA, 48);
+  
+  [[110, 0], [305, 1], [740, 2], [935, 3]].forEach(([x, k], i) => fan(g, x, 1290 - Math.abs(Math.sin(t * 5 + i)) * 22, k, t, i));
+  kid(g, 'ani_cheer', 540, 1290, 430, t, T.toKonser + .9, .5, { jump: 26 }); stick(g, 400, 1045 - Math.abs(Math.sin(t * 5)) * 24, .85, t, 0); nameTag(g, 'a', 'Ani', 540, 838, COLA, 48);
   for (let i = 0; i < 34; i++) { const u = (t * .22 + hash(i)) % 1; g.save(); g.translate(hash(i + 40) * 1080 + Math.sin(t + i) * 30, 120 + u * 1100); g.rotate(t * 2 + i); g.fillStyle = ['#F2B632', '#C58BFF', '#FF9BD2', '#FFFFFF'][i % 4]; g.fillRect(-8, -5, 16, 10); g.restore(); }
 }
 function sepiScene(g, t) {
   room(g, '#2B3350', '#283049', '#3A3143'); g.fillStyle = '#151C36'; g.strokeStyle = '#5B4A3E'; g.lineWidth = 16; g.fillRect(690, 270, 290, 330); g.strokeRect(690, 270, 290, 330); g.beginPath(); g.moveTo(835, 270); g.lineTo(835, 600); g.moveTo(690, 435); g.lineTo(980, 435); g.stroke(); g.fillStyle = '#F7EBC1'; g.beginPath(); g.arc(905, 350, 36, 0, 7); g.fill();
-  { const q = g.createRadialGradient(440, 930, 30, 440, 930, 480); q.addColorStop(0, `rgba(190,140,255,${.55 + .1 * Math.sin(t * 7)})`); q.addColorStop(1, 'rgba(190,140,255,0)'); g.fillStyle = q; g.fillRect(-60, 300, 1200, 1100); }
-  bundles(g, 860, FLOOR + 20, 30, 190, 13); nameTag(g, 'j', '30 juta', 860, 800, COLB, 44); kid(g, 'budi_sad', 400, FLOOR + 20, 560, t, T.sad);
-  { const n = SPR.phone, p = n.getContext('2d'); p.setTransform(.2, 0, 0, .2, 6, -24); const keep = TXT; TXT = []; stage(p, t); TXT = keep; p.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.translate(500, 1010); g.rotate(-6 * D2R); g.fillStyle = '#111'; g.beginPath(); g.roundRect(-124, -92, 248, 184, 20); g.fill(); g.drawImage(n, 0, 0, 228, 160, -112, -80, 224, 160); g.lineWidth = 5; g.strokeStyle = CREAM; g.stroke(); g.restore(); }
-  popRich(g, 'n-s', [['nggak diajak…', '#E8E0F5']], 370, 520, 92, t, T.sad);
+  { const q = g.createRadialGradient(400, 960, 30, 400, 960, 520); q.addColorStop(0, `rgba(190,140,255,${.55 + .1 * Math.sin(t * 7)})`); q.addColorStop(1, 'rgba(190,140,255,0)'); g.fillStyle = q; g.fillRect(-60, 300, 1200, 1100); }
+  bundles(g, 860, FLOOR + 20, 30, 190, 13); nameTag(g, 'j', 'uang Budi: 30 juta', 830, 800, COLB, 42); kid(g, 'budi_sad', 390, FLOOR + 20, 660, t, T.sad);
+  { const n = SPR.phone, p = n.getContext('2d'); p.setTransform(.2, 0, 0, .2, 6, -24); const keep = TXT; TXT = []; stage(p, Math.max(t, T.bts + 1)); TXT = keep; p.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.translate(396, 1010); g.rotate(-3 * D2R); g.fillStyle = '#111'; g.beginPath(); g.roundRect(-124, -92, 248, 184, 20); g.fill(); g.drawImage(n, 0, 0, 228, 160, -112, -80, 224, 160); g.lineWidth = 5; g.strokeStyle = CREAM; g.stroke(); g.fillStyle = '#F2A875'; g.strokeStyle = C.ink; g.lineWidth = 5; for (const q of [-1, 1]) for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(q * 122, -4 + i * 24, 23, 13, 0, 0, 7); g.fill(); g.stroke(); } g.restore(); }
 }
 function followScene(g, t) {
   room(g, '#F1E6CB', '#EDE0C0', '#D9B98A'); popRich(g, 'f-1', [['Besok, ', C.ink], ['Budi', COLB], [' kena', C.ink]], 540, 330, 110, t, T.toFollow + .5); popRich(g, 'f-2', [['apa lagi?', RED]], 540, 460, 130, t, T.toFollow + .65);
-  const k = popIn(t, T.btn, .25) * (1 + .04 * Math.sin((t - T.btn) * 6)), done = t > T.tap; if (k > 0) { g.save(); g.translate(540, 620); g.scale(k * (1 - .1 * pulse(t, T.tap - .1, .3)), k); g.shadowColor = 'rgba(30,18,6,.4)'; g.shadowBlur = 14; g.shadowOffsetY = 10; g.fillStyle = done ? GRN : '#2F7DE1'; g.beginPath(); g.roundRect(-300, -72, 600, 144, 34); g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 6; g.strokeStyle = C.ink; g.stroke(); rich(g, 'f-b', [['+ Follow', CREAM]], 0, 30, 88); g.restore(); if (done) flecks(g, t, T.tap, [540, 620], [YEL, RED, COLB, CREAM], 30, 1.6); }
-  kid(g, 'budi_wave', 290, FLOOR, 470, t, T.btn); host(g, 'wave', 545, FLOOR - 10, 400, t); kid(g, 'ani_wave', 810, FLOOR, 470, t, T.btn + .2, 1.3);
+  const k = popIn(t, T.btn, .25) * (1 + .04 * Math.sin((t - T.btn) * 6)), done = t > T.tap; if (k > 0) { g.save(); g.translate(540, 595); g.scale(k * (1 - .1 * pulse(t, T.tap - .1, .3)), k); g.shadowColor = 'rgba(30,18,6,.4)'; g.shadowBlur = 14; g.shadowOffsetY = 10; g.fillStyle = done ? GRN : '#2F7DE1'; g.beginPath(); g.roundRect(-300, -72, 600, 144, 34); g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 6; g.strokeStyle = C.ink; g.stroke(); rich(g, 'f-b', [[done ? 'Diikuti!' : '+ Follow', CREAM]], 0, 30, 88); g.restore(); if (done) flecks(g, t, T.tap, [540, 595], [YEL, RED, COLB, CREAM], 30, 1.6); }
+  host(g, 'wave', 540, FLOOR - 14, 490, t); kid(g, 'budi_wave', 235, FLOOR, 430, t, T.btn); kid(g, 'ani_wave', 845, FLOOR, 430, t, T.btn + .2, 1.3);
 }
 const DRAW = { pick: pickScene, home: (g, t) => homeScene(g, t, false), shop: shopScene, home2: (g, t) => homeScene(g, t, true), race: raceScene, trick: trickScene, sadar: sadarScene, konser: konserScene, sepi: sepiScene, follow: followScene };
 function renderFilm(t) {
@@ -363,11 +373,11 @@ function buildEvents() {
   for (const [, t] of SC.slice(1)) E(t, 'swish', { d: WALK });
   E(T.cards, 'slap', { pan: -.4 }); E(T.aniPick, 'coin', { pan: .4 }); for (let i = 0; i < 6; i++) E(T.laugh + i * .2, 'hop', { pan: -.4 }); E(T.serius, 'pop');
   E(T.b1, 'slap', { pan: -.3 }); E(T.a1, 'coin', { pan: .4 }); for (const [t, n] of [[T.d2, 2], [T.d3, 4]]) { E(t, 'page'); for (let j = 0; j < n; j++) E(t + .3 + j * .08, 'coin', { pan: .4 }); } E(T.sum7, 'note', { m: 76 });
-  E(T.no1, 'stamp'); E(T.no1 + .15, 'wrong'); E(T.d7, 'page'); E(T.no2, 'stamp'); E(T.no2 + .15, 'wrong'); E(T.d10, 'page'); E(T.yes, 'pop'); E(T.yes + .4, 'chime', { m: 1 });
-  E(T.ten, 'slap', { pan: -.3 }); E(T.d20, 'page'); E(T.d20 + .4, 'slapS'); E(T.yakin, 'pop'); E(T.senyum, 'spark');
+  E(T.no1, 'stamp'); E(T.no1 + .15, 'wrong'); for (let i = 0; i < 4; i++) E(T.d7 + i * .22, 'page'); E(T.no2, 'stamp'); E(T.no2 + .15, 'wrong'); for (let i = 0; i < 3; i++) E(T.d10 + i * .25, 'page'); E(T.yes, 'pop'); E(T.yes + .4, 'chime', { m: 1 });
+  E(T.ten, 'slap', { pan: -.3 }); for (let i = 0; i < 10; i++) E(T.d20 + i * .11, 'tick'); E(T.d20 + .4, 'slapS'); E(T.yakin, 'pop'); E(T.senyum, 'spark');
   T.days.slice(1).forEach(([d, t], i) => { E(t, 'page'); E(t + .1, 'note', { m: 55 + i * 2 }); }); E(T.pass, 'stamp'); E(T.pass + .05, 'chime', { m: 1 }); E(T.win, 'boom'); E(T.win + .05, 'chime', { m: 1 }); E(T.win + .5, 'chime', { m: 1 });
   E(T.toTrick + .57, 'slap'); for (let i = 0; i < 11; i++) E(lerp(T.dbl, T.dbl2, i / 10), 'note', { m: 60 + i * 2 }); E(T.ribu, 'slapS'); T.rows.forEach((t, i) => E(t, i === 2 ? 'stamp' : 'slapS'));
-  for (let i = 0; i < 3; i++) E(T.toSadar + 1 + i * .15, 'pop'); E(T.sadar, 'spark'); E(T.sad, 'wrong'); E(T.btn, 'pop'); E(T.tap, 'coin'); E(T.tap + .05, 'chime', { m: 0 });
+  for (let i = 0; i < 3; i++) E(T.toSadar + 1 + i * .15, 'pop'); E(T.sadar, 'spark'); E(T.bts, 'stamp'); E(T.bts + .05, 'chime', { m: 1 }); E(T.sad, 'wrong'); E(T.btn, 'pop'); E(T.tap, 'coin'); E(T.tap + .05, 'chime', { m: 0 });
   return ev.sort((a, b) => a.t - b.t);
 }
 async function boot() {
@@ -377,9 +387,8 @@ async function boot() {
   wordTimes(); buildTimes(); buildCam(); window.EV = buildEvents(); window.TIMES = T; window.WORDS = WT;
   const load = async (key, src) => { const im = new Image(); im.src = src; await im.decode(); SPR[key] = im; }, P = ['idle', 'scratch', 'think', 'idea', 'wow', 'cheer', 'sad', 'wave', 'give'];
   await Promise.all([...[0, 1, 2, 3, 4, 5].map(i => load('a' + i, `sprites/hw_${i}.png`)), ...Array.from({ length: 30 }, (_, i) => load('b' + (i + 1), `sprites30/p${String(i + 1).padStart(2, '0')}.png`)), ...['ani', 'budi'].flatMap(w => P.map(p => load(`k_${w}_${p}`, `kids-sticker/${w}_${p}.png`)))]);
-  for (const p of ['ani_wave', 'ani_cheer', 'ani_wow']) { const im = SPR['k_' + p], c = canvas(im.width, im.height), g = c.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(96,48,165,.6)'; g.fillRect(0, 0, c.width, c.height); SPR['s_' + p] = c; }   // friends: in the purple light
   SPR.phone = canvas(228, 160);
-  PAT.board = bakeCard({ path: rectPath(1000, 1040), bw: 1000, bh: 1040, col: '#FBF8F0', seed: 61, dashed: false, rim: 9, print: g => { g.strokeStyle = 'rgba(95,147,166,.35)'; g.lineWidth = 2; for (let y = -400; y < 510; y += 64) { g.beginPath(); g.moveTo(-480, y); g.lineTo(480, y); g.stroke(); } } });
+  PAT.board = bakeCard({ path: rectPath(1000, 900), bw: 1000, bh: 900, col: '#FBF8F0', seed: 61, dashed: false, rim: 9, print: g => { g.strokeStyle = 'rgba(95,147,166,.35)'; g.lineWidth = 2; for (let y = -330; y < 440; y += 64) { g.beginPath(); g.moveTo(-480, y); g.lineTo(480, y); g.stroke(); } } });
   window.render = t => renderFilm(t); window.READY = true;
 }
 boot();
