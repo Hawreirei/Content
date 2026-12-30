@@ -73,7 +73,9 @@ v = np.zeros(len(mu))
 if len(sys.argv) > 2:
     w = wave.open(sys.argv[2]); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float).reshape(-1, w.getnchannels()).mean(1) / 32768; assert w.getframerate() == SR; i = int(.3 * SR); v[i:i + len(x)] = x[:len(v) - i]
     env = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same'); mu *= (1 - .55 * np.clip(env / .05, 0, 1))[:, None]
-mix = (mu + fx * .8)[:N] * (.55 if v.any() else 1) + v[:N, None] / max(1e-9, np.abs(v).max()) * .85 * bool(v.any())
-mix *= np.clip((DUR - np.arange(N) / SR) / .5, 0, 1)[:, None]; mix = np.tanh(mix * 1.6); mix *= .7 / np.abs(mix).max()
+if v.any():   # with the real voice: no saturation, music about 18 dB under the words, voice peak at .5 (mastering sets the final level)
+    v *= .5 / np.abs(v).max(); on = env[:N] > .02; R = lambda q: np.sqrt((q ** 2).mean()); g = R(v[:N][on]) * 10 ** (-18 / 20) / R(mu[:N][on].mean(1)); mix = mu[:N] * g + fx[:N] * .16 + v[:N, None]; print('musik di bawah suara', round(20 * np.log10(R(v[:N][on]) / R((mu[:N] * g + fx[:N] * .16)[on].mean(1))), 1), 'dB; konser', round(20 * np.log10(R(mu[int(T['kpop'] * SR):int(T['toSepi'] * SR)].mean(1) * g) / R(v[:N][on])), 1), 'dB; puncak', round(np.abs(mix).max(), 2))
+else: mix = np.tanh((mu + fx * .8)[:N] * 1.6)
+mix *= np.clip((DUR - np.arange(N) / SR) / .5, 0, 1)[:, None]; mix *= .7 / np.abs(mix).max()
 with wave.open(os.path.join(out, 'suara.wav'), 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
 print('suara', round(N / SR, 2), 'detik')
