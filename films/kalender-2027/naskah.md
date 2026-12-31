@@ -1,6 +1,6 @@
 # Budi janji traktir (kalender 2027)
 
-Cerita Ani dan Budi dengan bintang tamu Kak Chella (SMP). Draf ±92 detik. Pola: tantangan → tidak percaya → terbukti dua kali → rahasia → janji → tertipu → ajakan follow.
+Cerita Ani dan Budi dengan bintang tamu Kak Chella (SMP). Draf ±93 detik. Pola: tantangan → tidak percaya → terbukti dua kali → rahasia → janji → tertipu → ajakan follow.
 
 ## Naskah siap rekam
 
@@ -13,7 +13,7 @@ Cerita Ani dan Budi dengan bintang tamu Kak Chella (SMP). Draf ±92 detik. Pola:
 
 [nervous] Ani buru-buru buka kalender. [pause] [surprised] Benar, Selasa!
 
-[teasing] "Ah, kebetulan! Kalau dua puluh lima Desember?" [pause] [confidently] "Sabtu." [gasps] [surprised] Benar LAGI!
+[teasing] "Ah, kebetulan! Kalau dua puluh lima Desember?" [pause] [confidently] "Sabtu." [long pause] [gasps] [surprised] Benar LAGI!
 
 [whispers] Budi mulai curiga. [suspicious] "Kakak nyontek, ya?"
 
@@ -29,11 +29,11 @@ Cerita Ani dan Budi dengan bintang tamu Kak Chella (SMP). Draf ±92 detik. Pola:
 
 [mischievously] "Tanggal tiga puluh Februari."
 
-[calm] Chella merem lagi. Menghitung... [slowly] menghitung... [long pause] [confused] kok nggak ketemu?
+[playful] Ani ikut merem. [thoughtful] Menghitung... [slowly] menghitung... [long pause] [confused] kok nggak ketemu?
 
-[sighs] Ani tepok jidat. [deadpan] "Kak, Februari cuma sampai dua puluh delapan!"
+[laughs] Chella ketawa. [amused] "Februari cuma sampai dua puluh DELAPAN!"
 
-[laughs] Budi... sudah kabur.
+[surprised] Ani buka mata. [pause] [teasing] "Budinya udah kabur, tuh!"
 
 [cheerfully] Follow, besok ada cerita Ani dan Budi lagi!
 ```

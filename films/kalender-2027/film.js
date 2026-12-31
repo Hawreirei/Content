@@ -15,9 +15,9 @@ const LINES = {
   v10: 'Budi kagum. Oke, Kakak menang. Aku traktir bakso satu kelas!',
   v11: 'Asyik! Kapan?',
   v12: 'Tanggal tiga puluh Februari.',
-  v13: 'Chella merem lagi. Menghitung... menghitung... kok nggak ketemu?',
-  v14: 'Ani tepok jidat. Kak, Februari cuma sampai dua puluh delapan!',
-  v15: 'Budi... sudah kabur.',
+  v13: 'Ani ikut merem. Menghitung... menghitung... kok nggak ketemu?',
+  v14: 'Chella ketawa. Februari cuma sampai dua puluh delapan!',
+  v15: 'Ani buka mata. Budinya udah kabur, tuh!',
   v16: 'Follow, besok ada cerita Ani dan Budi lagi!',
 };
 const SAY = {   // caption parts: [text, first word]
@@ -33,15 +33,15 @@ const SAY = {   // caption parts: [text, first word]
   v10: [['Budi kagum.', 0], ['“Oke, Kakak menang.', 2], ['Aku traktir bakso satu kelas!”', 5]],
   v11: [['“Asyik! Kapan?”', 0]],
   v12: [['“Tanggal 30 Februari.”', 0]],
-  v13: [['Chella merem lagi.', 0], ['Menghitung… menghitung…', 3], ['kok nggak ketemu?', 5]],
-  v14: [['Ani tepok jidat.', 0], ['“Kak, Februari cuma sampai 28!”', 3]],
-  v15: [['Budi…', 0], ['sudah kabur.', 1]],
+  v13: [['Ani ikut merem.', 0], ['Menghitung… menghitung…', 3], ['kok nggak ketemu?', 5]],
+  v14: [['Chella ketawa.', 0], ['“Februari cuma sampai 28!”', 2]],
+  v15: [['Ani buka mata.', 0], ['“Budinya udah kabur, tuh!”', 3]],
   v16: [['Follow, besok ada cerita Ani dan Budi lagi!', 0]],
 };
 const syl = w => /k-pop/i.test(w) ? 2 : Math.max(1, (w.toLowerCase().match(/[aiueo]/g) || []).length - (/(ai|au|oi)$/.test(w.toLowerCase().replace(/[^a-z]/g, '')) ? 1 : 0));
 const wordsOf = id => LINES[id].split(/\s+/);
 function draftAlign() {   // an unhurried storyteller: 6 syllables a second, long breaths before each turn
-  const RATE = 6, GAP = { v01: .3, v02: .5, v03: .7, v04: .5, v05: .8, v06: .4, v07: .8, v08: 1, v09: 1, v10: .2, v11: .6, v12: 1.3, v13: 1.1, v14: 1, v15: 1.6 }, out = []; let t = 0;
+  const RATE = 6, GAP = { v01: .3, v02: .5, v03: .7, v04: .5, v05: 1.3, v06: .4, v07: .8, v08: 1, v09: 1, v10: .2, v11: .6, v12: 1.3, v13: 1.1, v14: 1.2, v15: 1.5 }, out = []; let t = 0;
   for (const id of Object.keys(LINES)) {
     const segs = []; let buf = 0;
     wordsOf(id).forEach(w => { buf += syl(w); if (/[.,:?!]$/.test(w)) { segs.push([t, t + buf / RATE]); t += buf / RATE + (/\.\.\.$/.test(w) ? .7 : /,$/.test(w) ? .22 : .45); buf = 0; } });
@@ -63,7 +63,7 @@ const at = (id, k = 0) => WT[id][k];
 
 function buildTimes() {
   const e = id => WT[id][WT[id].length - 1];
-  T = { pull0: -1, toCek: at('v04') - .75, toCuriga: at('v06') - .75, toLima: at('v08') - .95, lima: [0, 3, 6, 9, 12].map(k => at('v08', k)), minggu: at('v08', 25), toCara: at('v09') - .8, toJanji: at('v10') - .75, toHitung: at('v13') - .8, toKabur: at('v15') - .85, toFollow: at('v16') - .8, btn: at('v16') + .1, tap: e('v16') + .5 };
+  T = { pull0: -1, toCek: at('v04') - .75, toCuriga: at('v06') - .75, toLima: at('v08') - .95, lima: [0, 3, 6, 9, 12].map(k => at('v08', k)), minggu: at('v08', 25), toCara: at('v09') - .8, toJanji: at('v10') - .75, toHitung: at('v13') - .8, toKabur: at('v15', 3) - .5, toFollow: at('v16') - .8, btn: at('v16') + .1, tap: e('v16') + .5 };
   DUR = Math.ceil((e('v16') + 2.6) * 24) / 24; window.DUR = DUR;
   CAPS = []; const ids = Object.keys(SAY);
   ids.forEach((id, i) => { const P = SAY[id], end = i + 1 < ids.length ? Math.min(at(ids[i + 1]) - .08, e(id) + 1.1) : e(id) + 1.2; P.forEach(([txt, w], k) => CAPS.push([at(id, w) - .06, k + 1 < P.length ? at(id, P[k + 1][1]) - .06 : end, txt])); });
@@ -171,7 +171,7 @@ function sceneAt(t) { let i = SC.length - 1; while (i > 0 && t < SC[i][1]) i--; 
 function camAt(t) {
   const i = sceneAt(t), t0 = SC[i][1], u = i ? EASE.io(clamp((t - t0) / WALK, 0, 1)) : 1, end = i + 1 < SC.length ? SC[i + 1][1] : DUR;
   const zi = j => 1 + .045 * clamp((Math.min(t, j + 1 < SC.length ? SC[j + 1][1] : DUR) - Math.max(0, SC[j][1])) / Math.max(1, (j + 1 < SC.length ? SC[j + 1][1] : DUR) - Math.max(0, SC[j][1])), 0, 1);   // a slow push-in while a scene plays
-  let sx = 0, sy = 0, sr = 0; for (const [a, m] of [[at('v04', 4), 7], [at('v05', 8), 8], [T.minggu, 8], [at('v10', 8), 7], [at('v14', 4), 8]]) { const s = shake(t, a, m); sx += s[0]; sy += s[1]; sr += s[2]; }
+  let sx = 0, sy = 0, sr = 0; for (const [a, m] of [[at('v04', 4), 7], [at('v05', 8), 8], [T.minggu, 8], [at('v10', 8), 7], [at('v14', 5), 8]]) { const s = shake(t, a, m); sx += s[0]; sy += s[1]; sr += s[2]; }
   const z = i ? lerp(zi(i - 1), zi(i), u) : zi(0);
   return { z, f: [540 + GAPX * (i ? i - 1 + u : 0), 900], sx: sx, sy: sy - 60, sr };
 }
@@ -260,7 +260,7 @@ const hud = (g, f) => { g.save(); f(); g.restore(); };
 // 1. classroom: wide → Ani → Budi → both → closer and closer while she shuts her eyes
 function klaimScene(g, t) {
   const q = at('v02', 6), j = at('v03', 3), se = at('v01', 10), s = shot(t, [[-9, 540, 800, 1, 0, 0], [at('v01', 3) - .2, 600, 780, 1.22, 1.5, 1.6], [se - .12, 800, 850, 1.75, 4, 0], [at('v02') - .1, 285, 850, 1.75, -4, 0], [q - .15, 540, 800, 1.06, 0, .45], [at('v03') - .1, 770, 860, 1.5, 0, 1.2], [at('v03', 2), 800, 850, 2.05, 3, 1.6], [j - .05, 740, 850, 1.45, -3, .16]]);
-  kelas(g, s, t); lay(g, s, .75, () => yearPoster(g, 540, 730, 1 + .06 * pulse(t, at('v01', 4), .8)));
+  kelas(g, s, t); lay(g, s, .75, () => { g.save(); g.translate(540, 640); const k = 1 + .05 * pulse(t, at('v01', 4), .8); g.scale(k, k); g.fillStyle = '#7A4E2C'; g.strokeStyle = C.ink; g.lineWidth = 8; g.beginPath(); g.roundRect(-262, -192, 524, 384, 14); g.fill(); g.stroke(); g.fillStyle = '#2E5A4C'; g.fillRect(-236, -166, 472, 332); g.font = '150px Lilita'; g.textAlign = 'center'; g.fillStyle = '#FBF8EE'; g.fillText('2027', 0, 36); g.strokeStyle = 'rgba(251,248,238,.6)'; g.lineWidth = 6; g.setLineDash([16, 8]); g.beginPath(); g.moveTo(-160, 82); g.lineTo(160, 78); g.stroke(); g.restore(); });
   const b = pose(t, [['scratch', 0], ['cheer', at('v02') - .1], ['idea', at('v02', 5)], ['idle', at('v03')], ['wow', j + .3]]), a = pose(t, [['idea', 0], ['cheer', se], ['idle', at('v02')], ['merem', at('v03', 1)], ['idea', j]]), n = pose(t, [['idle', 0], ['wow', se + .2], ['think', at('v02')], ['wow', j + .2]]);
   lay(g, s, 1, () => { kid(g, 'ani_' + n[0], 455, FLOOR, 460, t, n[1], .6); kid(g, 'budi_' + b[0], 190, FLOOR, 480, t, b[1], 0, { jump: says(t, 'v02', 3) }); kid(g, 'chella_' + a[0], 850, FLOOR, 540, t, a[1], 1.3, { jump: t > se && t < at('v02') - .1 ? 22 : says(t, 'v03', 3) }); if (s.z < 1.1) { nameTag(g, 'b', 'Budi', 190, FLOOR + 24, COLB); nameTag(g, 'a', 'Ani', 455, FLOOR + 24, COLA); nameTag(g, 'c', 'Kak Chella', 850, FLOOR + 24, GRN); } }); meja(g, s); gelap(g, .75 * EASE.io(clamp((t - at('v03', 1)) / 1, 0, 1)) * (t < j));
   if (t > j) hud(g, () => rays(g, 740, 800, t, '#FFF1B8', .25 * (1 - clamp((t - j) / 1.4, 0, 1))));
@@ -269,14 +269,16 @@ function klaimScene(g, t) {
 }
 // 2. over their shoulders: the pages fly, the lens dives to the date; cut to Budi's face
 function cekScene(g, t) {
-  const f0 = at('v04', 1), k1 = at('v04', 4), kb = at('v05') - .1, f = at('v05', 2), q = at('v05', 5), j = at('v05', 7), ok = at('v05', 8), P = (m, d) => { const [x, y] = cell(m, d); return [540 + x, 620 + y]; }, A = P(8, 17), D = P(12, 25);
-  const s = shot(t, [[0, 540, 800, 1, -2, 0], [k1 - .3, A[0] + 60, A[1] + 60, 1.75, -5, .5], [f - .05, 540, 800, 1, 2, 0], [q - .2, D[0] - 90, D[1] + 60, 1.6, 4, .7], [ok - .05, 600, 770, 1.16, -2, .22]]);
-  if (t > kb && t < f - .05) { const c = shot(t, [[kb, 540, 800, 1.55, -6, 0], [kb + .1, 540, 820, 1.7, -3, 1.4]]); kelas(g, c, t); lay(g, c, 1, () => kid(g, 'budi_' + pose(t, [['wow', 1], ['cheer', at('v05', 1)]])[0], 540, FLOOR, 560, t, at('v05', 1), 0, { jump: says(t, 'v05', 0, 2) })); balloon(g, 'c-b', ['Ah, kebetulan!'], 540, 340, 88, [600, 520], t, at('v05')); return; }
+  const f0 = at('v04', 1), k1 = at('v04', 4), kb = at('v05') - .1, f = at('v05', 2), q = at('v05', 5), j = at('v05', 7), ok = at('v05', 8), cb = ok - .42, P = (m, d) => { const [x, y] = cell(m, d); return [540 + x, 620 + y]; }, A = P(8, 17), D = P(12, 25);
+  const s = shot(t, [[0, 540, 800, 1, -2, 0], [k1 - .3, A[0] + 60, A[1] + 60, 1.75, -5, .5], [cb - .02, 560, 790, 1.06, 2, 0], [ok - .1, D[0] - 60, D[1] + 20, 1.5, 4, .3], [ok + .75, 600, 770, 1.14, -2, .4]]);
+  if (t > kb && t < cb) { const mv = Math.min(j - .75, at('v05', 6) + .45), her = t > mv, c = shot(t, [[kb, 540, 800, 1.55, -6, 0], [kb + .1, 540, 820, 1.7, -3, 1.4], [f - .05, 540, 820, 1.45, 3, .3], [mv, 540, 830, 1.45, 0, 0], [mv + .05, 540, 830, 1.8, -2, 1], [j - .03, 540, 810, 1.4, 3, .14]]); kelas(g, c, t); if (her && t > j) hud(g, () => rays(g, 540, 800, t, '#FFF1B8', .3));
+    lay(g, c, 1, () => her ? kid(g, 'chella_' + (t > j ? 'idea' : 'merem'), 540, FLOOR, 600, t, t > j ? j : 0, 1, { jump: says(t, 'v05', 7, 8) }) : kid(g, 'budi_' + pose(t, [['wow', 1], ['cheer', at('v05', 1)], ['idea', f]])[0], 540, FLOOR, 560, t, t > f ? f : at('v05', 1), 0, { jump: says(t, 'v05', 0, 7) })); if (her && t < j) gelap(g, .7);
+    balloon(g, 'c-b', ['Ah, kebetulan!'], 540, 340, 88, [600, 520], t, at('v05'), f - .05); if (t > at('v05', 3) && !her) popRich(g, 'c-d', [['25 Desember', RED], ['?', C.ink]], 540, 330, 122, t, at('v05', 3)); if (her) stampel(g, 'c-s', 'SABTU', 540, 290, 140, t, j); return; }
   lay(g, s, .5, () => { g.fillStyle = '#5B8FA8'; g.fillRect(-900, -900, 2900, 3800); g.fillStyle = 'rgba(255,255,255,.07)'; for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(hash(i) * 1500 - 200, hash(i + 30) * 1900 - 100, 60 + 120 * hash(i + 60), 0, 7); g.fill(); } });
-  const seq = t < f - .05 ? [1, 8, f0, (k1 - .45 - f0) / 7] : [8, 12, f + .05, Math.min(.17, (q - f) / 5)], n = clamp(Math.floor((t - seq[2]) / seq[3]) + 1, 0, seq[1] - seq[0]), m = seq[0] + n, u = n ? clamp((t - seq[2] - (n - 1) * seq[3]) / Math.max(.2, seq[3]), 0, 1) : 1;
-  lay(g, s, 1, () => { const page = (m, o) => { g.save(); g.translate(540, 620); monthPage(g, m, o); g.restore(); }; page(m, m === 8 && t < f ? { circ: [[17, GRN, popIn(t, k1 - .25, .2)]], ...(t > k1 ? { col: 2 } : {}) } : m === 12 ? { circ: [[25, t > ok ? GRN : PEN, popIn(t, q, .2)]], ...(t > ok ? { col: 6 } : {}) } : {}); if (u < 1) { g.save(); g.translate(0, -1000 * EASE.i(u)); g.translate(540, 280); g.rotate(-.35 * u); g.scale(1, 1 - .5 * u); g.translate(-540, -280); page(m - 1, {}); g.restore(); } });
+  const seq = t < cb ? [1, 8, f0, (k1 - .45 - f0) / 7] : [10, 12, cb - .12, .16], n = clamp(Math.floor((t - seq[2]) / seq[3]) + 1, 0, seq[1] - seq[0]), m = seq[0] + n, u = n ? clamp((t - seq[2] - (n - 1) * seq[3]) / Math.max(.2, seq[3]), 0, 1) : 1;
+  lay(g, s, 1, () => { const page = (m, o) => { g.save(); g.translate(540, 620); monthPage(g, m, o); g.restore(); }; page(m, m === 8 && t < f ? { circ: [[17, GRN, popIn(t, k1 - .25, .2)]], ...(t > k1 ? { col: 2 } : {}) } : m === 12 ? { circ: [[25, GRN, popIn(t, ok - .02, .2)]], ...(t > ok ? { col: 6 } : {}) } : {}); if (u < 1) { g.save(); g.translate(0, -1000 * EASE.i(u)); g.translate(540, 280); g.rotate(-.35 * u); g.scale(1, 1 - .5 * u); g.translate(-540, -280); page(m - 1, {}); g.restore(); } });
   lay(g, s, 1.2, () => { belakang(g, 235, 1340, 1, false, t); belakang(g, 790, 1385, .86, true, t); });
-  if (t < f) stampel(g, 'c-1', 'BENAR!', 560, 1130, 120, t, k1); stampel(g, 'c-2', 'BENAR LAGI!', 540, 1085, 110, t, ok); balloon(g, 'c-a', ['Sabtu.'], 700, 1000, 92, [1090, 1230], t, j, ok);
+  if (t < f) stampel(g, 'c-1', 'BENAR!', 560, 1130, 120, t, k1); stampel(g, 'c-2', 'BENAR LAGI!', 540, 1085, 110, t, ok); 
 }
 // 3. interrogation, until the lights come on
 function curigaScene(g, t) {
@@ -323,27 +325,29 @@ function janjiScene(g, t) {
 }
 // 7. she counts until the moon is up; then February falls in
 function hitungScene(g, t) {
-  const h = at('v13', 3), no = at('v13', 5), sd = at('v14') - .15, sad = at('v14', 3) - .12, fb = at('v14', 4), g28 = at('v14', 7), n = EASE.io(clamp((t - h + .3) / (no - h + .2), 0, 1)), drop = EASE.o(clamp((t - fb + .4) / .45, 0, 1)), wob = Math.sin((t - h) * .9) * 5 * clamp((t - h) / .5, 0, 1) * (t < no), P = d => { const [x, y] = cell(2, d); return [540 + x, 600 + y]; }, Z = P(29);
-  const s = shot(t, [[0, 500, 840, 1.05, 0, 0], [at('v13', 1), 480, 850, 1.45, 0, 1.6], [no - .1, 480, 850, 1.7, 0, .3], [sd, 905, 870, 1.85, -4, 0], [sad, 660, 840, 1.25, 0, .25], [fb - .45, 540, 820, 1, 0, .3], [g28 - .1, Z[0] + 20, Z[1] + 40, 1.75, 4, .7]]); s.r += wob;
+  const h = at('v13', 3), no = at('v13', 5), sd = at('v14') - .15, sad = at('v14', 2) - .12, fb = at('v14', 2) + .25, g28 = at('v14', 5), op = at('v15') - .6, mt = at('v15', 2), n = EASE.io(clamp((t - h + .3) / (no - h + .2), 0, 1)), drop = EASE.o(clamp((t - fb + .4) / .45, 0, 1)) * (1 - EASE.io(clamp((t - op) / .45, 0, 1))), wob = Math.sin((t - h) * .9) * 5 * clamp((t - h) / .5, 0, 1) * (t < no), P = d => { const [x, y] = cell(2, d); return [540 + x, 600 + y]; }, Z = P(29);
+  const s = shot(t, [[0, 600, 830, .98, 0, 0], [h - .2, 480, 850, 1.45, 0, 1.6], [no - .1, 480, 850, 1.7, 0, .3], [sd, 890, 850, 1.65, -4, 0], [sad, 660, 840, 1.25, 0, .25], [fb - .45, 540, 820, 1, 0, .3], [g28 - .1, Z[0] + 20, Z[1] + 40, 1.75, 4, .7], [op, 480, 850, 1.7, 0, .5], [mt, 480, 840, 1.95, 4, .14]]); s.r += wob;
   warung(g, s, t, n); lay(g, s, .85, () => gerobak(g, 760, 1180, .8, t));
   if (t > h - .1 && t < sd) hud(g, () => { g.globalAlpha = clamp((t - h) / .3, 0, 1); for (let i = 0; i < 10; i++) { const q = t * 1.5 + i * .63; g.save(); g.translate(540 + Math.cos(q) * 440, 760 + Math.sin(q) * 330); g.rotate(Math.sin(q * 2) * .3); g.font = `${70 + 26 * Math.sin(q)}px Lilita`; g.textAlign = 'center'; g.lineWidth = 12; g.lineJoin = 'round'; g.strokeStyle = C.ink; g.fillStyle = [YEL, '#FF9BA0', '#9BE0B4'][i % 3]; const x = String([7, 14, 21, 28, '+2', '+3', 4, 6, '?', '?'][i]); g.strokeText(x, 0, 0); g.fillText(x, 0, 0); g.restore(); }
     g.translate(880, 330); g.fillStyle = CREAM; g.strokeStyle = C.ink; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 88, 0, 7); g.fill(); g.stroke(); g.lineCap = 'round'; for (const [q, l] of [[n * 44, 62], [n * 44 / 12 + 5, 40]]) { g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(q) * l, -Math.cos(q) * l); g.stroke(); } });
-  const a = pose(t, [['think', 1], ['merem', at('v13', 1)], ['scratch', no], ['wow', sad]]); lay(g, s, 1, () => { kid(g, 'chella_' + a[0], 480, FLOOR + 330 * drop, 610, t, a[1], 1.3, { jump: t > sad ? 1 : 4 }); if (t > no - .1) kid(g, 'ani_' + (t > sad ? 'idea' : 'scratch'), 900, FLOOR + 330 * drop, 500, t, t > sad ? sad : sd, .6, { jump: says(t, 'v14', 3) }); });
+  lay(g, s, 1, () => { const go = clamp((t - T.toHitung - .5) / 3.2, 0, 1); if (go < 1) { g.save(); g.translate(lerp(225, -330, go), FLOOR - 30 - Math.abs(Math.sin(go * 19)) * 26); g.rotate(-.1 + .06 * Math.sin(go * 19)); kid(g, 'budi_' + (go > 0 ? 'idle' : 'give'), 0, 0, 440, t); g.restore(); }
+    kid(g, 'chella_' + (t > sad && t < op ? 'idea' : t > at('v13', 1) ? 'cheer' : 'idle'), 895, FLOOR + 330 * drop, 560, t, t > sad ? sad : at('v13', 1), 2, { jump: t > at('v13', 1) ? 13 : 4 }); kid(g, 'ani_' + (t > mt ? 'wow' : t > at('v13', 1) ? 'merem' : 'think'), 480, FLOOR + 330 * drop, 540, t, t > mt ? mt : 0, 1.3); });
   if (t > at('v13', 1) && t < sd) popRich(g, 'h-q', [['30 Februari', YEL], [' = ?', CREAM]], 420, 330, 84, t, at('v13', 1));
-  if (drop > 0) lay(g, s, 1, () => { g.save(); g.translate(540, lerp(-700, 600, drop)); g.rotate((1 - drop) * .3 + .02 * Math.sin(t * 3)); monthPage(g, 2, { circ: [[28, GRN, popIn(t, g28, .25)]], ghost: popIn(t, g28 + .45, .25) }); g.restore(); });
+  if (drop > 0) lay(g, s, 1, () => { g.save(); g.translate(540, lerp(-800, 600, drop)); g.rotate((1 - drop) * .3 + .02 * Math.sin(t * 3)); monthPage(g, 2, { circ: [[28, GRN, popIn(t, g28, .25)]], ghost: popIn(t, g28 + .45, .25) }); g.restore(); });
 }
 // 8. the chase, seen from alongside
 function kaburScene(g, t) {
-  const go = at('v15') - .1, ex = at('v15', 2) + .75, run = Math.max(0, t - T.toKabur) * 1050, s = shot(t, [[0, 540, 820, 1.35, -4, 0], [at('v15', 1) - .1, 540, 800, .98, 2, .5], [ex, 420, 830, 1.3, 0, .6]]), stop = clamp((t - ex) / .5, 0, 1), dist = run - stop * stop * 0, X = p => t < ex ? run * p : (ex - T.toKabur) * 1050 * p + 260 * p * EASE.o(clamp((t - ex) / .6, 0, 1));
-  lay(g, s, .2, () => { const q = g.createLinearGradient(0, -200, 0, 1150); q.addColorStop(0, '#FF9A76'); q.addColorStop(1, '#FFE3A8'); g.fillStyle = q; g.fillRect(-900, -900, 2900, 3800); g.fillStyle = '#FFF3C9'; g.beginPath(); g.arc(760, 560, 130, 0, 7); g.fill(); });
+  const ex = at('v15', 5) + .75, run = Math.max(0, t - T.toKabur) * 1050, s = shot(t, [[0, 540, 820, 1.35, -4, 0], [at('v15', 3), 540, 800, .98, 2, .5], [ex, 420, 830, 1.3, 0, .6]]), stop = clamp((t - ex) / .5, 0, 1), dist = run - stop * stop * 0, X = p => t < ex ? run * p : (ex - T.toKabur) * 1050 * p + 260 * p * EASE.o(clamp((t - ex) / .6, 0, 1));
+  lay(g, s, .2, () => { const q = g.createLinearGradient(0, -200, 0, 1150); q.addColorStop(0, '#12143A'); q.addColorStop(1, '#5A4C8C'); g.fillStyle = q; g.fillRect(-900, -900, 2900, 3800); g.fillStyle = '#FFF6D8'; g.beginPath(); g.arc(760, 470, 95, 0, 7); g.fill(); });
   lay(g, s, .5, () => { const o = X(.25) % 420; for (let i = -3; i < 7; i++) { const x = i * 420 - o, v = Math.floor((i * 420 + X(.25) - o) / 420 + .5), h = 330 + 160 * hash(v & 15); g.fillStyle = ['#C97B63', '#8FB0A0', '#D9A65B', '#9A86B8'][v & 3]; g.fillRect(x, 1150 - h, 320, h); g.fillStyle = '#6B4238'; g.beginPath(); g.moveTo(x - 34, 1150 - h); g.lineTo(x + 160, 1010 - h); g.lineTo(x + 354, 1150 - h); g.fill(); g.fillStyle = '#FFF1B8'; g.fillRect(x + 48, 1190 - h, 80, 92); g.fillRect(x + 190, 1190 - h, 80, 92); } });
   lay(g, s, .85, () => { const o = X(.7) % 520; for (let i = -3; i < 6; i++) { const x = i * 520 - o; g.fillStyle = '#6B4A2C'; g.fillRect(x - 14, 820, 28, 340); g.fillStyle = '#5E9A5A'; for (const [a, b, r] of [[0, 780, 110], [-80, 840, 78], [80, 840, 78]]) { g.beginPath(); g.arc(x + a, b, r, 0, 7); g.fill(); } } });
-  lay(g, s, 1, () => { g.fillStyle = '#B98A6A'; g.fillRect(-900, 1140, 2900, 1700); g.fillStyle = '#E9D3A8'; const o = X(1) % 340; for (let i = -4; i < 9; i++) g.fillRect(i * 340 - o, 1330, 190, 20); g.fillStyle = 'rgba(43,34,25,.4)'; g.fillRect(-900, 1136, 2900, 7);
-    const u = clamp((t - ex + .1) / .7, 0, 1), bx = lerp(640, 1600, EASE.i(u)), an = EASE.o(clamp((t - at('v15', 1)) / .6, 0, 1)), ax = lerp(-250, 385, an), bob = p => Math.abs(Math.sin(t * 14 + p)) * 52;
+  g.fillStyle = 'rgba(18,18,66,.42)'; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillRect(0, 0, W, H); g.restore();
+  lay(g, s, 1, () => { g.fillStyle = '#5B4F78'; g.fillRect(-900, 1140, 2900, 1700); g.fillStyle = '#B9AFD0'; const o = X(1) % 340; for (let i = -4; i < 9; i++) g.fillRect(i * 340 - o, 1330, 190, 20); g.fillStyle = 'rgba(43,34,25,.4)'; g.fillRect(-900, 1136, 2900, 7);
+    const u = clamp((t - ex + .1) / .7, 0, 1), bx = lerp(640, 1600, EASE.i(u)), an = EASE.o(clamp((t - at('v15', 3)) / .6, 0, 1)), ax = lerp(-250, 385, an), bob = p => Math.abs(Math.sin(t * 14 + p)) * 52;
     for (let i = 0; i < 8; i++) { const q = (t * 3.2 + i / 8) % 1; g.fillStyle = `rgba(255,248,232,${.9 * (1 - q)})`; g.strokeStyle = `rgba(43,34,25,${.45 * (1 - q)})`; g.lineWidth = 4; if (u < 1) { g.beginPath(); g.arc(bx - 90 - q * 330, 1212 - 30 * q - (i % 3) * 14, 18 + 46 * q, 0, 7); g.fill(); g.stroke(); } }
-    g.save(); g.translate(bx, FLOOR - bob(0)); g.rotate(.2 + .07 * Math.sin(t * 14)); g.scale(1 + .04 * Math.sin(t * 28), 1); kid(g, 'budi_cheer', 0, 0, 520, 0, 0); g.restore(); if (an > 0) { const st = t > ex + .3; g.save(); g.translate(ax - 250, FLOOR + 10 - (st ? 0 : bob(2.6))); g.rotate(st ? 0 : .12 + .05 * Math.sin(t * 14 + 1)); kid(g, 'chella_' + (st ? 'scratch' : 'wow'), 0, 0, 575, st ? t : 0, ex + .3, 2); g.restore(); g.save(); g.translate(ax, FLOOR + 40 - (st ? 0 : bob(1.4))); g.rotate(st ? 0 : .14 + .05 * Math.sin(t * 14)); kid(g, 'ani_' + (st ? 'sad' : 'wow'), 0, 0, 520, st ? t : 0, ex + .3); g.restore(); } });
+    g.save(); g.translate(bx, FLOOR - bob(0)); g.rotate(.2 + .07 * Math.sin(t * 14)); g.scale(1 + .04 * Math.sin(t * 28), 1); kid(g, 'budi_cheer', 0, 0, 520, 0, 0); g.restore(); if (an > 0) { const st = t > ex + .3; g.save(); g.translate(ax - 250, FLOOR + 10 - (st ? 0 : bob(2.6))); g.rotate(st ? 0 : .12 + .05 * Math.sin(t * 14 + 1)); kid(g, 'chella_' + (st ? 'cheer' : 'idea'), 0, 0, 575, st ? t : 0, ex + .3, 2, { jump: 12 }); g.restore(); g.save(); g.translate(ax, FLOOR + 40 - (st ? 0 : bob(1.4))); g.rotate(st ? 0 : .14 + .05 * Math.sin(t * 14)); kid(g, 'ani_' + (st ? 'sad' : 'wow'), 0, 0, 520, st ? t : 0, ex + .3); g.restore(); } });
   if (t < ex) { g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineCap = 'round'; for (let i = 0; i < 12; i++) { const y = 240 + hash(i) * 850, x = 1200 - ((t * 2600 + hash(i + 20) * 1700) % 1700); g.lineWidth = 4 + 6 * hash(i + 7); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 190, y); g.stroke(); } }
-  if (t < ex + .3) balloon(g, 'b-1', ['BUDIII!'], 330, 470, 110, [400, 650], t, at('v15', 2) - .2); else popRich(g, 'b-2', [['Baksonya mana?', RED]], 540, 380, 116, t, ex + .3);
+  if (t < ex + .3) balloon(g, 'b-1', ['BUDIII!'], 330, 470, 110, [400, 650], t, at('v15', 4) + .1); else popRich(g, 'b-2', [['Baksonya mana?', YEL]], 540, 380, 116, t, ex + .3);
 }
 // 9. follow
 function followScene(g, t) {
@@ -354,7 +358,7 @@ function followScene(g, t) {
 const DRAW = { klaim: klaimScene, cek: cekScene, curiga: curigaScene, lima: limaScene, cara: caraScene, janji: janjiScene, hitung: hitungScene, kabur: kaburScene, follow: followScene };
 const TRANS = { cek: ['zoom', .5], curiga: ['iris', .9], lima: ['whip', .42], cara: ['drop', .6], janji: ['tear', .6], hitung: ['whipL', .42], kabur: ['zoom', .4], follow: ['iris', .8] };   // no two neighbours change alike
 function renderFilm(t) {
-  TXT = []; const g = MAIN, i = sceneAt(t), [ty, D] = TRANS[SC[i][0]] || ['', 1], u = i ? clamp((t - SC[i][1]) / D, 0, 1) : 1; let sx = 0, sy = 0; for (const [a, m] of [[at('v03', 3), 9], [at('v04', 4), 8], [at('v05', 8), 10], [T.minggu, 9], [at('v09', 19), 9], [at('v10', 7), 16], [at('v14', 3) - .1, 6]]) { const q = shake(t, a, m); sx += q[0]; sy += q[1]; }
+  TXT = []; const g = MAIN, i = sceneAt(t), [ty, D] = TRANS[SC[i][0]] || ['', 1], u = i ? clamp((t - SC[i][1]) / D, 0, 1) : 1; let sx = 0, sy = 0; for (const [a, m] of [[at('v03', 3), 9], [at('v04', 4), 8], [at('v05', 8), 10], [T.minggu, 9], [at('v09', 19), 9], [at('v10', 7), 16], [at('v14', 2) - .1, 6]]) { const q = shake(t, a, m); sx += q[0]; sy += q[1]; }
   g.setTransform(1, 0, 0, 1, 0, 0); g.shadowColor = 'transparent'; g.globalAlpha = 1; g.fillStyle = '#17131F'; g.fillRect(0, 0, W, H);
   const draw = (j, f) => { g.save(); g.translate(sx, sy); f && f(); g.beginPath(); g.rect(0, 0, W, H); if (f) g.clip(); DRAW[SC[j][0]](g, t); g.restore(); }, e = EASE.io(u), dir = ty === 'whipL' ? -1 : 1;
   if (u >= 1) draw(i);
@@ -371,12 +375,12 @@ function buildEvents() {
   for (const [, t] of SC.slice(1)) E(t, 'swish', { d: WALK });
   const p = (id, k, ty, o) => E(at(id, k), ty, o);
   p('v01', 4, 'slap'); p('v01', 10, 'pop'); p('v02', 3, 'pop'); p('v02', 6, 'slapS'); for (let i = 0; i < 3; i++) E(at('v03', 1) + i * .22, 'tick'); p('v03', 3, 'stamp');
-  p('v04', 4, 'stamp'); E(at('v04', 4) + .05, 'chime', { m: 0 }); p('v05', 0, 'pop'); for (let i = 0; i < 7; i++) E(lerp(at('v04', 1), at('v04', 4) - .45, i / 7), 'page'); for (let i = 0; i < 4; i++) E(at('v05', 2) + .05 + i * .15, 'page'); p('v05', 7, 'pop'); p('v05', 8, 'stamp'); E(at('v05', 8) + .05, 'chime', { m: 1 });
+  p('v04', 4, 'stamp'); E(at('v04', 4) + .05, 'chime', { m: 0 }); p('v05', 0, 'pop'); for (let i = 0; i < 7; i++) E(lerp(at('v04', 1), at('v04', 4) - .45, i / 7), 'page'); for (let i = 0; i < 2; i++) E(at('v05', 8) - .5 + i * .16, 'page'); p('v05', 3, 'pop'); p('v05', 7, 'stamp'); p('v05', 8, 'stamp'); E(at('v05', 8) + .05, 'chime', { m: 1 });
   p('v06', 3, 'pop'); p('v07', 5, 'slapS'); T.lima.forEach((t, i) => { E(t, 'slapS'); E(t + .05, 'note', { m: 60 + [0, 4, 7, 12, 16][i] }); }); for (let i = 0; i < 5; i++) E(T.minggu + i * .09, 'pop'); E(T.minggu + .1, 'chime', { m: 1 });
   p('v09', 6, 'pop'); p('v09', 9, 'hop'); p('v09', 12, 'pop'); p('v09', 16, 'hop'); E(at('v09', 16) + .45, 'pop'); p('v09', 19, 'stamp'); E(at('v09', 19) + .05, 'chime', { m: 1 });
   p('v10', 2, 'pop'); p('v10', 7, 'boom'); for (let i = 0; i < 8; i++) E(at('v10', 8) + .35 + i * .09, 'slapS'); E(at('v10', 8) + .3, 'chime', { m: 1 }); p('v11', 1, 'pop'); p('v12', 1, 'slapS');
-  for (let t = at('v13', 3); t < at('v13', 5) - .1; t += .4) E(t, 'tick'); p('v13', 5, 'wrong'); E(at('v14', 1), 'slapS'); E(at('v14', 4) - .2, 'slap'); p('v14', 7, 'pop'); E(at('v14', 7) + .5, 'wrong');
-  for (let i = 0; i < 9; i++) E(at('v15', 0) + .2 + i * .2, 'hop', { pan: Math.min(.8, i * .1) }); p('v15', 2, 'pop'); E(T.btn, 'pop'); E(T.tap, 'coin'); E(T.tap + .05, 'chime', { m: 0 });
+  for (let t = at('v13', 3); t < at('v13', 5) - .1; t += .4) E(t, 'tick'); p('v13', 5, 'wrong'); p('v14', 0, 'pop'); E(at('v14', 2) + .05, 'slap'); p('v14', 5, 'pop'); E(at('v14', 5) + .5, 'wrong'); for (let i = 0; i < 6; i++) E(at('v13') + .3 + i * .38, 'tick', { pan: -.3 - i * .1 });
+  p('v15', 2, 'pop'); for (let i = 0; i < 9; i++) E(at('v15', 3) - .3 + i * .2, 'hop', { pan: Math.min(.8, i * .1) }); p('v15', 5, 'pop'); E(T.btn, 'pop'); E(T.tap, 'coin'); E(T.tap + .05, 'chime', { m: 0 });
   return ev.sort((a, b) => a.t - b.t);
 }
 async function boot() {
@@ -386,7 +390,7 @@ async function boot() {
   wordTimes(); buildTimes(); buildCam(); window.EV = buildEvents(); window.TIMES = T; window.WORDS = WT;
   const load = async (key, src) => { const im = new Image(); im.src = src; await im.decode(); SPR[key] = im; }, P = ['idle', 'scratch', 'think', 'idea', 'wow', 'cheer', 'sad', 'wave', 'give'];
   await Promise.all([...[0, 1, 2, 3, 4, 5].map(i => load('a' + i, `sprites/hw_${i}.png`)), ...Array.from({ length: 30 }, (_, i) => load('b' + (i + 1), `sprites30/p${String(i + 1).padStart(2, '0')}.png`)), ...['ani', 'budi', 'chella'].flatMap(w => P.map(p => load(`k_${w}_${p}`, `kids-sticker/${w}_${p}.png`)))]);
-  { const im = SPR.k_chella_think, c = canvas(im.width, im.height), g = c.getContext('2d'); g.drawImage(im, 0, 0); for (const [x, y, a, b] of [[102, 136, 24, 28], [174, 131, 23, 28]]) { g.fillStyle = '#FECBA6'; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); g.strokeStyle = '#17120F'; g.lineCap = 'round'; g.lineWidth = 4.5; g.beginPath(); g.moveTo(x - a * .85, y + 1); g.quadraticCurveTo(x, y + 17, x + a * .85, y + 1); g.stroke(); } SPR.k_chella_merem = c; }   // eyes shut: the thinking pose with lids drawn over
+  { const im = SPR.k_chella_think, c = canvas(im.width, im.height), g = c.getContext('2d'); g.drawImage(im, 0, 0); for (const [x, y, a, b] of [[102, 136, 24, 28], [174, 131, 23, 28]]) { g.fillStyle = '#FECBA6'; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); g.strokeStyle = '#17120F'; g.lineCap = 'round'; g.lineWidth = 4.5; g.beginPath(); g.moveTo(x - a * .85, y + 1); g.quadraticCurveTo(x, y + 17, x + a * .85, y + 1); g.stroke(); } SPR.k_chella_merem = c; } { const im = SPR.k_ani_think, c = canvas(im.width, im.height), g = c.getContext('2d'); g.drawImage(im, 0, 0); for (const [x, y, a, b] of [[131, 139, 23, 25], [201, 124, 20, 25]]) { g.fillStyle = '#FDBE8C'; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); g.strokeStyle = '#17120F'; g.lineCap = 'round'; g.lineWidth = 4.5; g.beginPath(); g.moveTo(x - a * .85, y + 1); g.quadraticCurveTo(x, y + 17, x + a * .85, y + 1); g.stroke(); } SPR.k_ani_merem = c; }   // eyes shut: the thinking pose with lids drawn over
 
   PAT.board = bakeCard({ path: rectPath(1000, 900), bw: 1000, bh: 900, col: '#FBF8F0', seed: 61, dashed: false, rim: 9, print: g => { g.strokeStyle = 'rgba(95,147,166,.35)'; g.lineWidth = 2; for (let y = -330; y < 440; y += 64) { g.beginPath(); g.moveTo(-480, y); g.lineTo(480, y); g.stroke(); } } });
   window.render = t => renderFilm(t); window.READY = true;
