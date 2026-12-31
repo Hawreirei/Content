@@ -35,7 +35,7 @@ for e in D['ev']:
     elif k == 'swish': put(fx, t, swish(max(.15, e['d'])), .13, p)
     elif k == 'stamp': put(fx, t, stamp(), .7); put(fx, t, slap(1.4), .5)
     elif k == 'wrong': put(fx, t, wrong(), .22)
-    elif k == 'boom': put(fx, t, boom(), .9); put(fx, t, slap(1.6), .6)
+    elif k == 'boom': put(fx, t, boom(), .9 * e.get('s', 1)); put(fx, t, slap(1.6), .6 * e.get('s', 1))
     elif k == 'spark': [put(fx, t + i * .06, bell(m, .8), .08, .3) for i, m in enumerate((91, 96, 100))]
     elif k == 'chime': [put(fx, t + i * .07, bell(m), .11, .2) for i, m in enumerate((84, 88, 91, 96) if e.get('m') else (84, 91))]
 def tema(a, b, bpm, mel, bas, g=1., up=0):   # marimba tune over a plucked bass
@@ -50,7 +50,8 @@ tema(.2, T['toCek'], 100, CER, BAS); tema(T['toCek'] + .3, T['toCuriga'] - .1, 1
 tema(T['toCuriga'] + .3, T['toLima'] - .1, 88, MIN, BMIN, .85); tema(T['toLima'] + .4, T['toCara'] - .1, 96, [72, 79, 76, 84, 74, 81, 77, 83], BAS, .7)
 tema(T['toCara'] + .3, T['toJanji'] - .1, 100, [67, 72, 76, 79, 76, 72, 74, 71], BAS, .8); tema(T['toJanji'] + .3, T['toHitung'] - 1.2, 104, CER, BAS, .9)
 put(mu, T['toHitung'] + .3, pad([45, 52, 57], T['toKabur'] - T['toHitung'] - 1.2), .1)      # she counts: a held chord and the clock
-tema(T['toKabur'] + .4, T['toFollow'] - .1, 168, [72, 74, 76, 77, 79, 77, 76, 74], BAS, .95)      # he runs
+tema(T['toKabur'] + .4, T['traktir'] - .1, 168, [72, 74, 76, 77, 79, 77, 76, 74], BAS, .95)      # the chase
+tema(T['traktir'] + .3, T['toFollow'] - .1, 88, CER, BAS, .8)      # Chella treats
 tema(T['toFollow'] + .4, DUR - 1.4, 96, CER, BAS)
 for m in (48, 64, 67, 72, 84): put(mu, DUR - 1.25, bell(m, 2) if m > 60 else pizz(m), .1)
 v = np.zeros(len(mu))

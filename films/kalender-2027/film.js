@@ -3,45 +3,49 @@
 // Timing: at('v03', 3) = the moment word 3 of line v03 starts, from vo/el/align.json when the voice exists, otherwise from a slow draft pace.
 let VO_OFF = 0.3, ALIGN = null, CAPS = [], DUR = 0, T = {};
 const LINES = {
-  v01: 'Kak Chella ini hafal kalender dua ribu dua puluh tujuh. Semuanya!',
+  v01: 'Sebut tanggal berapa saja di dua ribu dua puluh tujuh. Kak Chella tahu harinya!',
   v02: 'Budi nggak percaya. Masa sih? Coba, tujuh belas Agustus!',
   v03: 'Chella merem sebentar... Selasa.',
   v04: 'Ani buru-buru buka kalender. Benar, Selasa!',
-  v05: 'Ah, kebetulan! Kalau dua puluh lima Desember? Sabtu. Benar lagi!',
+  v05: 'Ah, kebetulan! Kalau dua puluh lima Desember? Sabtu... Benar lagi!',
   v06: 'Budi mulai curiga. Kakak nyontek, ya?',
   v07: 'Chella ketawa. Aku cuma hafal lima tanggal, kok.',
-  v08: 'Empat bulan empat. Enam bulan enam. Delapan bulan delapan. Sepuluh bulan sepuluh. Dua belas bulan dua belas. Di dua ribu dua puluh tujuh, semuanya hari Minggu!',
+  v08: 'Tanggal empat bulan empat. Enam bulan enam. Delapan bulan delapan. Sepuluh bulan sepuluh. Dua belas bulan dua belas. Di dua ribu dua puluh tujuh, semuanya hari Minggu!',
   v09: 'Ani coba tujuh belas Agustus. Dari delapan Agustus, Minggu. Tambah tujuh, tanggal lima belas, Minggu lagi. Maju dua hari... Selasa!',
   v10: 'Budi kagum. Oke, Kakak menang. Aku traktir bakso satu kelas!',
   v11: 'Asyik! Kapan?',
   v12: 'Tanggal tiga puluh Februari.',
   v13: 'Ani ikut merem. Menghitung... menghitung... kok nggak ketemu?',
   v14: 'Chella ketawa. Februari cuma sampai dua puluh delapan!',
-  v15: 'Ani buka mata. Budinya udah kabur, tuh!',
-  v16: 'Follow, besok ada cerita Ani dan Budi lagi!',
+  v15: 'Ani buka mata. Tuh, yang janji traktir malah lari!',
+  v16: 'Ani langsung mengejar. Budiii! Baksoku mana?',
+  v17: 'Sudah, sudah. Sini, Kakak aja yang traktir bakso!',
+  v18: 'Follow, kalau mau ditraktir bakso sama Kak Chella!',
 };
 const SAY = {   // caption parts: [text, first word]
-  v01: [['Kak Chella ini hafal kalender 2027.', 0], ['Semuanya!', 10]],
+  v01: [['Sebut tanggal berapa saja di 2027.', 0], ['Kak Chella tahu harinya!', 10]],
   v02: [['Budi nggak percaya.', 0], ['“Masa sih?', 3], ['Coba, 17 Agustus!”', 5]],
   v03: [['Chella merem sebentar…', 0], ['“Selasa.”', 3]],
   v04: [['Ani buru-buru buka kalender.', 0], ['Benar, Selasa!', 4]],
   v05: [['“Ah, kebetulan!', 0], ['Kalau 25 Desember?”', 2], ['“Sabtu.”', 7], ['Benar lagi!', 8]],
   v06: [['Budi mulai curiga.', 0], ['“Kakak nyontek, ya?”', 3]],
   v07: [['Chella ketawa.', 0], ['“Aku cuma hafal 5 tanggal, kok.”', 2]],
-  v08: [['4 bulan 4.', 0], ['6 bulan 6.', 3], ['8 bulan 8.', 6], ['10 bulan 10.', 9], ['12 bulan 12.', 12], ['Di 2027, semuanya hari Minggu!', 17]],
+  v08: [['Tanggal 4 bulan 4.', 0], ['6 bulan 6.', 4], ['8 bulan 8.', 7], ['10 bulan 10.', 10], ['12 bulan 12.', 13], ['Di 2027, semuanya hari Minggu!', 18]],
   v09: [['Ani coba 17 Agustus.', 0], ['Dari 8 Agustus, Minggu.', 5], ['Tambah 7, tanggal 15, Minggu lagi.', 9], ['Maju 2 hari…', 16], ['Selasa!', 19]],
   v10: [['Budi kagum.', 0], ['“Oke, Kakak menang.', 2], ['Aku traktir bakso satu kelas!”', 5]],
   v11: [['“Asyik! Kapan?”', 0]],
   v12: [['“Tanggal 30 Februari.”', 0]],
   v13: [['Ani ikut merem.', 0], ['Menghitung… menghitung…', 3], ['kok nggak ketemu?', 5]],
   v14: [['Chella ketawa.', 0], ['“Februari cuma sampai 28!”', 2]],
-  v15: [['Ani buka mata.', 0], ['“Budinya udah kabur, tuh!”', 3]],
-  v16: [['Follow, besok ada cerita Ani dan Budi lagi!', 0]],
+  v15: [['Ani buka mata.', 0], ['“Tuh, yang janji traktir malah lari!”', 3]],
+  v16: [['Ani langsung mengejar.', 0], ['“Budiii! Baksoku mana?”', 3]],
+  v17: [['“Sudah, sudah.', 0], ['Sini, Kakak aja yang traktir bakso!”', 2]],
+  v18: [['Follow, kalau mau ditraktir bakso sama Kak Chella!', 0]],
 };
 const syl = w => /k-pop/i.test(w) ? 2 : Math.max(1, (w.toLowerCase().match(/[aiueo]/g) || []).length - (/(ai|au|oi)$/.test(w.toLowerCase().replace(/[^a-z]/g, '')) ? 1 : 0));
 const wordsOf = id => LINES[id].split(/\s+/);
 function draftAlign() {   // an unhurried storyteller: 6 syllables a second, long breaths before each turn
-  const RATE = 6, GAP = { v01: .3, v02: .5, v03: .7, v04: .5, v05: 1.3, v06: .4, v07: .8, v08: 1, v09: 1, v10: .2, v11: .6, v12: 1.3, v13: 1.1, v14: 1.2, v15: 1.5 }, out = []; let t = 0;
+  const RATE = 6, GAP = { v01: .3, v02: .5, v03: .4, v04: .5, v05: 1.3, v06: .4, v07: .5, v08: 1.5, v09: 1.7, v10: .2, v11: .6, v12: .9, v13: .7, v14: .8, v15: .2, v16: .9, v17: 1.7 }, out = []; let t = 0;
   for (const id of Object.keys(LINES)) {
     const segs = []; let buf = 0;
     wordsOf(id).forEach(w => { buf += syl(w); if (/[.,:?!]$/.test(w)) { segs.push([t, t + buf / RATE]); t += buf / RATE + (/\.\.\.$/.test(w) ? .7 : /,$/.test(w) ? .22 : .45); buf = 0; } });
@@ -63,8 +67,8 @@ const at = (id, k = 0) => WT[id][k];
 
 function buildTimes() {
   const e = id => WT[id][WT[id].length - 1];
-  T = { pull0: -1, toCek: at('v04') - .75, toCuriga: at('v06') - .75, toLima: at('v08') - .95, lima: [0, 3, 6, 9, 12].map(k => at('v08', k)), minggu: at('v08', 25), toCara: at('v09') - .8, toJanji: at('v10') - .75, toHitung: at('v13') - .8, toKabur: at('v15', 3) - .5, toFollow: at('v16') - .8, btn: at('v16') + .1, tap: e('v16') + .5 };
-  DUR = Math.ceil((e('v16') + 2.6) * 24) / 24; window.DUR = DUR;
+  T = { pull0: -1, toCek: at('v04') - .75, toCuriga: at('v06') - .75, toLima: at('v08') - .7, lima: [0, 4, 7, 10, 13].map((k, i) => at('v08', k) - (i ? 0 : .2)), minggu: at('v08', 24), toCara: at('v09') - .8, toJanji: at('v10') - .75, toHitung: at('v13') - .8, toKabur: at('v15', 3) - .2, traktir: at('v17') - .1, toFollow: at('v18') - .6, btn: at('v18') + .1, tap: e('v18') + .3 };
+  DUR = Math.ceil((e('v18') + 2.6) * 24) / 24; window.DUR = DUR;
   CAPS = []; const ids = Object.keys(SAY);
   ids.forEach((id, i) => { const P = SAY[id], end = i + 1 < ids.length ? Math.min(at(ids[i + 1]) - .08, e(id) + 1.1) : e(id) + 1.2; P.forEach(([txt, w], k) => CAPS.push([at(id, w) - .06, k + 1 < P.length ? at(id, P[k + 1][1]) - .06 : end, txt])); });
   window.SUBS = CAPS;
@@ -259,23 +263,24 @@ function belakang(g, x, y, k, ani, t) {   // a head seen from behind, close to t
 const hud = (g, f) => { g.save(); f(); g.restore(); };
 // 1. classroom: wide → Ani → Budi → both → closer and closer while she shuts her eyes
 function klaimScene(g, t) {
-  const q = at('v02', 6), j = at('v03', 3), se = at('v01', 10), s = shot(t, [[-9, 540, 800, 1, 0, 0], [at('v01', 3) - .2, 600, 780, 1.22, 1.5, 1.6], [se - .12, 800, 850, 1.75, 4, 0], [at('v02') - .1, 285, 850, 1.75, -4, 0], [q - .15, 540, 800, 1.06, 0, .45], [at('v03') - .1, 770, 860, 1.5, 0, 1.2], [at('v03', 2), 800, 850, 2.05, 3, 1.6], [j - .05, 740, 850, 1.45, -3, .16]]);
+  const q = at('v02', 6), j = at('v03', 3), se = at('v01', 10), s = shot(t, [[-9, 540, 800, 1, 0, 0], [at('v01', 1), 610, 790, 1.24, 2, 1.3], [at('v01', 5), 560, 800, 1.1, -1.5, 1], [se - .12, 800, 850, 1.75, 4, 0], [at('v02') - .1, 285, 850, 1.75, -4, 0], [q - .15, 540, 800, 1.06, 0, .45], [at('v03') - .1, 770, 860, 1.5, 0, 1.2], [at('v03', 2), 800, 850, 2.05, 3, 1.6], [j - .05, 740, 850, 1.45, -3, .16]]);
   kelas(g, s, t); lay(g, s, .75, () => { g.save(); g.translate(540, 640); const k = 1 + .05 * pulse(t, at('v01', 4), .8); g.scale(k, k); g.fillStyle = '#7A4E2C'; g.strokeStyle = C.ink; g.lineWidth = 8; g.beginPath(); g.roundRect(-262, -192, 524, 384, 14); g.fill(); g.stroke(); g.fillStyle = '#2E5A4C'; g.fillRect(-236, -166, 472, 332); g.font = '150px Lilita'; g.textAlign = 'center'; g.fillStyle = '#FBF8EE'; g.fillText('2027', 0, 36); g.strokeStyle = 'rgba(251,248,238,.6)'; g.lineWidth = 6; g.setLineDash([16, 8]); g.beginPath(); g.moveTo(-160, 82); g.lineTo(160, 78); g.stroke(); g.restore(); });
-  const b = pose(t, [['scratch', 0], ['cheer', at('v02') - .1], ['idea', at('v02', 5)], ['idle', at('v03')], ['wow', j + .3]]), a = pose(t, [['idea', 0], ['cheer', se], ['idle', at('v02')], ['merem', at('v03', 1)], ['idea', j]]), n = pose(t, [['idle', 0], ['wow', se + .2], ['think', at('v02')], ['wow', j + .2]]);
+  const b = pose(t, [['scratch', 0], ['think', at('v02') - .1], ['give', at('v02', 3)], ['idea', at('v02', 5)], ['idle', at('v03')], ['wow', j + .3]]), a = pose(t, [['idea', 0], ['cheer', se], ['idle', at('v02')], ['merem', at('v03', 1)], ['idea', j]]), n = pose(t, [['idle', 0], ['wow', se + .2], ['think', at('v02')], ['wow', j + .2]]);
   lay(g, s, 1, () => { kid(g, 'ani_' + n[0], 455, FLOOR, 460, t, n[1], .6); kid(g, 'budi_' + b[0], 190, FLOOR, 480, t, b[1], 0, { jump: says(t, 'v02', 3) }); kid(g, 'chella_' + a[0], 850, FLOOR, 540, t, a[1], 1.3, { jump: t > se && t < at('v02') - .1 ? 22 : says(t, 'v03', 3) }); if (s.z < 1.1) { nameTag(g, 'b', 'Budi', 190, FLOOR + 24, COLB); nameTag(g, 'a', 'Ani', 455, FLOOR + 24, COLA); nameTag(g, 'c', 'Kak Chella', 850, FLOOR + 24, GRN); } }); meja(g, s); gelap(g, .75 * EASE.io(clamp((t - at('v03', 1)) / 1, 0, 1)) * (t < j));
   if (t > j) hud(g, () => rays(g, 740, 800, t, '#FFF1B8', .25 * (1 - clamp((t - j) / 1.4, 0, 1))));
+  if (t < se - .12) for (let i = 0; i < 6; i++) { const a = -.45 + i * .42, u = (t - a) / .95; if (u <= 0 || u >= 1) continue; const e = EASE.i(u), k = (.62 + .25 * Math.sin(Math.PI * u)) * (1 - .75 * clamp((u - .75) / .25, 0, 1)); g.save(); g.translate(lerp([330, 560, 400, 640, 320, 600][i], 740, e), lerp([700, 1130, 600, 660, 1130, 640][i], 850, e) - 60 * Math.sin(Math.PI * u)); g.rotate((i % 2 ? .5 : -.5) * (1 - u) + .12); g.scale(k, k); calendarLeaf(g, ...[['MEI', '3'], ['JULI', '9'], ['NOVEMBER', '30'], ['APRIL', '21'], ['FEBRUARI', '14'], ['OKTOBER', '28']][i]); g.restore(); }
   if (t < se - .12) rich(g, 'k-t', [['Hafal ', C.ink], ['SEMUA?', RED]], 540, 305, 132); else if (t > q && t < at('v03', 1)) popRich(g, 'k-q', [['17 Agustus', RED], ['?', C.ink]], 540, 305, 132, t, q); else stampel(g, 'k-j', 'SELASA', 540, 290, 140, t, j);
-  balloon(g, 'k-1', ['Semuanya!'], 500, 420, 84, [600, 590], t, se, at('v02') - .1); balloon(g, 'k-2', ['Masa sih?'], 640, 420, 84, [520, 590], t, at('v02', 3), q - .15);
+  balloon(g, 'k-1', ['Aku tahu!'], 500, 420, 84, [600, 590], t, se, at('v02') - .1); balloon(g, 'k-2', ['Masa sih?'], 640, 420, 84, [520, 590], t, at('v02', 3), q - .15);
 }
 // 2. over their shoulders: the pages fly, the lens dives to the date; cut to Budi's face
 function cekScene(g, t) {
-  const f0 = at('v04', 1), k1 = at('v04', 4), kb = at('v05') - .1, f = at('v05', 2), q = at('v05', 5), j = at('v05', 7), ok = at('v05', 8), cb = ok - .42, P = (m, d) => { const [x, y] = cell(m, d); return [540 + x, 620 + y]; }, A = P(8, 17), D = P(12, 25);
-  const s = shot(t, [[0, 540, 800, 1, -2, 0], [k1 - .3, A[0] + 60, A[1] + 60, 1.75, -5, .5], [cb - .02, 560, 790, 1.06, 2, 0], [ok - .1, D[0] - 60, D[1] + 20, 1.5, 4, .3], [ok + .75, 600, 770, 1.14, -2, .4]]);
+  const f0 = at('v04', 1), k1 = at('v04', 4), kb = at('v05') - .1, f = at('v05', 2), q = at('v05', 5), j = at('v05', 7), ok = at('v05', 8), cb = ok - .22, P = (m, d) => { const [x, y] = cell(m, d); return [540 + x, 620 + y]; }, A = P(8, 17), D = P(12, 25);
+  const s = shot(t, [[0, 540, 800, 1, -2, 0], [k1 - .3, A[0] + 60, A[1] + 60, 1.75, -5, .5], [cb - .02, 560, 790, 1.06, 2, 0], [ok - .05, D[0] - 60, D[1] + 20, 1.5, 4, .3], [ok + .75, 600, 770, 1.14, -2, .4]]);
   if (t > kb && t < cb) { const mv = Math.min(j - .75, at('v05', 6) + .45), her = t > mv, c = shot(t, [[kb, 540, 800, 1.55, -6, 0], [kb + .1, 540, 820, 1.7, -3, 1.4], [f - .05, 540, 820, 1.45, 3, .3], [mv, 540, 830, 1.45, 0, 0], [mv + .05, 540, 830, 1.8, -2, 1], [j - .03, 540, 810, 1.4, 3, .14]]); kelas(g, c, t); if (her && t > j) hud(g, () => rays(g, 540, 800, t, '#FFF1B8', .3));
-    lay(g, c, 1, () => her ? kid(g, 'chella_' + (t > j ? 'idea' : 'merem'), 540, FLOOR, 600, t, t > j ? j : 0, 1, { jump: says(t, 'v05', 7, 8) }) : kid(g, 'budi_' + pose(t, [['wow', 1], ['cheer', at('v05', 1)], ['idea', f]])[0], 540, FLOOR, 560, t, t > f ? f : at('v05', 1), 0, { jump: says(t, 'v05', 0, 7) })); if (her && t < j) gelap(g, .7);
+    lay(g, c, 1, () => her ? kid(g, 'chella_' + (t > j ? 'idea' : 'merem'), 540, FLOOR, 600, t, t > j ? j : 0, 1, { jump: says(t, 'v05', 7, 8) }) : kid(g, 'budi_' + pose(t, [['wow', 1], ['give', at('v05', 1)], ['idea', f]])[0], 540, FLOOR, 560, t, t > f ? f : at('v05', 1), 0, { jump: says(t, 'v05', 0, 7) })); if (her && t < j) gelap(g, .7);
     balloon(g, 'c-b', ['Ah, kebetulan!'], 540, 340, 88, [600, 520], t, at('v05'), f - .05); if (t > at('v05', 3) && !her) popRich(g, 'c-d', [['25 Desember', RED], ['?', C.ink]], 540, 330, 122, t, at('v05', 3)); if (her) stampel(g, 'c-s', 'SABTU', 540, 290, 140, t, j); return; }
   lay(g, s, .5, () => { g.fillStyle = '#5B8FA8'; g.fillRect(-900, -900, 2900, 3800); g.fillStyle = 'rgba(255,255,255,.07)'; for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(hash(i) * 1500 - 200, hash(i + 30) * 1900 - 100, 60 + 120 * hash(i + 60), 0, 7); g.fill(); } });
-  const seq = t < cb ? [1, 8, f0, (k1 - .45 - f0) / 7] : [10, 12, cb - .12, .16], n = clamp(Math.floor((t - seq[2]) / seq[3]) + 1, 0, seq[1] - seq[0]), m = seq[0] + n, u = n ? clamp((t - seq[2] - (n - 1) * seq[3]) / Math.max(.2, seq[3]), 0, 1) : 1;
+  const seq = t < cb ? [1, 8, f0, (k1 - .45 - f0) / 7] : [12, 12, cb, .16], n = clamp(Math.floor((t - seq[2]) / seq[3]) + 1, 0, seq[1] - seq[0]), m = seq[0] + n, u = n ? clamp((t - seq[2] - (n - 1) * seq[3]) / Math.max(.2, seq[3]), 0, 1) : 1;
   lay(g, s, 1, () => { const page = (m, o) => { g.save(); g.translate(540, 620); monthPage(g, m, o); g.restore(); }; page(m, m === 8 && t < f ? { circ: [[17, GRN, popIn(t, k1 - .25, .2)]], ...(t > k1 ? { col: 2 } : {}) } : m === 12 ? { circ: [[25, GRN, popIn(t, ok - .02, .2)]], ...(t > ok ? { col: 6 } : {}) } : {}); if (u < 1) { g.save(); g.translate(0, -1000 * EASE.i(u)); g.translate(540, 280); g.rotate(-.35 * u); g.scale(1, 1 - .5 * u); g.translate(-540, -280); page(m - 1, {}); g.restore(); } });
   lay(g, s, 1.2, () => { belakang(g, 235, 1340, 1, false, t); belakang(g, 790, 1385, .86, true, t); });
   if (t < f) stampel(g, 'c-1', 'BENAR!', 560, 1130, 120, t, k1); stampel(g, 'c-2', 'BENAR LAGI!', 540, 1085, 110, t, ok); 
@@ -291,13 +296,13 @@ function curigaScene(g, t) {
 }
 // 4. the chalkboard: the lens rides from line to line, then pulls out
 function limaScene(g, t) {
-  const S = T.lima, m = T.minggu, Y = i => 350 + i * 150, s = shot(t, [[0, 440, 480, 1.3, -3, 0], ...S.slice(1).map((q, i) => [q - .3, 440 + (i % 2 ? 0 : 25), clamp(Y(i + 1) + 30, 500, 800), 1.32, i % 2 ? -3 : 3, .5]), [at('v08', 17) - .3, 540, 800, .97, 0, .8], [m - .05, 540, 780, 1.07, 0, .18]]);
-  lay(g, s, 1, () => { g.fillStyle = '#9B6A3C'; g.fillRect(-900, -900, 2900, 3800); g.fillStyle = '#2E5A4C'; g.fillRect(-10, 130, 1100, 1090); g.strokeStyle = C.ink; g.lineWidth = 8; g.strokeRect(-10, 130, 1100, 1090); g.save(); g.globalAlpha = .1; g.fillStyle = '#FFFFFF'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(hash(i) * 1080, 200 + hash(i + 9) * 900, 190, 40, -.3, 0, 7); g.fill(); } g.restore(); g.fillStyle = '#7A4E2C'; g.fillRect(-10, 1220, 1100, 40); for (const [x, c] of [[90, '#FFFFFF'], [170, '#FFD36B'], [250, '#F29BA0']]) { g.fillStyle = c; g.beginPath(); g.roundRect(x, 1204, 60, 18, 8); g.fill(); }
+  const S = T.lima, m = T.minggu, Y = i => 350 + i * 150, s = shot(t, [[0, 440, 540, 1.2, -2.5, 0], ...S.slice(1).map((q, i) => [q - .3, 450 + (i % 2 ? 0 : 20), clamp(Y(i + 1) + 30, 560, 715), 1.17, i % 2 ? -2 : 2, .5]), [at('v08', 18) - .3, 540, 800, .97, 0, .8], [m - .05, 540, 780, 1.07, 0, .18]]);
+  lay(g, s, 1, () => { g.fillStyle = '#9B6A3C'; g.fillRect(-900, -900, 2900, 3800); g.fillStyle = '#2E5A4C'; g.fillRect(-10, 130, 1100, 1090); g.strokeStyle = C.ink; g.lineWidth = 8; g.strokeRect(-10, 130, 1100, 1090); g.save(); g.globalAlpha = .1; g.fillStyle = '#FFFFFF'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(hash(i) * 1080, 200 + hash(i + 9) * 900, 190, 40, -.3, 0, 7); g.fill(); } g.restore(); g.fillStyle = '#7A4E2C'; g.fillRect(-10, 1220, 1100, 40); for (const [x, c] of [[500, '#FFFFFF'], [580, '#FFD36B'], [660, '#F29BA0']]) { g.fillStyle = c; g.beginPath(); g.roundRect(x, 1204, 60, 18, 8); g.fill(); }
     rich(g, 'l-t', [['Hafalkan 5 ini:', '#FFE28A']], 540, 236, 72);
     [4, 6, 8, 10, 12].forEach((n, i) => { const y = Y(i), u = clamp((t - S[i]) / .75, 0, 1); if (u <= 0) return; const tip = lerp(80, 760, u); g.save(); g.beginPath(); g.rect(-40, y - 100, tip + 40, 170); g.clip(); g.font = '118px Lilita'; g.textAlign = 'left'; g.fillStyle = '#FBF8EE'; g.fillText(`${n}/${n}`, 80, y + 40); g.font = '58px Lilita'; g.fillStyle = '#FFE28A'; g.fillText(`${n} ${BULAN[n][0] + BULAN[n].slice(1).toLowerCase()}`, 435, y + 22); g.strokeStyle = 'rgba(251,248,238,.5)'; g.lineWidth = 5; g.setLineDash([14, 7]); g.beginPath(); g.moveTo(80, y + 62); g.lineTo(745, y + 60); g.stroke(); g.restore(); noteText(g, 'l-' + i, `${n}/${n} ${BULAN[n]}`, 80, y - 50, 720, y + 45); TXT[TXT.length - 1].pass = true;
       if (u < 1) { g.save(); g.translate(tip, y + 10 + Math.sin(t * 40) * 22); g.rotate(.6); g.fillStyle = '#FFFFFF'; g.strokeStyle = C.ink; g.lineWidth = 4; g.beginPath(); g.roundRect(-8, -70, 22, 76, 8); g.fill(); g.stroke(); g.restore(); }
       const q = popIn(t, m + i * .09, .2); if (q > 0) { g.save(); g.translate(898, y + 2); g.rotate(-4 * D2R); g.scale(q, q); g.fillStyle = RED; g.beginPath(); g.roundRect(-120, -44, 240, 88, 44); g.fill(); g.lineWidth = 6; g.strokeStyle = '#FBF8EE'; g.stroke(); rich(g, 'l-m' + i, [['MINGGU', CREAM]], 0, 18, 53); g.restore(); } }); });
-  const z = EASE.o(clamp((t - at('v08', 17) + .1) / .5, 0, 1)); if (z > 0) lay(g, s, 1.15, () => { kid(g, 'ani_' + (t > m ? 'wow' : 'think'), 330, 1425 + 500 * (1 - z), 300, t, m, .6); kid(g, 'chella_' + (t > m ? 'cheer' : 'idea'), 945, 1425 + 500 * (1 - z), 350, t, m, 1.3, { jump: t > m ? 18 : 6 }); kid(g, 'budi_' + (t > m ? 'wow' : 'think'), 130, 1425 + 500 * (1 - z), 310, t, m); });
+  const z = EASE.o(clamp((t - at('v08', 18) + .1) / .5, 0, 1)); if (z > 0) lay(g, s, 1.15, () => { kid(g, 'ani_' + (t > m ? 'wow' : 'think'), 330, 1335 + 500 * (1 - z), 265, t, m, .6); kid(g, 'chella_' + (t > m ? 'cheer' : 'idea'), 925, 1335 + 500 * (1 - z), 300, t, m, 1.3, { jump: t > m ? 18 : 6 }); kid(g, 'budi_' + (t > m ? 'wow' : 'think'), 130, 1335 + 500 * (1 - z), 275, t, m); });
 }
 // 5. August as a board game on the floor: Ani jumps it
 function caraScene(g, t) {
@@ -309,13 +314,14 @@ function caraScene(g, t) {
     g.save(); g.translate(0, 26); g.fillStyle = 'rgba(30,18,6,.35)'; g.beginPath(); g.moveTo(540 - 402 * k(0), py(0)); g.lineTo(540 + 402 * k(0), py(0)); g.lineTo(540 + 406 * k(5), py(5)); g.lineTo(540 - 406 * k(5), py(5)); g.fill(); g.restore();
     const sd = i > 0 || u >= 1 ? L.slice(0, i + (u >= 1 ? 1 : 0)).map(x => x[0]) : []; for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { const d = r * 7 + c + 1, hit = sd.includes(d); quad(c - 3, r, d > 31 ? '#C9B98E' : hit ? d === 17 ? GRN : d === 16 ? YEL : RED : t > end && c === 2 ? '#F6D77C' : t > at('v09', 8) && t < end && !c ? '#F7C6BE' : (r + c) % 2 ? '#FFFDF6' : '#F5EAD0'); if (d < 32) { const [x, y, q] = C0(d); g.save(); g.translate(x, y); g.scale(q, q * .74); g.font = '66px Lilita'; g.textAlign = 'center'; g.fillStyle = hit ? CREAM : c ? C.ink : RED; g.fillText(d, 0, 28); g.restore(); } }
     ['MIN', 'SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB'].forEach((w, c) => { const x = 540 + (c - 3) * 114 * k(0); g.fillStyle = '#7A4E2C'; g.fillRect(x - 5, 505, 10, 58); g.fillStyle = c === 0 ? RED : c === 2 && t > end ? GRN : PEN; g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); g.roundRect(x - 40, 458, 80, 52, 11); g.fill(); g.stroke(); g.font = '33px Lilita'; g.textAlign = 'center'; g.fillStyle = CREAM; g.fillText(w, x, 496); });
-    kid(g, 'budi_' + (t > end ? 'wow' : 'scratch'), 975, 1345, 300, t, end); kid(g, 'chella_' + (t > end ? 'cheer' : 'idle'), 62, 1400, 340, t, end, 2); if (t > L[0][1]) { g.save(); g.translate(ax, ay + 12); g.scale(1, land); g.translate(-ax, -ay - 12); kid(g, 'ani_' + (t > end ? 'cheer' : i && u < 1 ? 'cheer' : 'idea'), ax, ay + 12, 330 * ak, t, 0, 1.3, { jump: t > end ? 16 : 1 }); g.restore(); }
-    if (i === 1 || (i === 0 && t > p7)) stampel(g, 'c-7', '+7', C0(8)[0] + 190, C0(8)[1] + 50, 74, t, p7); if (t > p2 && t < end) stampel(g, 'c-2', t > L[3][1] ? '+2' : '+1', ax + 190, ay - 190, 74, t, t > L[3][1] ? L[3][1] : L[2][1]); });
+    kid(g, 'budi_' + (t > end ? 'wow' : 'scratch'), 975, 1345, 300, t, end); kid(g, 'chella_' + (t > end ? 'cheer' : 'idle'), 62, 1400, 340, t, end, 2); if (t <= L[0][1]) { const q = EASE.i(clamp((t - L[0][1] + .5) / .5, 0, 1)); kid(g, 'ani_' + (t > at('v09', 1) ? 'idea' : 'idle'), lerp(560, ax, q), 1345 - 1500 * q, 400, t, at('v09', 1), 1.3, { jump: says(t, 'v09', 0, 4) }); }
+    if (t > L[0][1]) { g.save(); g.translate(ax, ay + 12); g.scale(1, land); g.translate(-ax, -ay - 12); kid(g, 'ani_' + (t > end ? 'cheer' : i && u < 1 ? 'cheer' : 'idea'), ax, ay + 12, 330 * ak, t, 0, 1.3, { jump: t > end ? 16 : 1 }); g.restore(); }
+    if (i === 1 || (i === 0 && t > p7)) stampel(g, 'c-7', '+7', C0(8)[0] + 215, C0(8)[1] - 150, 74, t, p7); if (t > p2 && t < end) stampel(g, 'c-2', t > L[3][1] ? '+2' : '+1', ax + 190, ay - 190, 74, t, t > L[3][1] ? L[3][1] : L[2][1]); });
   if (t > end) { stampel(g, 'c-e', '17 AGUSTUS = SELASA', 540, 290, 84, t, end); flecks(g, t, end, [540, 500], [YEL, RED, COLB, CREAM], 40, 1.8); } else if (t < a8 - .4) popRich(g, 'c-q', [['17 Agustus', RED], [' hari apa?', C.ink]], 540, 300, 92, t, at('v09', 1));
 }
 // 6. at the bakso cart: low hero angle, the bowl lands, the sly close-up
 function janjiScene(g, t) {
-  const w = at('v10', 2), tr = at('v10', 5), bk = at('v10', 7), kl = at('v10', 8), asy = at('v11'), kap = at('v11', 1), v = at('v12') - .15, feb = at('v12', 1), s = shot(t, [[0, 540, 800, 1, 0, 0], [w - .1, 300, 840, 1.6, -7, 0], [tr - .1, 540, 810, 1.08, 2, .5], [bk - .08, 540, 1020, 1.9, 0, .15], [kl - .05, 540, 790, .98, 0, .35], [asy - .1, 800, 850, 1.55, 5, 0], [kap, 810, 840, 1.95, 2, .35], [v, 260, 850, 1.7, 0, 0], [feb - .2, 262, 850, 2.35, -5, 2.2]]);
+  const w = at('v10', 2), tr = at('v10', 5), bk = at('v10', 7), kl = at('v10', 8), asy = at('v11'), kap = at('v11', 1), v = at('v12') - .15, feb = at('v12', 1), s = shot(t, [[0, 540, 800, 1, 0, 0], [w - .1, 300, 840, 1.6, -7, 0], [tr - .1, 540, 810, 1.08, 2, .5], [bk - .08, 540, 965, 1.5, 0, .15], [kl - .05, 540, 790, .98, 0, .35], [asy - .1, 800, 850, 1.55, 5, 0], [kap, 810, 840, 1.95, 2, .35], [v, 260, 850, 1.7, 0, 0], [feb - .2, 262, 850, 2.35, -5, 2.2]]);
   warung(g, s, t, 0); lay(g, s, .85, () => gerobak(g, 540, 1190, 1, t)); const b = pose(t, [['wow', 1], ['idle', w - .1], ['idea', tr], ['cheer', kl], ['idle', asy], ['give', feb]]), a = pose(t, [['idle', 1], ['cheer', kl], ['idea', kap], ['idle', v]]);
   if (t > w - .1 && t < tr - .1) hud(g, () => rays(g, 540, 800, t, '#FFF1B8', .3));
   lay(g, s, 1, () => { kid(g, 'chella_' + (t > kl && t < asy ? 'cheer' : t > asy ? 'idle' : t > w ? 'idea' : 'idle'), 655, FLOOR - 15, 545, t, t > kl ? kl : w, 2); kid(g, 'budi_' + b[0], 215, FLOOR, 500, t, b[1], 0, { jump: t > kl && t < asy ? 16 : says(t, 'v10', 2) || says(t, 'v12') }); kid(g, 'ani_' + a[0], 865, FLOOR, 500, t, a[1], 1.3, { jump: t > asy - .1 && t < kap ? 34 : says(t, 'v11', 1) }); if (t > bk - .3) { const u = clamp((t - bk + .3) / .3, 0, 1); bowl(g, 540, lerp(300, 1190, EASE.i(u)), 1.15, t); } if (t > kl && t < asy - .1) for (let i = 0; i < 8; i++) { const q = clamp((t - kl - i * .09) / .35, 0, 1); if (q > 0) bowl(g, [370, 710, 450, 640, 330, 750, 540, 540][i], lerp(-200, [1250, 1250, 1050, 1050, 930, 930, 925, 790][i], EASE.i(q)), .6, t, i); } });
@@ -325,38 +331,44 @@ function janjiScene(g, t) {
 }
 // 7. she counts until the moon is up; then February falls in
 function hitungScene(g, t) {
-  const h = at('v13', 3), no = at('v13', 5), sd = at('v14') - .15, sad = at('v14', 2) - .12, fb = at('v14', 2) + .25, g28 = at('v14', 5), op = at('v15') - .6, mt = at('v15', 2), n = EASE.io(clamp((t - h + .3) / (no - h + .2), 0, 1)), drop = EASE.o(clamp((t - fb + .4) / .45, 0, 1)) * (1 - EASE.io(clamp((t - op) / .45, 0, 1))), wob = Math.sin((t - h) * .9) * 5 * clamp((t - h) / .5, 0, 1) * (t < no), P = d => { const [x, y] = cell(2, d); return [540 + x, 600 + y]; }, Z = P(29);
-  const s = shot(t, [[0, 600, 830, .98, 0, 0], [h - .2, 480, 850, 1.45, 0, 1.6], [no - .1, 480, 850, 1.7, 0, .3], [sd, 890, 850, 1.65, -4, 0], [sad, 660, 840, 1.25, 0, .25], [fb - .45, 540, 820, 1, 0, .3], [g28 - .1, Z[0] + 20, Z[1] + 40, 1.75, 4, .7], [op, 480, 850, 1.7, 0, .5], [mt, 480, 840, 1.95, 4, .14]]); s.r += wob;
+  const h = at('v13', 3), no = at('v13', 5), sd = at('v14') - .15, sad = at('v14', 2) - .12, fb = at('v14', 2) + .25, g28 = at('v14', 5), op = at('v15') - .7, mt = at('v15', 1), n = EASE.io(clamp((t - h + .3) / (no - h + .2), 0, 1)), drop = EASE.o(clamp((t - fb + .4) / .45, 0, 1)) * (1 - EASE.io(clamp((t - op) / .45, 0, 1))), low = 330 * drop + 520 * EASE.io(clamp((t - g28 + .1) / .6, 0, 1)) * drop, wob = Math.sin((t - h) * .9) * 5 * clamp((t - h) / .5, 0, 1) * (t < no), P = d => { const [x, y] = cell(2, d); return [540 + x, 600 + y]; }, Z = P(29);
+  const s = shot(t, [[0, 505, 820, .96, 0, 0], [h + .35, 480, 850, 1.45, 0, 1.5], [no - .1, 480, 850, 1.7, 0, .3], [sd, 890, 850, 1.65, -4, 0], [sad, 660, 840, 1.25, 0, .25], [fb - .45, 540, 820, 1, 0, .3], [g28 - .1, Z[0] + 20, Z[1] + 40, 1.75, 4, .7], [op, 480, 850, 1.7, 0, .5], [mt, 480, 840, 1.95, 4, .14]]); s.r += wob;
   warung(g, s, t, n); lay(g, s, .85, () => gerobak(g, 760, 1180, .8, t));
   if (t > h - .1 && t < sd) hud(g, () => { g.globalAlpha = clamp((t - h) / .3, 0, 1); for (let i = 0; i < 10; i++) { const q = t * 1.5 + i * .63; g.save(); g.translate(540 + Math.cos(q) * 440, 760 + Math.sin(q) * 330); g.rotate(Math.sin(q * 2) * .3); g.font = `${70 + 26 * Math.sin(q)}px Lilita`; g.textAlign = 'center'; g.lineWidth = 12; g.lineJoin = 'round'; g.strokeStyle = C.ink; g.fillStyle = [YEL, '#FF9BA0', '#9BE0B4'][i % 3]; const x = String([7, 14, 21, 28, '+2', '+3', 4, 6, '?', '?'][i]); g.strokeText(x, 0, 0); g.fillText(x, 0, 0); g.restore(); }
     g.translate(880, 330); g.fillStyle = CREAM; g.strokeStyle = C.ink; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 88, 0, 7); g.fill(); g.stroke(); g.lineCap = 'round'; for (const [q, l] of [[n * 44, 62], [n * 44 / 12 + 5, 40]]) { g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(q) * l, -Math.cos(q) * l); g.stroke(); } });
-  lay(g, s, 1, () => { const go = clamp((t - T.toHitung - .5) / 3.2, 0, 1); if (go < 1) { g.save(); g.translate(lerp(225, -330, go), FLOOR - 30 - Math.abs(Math.sin(go * 19)) * 26); g.rotate(-.1 + .06 * Math.sin(go * 19)); kid(g, 'budi_' + (go > 0 ? 'idle' : 'give'), 0, 0, 440, t); g.restore(); }
-    kid(g, 'chella_' + (t > sad && t < op ? 'idea' : t > at('v13', 1) ? 'cheer' : 'idle'), 895, FLOOR + 330 * drop, 560, t, t > sad ? sad : at('v13', 1), 2, { jump: t > at('v13', 1) ? 13 : 4 }); kid(g, 'ani_' + (t > mt ? 'wow' : t > at('v13', 1) ? 'merem' : 'think'), 480, FLOOR + 330 * drop, 540, t, t > mt ? mt : 0, 1.3); });
+  lay(g, s, 1, () => { const go = clamp((t - T.toHitung - .5) / 3.7, 0, 1); if (go < 1) { g.save(); g.translate(lerp(225, -330, go), FLOOR - 30 - Math.abs(Math.sin(go * 26)) * 22); g.rotate(-.1 + .07 * Math.sin(go * 26)); kid(g, 'budi_' + (go > 0 ? 'idle' : 'give'), 0, 0, 440, t); g.restore(); }
+    kid(g, 'chella_' + (t > sad && t < op ? 'idea' : t > at('v13', 1) ? 'cheer' : 'idle'), 895, FLOOR + low, 560, t, t > sad ? sad : at('v13', 1), 2, { jump: t > at('v13', 1) ? 13 : 4 }); kid(g, 'ani_' + (t > mt ? 'wow' : t > at('v13', 1) ? 'merem' : 'think'), 480, FLOOR + low, 540, t, t > mt ? mt : 0, 1.3); });
+  balloon(g, 'h-s', ['Ssst…'], 210, 610, 74, [205, 735], t, T.toHitung + .55, h - .1);
   if (t > at('v13', 1) && t < sd) popRich(g, 'h-q', [['30 Februari', YEL], [' = ?', CREAM]], 420, 330, 84, t, at('v13', 1));
   if (drop > 0) lay(g, s, 1, () => { g.save(); g.translate(540, lerp(-800, 600, drop)); g.rotate((1 - drop) * .3 + .02 * Math.sin(t * 3)); monthPage(g, 2, { circ: [[28, GRN, popIn(t, g28, .25)]], ghost: popIn(t, g28 + .45, .25) }); g.restore(); });
 }
-// 8. the chase, seen from alongside
+// 8. at the cart: Budi is a small runner in the distance, Ani dashes past Chella, Chella laughs, then treats her
 function kaburScene(g, t) {
-  const ex = at('v15', 5) + .75, run = Math.max(0, t - T.toKabur) * 1050, s = shot(t, [[0, 540, 820, 1.35, -4, 0], [at('v15', 3), 540, 800, .98, 2, .5], [ex, 420, 830, 1.3, 0, .6]]), stop = clamp((t - ex) / .5, 0, 1), dist = run - stop * stop * 0, X = p => t < ex ? run * p : (ex - T.toKabur) * 1050 * p + 260 * p * EASE.o(clamp((t - ex) / .6, 0, 1));
-  lay(g, s, .2, () => { const q = g.createLinearGradient(0, -200, 0, 1150); q.addColorStop(0, '#12143A'); q.addColorStop(1, '#5A4C8C'); g.fillStyle = q; g.fillRect(-900, -900, 2900, 3800); g.fillStyle = '#FFF6D8'; g.beginPath(); g.arc(760, 470, 95, 0, 7); g.fill(); });
-  lay(g, s, .5, () => { const o = X(.25) % 420; for (let i = -3; i < 7; i++) { const x = i * 420 - o, v = Math.floor((i * 420 + X(.25) - o) / 420 + .5), h = 330 + 160 * hash(v & 15); g.fillStyle = ['#C97B63', '#8FB0A0', '#D9A65B', '#9A86B8'][v & 3]; g.fillRect(x, 1150 - h, 320, h); g.fillStyle = '#6B4238'; g.beginPath(); g.moveTo(x - 34, 1150 - h); g.lineTo(x + 160, 1010 - h); g.lineTo(x + 354, 1150 - h); g.fill(); g.fillStyle = '#FFF1B8'; g.fillRect(x + 48, 1190 - h, 80, 92); g.fillRect(x + 190, 1190 - h, 80, 92); } });
-  lay(g, s, .85, () => { const o = X(.7) % 520; for (let i = -3; i < 6; i++) { const x = i * 520 - o; g.fillStyle = '#6B4A2C'; g.fillRect(x - 14, 820, 28, 340); g.fillStyle = '#5E9A5A'; for (const [a, b, r] of [[0, 780, 110], [-80, 840, 78], [80, 840, 78]]) { g.beginPath(); g.arc(x + a, b, r, 0, 7); g.fill(); } } });
-  g.fillStyle = 'rgba(18,18,66,.42)'; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillRect(0, 0, W, H); g.restore();
-  lay(g, s, 1, () => { g.fillStyle = '#5B4F78'; g.fillRect(-900, 1140, 2900, 1700); g.fillStyle = '#B9AFD0'; const o = X(1) % 340; for (let i = -4; i < 9; i++) g.fillRect(i * 340 - o, 1330, 190, 20); g.fillStyle = 'rgba(43,34,25,.4)'; g.fillRect(-900, 1136, 2900, 7);
-    const u = clamp((t - ex + .1) / .7, 0, 1), bx = lerp(640, 1600, EASE.i(u)), an = EASE.o(clamp((t - at('v15', 3)) / .6, 0, 1)), ax = lerp(-250, 385, an), bob = p => Math.abs(Math.sin(t * 14 + p)) * 52;
-    for (let i = 0; i < 8; i++) { const q = (t * 3.2 + i / 8) % 1; g.fillStyle = `rgba(255,248,232,${.9 * (1 - q)})`; g.strokeStyle = `rgba(43,34,25,${.45 * (1 - q)})`; g.lineWidth = 4; if (u < 1) { g.beginPath(); g.arc(bx - 90 - q * 330, 1212 - 30 * q - (i % 3) * 14, 18 + 46 * q, 0, 7); g.fill(); g.stroke(); } }
-    g.save(); g.translate(bx, FLOOR - bob(0)); g.rotate(.2 + .07 * Math.sin(t * 14)); g.scale(1 + .04 * Math.sin(t * 28), 1); kid(g, 'budi_cheer', 0, 0, 520, 0, 0); g.restore(); if (an > 0) { const st = t > ex + .3; g.save(); g.translate(ax - 250, FLOOR + 10 - (st ? 0 : bob(2.6))); g.rotate(st ? 0 : .12 + .05 * Math.sin(t * 14 + 1)); kid(g, 'chella_' + (st ? 'cheer' : 'idea'), 0, 0, 575, st ? t : 0, ex + .3, 2, { jump: 12 }); g.restore(); g.save(); g.translate(ax, FLOOR + 40 - (st ? 0 : bob(1.4))); g.rotate(st ? 0 : .14 + .05 * Math.sin(t * 14)); kid(g, 'ani_' + (st ? 'sad' : 'wow'), 0, 0, 520, st ? t : 0, ex + .3); g.restore(); } });
-  if (t < ex) { g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineCap = 'round'; for (let i = 0; i < 12; i++) { const y = 240 + hash(i) * 850, x = 1200 - ((t * 2600 + hash(i + 20) * 1700) % 1700); g.lineWidth = 4 + 6 * hash(i + 7); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 190, y); g.stroke(); } }
-  if (t < ex + .3) balloon(g, 'b-1', ['BUDIII!'], 330, 470, 110, [400, 650], t, at('v15', 4) + .1); else popRich(g, 'b-2', [['Baksonya mana?', YEL]], 540, 380, 116, t, ex + .3);
+  const c = at('v16'), bd = at('v16', 3), mn = at('v16', 4), tr = at('v17'), si = at('v17', 2), ka = at('v17', 3), bk = at('v17', 7), CX = 800, k = T.toKabur;
+  const s = shot(t, [[0, 1080, 900, 1.35, -3, 0], [c - .15, 540, 810, 1.04, 1.5, .3], [bd, 610, 810, 1.12, -2, .6], [mn - .05, 800, 850, 1.5, 3, 0], [tr - .1, 560, 810, 1.08, 0, 0], [ka - .1, 640, 830, 1.3, -2, .4], [bk + .1, 560, 820, 1.2, 0, .6]]);
+  warung(g, s, t, 1); const step = (a, f) => Math.abs(Math.sin(t * f)) * a;
+  const far = (key, x, h, dir, f) => { const y = 1172; for (let i = 0; i < 6; i++) { const q = (t * 3 + i / 6) % 1; g.fillStyle = `rgba(255,248,232,${.7 * (1 - q)})`; g.beginPath(); g.arc(x - dir * (40 + q * 170), y - 10 - 22 * q, 9 + 24 * q, 0, 7); g.fill(); } g.save(); g.translate(x, y - step(h * .1, f)); g.rotate(dir * (.2 + .07 * Math.sin(t * f))); kid(g, key, 0, 0, h, 0, 0, 0, { flip: dir < 0 }); g.restore(); };
+  lay(g, s, 1, () => { if (t < c + .5) far('budi_cheer', lerp(930, 1560, (t - k) / (c + .3 - k)), 285, 1, 15); if (t > mn - .05 && t < tr) { const x = lerp(1190, 330, (t - mn + .05) / (tr - mn)); far('budi_cheer', x, 200, -1, 15); far('ani_wow', x + 260, 200, -1, 16); } });
+  lay(g, s, .85, () => gerobak(g, 530, 1180, .85, t));
+  if (t > ka) hud(g, () => rays(g, 620, 800, t, '#FFF1B8', .16 * clamp((t - ka) / .4, 0, 1)));
+  const run = clamp((t - c - .1) / (mn - c - .2), 0, 1), back = EASE.o(clamp((t - tr + .1) / 1.1, 0, 1)), given = EASE.io(clamp((t - bk - .15) / .55, 0, 1)), got = given >= 1;
+  lay(g, s, 1, () => {
+    const near = Math.max(0, 1 - Math.abs(lerp(280, 1420, EASE.i(run) * .5 + run * .5) - CX) / 260) * (t < mn && run > 0), cp = pose(t, [['idea', k], ['cheer', c], ['wave', si], ['give', ka]]);
+    g.save(); g.translate(CX, FLOOR); g.rotate(near * .07); kid(g, 'chella_' + cp[0], 0, 0, 560, t, cp[1], 2, { jump: t > c && t < si ? 18 : says(t, 'v17', 2) || (t < c ? says(t, 'v15', 3) : 5) }); g.restore();
+    if (t < mn) { const x = lerp(280, 1420, EASE.i(run) * .5 + run * .5), go = run > 0; if (go) for (let i = 0; i < 8; i++) { const q = (t * 3.2 + i / 8) % 1; g.fillStyle = `rgba(255,248,232,${.85 * (1 - q)})`; g.beginPath(); g.arc(x - 80 - q * 300, FLOOR + 14 - 30 * q - (i % 3) * 12, 16 + 42 * q, 0, 7); g.fill(); } g.save(); g.translate(x, FLOOR + 38 - (go ? step(50, 14) : 0)); g.rotate(go ? .16 + .05 * Math.sin(t * 14) : 0); g.scale(go ? 1 + .04 * Math.sin(t * 28) : 1, 1); kid(g, 'ani_wow', 0, 0, 540, go ? 0 : t); g.restore(); }
+    if (t > tr - .1) { const p = pose(t, [['sad', tr], ['wow', ka], ['give', bk]]), w = back < 1; g.save(); g.translate(lerp(-160, 385, back), FLOOR + 14 - (w ? step(16, 8) : 0)); kid(g, 'ani_' + p[0], 0, 0, 500, t, p[1], 1.3, { jump: t > bk + .85 ? 26 : 4 }); g.restore(); }
+    if (t > ka) bowl(g, lerp(CX, 385, given), lerp(FLOOR - 238, FLOOR - 215, given) - 130 * Math.sin(Math.PI * given) - (got ? 6 * Math.abs(Math.sin(t * 5)) : 0), .52 * popIn(t, ka, .25), t); });
+  if (t < c - .1) popRich(g, 'b-1', [['Budi ', CREAM], ['LARI!', YEL]], 540, 320, 132, t, at('v15', 7)); balloon(g, 'b-2', ['BUDIII!'], 420, 370, 116, [560, 520], t, bd, mn - .05); if (t > mn - .05 && t < tr - .1) popRich(g, 'b-3', [['Baksoku ', CREAM], ['MANA?', RED]], 540, 320, 122, t, mn); if (t > at('v17', 6)) popRich(g, 'b-4', [['Kak Chella ', CREAM], ['TRAKTIR!', YEL]], 540, 320, 108, t, at('v17', 6));
 }
-// 9. follow
+// 9. follow: bakso for whoever follows; Budi comes back as well
 function followScene(g, t) {
-  const s = shot(t, [[0, 540, 800, 1.5, 3, 0], [T.toFollow + .5, 540, 800, 1, 0, .8]]); kelas(g, s, t); const done = t > T.tap; lay(g, s, 1, () => { host(g, done ? 'thumbs' : 'wave', 540, FLOOR - 14, 510, t); kid(g, 'budi_' + (done ? 'cheer' : 'wave'), lerp(-200, 225, EASE.o(clamp((t - T.toFollow - .9) / .6, 0, 1))), FLOOR, 430, t, done ? T.tap : T.btn, 0, { jump: done ? 20 : 5 }); kid(g, 'ani_' + (done ? 'cheer' : 'wave'), lerp(1300, 855, EASE.o(clamp((t - T.toFollow - 1.1) / .6, 0, 1))), FLOOR, 430, t, done ? T.tap : T.btn + .2, 1.3, { jump: done ? 20 : 5 }); }); meja(g, s);
-  popRich(g, 'f-1', [['Besok, ', C.ink], ['Budi', COLB], [' kena', C.ink]], 540, 330, 110, t, T.toFollow + .7); popRich(g, 'f-2', [['apa lagi?', RED]], 540, 450, 124, t, T.toFollow + .85);
-  const k = popIn(t, T.btn, .25) * (1 + .04 * Math.sin((t - T.btn) * 6)); if (k > 0) { g.save(); g.translate(540, 575); g.scale(k * (1 - .1 * pulse(t, T.tap - .1, .3)), k); g.fillStyle = done ? GRN : '#2F7DE1'; g.beginPath(); g.roundRect(-290, -66, 580, 132, 34); g.fill(); g.lineWidth = 6; g.strokeStyle = C.ink; g.stroke(); rich(g, 'f-b', [[done ? 'Diikuti!' : '+ Follow', CREAM]], 0, 28, 82); g.restore(); if (done) flecks(g, t, T.tap, [540, 575], [YEL, RED, COLB, CREAM], 34, 1.6); }
+  const s = shot(t, [[0, 540, 800, 1.35, 3, 0], [T.toFollow + .35, 540, 800, 1, 0, .8]]), done = t > T.tap, u = EASE.o(clamp((t - T.tap - .15) / .5, 0, 1)); warung(g, s, t, 1); lay(g, s, .85, () => gerobak(g, 540, 1175, .8, t)); hud(g, () => rays(g, 540, 900, t, '#FFF1B8', .16));
+  lay(g, s, 1, () => { kid(g, 'ani_' + (done ? 'cheer' : 'wave'), 205, FLOOR, 440, t, done ? T.tap : T.btn, 1.3, { jump: done ? 20 : 5 }); if (u > 0) kid(g, 'budi_give', lerp(1350, 880, u), FLOOR, 440, t, T.tap + .5, 0, { jump: 20 }); kid(g, 'chella_give', 540, FLOOR + 10, 500, t, T.btn, 2, { jump: 7 }); bowl(g, 540, FLOOR - 205, .5, t); });
+  popRich(g, 'f-1', [['Mau ditraktir', CREAM]], 540, 270, 104, t, T.toFollow + .5); popRich(g, 'f-2', [['BAKSO?', YEL]], 540, 405, 136, t, T.toFollow + .65); balloon(g, 'f-3', ['Aku juga!'], 850, 690, 64, [885, 785], t, T.tap + .45);
+  const k = popIn(t, T.btn, .25) * (1 + .04 * Math.sin((t - T.btn) * 6)); if (k > 0) { g.save(); g.translate(540, 535); g.scale(k * (1 - .1 * pulse(t, T.tap - .1, .3)), k); g.fillStyle = done ? GRN : '#2F7DE1'; g.beginPath(); g.roundRect(-290, -66, 580, 132, 34); g.fill(); g.lineWidth = 6; g.strokeStyle = C.ink; g.stroke(); rich(g, 'f-b', [[done ? 'Diikuti!' : '+ Follow', CREAM]], 0, 28, 82); g.restore(); if (done) flecks(g, t, T.tap, [540, 535], [YEL, RED, COLB, CREAM], 34, 1.6); }
 }
 const DRAW = { klaim: klaimScene, cek: cekScene, curiga: curigaScene, lima: limaScene, cara: caraScene, janji: janjiScene, hitung: hitungScene, kabur: kaburScene, follow: followScene };
-const TRANS = { cek: ['zoom', .5], curiga: ['iris', .9], lima: ['whip', .42], cara: ['drop', .6], janji: ['tear', .6], hitung: ['whipL', .42], kabur: ['zoom', .4], follow: ['iris', .8] };   // no two neighbours change alike
+const TRANS = { cek: ['zoom', .5], curiga: ['iris', .9], lima: ['whip', .42], cara: ['drop', .6], janji: ['tear', .6], hitung: ['whipL', .42], kabur: ['zoom', .4], follow: ['whip', .42] };   // no two neighbours change alike
 function renderFilm(t) {
   TXT = []; const g = MAIN, i = sceneAt(t), [ty, D] = TRANS[SC[i][0]] || ['', 1], u = i ? clamp((t - SC[i][1]) / D, 0, 1) : 1; let sx = 0, sy = 0; for (const [a, m] of [[at('v03', 3), 9], [at('v04', 4), 8], [at('v05', 8), 10], [T.minggu, 9], [at('v09', 19), 9], [at('v10', 7), 16], [at('v14', 2) - .1, 6]]) { const q = shake(t, a, m); sx += q[0]; sy += q[1]; }
   g.setTransform(1, 0, 0, 1, 0, 0); g.shadowColor = 'transparent'; g.globalAlpha = 1; g.fillStyle = '#17131F'; g.fillRect(0, 0, W, H);
@@ -374,13 +386,15 @@ function buildEvents() {
   const ev = [], E = (t, type, o = {}) => ev.push({ t: +t.toFixed(3), type, pan: 0, ...o }); if (ALIGN.real) E(VO_OFF, 'vo', { id: 'full' });
   for (const [, t] of SC.slice(1)) E(t, 'swish', { d: WALK });
   const p = (id, k, ty, o) => E(at(id, k), ty, o);
-  p('v01', 4, 'slap'); p('v01', 10, 'pop'); p('v02', 3, 'pop'); p('v02', 6, 'slapS'); for (let i = 0; i < 3; i++) E(at('v03', 1) + i * .22, 'tick'); p('v03', 3, 'stamp');
-  p('v04', 4, 'stamp'); E(at('v04', 4) + .05, 'chime', { m: 0 }); p('v05', 0, 'pop'); for (let i = 0; i < 7; i++) E(lerp(at('v04', 1), at('v04', 4) - .45, i / 7), 'page'); for (let i = 0; i < 2; i++) E(at('v05', 8) - .5 + i * .16, 'page'); p('v05', 3, 'pop'); p('v05', 7, 'stamp'); p('v05', 8, 'stamp'); E(at('v05', 8) + .05, 'chime', { m: 1 });
+  for (let i = 0; i < 6; i++) if (i) E(.05 + i * .42, 'pop'); p('v01', 10, 'pop'); p('v02', 3, 'pop'); p('v02', 6, 'slapS'); for (let i = 0; i < 3; i++) E(at('v03', 1) + i * .22, 'tick'); p('v03', 3, 'stamp');
+  p('v04', 4, 'stamp'); E(at('v04', 4) + .05, 'chime', { m: 0 }); p('v05', 0, 'pop'); for (let i = 0; i < 7; i++) E(lerp(at('v04', 1), at('v04', 4) - .45, i / 7), 'page'); E(at('v05', 8) - .25, 'page'); p('v05', 3, 'pop'); p('v05', 7, 'stamp'); p('v05', 8, 'stamp'); E(at('v05', 8) + .05, 'chime', { m: 1 });
   p('v06', 3, 'pop'); p('v07', 5, 'slapS'); T.lima.forEach((t, i) => { E(t, 'slapS'); E(t + .05, 'note', { m: 60 + [0, 4, 7, 12, 16][i] }); }); for (let i = 0; i < 5; i++) E(T.minggu + i * .09, 'pop'); E(T.minggu + .1, 'chime', { m: 1 });
   p('v09', 6, 'pop'); p('v09', 9, 'hop'); p('v09', 12, 'pop'); p('v09', 16, 'hop'); E(at('v09', 16) + .45, 'pop'); p('v09', 19, 'stamp'); E(at('v09', 19) + .05, 'chime', { m: 1 });
-  p('v10', 2, 'pop'); p('v10', 7, 'boom'); for (let i = 0; i < 8; i++) E(at('v10', 8) + .35 + i * .09, 'slapS'); E(at('v10', 8) + .3, 'chime', { m: 1 }); p('v11', 1, 'pop'); p('v12', 1, 'slapS');
+  p('v10', 2, 'pop'); p('v10', 7, 'boom', { s: .4 }); for (let i = 0; i < 8; i++) E(at('v10', 8) + .35 + i * .09, 'pop'); E(at('v10', 8) + .3, 'chime', { m: 1 }); p('v11', 1, 'pop'); p('v12', 1, 'slapS');
   for (let t = at('v13', 3); t < at('v13', 5) - .1; t += .4) E(t, 'tick'); p('v13', 5, 'wrong'); p('v14', 0, 'pop'); E(at('v14', 2) + .05, 'slap'); p('v14', 5, 'pop'); E(at('v14', 5) + .5, 'wrong'); for (let i = 0; i < 6; i++) E(at('v13') + .3 + i * .38, 'tick', { pan: -.3 - i * .1 });
-  p('v15', 2, 'pop'); for (let i = 0; i < 9; i++) E(at('v15', 3) - .3 + i * .2, 'hop', { pan: Math.min(.8, i * .1) }); p('v15', 5, 'pop'); E(T.btn, 'pop'); E(T.tap, 'coin'); E(T.tap + .05, 'chime', { m: 0 });
+  p('v15', 1, 'pop'); for (let i = 0; i < 11; i++) E(at('v15', 3) + i * .2, 'hop', { pan: Math.min(.8, i * .08) }); p('v15', 7, 'slapS');
+  for (let i = 0; i < 12; i++) E(at('v16') + .15 + i * .16, 'hop', { pan: -.6 + i * .12 }); E(at('v16', 2), 'swish', { d: .6 }); p('v16', 3, 'pop'); p('v16', 4, 'slapS'); for (let i = 0; i < 8; i++) E(at('v16', 4) + i * .17, 'hop', { pan: .7 - i * .18 });
+  p('v17', 3, 'pop'); p('v17', 6, 'slapS'); E(at('v17', 7) + .7, 'chime', { m: 1 }); E(T.tap + .5, 'pop'); E(T.btn, 'pop'); E(T.tap, 'coin'); E(T.tap + .05, 'chime', { m: 0 });
   return ev.sort((a, b) => a.t - b.t);
 }
 async function boot() {
