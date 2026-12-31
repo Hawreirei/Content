@@ -1,6 +1,6 @@
 # Satu pizza besar atau dua yang kecil? (tahun baru 2027)
 
-Cerita Ani, Budi, dan Kakek. Draf ±92 detik. Pola: pilihan → Ani benar soal hitungan → ternyata Budi sudah tahu → alasan sebenarnya → berbagi → pesan tahun baru.
+Cerita Ani, Budi, dan Kakek. Draf ±94 detik. Pola: pilihan → Ani benar soal hitungan → ternyata Budi sudah tahu → alasan sebenarnya → berbagi → pesan tahun baru.
 
 ## Naskah siap rekam
 
@@ -13,7 +13,7 @@ Cerita Ani, Budi, dan Kakek. Draf ±92 detik. Pola: pilihan → Ani benar soal h
 
 [calm] "Yang besar, lebarnya tiga puluh senti. Yang kecil, dua puluh senti."
 
-[surprised] "Rugi? [proudly] Dua puluh tambah dua puluh, EMPAT PULUH! Lebih banyak, dong."
+[surprised] "Rugi? [playful] Dua puluh tambah dua puluh, EMPAT PULUH! Lebih banyak, dong."
 
 [playful] Ani menggeleng. [confidently] "Pizza itu dihitung LUASNYA, Bud. Bukan lebarnya."
 
@@ -21,7 +21,7 @@ Cerita Ani, Budi, dan Kakek. Draf ±92 detik. Pola: pilihan → Ani benar soal h
 
 [excited] "Satu pizza besar, LEBIH BANYAK daripada dua pizza kecil!"
 
-[softly] Budi cuma senyum. [pause] [warmly] "Aku tahu, kok."
+[softly] Budi cuma senyum. [pause] [warmly] "Aku tahu, kok. [playful] Tadi cuma bercanda."
 
 [confused] "Lho? Terus, kenapa pilih dua?"
 
