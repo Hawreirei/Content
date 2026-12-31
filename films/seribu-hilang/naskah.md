@@ -1,6 +1,6 @@
 # Rp1.000 yang hilang
 
-Cerita Ani, Budi, dan Pak Guru, jadwal Kamis 31 Desember 2026. Draf ±90 detik. Pola: uang hilang → cerita bayar → hitungan janggal → panik mencari → bukti → lelucon → ajakan follow.
+Cerita Ani, Budi, dan Pak Guru, jadwal Kamis 31 Desember 2026. Versi akhir 95 detik. Pola: uang hilang → cerita bayar → hitungan janggal → panik mencari → bukti → lelucon → ajakan follow.
 
 ## Naskah siap rekam
 
