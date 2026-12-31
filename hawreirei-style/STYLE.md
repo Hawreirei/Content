@@ -91,6 +91,8 @@ Aturan pedagogis dan audit 5 pertanyaan di skill /vmath (bagian 2 dan 2b) tetap 
 - Anak SD (`chars.js` → `buildKid('ani'|'bud')`) adalah wayang kode berseragam merah-putih, dengan label nama berwarna di atas kepala. Tokoh ketiga cukup memakai warna C.
 - Rencana: sheet stiker anak dengan gaya yang sama seperti host, supaya gaya gambarnya seragam.
 
+- **Chella** (`kids-sticker/chella_*.png`, lembar asli `sheet_chella.png`, dibuat kreator): siswa kelas 7 SMP, kakak sepupu Budi. Tenang, cerdik, sedikit jahil; pembawa rahasia dan sulap angka. Pose sama dengan Ani dan Budi. Tinggi ±1,12 × tinggi Ani/Budi (625 lawan 560).
+
 ## 6. Audio
 
 - Skor orisinal C mayor 112 bpm: shaker, cellos_pizz, woodblock, melodi marimba, glockenspiel. Tubular bells menandai payoff.
