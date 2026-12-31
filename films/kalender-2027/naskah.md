@@ -1,6 +1,6 @@
 # Budi janji traktir (kalender 2027)
 
-Cerita Ani dan Budi dengan bintang tamu Kak Chella (SMP). Draf ±104 detik. Pola: tantangan → tidak percaya → terbukti dua kali → rahasia → janji → tertipu → ajakan follow.
+Cerita Ani dan Budi dengan bintang tamu Kak Chella (SMP). Final ±102 detik. Pola: tantangan → tidak percaya → terbukti dua kali → rahasia → janji → tertipu → ajakan follow.
 
 ## Naskah siap rekam
 

@@ -33,8 +33,8 @@ for e in D['ev']:
     elif k == 'note': put(fx, t, mar(e['m'], .6), .28, p)
     elif k in ('pop', 'hop'): put(fx, t, pop(), .2 if k == 'pop' else .1, p)
     elif k == 'swish': put(fx, t, swish(max(.15, e['d'])), .13, p)
-    elif k == 'stamp': put(fx, t, stamp(), .7); put(fx, t, slap(1.4), .5)
-    elif k == 'wrong': put(fx, t, wrong(), .22)
+    elif k == 'stamp': q = .5 if len(sys.argv) > 2 else 1; put(fx, t, stamp(), .7 * q); put(fx, t, slap(1.4), .5 * q)      # softer under the real voice
+    elif k == 'wrong': put(fx, t, wrong(), .22 if len(sys.argv) < 3 else .1)
     elif k == 'boom': put(fx, t, boom(), .9 * e.get('s', 1)); put(fx, t, slap(1.6), .6 * e.get('s', 1))
     elif k == 'spark': [put(fx, t + i * .06, bell(m, .8), .08, .3) for i, m in enumerate((91, 96, 100))]
     elif k == 'chime': [put(fx, t + i * .07, bell(m), .11, .2) for i, m in enumerate((84, 88, 91, 96) if e.get('m') else (84, 91))]
@@ -49,7 +49,7 @@ MIN = [69, 72, 76, 72, 74, 71, 69, 71]; BMIN = [33, 40, 38, 40]
 tema(.2, T['toCek'], 100, CER, BAS); tema(T['toCek'] + .3, T['toCuriga'] - .1, 108, [67, 72, 76, 79, 76, 72, 74, 71], BAS, .85)
 tema(T['toCuriga'] + .3, T['toLima'] - .1, 88, MIN, BMIN, .85); tema(T['toLima'] + .4, T['toCara'] - .1, 96, [72, 79, 76, 84, 74, 81, 77, 83], BAS, .7)
 tema(T['toCara'] + .3, T['toJanji'] - .1, 100, [67, 72, 76, 79, 76, 72, 74, 71], BAS, .8); tema(T['toJanji'] + .3, T['toHitung'] - 1.2, 104, CER, BAS, .9)
-put(mu, T['toHitung'] + .3, pad([45, 52, 57], T['toKabur'] - T['toHitung'] - 1.2), .1)      # she counts: a held chord and the clock
+put(mu, T['toHitung'] + .3, pad([45, 52, 57], T['toKabur'] - T['toHitung'] - 1.2), .1 if len(sys.argv) < 3 else .055)      # she counts: a held chord and the clock
 tema(T['toKabur'] + .4, T['traktir'] - .1, 168, [72, 74, 76, 77, 79, 77, 76, 74], BAS, .95)      # the chase
 tema(T['traktir'] + .3, T['toFollow'] - .1, 88, CER, BAS, .8)      # Chella treats
 tema(T['toFollow'] + .4, DUR - 1.4, 96, CER, BAS)
