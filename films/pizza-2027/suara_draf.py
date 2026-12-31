@@ -35,7 +35,7 @@ for e in D['ev']:
     elif k == 'swish': put(fx, t, swish(max(.15, e['d'])), .13, p)
     elif k == 'stamp': put(fx, t, stamp(), .7); put(fx, t, slap(1.4), .5)
     elif k == 'wrong': put(fx, t, wrong(), .22)
-    elif k == 'duar': q = tt(1.3); put(fx, t, noise(1.3, 60, 900) * np.exp(-q / .28), .34, p); put(fx, t + .15, noise(1.3, 3000, 9000) * np.exp(-q / .4) * (rng.random(len(q)) > .985), .3, p)
+    elif k == 'duar': q = tt(1.3); put(fx, t, noise(1.3, 60, 900) * np.exp(-q / .28), .12, p); put(fx, t + .15, noise(1.3, 3000, 9000) * np.exp(-q / .4) * (rng.random(len(q)) > .985), .16, p)
     elif k == 'whistle': q = tt(.5); put(fx, t, np.sin(2 * np.pi * np.cumsum(2900 + 160 * np.sign(np.sin(2 * np.pi * 34 * q))) / SR) * np.minimum(1, q / .02) * np.minimum(1, (.5 - q) / .05), .1, .3)
     elif k == 'boom': put(fx, t, boom(), .9); put(fx, t, slap(1.6), .6)
     elif k == 'spark': [put(fx, t + i * .06, bell(m, .8), .08, .3) for i, m in enumerate((91, 96, 100))]
@@ -54,7 +54,7 @@ tema(T['toSenyum'] + .3, T['toSeberang'] - .1, 84, [67, 72, 76, 72, 69, 72, 77, 
 # the turn: held chords, slow music box
 q = T['toSeberang'] + .2; C4 = [[48, 55, 64], [45, 52, 60], [41, 48, 57], [43, 50, 59]]; k = 0
 while q < DUR - 4:
-    d = min(3.4, DUR - 1.5 - q); put(mu, q, pad([m + 12 for m in C4[k % 4]], d + .4), .11)
+    d = min(3.4, DUR - 1.5 - q); put(mu, q, pad([m + 12 for m in C4[k % 4]], d + .4), .06)
     for n, m in enumerate((C4[k % 4][0] + 24, C4[k % 4][2] + 12, C4[k % 4][1] + 24, C4[k % 4][2] + 24)): put(mu, q + n * d / 4, bell(m, 1.5), .055 if q < T['toBagi'] else .08, .15)
     q += d; k += 1
 for m in (48, 64, 67, 72, 84): put(mu, DUR - 1.25, bell(m, 2) if m > 60 else pizz(m), .1)
