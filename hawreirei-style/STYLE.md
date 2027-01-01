@@ -150,3 +150,7 @@ $F/review.sh 0.5 8 22 40 58      # contact sheet → review/sheet.jpg
 
 - **Mode CPNS (Tablet Sketch Explainer)**: untuk soal CPNS/TIU SKD. Spesifikasi dan template ada di `modes/cpns-sketch/MODE.md`. Aturan rumah di atas tetap berlaku, kecuali dunianya: kanvas tablet krem, bukan kertas berpetak.
 - **Gaya Toon 3D** bukan mode lagi, melainkan gaya tersendiri di `toon3d-style/` (spesifikasi `toon3d-style/STYLE.md`).
+
+## Caption Instagram
+
+Selalu **kurang dari 500 karakter**, termasuk tagar, emoji, dan spasi. Isi: hook, langkah singkat, satu pertanyaan komentar, Follow @hawreirei, ±5 tagar. Hitung sebelum dikirim.
