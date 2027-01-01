@@ -12,6 +12,7 @@ Lahir dari satu video referensi buatan AI (`notes/referensi.md`). Yang diambil: 
 | `KATALOG.md` | Gambar + kode 85 aset. **Lihat ini dulu sebelum membuat benda baru** |
 | `template/film.js` | Film contoh yang disalin `new_film.sh`: sup tahu wortel, 9 adegan siap pakai, 9,6 dtk |
 | `contoh/udang-galah/` | Film besar dengan adegan buatan sendiri: 30 adegan, 29,6 dtk |
+| `demo/` | `sup-tahu.jpg` dan `sheet.jpg` (udang galah): satu still per adegan · `katalog-*.jpg` |
 | `tools/` | `setup.sh`, `new_film.sh`, `render.mjs`, `mix.py`, `selesai.sh`, `cek.py`, `katalog.py`, `suara.py` |
 
 Film hanya berisi `film.js`. Mesin dan aset tidak disalin, jadi perbaikan di `lib/` langsung dipakai semua film.
@@ -153,7 +154,7 @@ export const { build, DURATION, SHOTS } = selesai();
 | `tabur` | tangan menabur di atas mangkuk | `mangkuk: () => semangkuk({ … })`, `butir`, `n`, `ukuran` |
 | `saji` | hidangan di meja, kendi di belakang | `benda: () => [[benda, [x, y, z], putar, skala], …]`, `uap`, `geser`, `kendi` |
 
-Semua menerima `cam` untuk mengganti kamera. `isi` selalu fungsi yang mengembalikan daftar benda: `B.satu`, `B.lembar`, `B.telurBelah`, `clump`, `bakso`, `PR`, apa saja dengan `userData.r` (jari-jari) dan `.t` (tebal). Benda disebar tanpa saling tembus oleh `pisahkan()`.
+Semua menerima `cam` untuk mengganti kamera. `isi`, `sudah`, `wadah`, `mangkuk`, dan `benda` boleh ditulis langsung atau sebagai fungsi `() => …`; bentuk fungsi lebih hemat karena bendanya baru dibuat saat adegannya tampil. Isi daftarnya bebas: `B.satu`, `B.lembar`, `B.telurBelah`, `clump`, `bakso`, `PR`, apa saja dengan `userData.r` (jari-jari) dan `.t` (tebal). Benda disebar tanpa saling tembus oleh `pisahkan()`.
 
 Pakai potongan yang sama dari papan sampai meja, supaya penonton mengenali bahannya (lihat `wortel()` dan `tahu()` di `template/film.js`).
 
@@ -210,6 +211,7 @@ Set yang sudah jadi: `terrace()` (dek + kolam), `boardSet()` (talenan), `potShot
 - Alat yang lewat dekat benda terang (kuas di atas mentega) jangan menjatuhkan bayangan; warnanya terbaca sebagai kotoran.
 
 - `isi` yang berupa kotak (tahu) lebih lebar dari lingkarannya. `userData.r` untuk benda kotak diisi setengah diagonal, kalau tidak sudutnya saling tembus.
+- Alat yang masuk ke kuah harus dianggap padat: beri `pisahkan(…, halang)` letak dan jari-jarinya, dan putar isi kuah searah alatnya. Tanpa itu potongan menembus sendok.
 - Muka potong harus terang. Kalau satu sisi irisan kelabu, arah segitiganya terbalik dari arah normalnya (`balik` di `irisan`).
 - Mengubah `lib/` mengubah semua film. Sebelum dan sesudahnya, render still yang sama dari `contoh/udang-galah` dan bandingkan.
 
