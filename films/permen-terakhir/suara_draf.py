@@ -49,7 +49,7 @@ MIN = [69, 72, 76, 72, 74, 71, 69, 71]; BMIN = [33, 40, 38, 40]
 PLAY = [67, 72, 71, 72, 76, 74, 72, 69]; BPL = [36, 41, 43, 36]      # a playground tune
 tema(.2, T['toSatu'], 108, PLAY, BPL); tema(T['toSatu'] + .3, T['toTeori'] - .1, 116, PLAY, BPL, .85, 2)
 tema(T['toTeori'] + .4, T['toDua'] - .1, 104, CER, BAS, .9); tema(T['toDua'] + .3, T['toKok'] - .1, 120, PLAY, BPL, .9, 3)
-tema(T['toGuru'] + .3, T['toTanya'] - .1, 92, MIN, BMIN, .8); tema(T['toTanya'] + .4, DUR - 1.4, 112, PLAY, BPL)
+tema(T['toTiga'] + .3, T['toSkor'] - .1, 126, PLAY, BPL, .9, 5); tema(T['toGuru'] + .3, T['toTanya'] - .1, 92, MIN, BMIN, .8); tema(T['toTanya'] + .4, DUR - 1.4, 112, PLAY, BPL)
 for m in (48, 64, 67, 72, 84): put(mu, DUR - 1.25, bell(m, 2) if m > 60 else pizz(m), .1)
 v = np.zeros(len(mu))
 if len(sys.argv) > 2:

@@ -9,9 +9,11 @@ const LINES = {
   v05: 'Pantas menang, kamu duluan! Sekarang aku yang duluan!',
   v06: 'Budi dua. Ani satu. Budi tiga. Ani dua.',
   v07: 'Budi satu. Ani... tiga. Habis lagi!',
-  v08: 'Loh, kok kalah lagi?!',
-  v09: 'Pak Guru cuma tersenyum. Bapak tahu triknya.',
-  v10: 'Kalau kamu? Tulis di komentar, lalu follow!',
+  v08: 'Loh?! Oke, sekarang aku ambil tiga terus!',
+  v09: 'Ani dua. Budi tiga! Ani tiga. Budi tiga! Ani... satu. Habis!',
+  v10: 'Tiga kali main, tiga kali kalah.',
+  v11: 'Pak Guru cuma tersenyum. Bapak tahu triknya.',
+  v12: 'Kalau kamu? Tulis di komentar, lalu follow!',
 };
 const SAY = {   // caption parts: [text, first word]
   v01: [['Budi selalu kalah main ini.', 0], ['Coba tebak kenapa!', 5]],
@@ -21,14 +23,16 @@ const SAY = {   // caption parts: [text, first word]
   v05: [['“Pantas menang, kamu duluan!', 0], ['Sekarang aku yang duluan!”', 4]],
   v06: [['Budi 2.', 0], ['Ani 1.', 2], ['Budi 3.', 4], ['Ani 2.', 6]],
   v07: [['Budi 1.', 0], ['Ani… 3.', 2], ['Habis lagi!', 4]],
-  v08: [['“Loh, kok kalah lagi?!”', 0]],
-  v09: [['Pak Guru cuma tersenyum.', 0], ['“Bapak tahu triknya.”', 4]],
-  v10: [['Kalau kamu?', 0], ['Tulis di komentar, lalu follow!', 2]],
+  v08: [['“Loh?!', 0], ['Oke, sekarang aku ambil 3 terus!”', 1]],
+  v09: [['Ani 2.', 0], ['Budi 3!', 2], ['Ani 3.', 4], ['Budi 3!', 6], ['Ani… 1.', 8], ['Habis!', 10]],
+  v10: [['3 kali main, 3 kali kalah.', 0]],
+  v11: [['Pak Guru cuma tersenyum.', 0], ['“Bapak tahu triknya.”', 4]],
+  v12: [['Kalau kamu?', 0], ['Tulis di komentar, lalu follow!', 2]],
 };
 const syl = w => /k-pop/i.test(w) ? 2 : Math.max(1, (w.toLowerCase().match(/[aiueo]/g) || []).length - (/(ai|au|oi)$/.test(w.toLowerCase().replace(/[^a-z]/g, '')) ? 1 : 0));
 const wordsOf = id => LINES[id].split(/\s+/);
 function draftAlign() {   // an unhurried storyteller: 6 syllables a second, long breaths before each turn
-  const RATE = 6, GAP = { v02: .2, v04: .9, v05: .3, v06: .2, v07: .9, v08: .3, v09: .3 }, out = []; let t = 0;
+  const RATE = 6, GAP = { v02: .2, v04: .9, v05: .3, v06: .2, v07: .9, v08: .4, v09: .9, v10: .4, v11: .3 }, out = []; let t = 0;
   for (const id of Object.keys(LINES)) {
     const segs = []; let buf = 0;
     wordsOf(id).forEach(w => { buf += syl(w); if (/[.,:?!]$/.test(w)) { segs.push([t, t + buf / RATE]); t += buf / RATE + (/\.\.\.$/.test(w) ? .7 : /,$/.test(w) ? .22 : .45); buf = 0; } });
@@ -50,8 +54,8 @@ const at = (id, k = 0) => WT[id][k];
 
 function buildTimes() {
   const e = id => WT[id][WT[id].length - 1];
-  T = { pull0: -1, toSatu: at('v02') - .45, toTeori: at('v05') - .35, toDua: at('v06') - .9, toKok: at('v08') - .35, toGuru: at('v09') - .45, toTanya: at('v10') - .4, btn: at('v10', 6), tap: e('v10') + .45 };
-  DUR = Math.ceil((e('v10') + 2.1) * 24) / 24; window.DUR = DUR;
+  T = { pull0: -1, toSatu: at('v02') - .45, toTeori: at('v05') - .35, toDua: at('v06') - .9, toKok: at('v08') - .35, toTiga: at('v09') - .95, toSkor: at('v10') - .4, toGuru: at('v11') - .45, toTanya: at('v12') - .4, btn: at('v12', 6), tap: e('v12') + .45 };
+  DUR = Math.ceil((e('v12') + 2.1) * 24) / 24; window.DUR = DUR;
   CAPS = []; const ids = Object.keys(SAY);
   ids.forEach((id, i) => { const P = SAY[id], end = i + 1 < ids.length ? Math.min(at(ids[i + 1]) - .08, e(id) + 1.1) : e(id) + 1.2; P.forEach(([txt, w], k) => CAPS.push([at(id, w) - .06, k + 1 < P.length ? at(id, P[k + 1][1]) - .06 : end, txt])); });
   window.SUBS = CAPS;
@@ -152,7 +156,7 @@ const YEL = '#F2B632', COLA = '#E2A93B', COLB = '#4F86B5', RED = '#C8463A', PEN 
 const PAT = {}, FLOOR = 1235, UNIT = 20;                       // UNIT: height of one bundle (Rp1 juta) in the piles and the race
 const rp = n => 'Rp' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 let SC = [];                                                    // [name, start of the walk]
-function buildCam() { SC = [['kalah', -9], ['satu', T.toSatu], ['teori', T.toTeori], ['dua', T.toDua], ['kok', T.toKok], ['guru', T.toGuru], ['tanya', T.toTanya]]; }
+function buildCam() { SC = [['kalah', -9], ['satu', T.toSatu], ['teori', T.toTeori], ['dua', T.toDua], ['kok', T.toKok], ['tiga', T.toTiga], ['skor', T.toSkor], ['guru', T.toGuru], ['tanya', T.toTanya]]; }
 const GAPX = 1180, WALK = .85;
 function sceneAt(t) { let i = SC.length - 1; while (i > 0 && t < SC[i][1]) i--; return i; }
 function camAt(t) {
@@ -235,9 +239,11 @@ function bangku(g) {   // the garden table the children stand behind
   g.strokeStyle = C.ink; g.lineWidth = 7; g.fillStyle = '#7A4E2C'; for (const x of [120, 900]) { g.fillRect(x, 1090, 60, 210); g.strokeRect(x, 1090, 60, 210); } g.fillStyle = '#FFFDF6'; g.beginPath(); g.moveTo(30, 1040); g.lineTo(1050, 1040); g.lineTo(1050, 1130); for (let i = 0; i < 10; i++) g.quadraticCurveTo(1050 - i * 102 - 51, 1185, 1050 - (i + 1) * 102, 1130); g.closePath(); g.fill(); g.save(); g.clip(); g.fillStyle = 'rgba(79,134,181,.45)'; for (let i = 0; i < 11; i++) g.fillRect(40 + i * 96, 1030, 46, 170); g.fillRect(0, 1092, 1080, 30); g.restore(); g.stroke(); g.fillStyle = '#C68B52'; g.beginPath(); g.roundRect(10, 1006, 1060, 44, 14); g.fill(); g.stroke();
 }
 const latar = (g, s, col) => lay(g, s, .6, () => { g.fillStyle = col; g.fillRect(-900, -900, 2900, 3800); g.fillStyle = 'rgba(255,255,255,.1)'; for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(hash(i) * 1500 - 200, hash(i + 30) * 1900 - 100, 60 + 120 * hash(i + 60), 0, 7); g.fill(); } });
-// The two matches: [who, how many, when]. Twelve sweets, the last one wins. Ani plays at random until she can leave four. The film never says so and never counts what is left.
+// The three matches: [who, how many, when]. Twelve sweets, the last one wins. Ani plays at random until she can leave four. The film never says so and never counts what is left.
 const M1 = () => [['a', 1, at('v03', 3)], ['b', 1, at('v03', 5)], ['a', 1, at('v03', 7)], ['b', 2, at('v03', 9)], ['a', 3, at('v04', 1)], ['b', 2, at('v04', 3)], ['a', 2, at('v04', 5)]];
 const M2 = () => [['b', 2, at('v06', 1)], ['a', 1, at('v06', 3)], ['b', 3, at('v06', 5)], ['a', 2, at('v06', 7)], ['b', 1, at('v07', 1)], ['a', 3, at('v07', 3)]];
+const M3 = () => [['a', 2, at('v09', 1)], ['b', 3, at('v09', 3)], ['a', 3, at('v09', 5)], ['b', 3, at('v09', 7)], ['a', 1, at('v09', 9)]];
+const skor = (g, n, y, t, t0) => popRich(g, 'skor' + n, [['Ani ', COLB], [n + ' – 0', C.ink], [' Budi', RED]], 540, y, 92, t, t0), babak = (g, n, y, t, t0, t1) => { const k = popIn(t, t0, .2); if (k <= 0 || t > t1) return; g.save(); g.translate(540, y); g.scale(k, k); g.fillStyle = C.ink; g.beginPath(); g.roundRect(-125, -42, 250, 76, 38); g.fill(); rich(g, 'bb' + n, [['MAIN ' + n, CREAM]], 0, 16, 54); g.restore(); };
 const ACAK = [5, 2, 8, 0, 11, 7, 9, 3, 1, 10, 6, 4];   // the order the sweets leave the cloth, scattered
 function fly(M, t, slot, home, k0, k1, g) {   // every taken sweet hops from its slot to its owner's place
   const own = { a: 0, b: 0 }, top = []; let id = 0;
@@ -258,7 +264,8 @@ function satuScene(g, t) {
     for (const [x, c] of [[235, RED], [845, COLB]]) { g.fillStyle = 'rgba(20,10,10,.2)'; g.beginPath(); g.ellipse(x, 972, 205, 88, 0, 0, 7); g.fill(); g.fillStyle = '#FFFDF6'; g.strokeStyle = C.ink; g.lineWidth = 7; g.beginPath(); g.ellipse(x, 955, 202, 86, 0, 0, 7); g.fill(); g.stroke(); g.strokeStyle = c; g.lineWidth = 9; g.beginPath(); g.ellipse(x, 955, 168, 64, 0, 0, 7); g.stroke(); }
     fly(M, t, i => { const c = ACAK[i]; return [285 + (c % 4) * 170 + 46 * (hash(c + 5) - .5), 420 + Math.floor(c / 4) * 145 + 40 * (hash(c + 50) - .5), (hash(c + 9) - .5) * 1.3, K(c) * (i === 11 && t > r2 && t < du ? 1.12 + .1 * Math.sin(t * 8) : 1)]; }, (q, m) => [(q === 'b' ? 235 : 845) + (m % 3 - 1) * 108, 960 - Math.floor(m / 3) * 72], .82, .74, g); if (t < g5) angka(g, M, t, { b: [440, 905], a: [640, 905] });
     const last = M.filter(m => t > m[2] - .45).pop(), gr = t > g5; kid(g, 'budi_' + (gr ? 'wow' : last && last[0] === 'b' ? 'give' : 'think'), 165, 1355, 330, t, gr ? g5 : last ? last[2] : 0, 0, { jump: last && last[0] === 'b' && !gr ? 9 : 4 }); kid(g, 'ani_' + (gr ? 'cheer' : !last ? (t > du ? 'cheer' : 'idea') : last[0] === 'a' ? 'give' : 'idle'), 915, 1355, 330, t, gr ? g5 : last ? last[2] : du, 1.3, { jump: gr ? 20 : last && last[0] === 'a' ? 9 : 5 }); });
-  if (t < r1) popRich(g, 's-0', [['12 ', RED], ['permen', C.ink]], 540, 265, 124, t, at('v02')); else if (t < r2) popRich(g, 's-1', [['Ambil ', C.ink], ['1–3', RED]], 540, 265, 124, t, r1); else if (t < du) popRich(g, 's-4', [['Terakhir = ', C.ink], ['MENANG', RED]], 540, 265, 104, t, r2 + .2); else if (t < M[0][2] - .4) popRich(g, 's-2', [['Ani ', COLB], ['duluan', C.ink]], 540, 255, 124, t, du); else if (t > g5) { popRich(g, 's-3', [['Ani ', C.ink], ['MENANG!', RED]], 540, 285, 138, t, g5); flecks(g, t, g5, [540, 600], [YEL, RED, COLB, CREAM], 44, 1.8); }
+  if (t < r1) popRich(g, 's-0', [['12 ', RED], ['permen', C.ink]], 540, 265, 124, t, at('v02')); else if (t < r2) popRich(g, 's-1', [['Ambil ', C.ink], ['1–3', RED]], 540, 265, 124, t, r1); else if (t < du) popRich(g, 's-4', [['Terakhir = ', C.ink], ['MENANG', RED]], 540, 265, 104, t, r2 + .2); else if (t < M[0][2] - .4) popRich(g, 's-2', [['Ani ', COLB], ['duluan', C.ink]], 540, 318, 124, t, du); else if (t > g5) { popRich(g, 's-3', [['Ani ', C.ink], ['MENANG!', RED]], 540, 285, 138, t, g5); skor(g, 1, 420, t, g5 + .35); flecks(g, t, g5, [540, 600], [YEL, RED, COLB, CREAM], 44, 1.8); }
+  babak(g, 1, 172, t, du, M[0][2] - .4);
 }
 // 3. his theory
 function teoriScene(g, t) {
@@ -271,30 +278,45 @@ function duaScene(g, t) {
   const M = M2(), w = at('v07', 4), L = [[0, 540, 800, 1.3, -4, 0], [T.toDua + .1, 540, 800, 1, 0, .8]]; M.forEach(([q, , a], i) => L.push([a - .5, i === 5 ? 720 : q === 'b' ? 420 : 660, i === 5 ? 870 : 840, [1.18, 1.18, 1.2, 1.2, 1.25, 1.5][i], q === 'b' ? 2.5 : -2.5, .4])); L.push([w, 540, 800, 1.04, 0, .3]); const s = shot(t, L), K = i => popIn(t, T.toDua + .3 + i * .05, .2); kelas(g, s, t);
   const last = M.filter(m => t > m[2] - .45).pop(), dn = t > w; lay(g, s, 1, () => { kid(g, 'budi_' + (dn ? 'wow' : !last ? 'cheer' : last[0] === 'b' ? 'give' : t > M[4][2] - .5 ? 'scratch' : 'think'), 355, 1230, 560, t, dn ? w : last ? last[2] : 0, 0, { jump: last && last[0] === 'b' ? 10 : 4 }); kid(g, 'ani_' + (dn ? 'cheer' : last && last[0] === 'a' ? 'give' : 'idle'), 735, 1230, 560, t, last ? last[2] : 0, 1.3, { jump: last && last[0] === 'a' ? 10 : 4 }); bangku(g);
     const F = () => fly(M, t, i => [540 + [-5.5, 5.5, -4.5, 4.5, -3.5, 3.5, -2.5, 2.5, -1.5, 1.5, -.5, .5][i] * 56, 978, Math.sin(i * 1.9) * .15, K(i)], (q, m) => [(q === 'b' ? 110 : 970) + (m % 2 ? 42 : -42), 966 - Math.floor(m / 2) * 58], .46, .44, g); F(); toples(g, 110, RED); toples(g, 970, COLB); });
-  if (t < w) angka(g, M, t, { b: [330, 330], a: [750, 330] }); if (t < M[0][2] - .2) popRich(g, 'd-1', [['Budi ', RED], ['duluan', C.ink]], 540, 300, 124, t, T.toDua + .35);
-  if (dn) { popRich(g, 'd-2', [['Ani ', C.ink], ['LAGI!', RED]], 540, 300, 150, t, w); flecks(g, t, w, [540, 620], [YEL, RED, COLB, CREAM], 44, 1.8); }
+  if (t < w) angka(g, M, t, { b: [330, 330], a: [750, 330] }); if (t < M[0][2] - .2) popRich(g, 'd-1', [['Budi ', RED], ['duluan', C.ink]], 540, 318, 124, t, T.toDua + .35);
+  if (dn) { popRich(g, 'd-2', [['Ani ', C.ink], ['LAGI!', RED]], 540, 300, 150, t, w); skor(g, 2, 430, t, w + .35); flecks(g, t, w, [540, 620], [YEL, RED, COLB, CREAM], 44, 1.8); } babak(g, 2, 172, t, T.toDua + .35, M[0][2] - .2);
 }
-// 5. Budi cannot believe it
+// 5. a new plan
 function kokScene(g, t) {
-  const s = shot(t, [[0, 540, 830, 1.5, -8, 0], [T.toKok + .05, 540, 840, 1.85, 5, 1.1]]); taman(g, s, t); hud(g, () => rays(g, 540, 850, t, '#FFFFFF', .3)); lay(g, s, 1, () => kid(g, 'budi_wow', 540, FLOOR, 560, t, at('v08'), 0, { jump: 12 })); popRich(g, 'o-1', [['KALAH', RED], [' lagi?!', C.ink]], 540, 300, 150, t, at('v08'));
+  const b = at('v08', 1) - .08, s = shot(t, [[0, 540, 830, 1.5, -8, 0], [T.toKok + .05, 540, 840, 1.8, 5, .8], [b, 540, 850, 1.45, -3, .25]]); taman(g, s, t, .5); hud(g, () => rays(g, 540, 850, t, '#FFFFFF', .28)); lay(g, s, 1, () => kid(g, 'budi_' + (t > b ? 'idea' : 'wow'), 540, FLOOR, 560, t, t > b ? b : at('v08'), 0, { jump: 12 }));
+  if (t < b) popRich(g, 'o-1', [['LOH', RED], ['?!', C.ink]], 540, 300, 190, t, at('v08')); balloon(g, 'o-2', ['Sekarang aku', 'ambil 3 TERUS!'], 540, 320, 100, [570, 490], t, b + .05);
 }
-// 6. the teacher has seen it all and keeps quiet
+// 6. third match, by the bakso cart at dusk: a pyramid, and he takes three every time
+function tigaScene(g, t) {
+  const M = M3(), w = at('v09', 10), dn = t > w, L = [[0, 540, 800, 1.3, 5, 0], [T.toTiga + .1, 540, 800, 1, 0, .7]]; M.forEach(([q, , a], i) => L.push([a - .45, q === 'b' ? 400 : 680, i === 4 ? 880 : 850, [1.2, 1.32, 1.25, 1.42, 1.6][i], q === 'b' ? 4 : -4, .3])); L.push([w, 540, 800, 1.04, 0, .25]); const s = shot(t, L), K = i => popIn(t, T.toTiga + .25 + i * .04, .2), last = M.filter(m => t > m[2] - .4).pop(); warung(g, s, t, .25); lay(g, s, .85, () => gerobak(g, 540, 1120, .8, t));
+  lay(g, s, 1, () => { kid(g, 'budi_' + (dn ? 'wow' : !last ? 'idea' : last[0] === 'b' ? 'cheer' : 'think'), 190, 1260, 590, t, dn ? w : last ? last[2] : 0, 0, { jump: last && last[0] === 'b' ? 16 : 4 }); kid(g, 'ani_' + (dn ? 'cheer' : last && last[0] === 'a' ? 'give' : 'idle'), 890, 1260, 590, t, dn ? w : last ? last[2] : 0, 1.3, { jump: dn ? 20 : last && last[0] === 'a' ? 9 : 4 }); bangku(g);
+    fly(M, t, i => { const c = [1, 0, 2, 4, 5, 3, 6, 8, 10, 7, 11, 9][i], r = c < 3 ? 0 : c < 7 ? 1 : 2, n = 3 + r, x = c - [0, 3, 7][r]; return [540 + (x - (n - 1) / 2) * 84, 842 + r * 64, Math.sin(c * 1.9) * .12, K(11 - c)]; }, (q, m) => [(q === 'b' ? 130 : 950) + (m % 3 - 1) * 74, 975 - Math.floor(m / 3) * 56], .62, .5, g); });
+  if (!dn) angka(g, M, t, { b: [330, 330], a: [750, 330] }); if (t < M[0][2] - .2) popRich(g, 't-0', [['Siasat ', CREAM], ['BARU!', YEL]], 540, 330, 124, t, T.toTiga + .3); babak(g, 3, 190, t, T.toTiga + .3, M[0][2] - .2);
+  if (dn) { popRich(g, 't-3', [['TETAP ', CREAM], ['KALAH!', YEL]], 540, 310, 138, t, w); flecks(g, t, w, [540, 620], [YEL, RED, COLB, CREAM], 44, 1.8); }
+}
+// 7. the scoreboard
+function skorScene(g, t) {
+  const b = at('v10', 3) - .08, s = shot(t, [[0, 540, 800, 1.25, -4, 0], [T.toSkor + .05, 540, 800, 1, 0, .6], [b, 520, 790, 1.05, 2, .35]]); latar(g, s, '#7FB6C9'); lay(g, s, 1, () => { g.fillStyle = '#7A4E2C'; g.strokeStyle = C.ink; g.lineWidth = 9; g.beginPath(); g.roundRect(90, 190, 900, 440, 34); g.fill(); g.stroke(); g.fillStyle = '#2E5A4C'; g.beginPath(); g.roundRect(122, 222, 836, 376, 18); g.fill(); g.stroke(); rich(g, 'p-a', [['BUDI', CREAM]], 330, 325, 88); rich(g, 'p-b', [['ANI', CREAM]], 750, 325, 88); rich(g, 'p-s', [['–', CREAM]], 540, 510, 130); rich(g, 'p-0', [['0', YEL]], 330, 545, 210 * (1 + .15 * pulse(t, b, .5)));
+      const n = [0, 1, 2].filter(i => t > at('v10', i) - .05).length; g.save(); g.translate(750, 545); const k = 1 + .25 * pulse(t, at('v10', Math.max(0, n - 1)), .3); g.scale(k, k); rich(g, 'p-3', [[String(n), YEL]], 0, 0, 210); g.restore();
+    g.fillStyle = 'rgba(30,50,60,.2)'; g.beginPath(); g.ellipse(540, FLOOR + 6, 440, 40, 0, 0, 7); g.fill(); kid(g, 'budi_sad', 320, FLOOR, 520, t, b, 0, { jump: 3 }); kid(g, 'ani_cheer', 770, FLOOR, 520, t, T.toSkor, 1.3, { jump: 18 }); });
+}
+// 8. the teacher has seen it all and keeps quiet
 function guruScene(g, t) {
-  const b = at('v09', 4) - .1, s = shot(t, [[0, 540, 800, 1.2, -4, 0], [T.toGuru + .1, 540, 800, 1, 0, .7], [b, 720, 730, 1.45, 3, .45]]); taman(g, s, t, 1);
+  const b = at('v11', 4) - .1, s = shot(t, [[0, 540, 800, 1.2, -4, 0], [T.toGuru + .1, 540, 800, 1, 0, .7], [b, 720, 730, 1.45, 3, .45]]); warung(g, s, t, .45);
   lay(g, s, 1, () => { kid(g, 'budi_' + (t > b ? 'wow' : 'sad'), 200, FLOOR, 500, t, t > b ? b : T.toGuru, 0); kid(g, 'ani_' + (t > b ? 'idea' : 'cheer'), 450, FLOOR, 480, t, b, 1.3, { jump: 6 }); host(g, t > b ? 'thumbs' : 'neutral', 790, FLOOR, 680, t); });
   balloon(g, 'g-b', ['Bapak TAHU', 'triknya.'], 540, 320, 100, [590, 490], t, b + .05);
 }
-// 7. over to the viewers
+// 9. over to the viewers
 function tanyaScene(g, t) {
-  const c = at('v10', 2) - .05, s = shot(t, [[0, 540, 800, 1.3, -4, 0], [T.toTanya + .2, 540, 800, 1, 0, .9], [c, 540, 800, 1.04, 1, .5]]), done = t > T.tap; latar(g, s, '#E9B44C'); hud(g, () => rays(g, 540, 1000, t, '#FFF1B8', .35));
+  const c = at('v12', 2) - .05, s = shot(t, [[0, 540, 800, 1.3, -4, 0], [T.toTanya + .2, 540, 800, 1, 0, .9], [c, 540, 800, 1.04, 1, .5]]), done = t > T.tap; latar(g, s, '#E9B44C'); hud(g, () => rays(g, 540, 1000, t, '#FFF1B8', .35));
   lay(g, s, .8, () => { for (let i = 0; i < 9; i++) permen(g, 70 + hash(i + 3) * 940, (hash(i + 20) * 1900 + t * 60) % 2000 - 60, .55, [YEL, RED, COLB, GRN][i % 4], t * .6 + i); }); lay(g, s, 1, () => { g.fillStyle = 'rgba(60,35,10,.2)'; g.beginPath(); g.ellipse(540, FLOOR + 6, 420, 40, 0, 0, 7); g.fill(); kid(g, 'budi_' + (done ? 'cheer' : 'scratch'), 300, FLOOR, 430, t, done ? T.tap : T.toTanya, 0, { jump: done ? 20 : 4 }); kid(g, 'ani_' + (done ? 'cheer' : 'idea'), 780, FLOOR, 430, t, done ? T.tap : T.toTanya, 1.3, { jump: done ? 20 : 6 }); });
-  popRich(g, 'q-1', [['Apa trik ', C.ink], ['ANI?', RED]], 540, 300, 136, t, at('v10')); const k = popIn(t, c, .25); if (k > 0) { const n = Math.floor(clamp((t - c - .3) * 14, 0, 17)); g.save(); g.translate(540, 455); g.scale(k, k); g.fillStyle = '#FFFDF6'; g.strokeStyle = C.ink; g.lineWidth = 7; g.beginPath(); g.roundRect(-430, -62, 860, 124, 62); g.fill(); g.stroke(); rich(g, 'q-2', [['Triknya pasti...'.slice(0, n) + (Math.sin(t * 9) > 0 ? '|' : ' '), C.ink]], -370, 24, 66, 'left'); g.restore(); }
+  popRich(g, 'q-1', [['Apa trik ', C.ink], ['ANI?', RED]], 540, 300, 136, t, at('v12')); const k = popIn(t, c, .25); if (k > 0) { const n = Math.floor(clamp((t - c - .3) * 14, 0, 17)); g.save(); g.translate(540, 455); g.scale(k, k); g.fillStyle = '#FFFDF6'; g.strokeStyle = C.ink; g.lineWidth = 7; g.beginPath(); g.roundRect(-430, -62, 860, 124, 62); g.fill(); g.stroke(); rich(g, 'q-2', [['Triknya pasti...'.slice(0, n) + (Math.sin(t * 9) > 0 ? '|' : ' '), C.ink]], -370, 24, 66, 'left'); g.restore(); }
   const f = popIn(t, T.btn, .25) * (1 + .04 * Math.sin((t - T.btn) * 6)); if (f > 0) { g.save(); g.translate(540, 630); g.scale(f * (1 - .1 * pulse(t, T.tap - .1, .3)), f); g.fillStyle = done ? GRN : '#2F7DE1'; g.beginPath(); g.roundRect(-290, -66, 580, 132, 34); g.fill(); g.lineWidth = 6; g.strokeStyle = C.ink; g.stroke(); rich(g, 'f-b', [[done ? 'Diikuti!' : '+ Follow', CREAM]], 0, 28, 82); g.restore(); if (done) flecks(g, t, T.tap, [540, 630], [YEL, RED, COLB, CREAM], 34, 1.6); }
 }
-const DRAW = { kalah: kalahScene, satu: satuScene, teori: teoriScene, dua: duaScene, kok: kokScene, guru: guruScene, tanya: tanyaScene };
-const TRANS = { satu: ['zoom', .45], teori: ['tear', .5], dua: ['whipL', .4], kok: ['whip', .35], guru: ['iris', .6], tanya: ['drop', .5] };
+const DRAW = { kalah: kalahScene, satu: satuScene, teori: teoriScene, dua: duaScene, kok: kokScene, tiga: tigaScene, skor: skorScene, guru: guruScene, tanya: tanyaScene };
+const TRANS = { satu: ['zoom', .45], teori: ['tear', .5], dua: ['whipL', .4], kok: ['whip', .35], tiga: ['zoom', .4], skor: ['drop', .5], guru: ['iris', .6], tanya: ['tear', .5] };
 function renderFilm(t) {
-  TXT = []; const g = MAIN, i = sceneAt(t), [ty, D] = TRANS[SC[i][0]] || ['', 1], u = i ? clamp((t - SC[i][1]) / D, 0, 1) : 1; let sx = 0, sy = 0; for (const [a, m] of [[at('v04', 6), 9], [at('v07', 4), 9], [at('v08', 1), 8]]) { const q = shake(t, a, m); sx += q[0]; sy += q[1]; }
+  TXT = []; const g = MAIN, i = sceneAt(t), [ty, D] = TRANS[SC[i][0]] || ['', 1], u = i ? clamp((t - SC[i][1]) / D, 0, 1) : 1; let sx = 0, sy = 0; for (const [a, m] of [[at('v04', 6), 9], [at('v07', 4), 9], [at('v08'), 8], [at('v09', 3), 7], [at('v09', 7), 7], [at('v09', 10), 10]]) { const q = shake(t, a, m); sx += q[0]; sy += q[1]; }
   g.setTransform(1, 0, 0, 1, 0, 0); g.shadowColor = 'transparent'; g.globalAlpha = 1; g.fillStyle = '#17131F'; g.fillRect(0, 0, W, H);
   const draw = (j, f) => { g.save(); g.translate(sx, sy); f && f(); g.beginPath(); g.rect(0, 0, W, H); if (f) g.clip(); DRAW[SC[j][0]](g, t); g.restore(); }, e = EASE.io(u), dir = ty === 'whipL' ? -1 : 1;
   if (u >= 1) draw(i);
@@ -310,9 +332,9 @@ function buildEvents() {
   const ev = [], E = (t, type, o = {}) => ev.push({ t: +t.toFixed(3), type, pan: 0, ...o }); if (ALIGN.real) E(VO_OFF, 'vo', { id: 'full' });
   for (const [, t] of SC.slice(1)) E(t, 'swish', { d: WALK });
   const p = (id, k, ty, o) => E(at(id, k), ty, o);
-  E(.1, 'spark'); p('v01', 2, 'wrong'); p('v01', 6, 'slapS'); for (let i = 0; i < 12; i++) { E(T.toSatu + .35 + i * .06, 'pop'); E(T.toDua + .3 + i * .05, 'pop'); } p('v02', 3, 'slapS'); p('v02', 7, 'slapS'); p('v03', 0, 'pop');
-  for (const M of [M1(), M2()]) M.forEach(([q, n, a]) => { for (let j = 0; j < n; j++) E(a + .15 + j * .12, 'note', { m: (q === 'b' ? 67 : 72) + j * 4 }); E(a, 'slapS'); });
-  for (const a of [at('v04', 6), at('v07', 4)]) { E(a, 'chime', { m: 1 }); E(a + .2, 'spark'); } p('v05', 0, 'pop'); p('v05', 4, 'pop'); p('v08', 1, 'wrong'); p('v09', 4, 'pop'); E(at('v09', 5), 'chime', { m: 0 }); p('v10', 0, 'pop'); p('v10', 2, 'page'); E(T.btn, 'pop'); E(T.tap, 'coin'); E(T.tap + .05, 'chime', { m: 0 });
+  E(.1, 'spark'); p('v01', 2, 'wrong'); p('v01', 6, 'slapS'); for (let i = 0; i < 12; i++) { E(T.toSatu + .35 + i * .06, 'pop'); E(T.toDua + .3 + i * .05, 'pop'); E(T.toTiga + .25 + i * .04, 'pop'); } p('v02', 3, 'slapS'); p('v02', 7, 'slapS'); p('v03', 0, 'pop');
+  for (const M of [M1(), M2(), M3()]) M.forEach(([q, n, a]) => { for (let j = 0; j < n; j++) E(a + .15 + j * .12, 'note', { m: (q === 'b' ? 67 : 72) + j * 4 }); E(a, 'slapS'); });
+  for (const a of [at('v04', 6), at('v07', 4), at('v09', 10)]) { E(a, 'chime', { m: 1 }); E(a + .2, 'spark'); } p('v05', 0, 'pop'); p('v05', 4, 'pop'); p('v08', 0, 'wrong'); p('v08', 1, 'pop'); for (const i of [0, 1, 2]) p('v10', i, 'slapS'); p('v10', 3, 'wrong'); p('v11', 4, 'pop'); E(at('v11', 5), 'chime', { m: 0 }); p('v12', 0, 'pop'); p('v12', 2, 'page'); E(T.btn, 'pop'); E(T.tap, 'coin'); E(T.tap + .05, 'chime', { m: 0 });
   return ev.sort((a, b) => a.t - b.t);
 }
 async function boot() {
