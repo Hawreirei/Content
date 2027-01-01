@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id" data-om-signature="off" data-composition-variables='[
+  {"id":"kunjungan","type":"number","label":"Kunjungan ke-","default":47,"min":10,"max":99,"step":1}
+]'>
+<head>
+<meta charset="utf-8">
+<title>Untuk Kalian Berdua</title>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<style id="om-fonts">
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-800.woff") format("woff"); font-weight: 800; }
+@font-face { font-family: "Kalam"; src: url("assets/fonts/Kalam-700.woff") format("woff"); font-weight: 700; }
+</style>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #140406; }
+  #film { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #140406; }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .f { position: absolute; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="film" data-composition-id="film" data-width="1080" data-height="1920" data-fps="30">
+  <canvas id="c" width="1080" height="1920" data-om-id="gambar"></canvas>
+  <span class="f" style="font:800 20px Poppins">a</span><span class="f" style="font:700 20px Kalam">a</span>
+</div>
+<script src="kerja/plates.js"></script>
+<script src="lines.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
