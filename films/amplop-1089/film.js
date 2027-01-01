@@ -3,7 +3,7 @@
 // Timing: at('v03', 2) = the moment word 2 of line v03 starts, from vo/el/align.json when the voice exists, otherwise from a draft pace.
 let VO_OFF = 0.3, ALIGN = null, CAPS = [], DUR = 0, T = {};
 const LINES = {
-  v01: 'Ani sudah menulis jawabannya. Padahal Budi belum memilih angka!',
+  v01: 'Ani sudah menulis jawabannya. Budi belum memilih angka!',
   v02: 'Pilih tiga angka, bebas!',
   v03: 'Tujuh, empat, dua! Mustahil ketebak.',
   v04: 'Balik, lalu kurangi. Empat ratus sembilan puluh lima.',
@@ -17,7 +17,7 @@ const LINES = {
   v12: 'Follow, sebelum Budi bangkrut!',
 };
 const SAY = {   // caption parts: [text, first word]
-  v01: [['Ani sudah menulis jawabannya.', 0], ['Padahal Budi belum memilih angka!', 4]],
+  v01: [['Ani sudah menulis jawabannya.', 0], ['Budi belum memilih angka!', 4]],
   v02: [['“Pilih 3 angka, bebas!”', 0]],
   v03: [['“7, 4, 2!', 0], ['Mustahil ketebak.”', 3]],
   v04: [['Balik, lalu kurangi.', 0], ['495.', 3]],
@@ -243,7 +243,7 @@ function janjiScene(g, t) {
   kelas(g, s, t); if (t < bd) hud(g, () => rays(g, 540, 800, t, '#FFF1B8', .35));
   const b = pose(t, [['scratch', 0], ['wow', bd], ['think', an], ['cheer', bu], ['give', mu]]), a = pose(t, [['give', 0], ['idle', bd], ['idea', an], ['idle', bu]]);
   lay(g, s, 1, () => { kid(g, 'ani_' + a[0], 235, FLOOR, 540, t, a[1], 1.3, { jump: says(t, 'v02') || 5 }); kid(g, 'budi_' + b[0], 850, FLOOR, 540, t, b[1], 0, { jump: says(t, 'v03') || 5 }); if (t < an) { amplop(g, 540, 850 + Math.sin(t * 2.4) * 16, .62 * (1 + .1 * pulse(t, at('v01', 3), .6)), { rot: Math.sin(t * 1.7) * .07 }); bintang(g, t, 9, 540, 850, 260); } else amplop(g, 300, 1030, .28, { rot: -.1 }); }); meja(g, s);
-  if (t < bd) rich(g, 'j-t', [['Jawabannya ', C.ink], ['SUDAH ADA?', RED]], 540, 310, 86); else if (t < an) popRich(g, 'j-b', [['Angkanya ', C.ink], ['BELUM!', RED]], 540, 310, 110, t, at('v01', 6));
+  if (t < bd) rich(g, 'j-t', [['Jawabannya ', C.ink], ['SUDAH ADA?', RED]], 540, 310, 86); else if (t < an) popRich(g, 'j-b', [['Angkanya ', C.ink], ['BELUM!', RED]], 540, 310, 110, t, at('v01', 5));
   balloon(g, 'j-1', ['Pilih 3 angka,', 'BEBAS!'], 560, 370, 92, [520, 560], t, an + .05, bu); if (t > bu) [7, 4, 2].forEach((d, i) => { const k = popIn(t, at('v03', i), .2); tile(g, 340 + i * 200, 370, d, 190, [RED, CREAM, COLB][i], (i - 1) * .06 + .02 * Math.sin(t * 3 + i), k); });
 }
 // 2. on stage: digits swap places, the sum grows downwards, the lens follows
@@ -316,7 +316,7 @@ function buildEvents() {
   const ev = [], E = (t, type, o = {}) => ev.push({ t: +t.toFixed(3), type, pan: 0, ...o }); if (ALIGN.real) E(VO_OFF, 'vo', { id: 'full' });
   for (const [, t] of SC.slice(1)) E(t, 'swish', { d: WALK });
   const p = (id, k, ty, o) => E(at(id, k), ty, o);
-  E(.1, 'spark'); p('v01', 3, 'pop'); p('v01', 6, 'slapS'); p('v02', 0, 'pop'); for (const k of [0, 1, 2]) p('v03', k, 'slap');
+  E(.1, 'spark'); p('v01', 3, 'pop'); p('v01', 5, 'slapS'); p('v02', 0, 'pop'); for (const k of [0, 1, 2]) p('v03', k, 'slap');
   for (const [v, a, b, c] of [['v04', 0, 2, 3], ['v05', 0, 3, 4]]) { for (let i = 0; i < 3; i++) E(at(v, a) + i * .1, 'hop'); p(v, b, 'slapS'); for (let i = 0; i < (v === 'v05' ? 4 : 3); i++) E(at(v, c) + i * .14, 'note', { m: [67, 72, 76, 79][i] }); } E(at('v05', 4) + .5, 'chime', { m: 0 });
   p('v06', 1, 'page'); for (let t = at('v06', 1) + .2; t < at('v06', 3) - .15; t += .16) E(t, 'slapS', { s: .3 }); p('v06', 3, 'stamp'); E(at('v06', 3) + .05, 'chime', { m: 1 }); E(at('v06', 3) + .4, 'spark');
   p('v07', 0, 'pop'); for (const k of [2, 3, 4]) p('v07', k, 'slapS'); E(at('v07', 4) + .3, 'page'); p('v07', 5, 'stamp'); E(at('v07', 5) + .05, 'chime', { m: 1 }); for (let i = 0; i < 4; i++) E(at('v08', 2) + i * .2, 'pop'); p('v08', 9, 'pop'); p('v08', 11, 'pop'); p('v08', 13, 'slapS'); E(WT.v08[15] + .2, 'page');

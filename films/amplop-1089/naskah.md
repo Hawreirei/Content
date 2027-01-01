@@ -1,11 +1,11 @@
 # Amplop rahasia (1.089)
 
-Cerita Ani, Budi, dan Pak Guru. Draf ±60 detik. Pola: jawaban sudah ada → Budi memilih bebas → cocok dua kali → rahasia + kartu ringkasan → Pak Guru memilih 333 → follow.
+Cerita Ani, Budi, dan Pak Guru. Final ±74 detik. Pola: jawaban sudah ada → Budi memilih bebas → cocok dua kali → rahasia + kartu ringkasan → Pak Guru memilih 333 → follow.
 
 ## Naskah siap rekam
 
 ```
-[mysteriously] Ani sudah menulis jawabannya. [pause] [amazed] Padahal Budi belum memilih angka!
+[mysteriously] Ani sudah menulis jawabannya. [pause] [amazed] Budi belum memilih angka!
 
 [playful] "Pilih tiga angka, BEBAS!"
 
