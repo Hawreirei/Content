@@ -1,0 +1,85 @@
+// Ingredients, one definition each. Every entry of BAHAN is a function → { O, M, top, len, th, hz, susun, … }:
+//   O      outlines that one cut frees at once (1 for a carrot, 4 for a block of tofu, a bundle for spring onion), all lying along z, resting on y = 0,
+//          already cut at s = 0 and running back to s = −len
+//   M      material: vC.b = 0 is the cut face (q = vUv·2−1, rim at length 1), vC.b = 1 the skin (vUv = around, along)
+//   top    height above the board · th slice thickness · hz cuts per second · susun how the pieces end up: 'kipas' fallen shingles, 'baris' rows, 'tumpuk' a heap
+// The same definition gives the whole thing (utuh), the knife shot (rajang in siap.js) and loose pieces for the pot (keping).
+import { THREE, V, cel, mesh, merge, group, put, inst, rng, lerp, clamp, newId } from './engine.js';
+import { surf, tint } from './shapes.js'; import { mat } from './set.js'; import * as C from './potong.js'; import * as Y from './sayur.js';
+const PI = Math.PI, TAU = PI * 2, hard = { pat: 'none', spec: .5, rough: .32, sss: .3 };
+const kulit = (muka, luar, o = {}) => () => cel('#FFFFFF', { ...hard, extra: `vec2 q=vUv*2.-1.; float r=length(q), a=atan(q.y,q.x); if (vC.b < .5) { ${muka} } else { ${luar} } base*=vIC;`, ...o });
+// round section resting on the board: rad(s) radius, k(a) outline wobble, gepeng vertical squash
+const bundar = (rad, { x = 0, k = () => 1, gepeng = 1, y = 0 } = {}) => ({ rad, S: (u, s) => { const a = u * TAU, r = rad(s), w = k(a); return [x + Math.cos(a) * r * w, y + r * gepeng + Math.sin(a) * r * w * gepeng, s]; }, mid: s => [x, y + rad(s) * gepeng, s] });
+// box section with soft edges, resting on the board
+const kotak = (w, h, { x = 0, y = 0, e = .16 } = {}) => { const P = u => { const a = u * TAU, c = Math.cos(a), s = Math.sin(a); return [Math.sign(c) * Math.pow(Math.abs(c), e), Math.sign(s) * Math.pow(Math.abs(s), e)]; }; return { S: (u, s) => { const p = P(u); return [x + p[0] * w / 2, y + h / 2 + p[1] * h / 2, s]; }, mid: s => [x, y + h / 2, s], face: u => P(u), uv: (u, s) => { const p = P(u); return [Math.abs(p[1]) >= Math.abs(p[0]) ? p[0] * w / 2 : 9 + p[1] * h / 2, s]; } }; };
+const bola = (R, maju) => s => R * Math.sqrt(Math.max(.0004, 1 - Math.pow((s + maju) / R, 2)));         // ball whose middle lies `maju` behind the first cut
+
+export const BAHAN = {
+  // carrot: pale core, fine rays, tapering to the back
+  wortel: ({ r = .235, len = 2.3 } = {}) => ({ O: [bundar(s => r * (1 - .34 * Math.pow(clamp(-s / len), 1.3)) * Math.pow(clamp((s + len) / .16 + .02), .5), { k: a => 1 + .018 * Math.cos(a * 3 + 1) })], top: r * 2, len, th: .085, hz: 2.6, susun: 'kipas',
+    M: mat('b_wrt', kulit(`float w=.41+.014*sin(a*6.)+.010*sin(a*11.+1.); base=mix(vec3(.96,.53,.13),vec3(.92,.43,.09),smoothstep(w,.95,r)); base=mix(base,mix(vec3(.98,.68,.26),vec3(.97,.60,.19),r/w),smoothstep(w,w-.03,r)); base=mix(base,vec3(.86,.38,.08),.65*ln(r-w,.014)); float ry=n2(vec2(a*11.,r*1.6+3.)); base=mix(base,vec3(.98,.66,.28),.50*smoothstep(.60,.70,ry)*smoothstep(w+.03,w+.14,r)*smoothstep(.90,.78,r)); base=mix(base,vec3(.82,.34,.07),smoothstep(.91,.95,r));`,
+      `float s=fb(vec2(vUv.x*3.,vUv.y*5.)); base=mix(vec3(.90,.42,.10),vec3(.97,.54,.17),smoothstep(.35,.65,s)); float g=smoothstep(.70,.76,n2(vec2(vUv.x*5.+floor(vUv.y*9.)*3.7,vUv.y*26.))); base=mix(base,vec3(.74,.31,.07),g*.55);`)) }),
+  // cucumber: dark striped skin, wet flesh, three rows of seeds
+  timun: ({ r = .25, len = 2.3 } = {}) => ({ O: [bundar(s => r * (1 - .10 * Math.pow(clamp(-s / len), 2)) * Math.pow(clamp((s + len) / .22 + .02), .5), { k: a => 1 + .012 * Math.cos(a * 6) })], top: r * 2, len, th: .070, hz: 2.8, susun: 'kipas',
+    M: mat('b_tmn', kulit(`base=mix(vec3(.84,.92,.66),vec3(.72,.86,.50),smoothstep(.55,.90,r)); float t=abs(fract(a/6.2832*3.)-.5)*2.; float in_=smoothstep(.66,.58,r+.05*t); base=mix(base,vec3(.78,.87,.58),in_); base=mix(base,vec3(.90,.95,.78),ln(t-.02,.05)*in_*.8);
+      vec2 p=vec2(fract(a/6.2832*18.)-.5,(r-.42)*6.); float sd=smoothstep(.36,.28,length(p*vec2(1.25,1.)))*step(.16,t); base=mix(base,vec3(.95,.95,.80),sd); base=mix(base,vec3(.62,.74,.40),ln(length(p*vec2(1.25,1.))-.36,.04)*step(.16,t)*.7); base=mix(base,vec3(.24,.44,.18),smoothstep(.915,.95,r));`,
+      `float s=fb(vec2(vUv.x*22.,vUv.y*.8)); base=mix(vec3(.15,.33,.13),vec3(.28,.48,.19),smoothstep(.40,.60,s)); base=mix(base,vec3(.55,.70,.36),smoothstep(.66,.74,fb(vec2(vUv.x*26.+4.,vUv.y*.6)))*.7); base*=.94+.12*n2(vec2(vUv.x*40.,vUv.y*24.));`, { rough: .24, spec: .7 })) }),
+  // tomato: thick wall, five wet chambers
+  tomat: ({ r = .44 } = {}) => { const rad = bola(r, r * .74); return { O: [bundar(s => rad(s), { gepeng: .88, k: a => 1 + .022 * Math.cos(a * 5 + .4) })], top: r * 1.76, len: r * 1.735, th: .095, hz: 2.3, susun: 'kipas', gap: .28,
+    M: mat('b_tmt', kulit(`float w=fract(a/6.2832*5.+.06*sin(r*6.)), t=abs(w-.5)*2.; base=mix(vec3(.93,.36,.22),vec3(.88,.20,.12),smoothstep(.70,.95,r)); float ch=smoothstep(.84,.74,t)*smoothstep(.24,.31,r)*smoothstep(.77,.70,r); vec3 gel=mix(vec3(.84,.30,.10),vec3(.93,.50,.16),fb(q*6.)); base=mix(base,gel,ch); base=mix(base,vec3(.98,.55,.40),ln(r-.76,.016)*.6);
+      vec2 c=q*11.; vec2 ci=floor(c), cf=fract(c)-.5; float sd=smoothstep(.30,.22,length((cf-(vec2(h1(ci),h1(ci+7.))-.5)*.35)*vec2(1.,1.35)))*step(.45,h1(ci+3.))*ch; base=mix(base,vec3(.97,.84,.52),sd); base=mix(base,vec3(.96,.62,.48),smoothstep(.20,.10,r)); base=mix(base,vec3(.78,.10,.06),smoothstep(.945,.97,r));`,
+      `base=mix(vec3(.82,.13,.08),vec3(.91,.22,.11),fb(vUv*vec2(5.,2.)));`, { spec: .9, rough: .18 })) }; },
+  // lime: thin green skin, white pith, nine segments
+  limau: ({ r = .33 } = {}) => { const rad = bola(r, r * .70); return { O: [bundar(s => rad(s))], top: r * 2, len: r * 1.695, th: .085, hz: 2.3, susun: 'kipas', gap: .25,
+    M: mat('b_lmu', kulit(`float t=abs(fract(a/6.2832*9.)-.5)*2.; float sg=smoothstep(.93,.84,t+.10*(1.-r))*smoothstep(.10,.16,r)*smoothstep(.86,.82,r); base=vec3(.95,.96,.82); vec3 j=mix(vec3(.80,.88,.42),vec3(.70,.82,.30),smoothstep(.2,.8,r)); j=mix(j,vec3(.90,.95,.62),.6*smoothstep(.56,.66,n2(vec2(a*16.,r*5.)))); base=mix(base,j,sg); base=mix(base,vec3(.42,.62,.18),smoothstep(.93,.96,r));`,
+      `base=mix(vec3(.34,.56,.14),vec3(.50,.70,.20),fb(vUv*vec2(6.,3.))); base*=.95+.08*n2(vUv*vec2(70.,40.));`, { spec: .7, rough: .25, sss: .5 })) }; },
+  // tofu: a block already split into four bars, so every cut frees four cubes. goreng: fried skin
+  tahu: ({ w = .29, goreng = false, len = 1.74 } = {}) => ({ O: [[-.5, 0], [.5, 0], [-.5, 1], [.5, 1]].map(([x, y]) => kotak(w * .985, w * .985, { x: x * w, y: y * w, e: .10 })), top: w * 2, len, th: w, hz: 2.0, susun: 'baris', lunak: true,
+    M: mat('b_thu' + goreng, kulit(`base=mix(vec3(.92,.87,.74),vec3(.96,.92,.82),fb(vLP*9.)); base=mix(base,vec3(.84,.77,.62),smoothstep(.70,.76,n2(q*17.))*.45);`,
+      goreng ? `float n=fb(vLP*6.); base=mix(vec3(.90,.66,.28),vec3(.80,.47,.16),smoothstep(.35,.65,n)); base=mix(base,vec3(.62,.31,.10),smoothstep(.62,.72,fb(vLP*15.))*.7);` : `base=mix(vec3(.91,.86,.73),vec3(.96,.92,.81),fb(vLP*7.)); base=mix(base,vec3(.84,.77,.62),smoothstep(.70,.76,n3(vLP*26.))*.4);`, { spec: .35, rough: .34, sss: .6 })) }),
+  // tempeh: pressed beans in white mould
+  tempe: ({ w = .62, h = .42, len = 1.5 } = {}) => ({ O: [kotak(w, h, { e: .22 })], top: h, len, th: .11, hz: 2.3, susun: 'kipas', gap: .24,
+    M: mat('b_tmp', () => cel('#FFFFFF', { ...hard, spec: .12, rough: .7, extra: `vec2 k=(vC.b<.5 ? (vUv*2.-1.)*vec2(.31,.21) : vUv)*9.5; vec2 ki=floor(k), kf=fract(k); float m=9., id=0.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 o=vec2(x,y), c=o+vec2(h1(ki+o),h1(ki+o+9.))*.7+.15-kf; float an=h1(ki+o+4.)*3.14; c=mat2(cos(an),-sin(an),sin(an),cos(an))*c; float e=length(c*vec2(1.,1.45)); if(e<m){ m=e; id=h1(ki+o+2.); } }
+      vec3 bean=mix(vec3(.88,.73,.45),vec3(.78,.60,.34),id); float b=smoothstep(.50,.43,m); base=mix(vec3(.95,.93,.86),bean,b*(vC.b<.5?.95:.55)); base=mix(base,bean*.72,ln(m-.46,.025)*(vC.b<.5?.65:.3)); base=mix(base,bean*1.14,smoothstep(.20,.10,m)*.6*b); base*=.95+.09*fb(vLP*11.);` })) }),
+  // spring onion: a bundle of hollow stalks
+  daunBawang: ({ r = .070, n = 7, len = 2.2 } = {}) => ({ O: [...Array(n)].map((_, i) => { const q = i < 4 ? [i - 1.5, 0] : [i - 5, 1]; return bundar(s => r * (.94 + .05 * (i % 3)), { x: q[0] * r * 2.04, y: q[1] * r * 1.74 }); }), top: r * 4, len, th: .085, hz: 3.0, susun: 'tumpuk',
+    M: mat('b_dbw', kulit(`base=mix(vec3(.72,.86,.48),vec3(.52,.72,.30),smoothstep(.55,.95,r)); base=mix(base,vec3(.86,.93,.66),ln(r-.66,.05)*.8); base=mix(base,vec3(.20,.36,.13),smoothstep(.44,.38,r)); base=mix(base,vec3(.24,.48,.18),smoothstep(.90,.95,r));`,
+      `float s=fb(vec2(vUv.x*14.,vUv.y*.9)); base=mix(vec3(.24,.50,.19),vec3(.40,.66,.28),smoothstep(.38,.62,s));`)) }),
+  // the v3 ingredients, same doors: shallot half, split garlic clove, chilli, flowering-cabbage stalks
+  bawangMerah: ({ r = .29, len = .74 } = {}) => ({ O: [C.merah(r, len)], top: r, len: len + .10, th: .080, hz: 2.8, susun: 'kipas', gap: .20, M: C.merahM() }),
+  bawangPutih: ({ r = .20, len = .70 } = {}) => ({ O: [[-.35, 2.55], [2.55, 5.93]].map(q => geser(C.putih(r, len, q), 0, r * .71)), top: r * 1.7, len: len - .02, th: .086, hz: 2.8, susun: 'tumpuk', bulat: .030, M: C.putihM() }),
+  cabai: ({ r = .085, n = 3, len = 1.7 } = {}) => ({ O: [...Array(n)].map((_, i) => bundar(s => r * (1 - .25 * clamp(-s / len)) * (.95 + .05 * (i % 2)), { x: (i - (n - 1) / 2) * r * 2.1, gepeng: .96, k: a => 1 + .04 * Math.cos(a * 3) })), top: r * 2, len, th: .085, hz: 3.0, susun: 'tumpuk', M: C.cabaiM() }),
+  batangSawi: ({ r = .070, len = 2.4 } = {}) => ({ O: [[-2, 0], [-1, 0], [0, 0], [1, 0], [2, 0], [-1.5, 1], [-.5, 1], [.5, 1], [1.5, 1]].map(([x, y], i) => C.batang(x * r * 2.04, r * (1 + y * 1.74), r * (.94 + (i % 5) * .025), { fan: x * .12 })), top: r * 3.8, len, th: .155, hz: 2.55, susun: 'tumpuk', M: C.batangM() }),
+};
+const geser = (O, x, y) => ({ ...O, S: (u, s) => { const p = O.S(u, s); return [p[0] + x, p[1] + y, p[2]]; }, mid: s => { const p = O.mid(s); return [p[0] + x, p[1] + y, p[2]]; }, capC: O.capC && (s => { const p = O.capC(s); return [p[0] + x, p[1] + y, p[2]]; }) });
+export const ambil = b => typeof b === 'string' ? BAHAN[b]() : b;                         // 'wortel' or BAHAN.wortel({ r: .3 })
+
+// a stretch of the ingredient between two knife planes, all outlines in one mesh. 0 ≥ b > a ≥ −len
+export const bagian = (b, a, z, { nu = 44, nv = 10, id } = {}) => mesh(merge(b.O.map((O, j) => C.irisan(O, a, z, { nu, nv, pid: j * 2, tone: .3 + (j * .37) % .7, bulat: b.bulat && z - a < .2 ? b.bulat : 0 }))), b.M, { id });
+export const utuh = (b, o) => (b = ambil(b), bagian(b, -b.len, 0, { nv: 34, ...o }));          // whole, first cut already made
+// loose pieces, instanced: n copies of one slice taken at depth `di`, centred, scaled by s in f(i) → { p, r|q, s }. Use `acuan` for their real size
+export function keping(b, n, f, { di = .25, outline = 0, ...o } = {}) { b = ambil(b); const z = -b.len * di, g = C.irisan(b.O[outline], z - b.th, z, { nu: 36, nv: 2, bulat: b.bulat || 0 }); C.pusat(g); const m = inst(g, b.M, n, f, o), q = g.boundingBox; m.userData.acuan = [q.max.x - q.min.x, q.max.y - q.min.y, b.th]; return m; }
+
+// one loose piece lying flat: its cut face looks up (+y), its middle at the origin. userData.r = reach in the plane, userData.t = half thickness
+export function satu(b, { di = .25, outline = 0, s = 1, rebah = true } = {}) { b = ambil(b); const z = -b.len * di, g = C.irisan(b.O[outline], z - b.th, z, { nu: 40, nv: 2, bulat: b.bulat || 0, tone: .5 + outline * .1 }); C.pusat(g); const q = g.boundingBox, w = Math.max(q.max.x - q.min.x, q.max.y - q.min.y) / 2; const o = group(put(mesh(g, b.M), null, rebah ? [-PI / 2, 0, 0] : null, s)); o.userData.r = w * s * (b.susun === 'baris' ? 1.22 : 1); o.userData.t = (rebah ? b.th : q.max.y - q.min.y) * s / 2; return o; }
+
+// one leaf of greens lying flat, for soup and bowls
+export function lembar({ L = .56, W = .36, seed = 1, hue = .3 } = {}) { const m = mesh(Y.daunGeo({ L, W, droop: .07, seed, hue, cup: -.02, wave: .028, lobes: 6 }), Y.daunM()); const o = group(put(m, [0, 0, L * .5], [-PI / 2, 0, 0])); o.userData.r = L * .42; o.userData.t = .012; o.userData.lapis = -1; return o; }
+
+// ---------- things that are not sliced ----------
+const putihTelur = `base=mix(vec3(.97,.95,.90),vec3(1.,.985,.95),fb(vLP*5.));`;
+// boiled egg, halved lengthwise; the cut face looks up (+y). matang: 0 runny … 1 firm
+export function telurBelah(r = .30, { matang = .35 } = {}) { const M = mat('b_tlr' + matang, kulit(`${putihTelur} vec2 k=q*vec2(1.,1.)-vec2(-.06,0.); float d=length(k*vec2(1.18,1.))+.012*sin(a*5.); vec3 yk=mix(vec3(.96,.44,.05),vec3(.97,.60,.17),${matang.toFixed(2)}); yk=mix(yk,yk*1.08+vec3(.02,.03,.02),smoothstep(.40,.10,d)); yk=mix(yk,vec3(.98,.70,.28),${(matang * .8).toFixed(2)}*smoothstep(.45,.6,fb(q*9.))); base=mix(base,yk,smoothstep(.60,.575,d)); base=mix(base,vec3(.90,.60,.22),ln(d-.59,.012)*.55); rough=mix(rough,.14,step(d,.585)); base=mix(base,vec3(.90,.87,.80),smoothstep(.965,.99,r)*.6);`, putihTelur, { spec: .6, rough: .22, sss: .5 })), e = a => 1 + .10 * Math.cos(a), P = (a, k) => [Math.cos(a) * 1.28 * e(a) * k * r, Math.sin(a) * r * k];
+  const dom = surf((u, v) => { const a = u * TAU, t = v * PI / 2, p = P(a, Math.cos(t)); return [p[0], -Math.sin(t) * r * .92, p[1]]; }, 64, 20), muka = surf((u, v) => { const p = P(u * TAU, v); return [p[0], .001 + .006 * Math.exp(-Math.pow((v - .2) * 2.4, 2)), p[1]]; }, 64, 16, (u, v) => [.5 + .5 * v * Math.cos(u * TAU), .5 + .5 * v * Math.sin(u * TAU)]);
+  return mesh(merge([tint(dom, [1, 1, 1], 0), tint(muka, [1, 1, 0], 1)]), M); }
+// fried egg: lacy brown rim, soft white, standing yolk. Lies on y = 0
+export function ceplok(r = .62, seed = 1) { const R = rng(seed), ph = [...Array(5)].map(() => R() * 6.28), out = a => 1 + .07 * Math.sin(a * 3 + ph[0]) + .05 * Math.sin(a * 5 + ph[1]) + .028 * Math.sin(a * 11 + ph[2]) + .016 * Math.sin(a * 23 + ph[3]), yk = [(R() - .5) * .16, (R() - .5) * .14];
+  const w = surf((u, v) => { const a = u * TAU, k = v * out(a), q = v < .9 ? 1 : 1 - Math.pow((v - .9) / .1, 2); return [Math.cos(a) * k * r, r * (.075 * q * (1 + .35 * Math.sin(a * 4 + v * 7 + ph[4])) * (.6 + .4 * (1 - v)) + .05 * Math.exp(-Math.pow(v * 3, 2)) + .03 * smoothRim(v) * (1 + Math.sin(a * 17) * .5)), Math.sin(a) * k * r]; }, 150, 44, (u, v) => [u, v]);
+  const y = surf((u, v) => { const a = u * TAU, t = v * PI / 2; return [Math.cos(a) * Math.cos(t) * r * .34 + yk[0] * r, r * (.07 + .25 * Math.sin(t)), Math.sin(a) * Math.cos(t) * r * .34 + yk[1] * r]; }, 50, 18), id = newId(4);
+  return group(mesh(w, mat('b_cpl', () => cel('#FFFFFF', { ...hard, spec: .6, rough: .24, sss: .5, extra: `float v=vUv.y, n=fb(vLP*8.); base=mix(vec3(.98,.97,.93),vec3(1.,.99,.96),n); float b=smoothstep(.80,.97,v+.16*(n-.5)); base=mix(base,vec3(.90,.72,.40),b*.85); base=mix(base,vec3(.62,.36,.14),smoothstep(.93,1.0,v+.10*(n-.5))*.85); base=mix(base,base*vec3(.97,.94,.86),smoothstep(.60,.66,fb(vLP*13.))*.6);` })), { id }), mesh(y, mat('b_kng', () => cel('#F6A21E', { ...hard, spec: 1.1, rough: .12, sss: .7, extra: `base=mix(base,vec3(.99,.74,.22),smoothstep(.2,.9,vUv.y));` })), { id: id + 1 })); }
+const smoothRim = v => { const x = clamp((v - .82) / .14); return x * x * (3 - 2 * x); };
+// cooked rice: a soft mound with real grains on it. r radius, h height; lies on y = 0
+export function nasi(r = .6, h = .34, { seed = 1, n = Math.round(1900 * r * r + 260), c = [1, 1, 1] } = {}) { const H = q => h * Math.pow(Math.max(0, 1 - Math.pow(q, 2.6)), .62), g = new THREE.SphereGeometry(1, 10, 7); g.scale(.40, .40, 1); { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + .10 * p.getZ(i) * p.getZ(i)); g.computeVertexNormals(); }
+  const M = mat('b_nsi', () => cel('#F4F0E4', { ...hard, spec: .25, rough: .36, sss: .5, line: false, extra: 'base*=.94+.09*fb(vWP*9.);' })), dasar = mesh(surf((u, v) => { const a = u * TAU; return [Math.cos(a) * v * r, H(v) - .02 * r, Math.sin(a) * v * r]; }, 60, 24), mat('b_nsd', () => cel('#E6DFCC', { ...hard, spec: 0, rough: .6, sss: .5, line: false })), { id: newId(8) });
+  const q = new THREE.Quaternion(), N = V(), A = V(), Z = V(0, 0, 1), b = inst(g, M, n, (i, R) => { const k = Math.sqrt((i + .5) / n) * .985, a = i * 2.39996 + R() * .5, e = .02, s = .045 * (.85 + R() * .35) * Math.min(1, .62 + r * .6), dy = (H(Math.min(1, k + e)) - H(Math.max(0, k - e))) / (2 * e * r); N.set(-dy * Math.cos(a), 1, -dy * Math.sin(a)).normalize(); A.set(R() - .5, (R() - .5) * .5, R() - .5).normalize(); A.addScaledVector(N, -A.dot(N) * .75).normalize(); q.setFromUnitVectors(Z, A); const w = .93 + R() * .10; return { p: [Math.cos(a) * k * r, H(k) + s * .10, Math.sin(a) * k * r], q: q.clone(), s, c: [w * c[0], w * c[1], w * c[2] * (.97 + R() * .04)] }; }, { seed, id: newId(97) });
+  const o = group(dasar, b); o.userData.H = x => H(clamp(x / r)); return o; }

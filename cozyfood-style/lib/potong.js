@@ -11,19 +11,19 @@ export const s5 = u => { u = clamp(u); return u * u * u * (u * (u * 6 - 15) + 10
 export const ease = (t, a, b) => s5((t - a) / (b - a));
 
 // ---------- 1 · slice of a swept surface ----------
-// O: { S(u,s)→[x,y,z], face(u,s)→[x,y] in unit section coordinates (rim = length 1), mid(s)→[x,y,z] }. a, b: number or u→s
+// O: { S(u,s)→[x,y,z], face(u,s)→[x,y] in unit section coordinates (rim = length 1), mid(s)→[x,y,z], uv(u,s)→skin coordinates (default [u, s]) }. a, b: number or u→s
 export function irisan(O, a, b, { nu = 40, nv = 10, pid = 0, tone = 1, kind = 1, capA = true, capB = true, bulat = 0 } = {}) {
   if (bulat) return irisanBulat(O, a, b, { nu, pid, tone, kind, r: bulat });
   const A = typeof a === 'function' ? a : () => a, B = typeof b === 'function' ? b : () => b, e = 1e-3, pos = [], nor = [], uv = [], co = [], pi = [], idx = [];
   const face = O.face || (u => [Math.cos(u * TAU), Math.sin(u * TAU)]);
   for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, s = lerp(A(u), B(u), j / nv), p = O.S(u, s), p0 = O.S((u - e + 1) % 1, s), p1 = O.S((u + e) % 1, s), q0 = O.S(u, Math.max(O.s0 ?? -1e9, s - e)), q1 = O.S(u, Math.min(O.s1 ?? 1e9, s + e));
     const n = V(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]).cross(V(q1[0] - q0[0], q1[1] - q0[1], q1[2] - q0[2])); const m = O.mid ? O.mid(s) : null; if (n.lengthSq() < 1e-18) n.set(0, 0, 1); n.normalize(); if (m && n.x * (p[0] - m[0]) + n.y * (p[1] - m[1]) + n.z * (p[2] - m[2]) < 0) n.negate();
-    pos.push(...p); nor.push(n.x, n.y, n.z); uv.push(u, s); co.push(tone, kind, 1); pi.push(pid); }
+    pos.push(...p); nor.push(n.x, n.y, n.z); uv.push(...(O.uv ? O.uv(u, s) : [u, s])); co.push(tone, kind, 1); pi.push(pid); }
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const q = j * (nu + 1) + i, c = q + nu + 1; idx.push(q, q + 1, c, c, q + 1, c + 1); }
   for (const [F, G, on] of [[A, B, capA], [B, A, capB]]) { if (!on) continue; const o = pos.length / 3, R = [], c = V(), c2 = V(), n = V(); for (let i = 0; i <= nu; i++) { const u = i / nu, p = V(...O.S(u % 1, F(u))); R.push(p); if (i) { c.add(p); c2.add(V(...O.S(u % 1, G(u)))); } } c.divideScalar(nu); c2.divideScalar(nu);
-    if (O.capC) c.set(...O.capC(F(0))); for (let i = 0; i < nu; i++) n.add(V().crossVectors(R[i].clone().sub(c), R[i + 1].clone().sub(c))); n.normalize(); if (n.dot(V().subVectors(c, c2)) < 0) n.negate();
+    if (O.capC) c.set(...O.capC(F(0))); for (let i = 0; i < nu; i++) n.add(V().crossVectors(R[i].clone().sub(c), R[i + 1].clone().sub(c))); n.normalize(); const balik = n.dot(V().subVectors(c, c2)) < 0; if (balik) n.negate();      // triangles must turn the same way as the normal, or the shader lights the face from behind
     pos.push(c.x, c.y, c.z); nor.push(n.x, n.y, n.z); uv.push(.5 + .5 * (O.faceC ? O.faceC[0] : 0), .5 + .5 * (O.faceC ? O.faceC[1] : 0)); co.push(tone, kind, 0); pi.push(pid + 1);
-    for (let i = 0; i <= nu; i++) { const u = i / nu, f = face(u % 1, F(u)); pos.push(R[i].x, R[i].y, R[i].z); nor.push(n.x, n.y, n.z); uv.push(.5 + .5 * f[0], .5 + .5 * f[1]); co.push(tone, kind, 0); pi.push(pid + 1); if (i < nu) idx.push(o, o + 1 + i, o + 2 + i); } }
+    for (let i = 0; i <= nu; i++) { const u = i / nu, f = face(u % 1, F(u)); pos.push(R[i].x, R[i].y, R[i].z); nor.push(n.x, n.y, n.z); uv.push(.5 + .5 * f[0], .5 + .5 * f[1]); co.push(tone, kind, 0); pi.push(pid + 1); if (i < nu) balik ? idx.push(o, o + 2 + i, o + 1 + i) : idx.push(o, o + 1 + i, o + 2 + i); } }
   const g = new THREE.BufferGeometry(), at = (k, v, n) => g.setAttribute(k, new THREE.Float32BufferAttribute(v, n)); at('position', pos, 3); at('normal', nor, 3); at('uv', uv, 2); at('aCol', co, 3); at('aPid', pi, 1); g.setIndex(idx); return g;
 }
 // the same slice with soft rims: the outline draws in toward the middle over the last r of its thickness, like a peeled clove

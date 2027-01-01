@@ -92,19 +92,22 @@ Orang bicara ke kamera lalu suaranya jalan di atas b-roll; kata besar berdiri di
 
 Contoh jadi: `edits/lampu-pohon-natal/` (naskah, waktu kata, dan `film.js`). Rekaman, potongan orang, dan video tidak ikut commit. Langkahnya ada di `STYLE.md` bagian 11.
 
-## `cozyfood-style/` — gaya Cozyfood (animasi masak yang hangat, v3)
+## `cozyfood-style/` — library Cozyfood (animasi masak yang hangat, 1.0)
 
-Adegan masak ±1 detik di dapur kayu tepi kolam: garis tinta, bayangan sel, latar cat, api, uap, dan suara dapur dari dekat. Semua gambar, musik, dan suara dihitung kode. **Tanpa ElevenLabs dan tanpa layanan AI pembuat gambar, video, atau suara.**
+Adegan masak ±1 detik di dapur kayu tepi kolam: garis tinta, bayangan sel, latar cat, api, uap, dan suara dapur dari dekat. Semua gambar, musik, dan suara dihitung kode. **Tanpa ElevenLabs dan tanpa layanan AI pembuat gambar, video, atau suara.** Dipanggil dengan skill `/cozyfood`.
 
 | Path | Isi |
 |---|---|
-| `STYLE.md` | Aturan tetap, nilai tampilan terkunci, palet, tata bahasa adegan, gerak, suara, cara membuat film baru, jebakan |
-| `template/` | Film contoh "Udang galah mentega bawang + sup sawi daging" (30 adegan, 29,6 dtk): `engine.js` (mesin: PBR, pantulan, cahaya volumetrik, pendar), `maps.js` (tekstur), `grade.js` (LUT warna), `set.js` (kolam, dek, gubuk), `props.js` (alat), `food.js` (bahan), `hand.js` (tangan), `fx.js` (api, uap, aliran), `film.js` (adegan), `mix.py` (lembar suara), `selesai.sh` (render → `out/final.mp4`) |
-| `tools/` | `new_film.sh`, `suara.py` (alat musik + suara dapur dari rumus), `cek.py` (cari benda yang loncat) |
-| `notes/` | `referensi.md` bedah video referensi, `v2.md` 23 perubahan dari v1, `v3.md` daftar kekurangan terhadap video asli |
-| `demo/sheet.jpg` | Satu still per adegan |
+| `STYLE.md` | Aturan tetap, nilai tampilan terkunci, palet, tata bahasa adegan, gerak, suara, cara membuat film, adegan siap pakai, jebakan |
+| `KATALOG.md` | Gambar + kode 85 aset: alat, 11 bahan siap iris, makanan, api dan uap, latar, tangan |
+| `lib/` | Library satu pintu, `import { film, rajang, tuang, … } from 'cozyfood'`: mesin (PBR, pantulan, cahaya volumetrik, pendar, LUT), aset, dan 7 adegan siap pakai |
+| `template/film.js` | Film contoh "Sup tahu wortel" (9 adegan, 9,6 dtk) |
+| `contoh/udang-galah/` | Film besar "Udang galah mentega bawang + sup sawi daging" (30 adegan, 29,6 dtk) |
+| `tools/` | `setup.sh`, `new_film.sh`, `render.mjs`, `selesai.sh` (render + suara → `out/final.mp4`), `mix.py` (suara dan musik otomatis), `suara.py`, `cek.py` (cari benda yang loncat), `katalog.py` |
+| `notes/` | Bedah video referensi, perubahan v2 dan v3 |
+| `skill/cozyfood.zip` | Skill untuk dipasang di claude.ai |
 
-Film baru: `sh cozyfood-style/tools/new_film.sh films/<slug>`. Butuh Node + Playwright (Chromium), Python + numpy, ffmpeg.
+Film baru: `sh cozyfood-style/tools/new_film.sh films/<slug>`. Butuh Node + Playwright (Chromium), Python + numpy, ffmpeg; `tools/setup.sh` memasangnya.
 
 ## `garis-merah-style/` — gaya Garis Merah (kinetik cetak saring, untuk membahas soal)
 

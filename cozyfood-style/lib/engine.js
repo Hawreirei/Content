@@ -5,7 +5,7 @@
 // Per frame: sun shadow map → mirror views (planar reflections) → opaque MRT (colour+glow, normal+line id, depth)
 //   → contact shade (SSAO) → ink → liquids (refraction, absorption, reflection) → soft particles
 //   → volumetric light (¼ res ray march) → depth of field → bloom pyramid → haze, 3-D LUT grade, vignette, paper.
-import * as THREE from './lib/three.module.js';
+import * as THREE from './three/three.module.js';
 import { MAPDEF, bakeSrc, NOISESHEET, GOBO } from './maps.js';
 import { makeLut } from './grade.js';
 export { THREE };

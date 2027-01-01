@@ -96,6 +96,8 @@ def squish(d=.5):           # basah dan lengket
     return norm(grains(d, 65, lambda: bubble(260 * 2 ** (_r.random() * 1.8), .010))[:N(d)] * env(d, .05, .15) + .35 * norm(band(noise(d), 700, 3600) * wob(d, 34, 0, 1) ** 2 * env(d, .06, .15)))
 def snap():
     x = crunch(.8, 22, .05); m = np.zeros(N(.14)); m[:len(x)] = x[:len(m)]; return norm(m + .6 * modes(.14, [410, 830, 1620], [.018, .012, .008], [1, .8, .5]))
+def taburan(d=.62, lebat=70):  # butiran halus jatuh satu-satu
+    return norm(grains(d, lambda u: lebat * (1 - u), lambda: tick(1400, 6000, .003)))
 def hiss(d):                # uap
     return norm(band(noise(d), 1800, 8200, 2) * env(d, .10, d * .6))
 def bird(kind=0):
@@ -158,7 +160,9 @@ def write(path, x):
 def loud(path):
     e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr; return float(re.search(r"I:\s+(-?[\d.]+) LUFS", e)[1]), float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", e)[1])
 def shots(film_js):
-    """Panjang tiap adegan dibaca langsung dari film.js, jadi suara tidak pernah geser dari gambar."""
+    """Panjang tiap adegan: dari out/lembar.json bila ada (ditulis render.mjs), kalau tidak dari baris add( di film.js."""
+    import pathlib; J = pathlib.Path(film_js).parent / "out/lembar.json"
+    if J.exists(): q = json.loads(J.read_text()); return [a["t0"] for a in q["adegan"]], [a["len"] for a in q["adegan"]], float(q["durasi"])
     L = [float(v) for v in re.findall(r"^add\(([\d.]+),", open(film_js).read(), re.M)]; t = np.r_[0, np.cumsum(L)]; return t[:-1].tolist(), L, float(t[-1])
 def contacts(d, hz, ph):
     """Saat pisau menyentuh talenan untuk chop(t, hz, ph) di film.js."""

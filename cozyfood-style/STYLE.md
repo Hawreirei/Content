@@ -1,12 +1,24 @@
-# Gaya Cozyfood — animasi masak yang hangat (v3)
+# Gaya Cozyfood — library animasi masak yang hangat (1.0)
 
 Adegan masak pendek di dapur kayu tepi kolam: bahan segar, api, uap, tangan yang bekerja. Tampilannya seperti **sel anime di atas latar cat gouache**, tetapi setiap benda adalah model 3D yang dihitung kode. Karena itu bentuk, warna, dan jumlah benda tetap sama dari frame ke frame.
 
 Lahir dari satu video referensi buatan AI (`notes/referensi.md`). Yang diambil: urutan masak, potongan cepat, sudut kamera dekat, suara ASMR. Yang diperbaiki: benda yang berubah bentuk, warna kuah yang loncat, garis yang berkedip, alat yang bergerak tanpa tangan.
 
+## Isi library
+
+| Path | Isi |
+|---|---|
+| `lib/` | Library-nya. Satu pintu: `import { … } from 'cozyfood'` |
+| `KATALOG.md` | Gambar + kode 85 aset. **Lihat ini dulu sebelum membuat benda baru** |
+| `template/film.js` | Film contoh yang disalin `new_film.sh`: sup tahu wortel, 9 adegan siap pakai, 9,6 dtk |
+| `contoh/udang-galah/` | Film besar dengan adegan buatan sendiri: 30 adegan, 29,6 dtk |
+| `tools/` | `setup.sh`, `new_film.sh`, `render.mjs`, `mix.py`, `selesai.sh`, `cek.py`, `katalog.py`, `suara.py` |
+
+Film hanya berisi `film.js`. Mesin dan aset tidak disalin, jadi perbaikan di `lib/` langsung dipakai semua film.
+
 ## Aturan tetap
 
-1. **Tanpa ElevenLabs, dan tanpa layanan AI pembuat gambar, video, musik, atau suara.** Gambar dari `template/*.js`, musik dan suara dapur dari `tools/suara.py`. Tidak ada sampel.
+1. **Tanpa ElevenLabs, dan tanpa layanan AI pembuat gambar, video, musik, atau suara.** Gambar dari `lib/*.js`, musik dan suara dapur dari `tools/suara.py`. Tidak ada sampel.
 2. **Semuanya fungsi tertutup dari `t`.** Tidak ada jam, `Math.random`, atau keadaan yang menumpuk. Frame mana pun bisa dirender sendiri, dan hasilnya sama setiap kali.
 3. **Tekstur garis dan kertas diam.** Tekanan pena dan serat kertas menempel di layar; tidak ada garis yang "mendidih".
 4. **Setiap alat dipegang tangan**, atau diam. Kalau tangannya tidak muat di bingkai, buang alatnya.
@@ -14,7 +26,7 @@ Lahir dari satu video referensi buatan AI (`notes/referensi.md`). Yang diambil: 
 
 ## Tampilan (nilai terkunci)
 
-Urutan satu frame, semuanya di `engine.js`:
+Urutan satu frame, semuanya di `lib/engine.js`:
 
 bayangan matahari 2048² → tampak cermin untuk pantulan → warna + normal + kedalaman → bayangan sentuh (SSAO) → tinta → cairan → api, uap, percikan → cahaya volumetrik → kabur jarak → pendar → kabut, LUT warna, vinyet, serat kertas.
 
@@ -87,7 +99,7 @@ Dunia dingin, makanan hangat: mata langsung jatuh ke makanan.
 
 ## Memotong: utuh → potongan → detail
 
-Semua ada di `potong.js`. Urutannya selalu begini, jangan dibalik:
+`rajang({ bahan })` sudah melakukan semua ini. Untuk bahan baru, semua alatnya ada di `lib/potong.js`. Urutannya selalu begini, jangan dibalik:
 
 1. **Utuh.** Bahan didefinisikan sekali: `S(u, s)` (permukaan), `mid(s)` (sumbu), `face(u)` (koordinat penampang). Sumbunya searah z.
 2. **Potongan.** `irisan(O, a, b)` mengambil bagian `a..b` dari permukaan yang sama dan menutup kedua mukanya. `bulat` melembutkan tepinya. Kalau semua irisan dikembalikan ke tempatnya, bendanya utuh lagi.
@@ -95,53 +107,86 @@ Semua ada di `potong.js`. Urutannya selalu begini, jangan dibalik:
 4. **Bidang pisau = bidang potong.** Pisau, benda, dan irisan ditaruh di satu grup "meja potong" (`RAJANG`, `YAW`). Potongan ke-k ada di z = `z0 − k·th`; muka potong menghadap penonton.
 5. **Hidup satu irisan** dihitung `hidup()`: diam → ikut bilah → lepas → tumpukan, satu kurva tanpa lompatan. Tempat di tumpukan dihitung `tumpuk()` supaya tidak saling tembus.
 
-Cek hasilnya di `node render.mjs . --film aset --at 0.5,1.5,2.5,3.5,4.5,5.5`: tiap bahan tampil utuh, teriris rapat, dan terurai.
+Cek hasilnya di katalog: tiap bahan tampil utuh, lalu terurai menjadi irisan dari bentuk yang sama.
+
+**Menambah bahan** = satu baris di `BAHAN` (`lib/bahan.js`): bentuk `O`, warna muka potong dan kulit `M`, tebal irisan `th`, ketukan pisau `hz`, dan cara jatuh `susun` (`kipas` rebah bertumpuk · `baris` tetap berjajar · `tumpuk` jadi gundukan). Setelah itu `rajang`, `B.utuh`, `B.satu`, `B.keping`, dan `tabur` langsung bisa memakainya. Tambahkan ke katalog dengan `python3 tools/katalog.py`.
 
 ## Suara
 
 Musik lembut di bawah, suara dapur di depan.
 
-- **Musik**: 10 birama, temponya dihitung supaya akor penutup jatuh tepat di adegan terakhir (film ini ±83 bpm, G mayor). Gitar nilon, kalimba, suling, bas lembut.
-- **Suara dapur**: `chop`, `pour`, `sizzle`, `fire`, `boil`, `snip`, `clink`, dan lainnya di `suara.py`. Waktunya dibaca dari panjang adegan di `film.js`, jadi tidak bergeser saat adegan diubah.
-- **Imbangan**: puncak suara dapur 13–25 dB di atas rata-rata musik; musik turun sedikit setiap ada suara dapur. Cek dengan `mix.py --cek`.
+- **Musik** dipasang otomatis: jumlah biramanya dihitung supaya akor penutup jatuh tepat di awal adegan terakhir. Pilih di `film({ musik: { lagu, tempo, nada, keras, alam } })`: `lagu` `'teras'` (G mayor, terang) atau `'senja'` (E minor, pelan), `nada` menggeser setengah nada, `alam` kerasnya suara kolam dan burung.
+- **Suara dapur** menempel di adegan. Adegan siap pakai sudah membawanya. Untuk adegan sendiri: `add(1.2, adegan, { bunyi: [[0.3, 'clink', { k: .7, g: .14, pan: .2 }]] })`: detik di adegan, nama fungsi di `suara.py`, lalu `g` keras, `pan` kiri–kanan, dan argumen fungsinya. Adegan dipindah atau dipanjangkan, bunyinya ikut.
+- Yang tersedia: `chop`, `knock`, `crunch`, `snip`, `crack`, `scrape`, `swish`, `rustle`, `squish`, `snap`, `taburan`, `pour`, `drips`, `splash`, `plop`, `boil`, `sizzle`, `hiss`, `fire`, `clink`, `clay`, `tongs`. Argumennya ada di `suara.py`; nama yang salah langsung ditolak dengan daftar yang benar.
+- **Imbangan**: puncak suara dapur 13–25 dB di atas rata-rata musik; musik turun sedikit setiap ada suara dapur. `selesai.sh` mencetaknya per adegan (`mix.py <film> --cek`).
 - **Master**: −14 LUFS, puncak asli ≤ −1 dBTP **setelah jadi AAC**. WAV-nya dibatasi −2,8 karena AAC menaikkan puncak pisau dan gunting ±1,5 dB.
 
 ## Membuat film baru
 
 ```bash
-sh cozyfood-style/tools/new_film.sh films/<slug>
-cd films/<slug>
-# tulis ulang adegan di film.js, lalu lembar suaranya di mix.py
-node render.mjs . --at 0.5,1.4,2.2 --ss 1 --sheet cek   # still → out/cek.jpg
-sh selesai.sh                                            # render + musik → out/final.mp4
-python3 tools/cek.py . 60                                # cari benda yang loncat → out/loncat.jpg
+sh cozyfood-style/tools/setup.sh                                            # sekali per mesin
+sh cozyfood-style/tools/new_film.sh films/<slug>                            # → films/<slug>/film.js
+node cozyfood-style/tools/render.mjs films/<slug> --at 0.5,1.4,2.2 --ss 1   # still → out/sheet.jpg
+sh cozyfood-style/tools/selesai.sh films/<slug>                             # render + suara → out/final.mp4
+python3 cozyfood-style/tools/cek.py films/<slug> 60                         # cari benda yang loncat → out/loncat.jpg
 ```
 
-Satu adegan adalah satu `add(panjang, () => ({ scene, cam, tick }))`:
+Foldernya boleh di mana saja, juga di luar repo.
+
+### Adegan siap pakai
 
 ```js
-add(1.0, () => { // bawang jatuh ke minyak
-  const s = scene(terrace(), P.pot()), b = F.garlic(.1); s.add(b);
-  return { scene: s, cam: [[0, 5, 5], [0, 1, 0], 37, [0, 4.9, 4.86], [0, 1, 0], 36.5],   // awal → akhir
-    tick: t => { b.position.y = lerp(3, 1.5, hop(t, .1, .2)); } };
-});
+import { film, rajang, tuang, aduk, saji, semangkuk, B, P } from 'cozyfood';
+const { add, selesai } = film({ musik: { lagu: 'teras', tempo: 84 } });
+add(1.2, rajang({ bahan: 'timun' }));
+add(1.0, tuang({ isi: () => [...Array(8)].map(() => B.satu('timun', { s: .6 })) }));
+export const { build, DURATION, SHOTS } = selesai();
 ```
 
-Yang sudah ada untuk dipakai lagi:
+| Fungsi | Perbuatan | Pilihan utama |
+|---|---|---|
+| `rajang` | mengiris di talenan | `bahan`, `lama` (jumlah irisan yang sudah ada), `hz`, `th`, `gap`, `sudut: 'atas' \| 'dekat'`, `tambah` |
+| `kuah` | menuang kuah ke kendi, permukaannya naik | `isi`, `warna` |
+| `tuang` | isi mangkuk jatuh ke kuah | `isi` (yang jatuh), `sudah` (yang mengapung), `wadah`, `warna` |
+| `aduk` | sendok berputar, isi terdorong dan saling memberi tempat | `isi`, `warna`, `cepat` |
+| `bukaTutup` | tutup diangkat, uap keluar | `isi: () => permukaan({ r: RB, isi })` |
+| `tabur` | tangan menabur di atas mangkuk | `mangkuk: () => semangkuk({ … })`, `butir`, `n`, `ukuran` |
+| `saji` | hidangan di meja, kendi di belakang | `benda: () => [[benda, [x, y, z], putar, skala], …]`, `uap`, `geser`, `kendi` |
 
-| Berkas | Isi |
-|---|---|
-| `props.js` | kendi, tutup, tungku, arang, kayu bakar, panggangan, wajan, baskom, tampah, keranjang, mangkuk, baki, talenan, pisau, sendok, sendok kuah, kuas, penjepit, gunting, botol, wastafel |
-| `potong.js` | pisau, irama, irisan, tumpukan, batang, bawang merah, bawang putih, cabai |
-| `sayur.js` | sawi utuh dan terpotong, daun, tangkai, kembang |
-| `food.js` | kuah + air, sawi, daun, batang, bawang merah, bawang putih, cabai, lada, daging cincang, udang galah (mentah → matang → gosong), mentega |
-| `hand.js` | tangan kiri/kanan dengan 6 genggaman; `hold()` meletakkan tangan di satu titik, `gripRod()` melingkarkannya di gagang |
-| `set.js` | kolam, tepi seberang + gubuk + pisang, dek, bambu, bangku, tanaman dekat |
-| `fx.js` | api, bara, pendar, uap, aliran, percikan, tetes, langit senja |
-| `maps.js`, `grade.js` | 13 bahan PBR, 4 LUT warna |
-| `shapes.js`, `engine.js` | bentuk putar, tabung, bidang, potongan, SDF, `inst`, `liquid`, semua lintasan render |
+Semua menerima `cam` untuk mengganti kamera. `isi` selalu fungsi yang mengembalikan daftar benda: `B.satu`, `B.lembar`, `B.telurBelah`, `clump`, `bakso`, `PR`, apa saja dengan `userData.r` (jari-jari) dan `.t` (tebal). Benda disebar tanpa saling tembus oleh `pisahkan()`.
 
-`node render.mjs . --film katalog --at 0.5,1.5,2.5,3.5` menampilkan alat, udang, dan semua genggaman.
+Pakai potongan yang sama dari papan sampai meja, supaya penonton mengenali bahannya (lihat `wortel()` dan `tahu()` di `template/film.js`).
+
+### Adegan sendiri
+
+Satu adegan adalah satu `add(panjang, () => ({ scene, cam, light, tick }), { bunyi })`:
+
+```js
+add(1.0, () => { // telur jatuh ke nasi
+  const e = B.ceplok(.5), g = group(put(B.nasi(.7, .4), [0, .2, 0]), P.bowl(.8, .5), e), s = scene(terrace(), put(g, [0, 0, .6]));
+  return { scene: s, light: 'close', cam: [[0, 3.6, 4.6], [0, .3, .5], 37, [0, 3.5, 4.5], [0, .3, .5], 36.5],   // awal → akhir
+    tick: t => { e.position.y = lerp(2.4, .66, hop(t, .1, .22)); } };
+}, { bunyi: [[.32, 'plop', { g: .5 }]] });
+```
+
+Set yang sudah jadi: `terrace()` (dek + kolam), `boardSet()` (talenan), `potShot(act => tick)` (kendi di atas api, dipakai bersama supaya hemat), `grillShot(cam, act => tick)` (panggangan). `light`: `day` · `close` · `fire` · `pot` · `dusk`. Contoh lengkap semua bentuk adegan ada di `contoh/udang-galah/film.js`; filmnya punya `mix.py` sendiri, dan `selesai.sh` memakai itu bila ada.
+
+### Berkas di `lib/`
+
+| Berkas | Nama | Isi |
+|---|---|---|
+| `siap.js` | langsung | adegan siap pakai, `semangkuk`, `permukaan`, `sebar`, `pisahkan` |
+| `adegan.js` | langsung | `film()`, set, cahaya, udang, panggangan, kamera |
+| `bahan.js` | `B` | 11 bahan siap iris, telur, nasi, daun |
+| `props.js` | `P` | alat masak dan wadah |
+| `food.js` | `F` | kuah, air, udang galah (mentah → matang → gosong), mentega, daging, bumbu |
+| `sayur.js` | `Y` | sawi utuh dan terpotong, daun, kembang |
+| `potong.js` | `C` | irisan, pisau, irama, tumpukan, `ease` |
+| `fx.js` | `X` | api, bara, uap, aliran, percikan |
+| `set.js` | `S` | kolam, tepi seberang, dek, bambu, tanaman |
+| `hand.js` | langsung | tangan kiri/kanan, 7 genggaman; `hold()` di satu titik, `gripRod()` melingkari gagang |
+| `shapes.js`, `engine.js` | langsung | bentuk dasar, `cel`, `inst`, `liquid`, semua lintasan render |
+| `maps.js`, `grade.js` | `MAPDEF`, `LOOKS` | 13 bahan PBR, LUT warna |
 
 ## Jebakan
 
@@ -164,7 +209,13 @@ Yang sudah ada untuk dipakai lagi:
 - Gambar diam per adegan tidak cukup. Sejajarkan ±7 momen per adegan dengan acuan: benda yang hilang atau muncul mendadak hanya terlihat di urutannya. Benda yang masuk harus mulai dari luar layar, dan yang diganti harus tenggelam dulu di balik benda lain.
 - Alat yang lewat dekat benda terang (kuas di atas mentega) jangan menjatuhkan bayangan; warnanya terbaca sebagai kotoran.
 
+- `isi` yang berupa kotak (tahu) lebih lebar dari lingkarannya. `userData.r` untuk benda kotak diisi setengah diagonal, kalau tidak sudutnya saling tembus.
+- Muka potong harus terang. Kalau satu sisi irisan kelabu, arah segitiganya terbalik dari arah normalnya (`balik` di `irisan`).
+- Mengubah `lib/` mengubah semua film. Sebelum dan sesudahnya, render still yang sama dari `contoh/udang-galah` dan bandingkan.
+
 ## Riwayat versi
+
+- **Library 1.0**: mesin, aset, dan alat dipisah dari film (`lib/`, satu pintu `cozyfood`); 11 bahan siap iris, 7 adegan siap pakai, suara menempel di adegan, musik otomatis, katalog, film contoh baru. Muka irisan yang tadinya gelap di satu sisi dibetulkan; selebihnya film udang galah tetap sama.
 
 - **v3**: bahan dibuat utuh lalu diiris dari bentuk yang sama, pisau mengayun, semua gerak *smootherstep*, 60 fps, 30 adegan disusun ulang mendekati acuan. Daftar kekurangannya ada di `notes/v3.md`.
 - **v2**: mesin baru (instancing, PBR, pantulan datar, pendar terpilih, cahaya volumetrik, LUT), semua benda dimodel ulang, 30 adegan disusun ulang. Alasannya ada di `notes/v2.md`.

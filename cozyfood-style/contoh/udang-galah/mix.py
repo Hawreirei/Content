@@ -3,7 +3,7 @@ Pakai: python3 mix.py [film.js] [keluaran.wav] [--cek]   (hanya numpy + ffmpeg u
 import pathlib, sys
 import numpy as np
 here = pathlib.Path(__file__).resolve().parent
-for p in (here / "tools", here.parent / "tools"): sys.path.insert(0, str(p))
+sys.path.insert(0, str(here.parents[1] / "tools"))
 import suara as S
 from suara import seed, norm, curve, env, contacts
 
