@@ -9,40 +9,44 @@ Cerita Ani, Budi, dan Pak Guru. Tiga permainan, triknya **tidak dijelaskan**. Ta
 
 [calm] Dua belas permen. Ambil satu sampai tiga. [mysteriously] Yang ambil terakhir, MENANG!
 
-[cheerfully] "Aku duluan!" [calm] Ani satu. Budi satu. Ani satu. Budi dua.
+[cheerfully] "Aku duluan!" [calm] Ani dua. Budi tiga. Ani tiga. Budi tiga.
 
-[calm] Ani tiga. Budi dua. [pause] [teasing] Ani... dua. [excited] HABIS!
+[teasing] Ani... satu. [excited] HABIS!
 
 [frustrated] "Pantas menang, kamu duluan! [confidently] Sekarang AKU yang duluan!"
 
-[excited] Budi dua. Ani satu. Budi tiga. Ani dua.
+[calm] Budi dua. Ani dua. Budi satu. Ani tiga.
 
-[nervous] Budi satu. [long pause] [teasing] Ani... tiga. [laughs] HABIS LAGI!
+[nervous] Budi tiga. [pause] [teasing] Ani... satu. [laughs] HABIS LAGI!
 
-[shocked] "LOH?! [confidently] Oke, sekarang aku ambil TIGA terus!"
+[whispers] Akhirnya Ani membisikkan caranya. [excited] "OOOH, begitu!"
 
-[calm] Ani dua. [excited] Budi TIGA! [calm] Ani tiga. [excited] Budi TIGA! [long pause] [teasing] Ani... satu. [laughs] HABIS!
+[confidently] Budi langsung menantang Pak Guru. [smugly] "Silakan, Bapak DULUAN!"
 
-[deadpan] Tiga kali main, tiga kali kalah.
+[calm] "Boleh. [mischievously] Tapi Bapak TAMBAH satu permen."
 
-[calm] Pak Guru cuma tersenyum. [mischievously] "Bapak TAHU triknya."
+[calm] Bapak satu. Budi tiga. Bapak satu. Budi dua.
 
-[curious] Kalau kamu? [cheerfully] Tulis di komentar, lalu follow!
+[nervous] Bapak dua. Budi satu. [pause] [teasing] Bapak... tiga. [excited] HABIS!
+
+[shocked] "Kok aku MASIH kalah?!"
+
+[curious] Kenapa Pak Guru tambah satu permen? [cheerfully] Tulis di komentar, lalu follow!
 ```
 
 ## Caption
 
 ```
-Budi selalu kalah main ini. Coba tebak kenapa! 🍬
+Ani membisikkan rahasianya, Budi langsung menantang Pak Guru. Eh, kok masih kalah? 😭🍬
 
 Aturannya:
 🟡 12 permen
 🟡 Setiap giliran ambil 1–3
 🏆 Yang ambil terakhir, menang!
 
-Budi sudah coba 3 cara, tetap kalah 3–0. Kok bisa? 🤔
+Pak Guru cuma menambah 1 permen, lalu menang. Kenapa bisa begitu? 🤔
 
-Tonton lagi pelan-pelan, lalu tulis tebakanmu 👇
+Tonton lagi pelan-pelan, lalu tulis jawabanmu 👇
 Follow @hawreirei untuk tantangan berikutnya!
 
 #tebaktebakan #matematika #logika #permainanseru #asahotak
@@ -50,6 +54,6 @@ Follow @hawreirei untuk tantangan berikutnya!
 
 ## Langkah permainan (sisa permen)
 
-- Main 1, Ani duluan: 12 → 11 → 10 → 9 → 7 → **4** → 2 → 0
-- Main 2, Budi duluan: 12 → 10 → 9 → 6 → **4** → 3 → 0
-- Main 3, Ani duluan, Budi selalu ambil 3: 12 → 10 → 7 → **4** → 1 → 0
+- Main 1, Ani duluan, awalnya asal: 12 → 10 → 7 → **4** → 1 → 0
+- Main 2, Budi duluan, Ani selalu menggenapkan jadi 4 (2+2, 1+3, 3+1): 12 → 10 → **8** → 7 → **4** → 1 → 0
+- Main 3, Pak Guru duluan tetapi menambah 1: 13 → **12** → 9 → **8** → 6 → **4** → 3 → 0
