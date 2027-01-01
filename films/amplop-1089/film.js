@@ -8,7 +8,7 @@ const LINES = {
   v03: 'Tujuh, empat, dua! Mustahil ketebak.',
   v04: 'Balik, lalu kurangi. Empat ratus sembilan puluh lima.',
   v05: 'Balik lagi, lalu tambahkan. Seribu delapan puluh sembilan!',
-  v06: 'Ani buka amplop... Seribu delapan puluh sembilan!',
+  v06: 'Ani buka amplop... Seribu delapan puluh sembilan! Kok sama?',
   v07: 'Kebetulan! Coba delapan, tiga, satu. Seribu delapan puluh sembilan lagi!',
   v08: 'Rahasianya, hasilnya selalu seribu delapan puluh sembilan. Asal angka depan dan belakang selisihnya minimal dua.',
   v09: 'Budi langsung menantang Pak Guru. Kalau salah, aku traktir bakso!',
@@ -22,8 +22,8 @@ const SAY = {   // caption parts: [text, first word]
   v03: [['“7, 4, 2!', 0], ['Mustahil ketebak.”', 3]],
   v04: [['Balik, lalu kurangi.', 0], ['495.', 3]],
   v05: [['Balik lagi, lalu tambahkan.', 0], ['1.089!', 4]],
-  v06: [['Ani buka amplop…', 0], ['1.089!', 3]],
-  v07: [['“Kebetulan!', 0], ['Coba 8, 3, 1.”', 1], ['1.089 lagi!', 5]],
+  v06: [['Ani buka amplop…', 0], ['1.089!', 3], ['“Kok sama?!”', 7]],
+  v07: [['“Ah, kebetulan!', 0], ['Coba 8, 3, 1.”', 1], ['1.089 lagi!', 5]],
   v08: [['Rahasianya, hasilnya selalu 1.089.', 0], ['Asal angka depan dan belakang selisihnya minimal 2.', 7]],
   v09: [['Budi langsung menantang Pak Guru.', 0], ['“Kalau salah, aku traktir bakso!”', 5]],
   v10: [['Pak Guru pilih…', 0], ['“3, 3, 3.”', 3]],
@@ -261,7 +261,7 @@ function bukaScene(g, t) {
   const o = at('v06', 1), r = at('v06', 3), op = EASE.io(clamp((t - o) / .7, 0, 1)), out = EASE.o(clamp((t - r + .12) / .45, 0, 1)), s = shot(t, [[0, 540, 800, 1, 3, 0], [T.toBuka + .3, 540, 900, 1.45, -2, Math.max(.8, r - T.toBuka - .7)], [r - .1, 540, 790, 1.04, 0, .2], [r + .8, 540, 760, 1.15, 1, 1]]);
   panggung(g, s, t); if (t > r - .1) hud(g, () => rays(g, 540, 700, t, '#FFF1B8', .5)); else gelap(g, .75);
   lay(g, s, 1, () => { const sh = t < r ? Math.sin(t * 38) * .012 * op : 0; amplop(g, 540, 980, 1.05, { open: op, out, rot: sh }); if (t > r) bintang(g, t, 14, 540, 720, 440); kid(g, 'ani_' + (t > r ? 'cheer' : 'idea'), 130, 1330, 440, t, t > r ? r : 0, 1.3, { jump: t > r ? 20 : 4 }); kid(g, 'budi_' + (t > r ? 'wow' : 'scratch'), 955, 1330, 440, t, t > r ? r : 0, 0); });
-  if (t > r) { popRich(g, 'b-t', [['Kok ', CREAM], ['SAMA?!', YEL]], 540, 300, 140, t, r + .25); flecks(g, t, r, [540, 760], [YEL, RED, COLB, CREAM], 40, 1.8); }
+  if (t > r) { popRich(g, 'b-t', [['Kok ', CREAM], ['SAMA?!', YEL]], 540, 300, 140, t, at('v06', 7)); flecks(g, t, r, [540, 760], [YEL, RED, COLB, CREAM], 40, 1.8); }
 }
 // 4. Budi tries again: a tilted close-up, then the chalkboard does it in two lines
 function lagiScene(g, t) {

@@ -1,6 +1,6 @@
 # Amplop rahasia (1.089)
 
-Cerita Ani, Budi, dan Pak Guru. Final ±77 detik. Pola: jawaban sudah ada → Budi memilih bebas → cocok dua kali → rahasia + kartu ringkasan → Pak Guru memilih 333 → follow.
+Cerita Ani, Budi, dan Pak Guru. Final ±85 detik. Pola: jawaban sudah ada → Budi memilih bebas → cocok dua kali → rahasia + kartu ringkasan → Pak Guru memilih 333 → follow.
 
 ## Naskah siap rekam
 
@@ -15,9 +15,9 @@ Cerita Ani, Budi, dan Pak Guru. Final ±77 detik. Pola: jawaban sudah ada → Bu
 
 [curious] Balik lagi, lalu tambahkan. [excited] Seribu delapan puluh sembilan!
 
-[whispers] Ani buka amplop... [long pause] [gasps] Seribu delapan puluh SEMBILAN!
+[whispers] Ani buka amplop... [long pause] [gasps] Seribu delapan puluh SEMBILAN! [surprised] "Kok sama?"
 
-[nervous] "Kebetulan! Coba delapan, tiga, satu." [pause] [surprised] Seribu delapan puluh sembilan LAGI!
+[nervous] "Ah, kebetulan! Coba delapan, tiga, satu." [pause] [surprised] Seribu delapan puluh sembilan LAGI!
 
 [whispers] Rahasianya, hasilnya SELALU seribu delapan puluh sembilan. [calm] Asal angka depan dan belakang selisihnya minimal dua.
 
