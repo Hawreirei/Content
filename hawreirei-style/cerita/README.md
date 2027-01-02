@@ -52,6 +52,10 @@ Musik dan efek: salin `films/permen-terakhir/suara_draf.py`, sesuaikan bagian `t
 | `bowl(g, x, y, k, t)` | mangkuk bakso beruap |
 | `tile(g, x, y, angka, ukuran, warna)` | ubin angka |
 | `bintang(g, t, n, x, y, r)` | kelip bintang |
+| `blok(g, teks, x, y, h, warna, putar, k)` | satu balok angka; `×`, `=`, `.` tampil tanpa kotak |
+| `baris(g, [[teks, warna, ukuran, naik], …], x, y, h, t, fn)` | sebaris balok di tengah x; `fn(i)` mengatur gerak tiap balok |
+| `jatuh(t, t0)`, `lompat(t, t0)` | gerak untuk `fn`: mendarat tepat di t0, atau melompat |
+| `stopwatch(g, x, y, r, t, t0)` | stopwatch yang berputar 2 detik sejak t0 |
 | `fly(M, t, tempat, rumah, k0, k1, g)` | permen melompat dari meja ke pemiliknya |
 | `angka(g, M, t, posisi)` | jumlah yang baru diambil |
 | `popRich`, `balloon`, `stampel`, `nameTag`, `pill` | judul, balon ucapan, stempel, label |

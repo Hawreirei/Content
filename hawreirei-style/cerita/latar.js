@@ -56,3 +56,21 @@ function fly(M, t, slot, home, k0, k1, g) {   // every taken sweet hops from its
 }
 const angka = (g, M, t, px) => M.forEach(([q, n, a], i) => { const nx = M[i + 1] ? M[i + 1][2] + .25 : 1e9; if (t > a - .05 && t < nx) tile(g, px[q][0], px[q][1], n, 135, q === 'b' ? RED : COLB, .05 * Math.sin(t * 4), popIn(t, a, .2)); });
 const skor = (g, n, y, t, t0) => popRich(g, 'skor' + n, [['Ani ', COLB], [n + ' – 0', C.ink], [' Budi', RED]], 540, y, 92, t, t0), babak = (g, n, y, t, t0, t1) => { const k = popIn(t, t0, .2); if (k <= 0 || t > t1) return; g.save(); g.translate(540, y); g.scale(k, k); g.fillStyle = C.ink; g.beginPath(); g.roundRect(-125, -42, 250, 76, 38); g.fill(); rich(g, 'bb' + n, [['MAIN ' + n, CREAM]], 0, 16, 54); g.restore(); };
+// ---- balok angka: [teks, warna, pengali ukuran, naik]. Satu baris tahu letak tiap baloknya, jadi balok bisa melompat, jatuh, atau ditutup satu per satu.
+const wBlok = (g, s, h) => { g.font = `${h * .84}px Lilita`; return s === '×' || s === '=' || s === '.' ? g.measureText(s).width + h * .12 : Math.max(h * .84, g.measureText(s).width + h * .36); };
+function blok(g, s, x, y, h, col = CREAM, rot = 0, k = 1) {
+  if (k <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); const w = wBlok(g, s, h), bare = '×=.'.includes(s); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  if (bare) { g.lineJoin = 'round'; g.strokeStyle = CREAM; g.lineWidth = h * .14; g.strokeText(s, 0, h * .3); g.fillStyle = C.ink; g.fillText(s, 0, h * .3); g.restore(); return; }
+  g.fillStyle = 'rgba(20,10,10,.3)'; g.beginPath(); g.roundRect(-w / 2, -h / 2 + h * .09, w, h, h * .17); g.fill(); g.fillStyle = col; g.strokeStyle = C.ink; g.lineWidth = h * .045; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h * .17); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.28)'; g.beginPath(); g.roundRect(-w / 2 + h * .07, -h / 2 + h * .06, w - h * .14, h * .13, h * .06); g.fill(); g.fillStyle = col === CREAM || col === YEL ? C.ink : CREAM; g.fillText(s, 0, h * .3); g.restore();
+}
+function tata(g, L, cx, h, gap = .07) { const ws = L.map(([s, , f = 1]) => wBlok(g, s, h * f)), tot = ws.reduce((a, b) => a + b, 0) + gap * h * (L.length - 1); let x = cx - tot / 2; return ws.map(w => { const c = x + w / 2; x += w + gap * h; return c; }); }
+function baris(g, L, cx, y, h, t, fn, gap) {   // fn(i) → { k, dx, dy, r }
+  const X = tata(g, L, cx, h, gap); L.forEach(([s, col, f = 1, up = 0], i) => { const q = fn ? fn(i) || {} : {}; blok(g, s, X[i] + (q.dx || 0), y - up * h + (q.dy || 0), h * f, col, (q.r || 0) + .025 * Math.sin(t * 2 + i * 1.7), q.k ?? 1); }); return X;
+}
+const jatuh = (t, t0, d = .38, from = 900) => { const u = clamp((t - t0 + d) / d, 0, 1); return { k: u > 0 ? 1 : 0, dy: -from * (1 - u * u) + (t > t0 ? -60 * Math.abs(Math.sin((t - t0) * 9)) * Math.exp(-(t - t0) * 6) : 0), r: (1 - u) * .7 }; };   // lands exactly at t0
+const lompat = (t, t0, h = 70, d = .4) => -h * pulse(t, t0, d);
+function stopwatch(g, x, y, r, t, t0, k = 1) {   // runs two seconds from t0
+  if (k <= 0) return; const u = clamp((t - t0) / 2, 0, 1); g.save(); g.translate(x, y); g.rotate(.05 * Math.sin(t * 22) * (u > 0 && u < 1)); g.scale(k, k); g.strokeStyle = C.ink; g.lineWidth = r * .07; g.fillStyle = RED; g.beginPath(); g.roundRect(-r * .2, -r * 1.42, r * .4, r * .34, r * .08); g.fill(); g.stroke(); g.beginPath(); g.arc(0, 0, r * 1.12, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#FFFDF6'; g.beginPath(); g.arc(0, 0, r * .88, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = YEL; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, r * .84, -Math.PI / 2, -Math.PI / 2 + u * 6.2832); g.fill(); g.lineWidth = r * .05; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.beginPath(); g.moveTo(Math.cos(a) * r * .72, Math.sin(a) * r * .72); g.lineTo(Math.cos(a) * r * .82, Math.sin(a) * r * .82); g.stroke(); } g.fillStyle = C.ink; g.font = `${r * .95}px Lilita`; g.textAlign = 'center'; g.fillText('2', 0, r * .34); g.restore();
+}
