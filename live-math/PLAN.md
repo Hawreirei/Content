@@ -25,7 +25,7 @@ Halaman game tersambung langsung ke Euler Stream. Hanya ada satu fungsi kecil di
 | Urutan | 4 soal biasa, lalu 1 campuran, berulang |
 | Jawaban benar | 50 poin |
 | Bonus cepat | 0 sampai 50 poin, turun sesuai waktu. Maksimal 100 poin per soal |
-| Kesempatan | Hanya angka pertama dari tiap orang yang dihitung |
+| Kesempatan | Satu kali per orang per soal |
 | Jawaban salah | 0 poin, tidak dikurangi |
 | Follow | +50, satu kali per akun selamanya (unfollow lalu follow lagi tidak dihitung) |
 | Gift | 1 koin = 10 poin, maksimal +100 per orang per live |
@@ -48,14 +48,16 @@ Hasil simulasi 200.000 jawaban yang diketik sebelum timer habis di HP penonton. 
 | Ditunggu 3 + 2 detik | 68% | 97% |
 | Ditunggu 3 + 4 detik | 94% | 100% |
 
-Solusinya:
+Solusinya (versi sekarang, tanpa jeda):
 
-1. Timer di layar tetap 5 atau 15 detik.
-2. Setelah habis, layar menampilkan "Menghitung jawaban..." sekitar 7 detik. Kunci belum dibuka.
-3. Kunci dan nama tercepat tampil 4 detik, lalu soal berikutnya.
-4. Kecepatan dihitung setelah dikurangi delay dasar (awalnya 3 detik). Di tahap 3 angka ini diukur dari HP kedua, lalu diisi di **Atur**.
+1. Begitu 5 atau 15 detik habis, soal **langsung berganti**.
+2. Soal lama tetap menerima jawaban di belakang layar selama 8 detik (delay 3 + toleransi 5). Komentar dicocokkan ke soal yang kuncinya sama, jadi jawaban yang telat masuk ke soal yang benar.
+3. Poin dan 10 besar berubah saat itu juga, begitu komentar diterima.
+4. Soal yang masih terbuka tidak pernah punya kunci yang sama.
+5. Kunci soal lama baru ditulis di bawah soal setelah 8 detik itu lewat, supaya tidak bisa disalin.
+6. Kecepatan dihitung setelah dikurangi delay dasar (awalnya 3 detik). Di tahap 3 angka ini diukur dari HP kedua, lalu diisi di **Atur**.
 
-Satu putaran soal biasa jadi sekitar 16 detik, campuran 26 detik: kira-kira 3 sampai 4 soal per menit.
+Lajunya 5 soal per 35 detik, kira-kira 8 sampai 9 soal per menit. Dengan 200 penonton palsu (delay 2 sampai 7 detik) selama 30 menit, 99,5% jawaban benar terhitung.
 
 Batasnya: delay tiap penonton berbeda dan tidak bisa diukur satu per satu. Yang internetnya lebih lambat tetap sedikit rugi di bonus cepat. Karena itu separuh poin diberikan untuk benar saja.
 

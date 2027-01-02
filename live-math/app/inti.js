@@ -3,8 +3,7 @@
   const AWAL = {
     tingkat: 'sedang',
     waktuBiasa: 5, waktuCampuran: 15,   // detik, yang dilihat penonton
-    delay: 3, toleransi: 4,             // detik menunggu jawaban setelah timer habis
-    waktuKunci: 4,                      // detik kunci jawaban ditampilkan
+    delay: 3, toleransi: 5,             // detik jawaban masih diterima di belakang layar setelah soal berganti
     poinBenar: 50, poinCepat: 50,
     poinFollow: 50, poinPerKoin: 10, maksGift: 100,
     pakaiFollow: true, pakaiGift: true,
@@ -51,7 +50,7 @@
     }
     reset() {
       this.pemain = new Map(); this.giftMasuk = new Set(); this.riwayat = [];
-      this.antre = []; this.nomor = 0; this.soal = null; this.hasil = null; this.jawaban = new Map();
+      this.antre = []; this.nomor = 0; this.soal = null; this.hasil = null; this.terbuka = [];
       this.urut = 0; this.fase = 'siap'; this.sejak = this.jam();
     }
     ambil(id, nama) {
@@ -63,9 +62,9 @@
     }
     tambah(p, n) { p.poin = Math.max(0, p.poin + n); p.capai = ++this.urut; }
 
-    mulai() { if (this.fase === 'siap' || this.fase === 'jeda' || this.fase === 'selesai') this.soalBaru(); }
-    jeda() { if (this.fase !== 'siap' && this.fase !== 'selesai') { if (this.fase !== 'buka') this.nomor--; this.ganti('jeda'); } }
-    lewati() { if (this.fase === 'soal' || this.fase === 'hitung') { this.nomor--; this.soalBaru(); } else if (this.fase === 'buka') this.soalBaru(); }
+    mulai() { if (this.fase !== 'soal') this.soalBaru(); }
+    jeda() { if (this.fase === 'soal') this.ganti('jeda'); }
+    lewati() { if (this.fase === 'soal') { this.terbuka.pop(); this.nomor--; this.soalBaru(); } }
     akhiri() { this.ganti('selesai'); }
     ganti(f) { this.fase = f; this.sejak = this.jam(); }
 
@@ -77,48 +76,44 @@
       }
       const jenis = this.antre.shift();
       let s, coba = 0;
-      do s = buatSoal(jenis, this.atur.tingkat, this.acak); while (this.riwayat.includes(s.teks) && ++coba < 30);
+      // Kunci harus berbeda dari soal yang masih menerima jawaban, supaya komentar "12" jelas untuk soal yang mana.
+      const bentrok = s => this.terbuka.some(q => q.jawab === s.jawab);
+      do s = buatSoal(jenis, this.atur.tingkat, this.acak); while ((bentrok(s) || this.riwayat.includes(s.teks)) && ++coba < 200);
       this.riwayat.push(s.teks); if (this.riwayat.length > 20) this.riwayat.shift();
       s.waktu = s.campuran ? this.atur.waktuCampuran : this.atur.waktuBiasa;
-      this.soal = s; this.nomor++; this.jawaban = new Map(); this.hasil = null;
-      this.ganti('soal'); this.mulaiSoal = this.sejak;
+      s.nomor = ++this.nomor; s.mulai = this.jam(); s.sudah = new Map(); s.benar = 0; s.tercepat = null;
+      s.tutup = s.mulai + (s.waktu + Number(this.atur.delay) + Number(this.atur.toleransi)) * 1000;
+      this.soal = s; this.terbuka.push(s); this.ganti('soal');
     }
-    tunggu() { return Number(this.atur.delay) + Number(this.atur.toleransi); }
-    lama() { return { soal: this.soal?.waktu, hitung: this.tunggu(), buka: this.atur.waktuKunci }[this.fase] * 1000; }
-    sisa() { const l = this.lama(); return l ? Math.max(0, l - (this.jam() - this.sejak)) : 0; }
+    sisa() { return this.fase === 'soal' ? Math.max(0, this.soal.waktu * 1000 - (this.jam() - this.sejak)) : 0; }
 
-    // Dipanggil terus-menerus. Mengembalikan true kalau fase berganti.
+    // Dipanggil terus-menerus. Mengembalikan 'soal' kalau soal berganti, 'hasil' kalau kunci soal lama boleh ditampilkan.
     detak() {
-      if (!['soal', 'hitung', 'buka'].includes(this.fase) || this.sisa() > 0) return false;
-      if (this.fase === 'soal') this.ganti('hitung');
-      else if (this.fase === 'hitung') this.nilai();
-      else this.soalBaru();
-      return true;
+      let apa = '';
+      while (this.terbuka.length && this.jam() > this.terbuka[0].tutup) { this.hasil = this.terbuka.shift(); apa = 'hasil'; }
+      if (this.fase === 'soal' && this.sisa() <= 0) { this.soalBaru(); apa = 'soal'; }
+      return apa;
     }
 
+    // Poin langsung masuk. Beberapa soal bisa terbuka bersamaan karena penonton melihat siaran lebih lambat.
     komentar(id, nama, teks, t = this.jam()) {
-      if (this.fase !== 'soal' && this.fase !== 'hitung') return 'tutup';
       const n = bacaJawaban(teks);
-      if (n === null) return 'bukan angka';
-      const lewat = (t - this.mulaiSoal) / 1000;
-      // Terlalu cepat untuk soal ini: kiriman telat dari soal sebelumnya. Kesempatannya tidak dipakai.
-      if (lewat < this.atur.delay / 2) return 'soal lama';
-      if (lewat > this.soal.waktu + this.tunggu()) return 'telat';
+      if (n === null) return { hasil: 'bukan angka' };
+      const d = Number(this.atur.delay) * 1000, buka = this.terbuka.filter(s => t >= s.mulai + d / 2 && t <= s.tutup);
+      if (!buka.length) return { hasil: 'tutup' };
       id = String(id);
-      if (this.jawaban.has(id)) return 'sudah jawab';
-      const pakai = Math.min(this.soal.waktu, Math.max(0, lewat - this.atur.delay));
-      this.jawaban.set(id, { id, nama, n, t, pakai });
-      return 'diterima';
-    }
-    nilai() {
-      const benar = [...this.jawaban.values()].filter(j => j.n === this.soal.jawab).sort((a, b) => a.t - b.t);
-      for (const j of benar) {
-        const p = this.ambil(j.id, j.nama);
-        j.poin = this.atur.poinBenar + Math.round(this.atur.poinCepat * (1 - j.pakai / this.soal.waktu));
-        p.benar++; this.tambah(p, j.poin);
-      }
-      this.hasil = { benar: benar.length, masuk: this.jawaban.size, tercepat: benar.find(j => !this.pemain.get(j.id).sembunyi) || null };
-      this.ganti('buka');
+      const cocok = buka.find(s => s.jawab === n);
+      // Jawaban salah dihitung untuk soal yang paling mungkin sedang dilihat penonton itu.
+      const i = Math.max(0, buka.findLastIndex(s => t >= s.mulai + d + 4000));
+      const s = cocok || buka.slice(i).find(s => !s.sudah.has(id)) || buka[i];
+      if (s.sudah.has(id)) return { hasil: 'sudah jawab', nomor: s.nomor };
+      s.sudah.set(id, n);
+      if (!cocok) return { hasil: 'salah', nomor: s.nomor };
+      const pakai = Math.min(s.waktu, Math.max(0, (t - s.mulai - d) / 1000)), p = this.ambil(id, nama);
+      const poin = this.atur.poinBenar + Math.round(this.atur.poinCepat * (1 - pakai / s.waktu));
+      s.benar++; p.benar++; this.tambah(p, poin);
+      if (!p.sembunyi && (!s.tercepat || t < s.tercepat.t)) s.tercepat = { id, t, poin };
+      return { hasil: 'benar', nomor: s.nomor, poin };
     }
     follow(id, nama) {
       id = String(id);
@@ -143,7 +138,9 @@
     simpan() { return { v: 1, atur: this.atur, pemain: [...this.pemain.values()], follow: [...this.sudahFollow], gift: [...this.giftMasuk], nomor: this.nomor, urut: this.urut }; }
     muat(d) {
       if (!d || d.v !== 1) return false;
-      this.atur = { ...AWAL, ...d.atur }; this.reset();
+      this.atur = { ...AWAL };
+      for (const i of ['tingkat', 'delay', 'pakaiFollow', 'pakaiGift']) if (d.atur && i in d.atur) this.atur[i] = d.atur[i]; // angka lain ikut versi terbaru
+      this.reset();
       this.pemain = new Map(d.pemain.map(p => [p.id, p])); this.sudahFollow = new Set(d.follow); this.giftMasuk = new Set(d.gift);
       this.nomor = d.nomor; this.urut = d.urut; if (this.pemain.size || this.nomor) this.ganti('jeda');
       return true;
@@ -163,11 +160,11 @@
         if (this.acak() > o.rajin) continue;
         const pikir = o.cepat * (s.campuran ? 2.2 : 1) * U(.7, 1.3), ok = this.acak() < o.pintar;
         const n = ok ? s.jawab : Math.max(0, s.jawab + [-10, -2, -1, 1, 2, 10][Math.floor(U(0, 6))]);
-        out.push({ t: k.mulaiSoal + (o.delay + pikir + U(.3, .9)) * 1000, jenis: 'komentar', o, teks: this.acak() < .12 ? `${n} kak` : String(n) });
+        out.push({ t: s.mulai + (o.delay + pikir + U(.3, .9)) * 1000, jenis: 'komentar', o, teks: this.acak() < .12 ? `${n} kak` : String(n) });
       }
       const pilih = () => this.orang[Math.floor(this.acak() * this.orang.length)];
-      if (this.acak() < .35) out.push({ t: k.mulaiSoal + U(0, 9000), jenis: 'follow', o: pilih() });
-      if (this.acak() < .25) out.push({ t: k.mulaiSoal + U(0, 9000), jenis: 'gift', o: pilih(), koin: [1, 1, 3, 5, 10, 99][Math.floor(U(0, 6))], kode: 'g' + k.nomor + '-' + this.acak() });
+      if (this.acak() < .2) out.push({ t: s.mulai + U(0, 4500), jenis: 'follow', o: pilih() });
+      if (this.acak() < .15) out.push({ t: s.mulai + U(0, 4500), jenis: 'gift', o: pilih(), koin: [1, 1, 3, 5, 10, 99][Math.floor(U(0, 6))], kode: 'g' + k.nomor + '-' + this.acak() });
       return out.sort((a, b) => a.t - b.t);
     }
   }

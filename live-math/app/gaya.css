@@ -21,11 +21,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:10px;fo
 #ani{left:12%}#budi{right:12%}
 #soal{font-size:calc(var(--u)*9.4*var(--kecil,1));font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;padding-top:.12em;font-variant-numeric:tabular-nums}
 #ket{margin:.35em 0 0;font-size:max(14px,calc(var(--u)*2.1))}
-[data-fase=buka] #kartu{background:var(--kuning)}
-[data-fase=hitung] #soal{opacity:.45}
+[data-fase=selesai] #kartu{background:var(--kuning)}
 #bar{position:relative;height:calc(var(--u)*3);flex:none;margin:calc(var(--u)*1) 0;border:3px solid var(--tinta);border-radius:99px;background:var(--putih);overflow:hidden}
 #bar i{display:block;height:100%;width:0;background:#EE9287}
-[data-fase=hitung] #bar i{background:#93BEE0}[data-fase=buka] #bar i{background:var(--kuning)}
 #detik{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--u)*1.9);line-height:1;padding-top:.15em;color:var(--tinta)}
 
 #papan{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 12px;flex:none}

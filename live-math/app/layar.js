@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id), { Kuis, Simulasi } = Inti, KUNCI = 'live-math-latihan-v1';
 const k = new Kuis(), opsi = { suara: true, jumlah: 40 };
-let sim, antre = [], nomor = -1, ronde = null, kabarAkhir = 0, tickLalu = 0, dipilih = null, wake = null, ac = null;
+let sim, antre = [], nomor = -1, ronde = null, kabarAkhir = 0, tickLalu = 0, hasilLalu = null, wajahSampai = 0, dipilih = null, wake = null, ac = null;
 
 // ---------- simpan di HP ini
 const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify({ kuis: k.simpan(), opsi })); } catch {} };
@@ -30,7 +30,7 @@ function bunyi(f, lama = .12, mulai = 0, jenis = 'triangle', keras = .16) {
   o.type = jenis; o.frequency.value = f; g.gain.setValueAtTime(keras, t); g.gain.exponentialRampToValueAtTime(.001, t + lama);
   o.connect(g).connect(ac.destination); o.start(t); o.stop(t + lama);
 }
-const SUARA = { soal: () => { bunyi(523); bunyi(784, .2, .1); }, hitung: () => bunyi(330, .25), buka: () => [523, 659, 784, 1047].forEach((f, i) => bunyi(f, .25, i * .08)) };
+const SUARA = { soal: () => { bunyi(523); bunyi(784, .2, .1); }, benar: () => bunyi(1047, .08, 0, 'sine', .07) };
 
 // ---------- tampilan
 const wajah = (a, b) => { $('ani').src = `gambar/ani-${a}.webp`; $('budi').src = `gambar/budi-${b}.webp`; };
@@ -39,24 +39,24 @@ function kabar(t) { $('kabar').textContent = t; kabarAkhir = Date.now() + 3500; 
 function tulisSoal(t) { const e = $('soal'); e.textContent = t; e.style.setProperty('--kecil', Math.min(1, 9.2 / t.length)); }
 
 function gambar() {
-  const f = k.fase, s = k.soal;
+  const f = k.fase, s = k.soal, main = f === 'soal';
   $('layar').dataset.fase = f;
-  $('label').textContent = s && ['soal', 'hitung', 'buka'].includes(f) ? `Soal ${k.nomor}: ${s.nama}` : f === 'selesai' ? 'Hasil akhir' : 'Hitung cepat';
+  $('label').textContent = main ? `Soal ${s.nomor}: ${s.nama}` : f === 'selesai' ? 'Hasil akhir' : 'Hitung cepat';
   $('info').textContent = f === 'selesai' ? 'Terima kasih sudah main!' : 'Benar 50, cepat sampai +50';
   $('utama').textContent = { siap: 'Mulai simulasi', jeda: 'Lanjut', selesai: 'Main lagi' }[f] || 'Jeda';
-  $('lewati').disabled = !['soal', 'hitung', 'buka'].includes(f);
-  if (f === 'siap') { tulisSoal('Siap?'); $('ket').textContent = 'Ketik jawabannya di komentar'; wajah('n', 'n'); }
-  if (f === 'jeda') { tulisSoal('Jeda'); $('ket').textContent = 'Skor tersimpan, sebentar lagi lanjut'; wajah('n', 'n'); }
-  if (f === 'soal') { tulisSoal(s.teks + ' = ?'); $('ket').textContent = 'Ketik angkanya di komentar'; wajah('n', 'n'); }
-  if (f === 'hitung') { $('ket').textContent = 'Waktu habis, menghitung jawaban…'; wajah('wow', 'wow'); }
-  if (f === 'buka') {
-    const h = k.hasil; tulisSoal(`${s.teks} = ${s.jawab}`);
-    $('ket').textContent = h.benar ? `${h.benar} benar` + (h.tercepat ? `, tercepat ${k.pemain.get(h.tercepat.id).nama} +${h.tercepat.poin}` : '') : 'Belum ada yang benar';
-    h.benar ? wajah('shout', 'shout') : wajah('worried', 'worried');
-  }
-  if (f === 'selesai') { const j = k.papan(1)[0]; tulisSoal(j ? 'Juara 1' : 'Selesai'); $('ket').textContent = j ? `${j.nama}, ${j.poin.toLocaleString('id')} poin` : 'Belum ada skor'; wajah('shout', 'shout'); }
-  if (!['soal', 'hitung', 'buka'].includes(f)) { $('bar').firstChild.style.width = 0; $('detik').textContent = ''; }
-  papan();
+  $('lewati').disabled = !main;
+  if (main) { tulisSoal(s.teks + ' = ?'); $('soal').animate?.([{ transform: 'scale(.6)' }, { transform: 'scale(1)' }], { duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 180, easing: 'ease-out' }); }
+  if (f === 'siap') { tulisSoal('Siap?'); wajah('n', 'n'); }
+  if (f === 'jeda') { tulisSoal('Jeda'); wajah('n', 'n'); }
+  if (f === 'selesai') wajah('shout', 'shout');
+  if (!main) { $('bar').firstChild.style.width = 0; $('detik').textContent = ''; }
+  keterangan(); papan();
+}
+// Kunci soal lama baru ditulis setelah tidak ada lagi jawaban yang diterima, supaya tidak bisa disalin.
+function keterangan() {
+  const h = k.hasil, j = k.papan(1)[0];
+  if (k.fase === 'selesai') { tulisSoal(j ? 'Juara 1' : 'Selesai'); $('ket').textContent = j ? `${j.nama}, ${j.poin.toLocaleString('id')} poin` : 'Belum ada skor'; }
+  else $('ket').textContent = k.fase === 'jeda' ? 'Skor tersimpan, sebentar lagi lanjut' : h ? `Soal ${h.nomor}: ${h.teks} = ${h.jawab} (${h.benar} benar)` : 'Ketik angkanya di komentar';
 }
 
 const baris = new Map();
@@ -79,7 +79,11 @@ function papan() {
 
 // ---------- kejadian: satu pintu masuk untuk simulasi, dan nanti untuk TikTok
 function masuk(e) {
-  if (e.jenis === 'komentar') { k.komentar(e.id, e.nama, e.teks, e.t); obrol(e.nama, e.teks); }
+  if (e.jenis === 'komentar') {
+    const r = k.komentar(e.id, e.nama, e.teks, e.t); obrol(e.nama, e.teks);
+    if (r.hasil === 'benar') { kabar(`${k.pemain.get(String(e.id)).nama} benar, +${r.poin}`); SUARA.benar(); papan(); if (k.fase === 'selesai') keterangan(); }
+    return r;
+  }
   if (e.jenis === 'follow' && k.follow(e.id, e.nama)) { kabar(`${k.pemain.get(String(e.id)).nama} follow, +50`); papan(); }
   if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode); if (n) { kabar(`${k.pemain.get(String(e.id)).nama} gift, +${n}`); papan(); } }
 }
@@ -95,13 +99,17 @@ function putar() {
   const kini = Date.now();
   if (k.fase === 'soal' && k.soal !== ronde) { ronde = k.soal; antre = antre.concat(sim.untukSoal(k)).sort((a, b) => a.t - b.t); }
   while (antre.length && antre[0].t <= kini) { const e = antre.shift(); masuk({ ...e, id: e.o.id, nama: e.o.nama }); }
-  if (k.detak()) { SUARA[k.fase]?.(); gambar(); simpan(); tickLalu = 0; }
-  const l = k.lama();
-  if (l) {
-    const s = k.sisa(); $('bar').firstChild.style.width = 100 * s / l + '%';
-    const d = Math.ceil(s / 1000);
-    $('detik').textContent = k.fase === 'soal' ? d + ' detik' : k.fase === 'hitung' ? k.jawaban.size + ' jawaban masuk' : 'Soal berikutnya sebentar lagi';
-    if (k.fase === 'soal' && d <= 3 && d !== tickLalu) { tickLalu = d; bunyi(880, .07, 0, 'square', .05); }
+  const apa = k.detak();
+  if (apa) {
+    if (apa === 'soal') { SUARA.soal(); gambar(); tickLalu = 0; } else keterangan();
+    if (k.hasil && k.hasil !== hasilLalu) { hasilLalu = k.hasil; k.hasil.benar ? wajah('shout', 'shout') : wajah('worried', 'worried'); wajahSampai = kini + 1500; }
+    simpan();
+  }
+  if (wajahSampai && kini > wajahSampai && k.fase !== 'selesai') { wajah('n', 'n'); wajahSampai = 0; }
+  if (k.fase === 'soal') {
+    const s = k.sisa(), d = Math.ceil(s / 1000);
+    $('bar').firstChild.style.width = s / k.soal.waktu / 10 + '%'; $('detik').textContent = d + ' detik';
+    if (d <= 3 && d !== tickLalu) { tickLalu = d; bunyi(880, .07, 0, 'square', .05); }
   }
   if (kabarAkhir && kini > kabarAkhir) { $('kabar').textContent = ''; kabarAkhir = 0; }
 }
@@ -114,17 +122,17 @@ $('utama').onclick = () => {
   try { ac ??= new AudioContext(); ac.resume(); } catch {}
   if (['siap', 'jeda', 'selesai'].includes(k.fase)) {
     if (k.fase === 'selesai') k.reset();
-    antre = []; k.mulai(); SUARA.soal(); jagaLayar();
+    k.mulai(); SUARA.soal(); jagaLayar();
     document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
-  } else { antre = []; k.jeda(); }
+  } else k.jeda();
   gambar(); simpan();
 };
-$('lewati').onclick = () => { antre = []; k.lewati(); SUARA.soal(); gambar(); };
+$('lewati').onclick = () => { k.lewati(); SUARA.soal(); gambar(); };
 $('coba').onsubmit = e => {
   e.preventDefault(); const t = $('jawabku').value.trim(); if (!t) return;
   // Anda melihat layar tanpa delay, jadi delay siaran ditambahkan supaya adil dengan penonton palsu.
-  const r = k.komentar('saya', 'Anda', t, Date.now() + k.atur.delay * 1000);
-  kabar({ 'diterima': 'Jawaban Anda masuk', 'sudah jawab': 'Anda sudah menjawab soal ini', 'tutup': 'Tunggu soal berikutnya', 'telat': 'Terlambat', 'bukan angka': 'Ketik satu angka' }[r] || r);
+  const r = masuk({ jenis: 'komentar', id: 'saya', nama: 'Anda', teks: t, t: Date.now() + k.atur.delay * 1000 });
+  if (r.hasil !== 'benar') kabar({ 'salah': 'Jawaban Anda belum tepat', 'sudah jawab': 'Anda sudah menjawab soal ini', 'tutup': 'Tunggu soal berikutnya', 'bukan angka': 'Ketik satu angka' }[r.hasil]);
   $('jawabku').value = '';
 };
 
