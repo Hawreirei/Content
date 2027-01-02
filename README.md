@@ -4,6 +4,8 @@ Aset dan mesin video matematika 9:16 channel **Hawreirei**.
 
 ## `hawreirei-style/` — gaya rumah (terkunci)
 
+**Gaya yang dipakai sekarang (cerita Ani & Budi, latar penuh): [`hawreirei-style/cerita/`](hawreirei-style/cerita/README.md).**
+
 | Path | Isi |
 |---|---|
 | `STYLE.md` | Spesifikasi gaya: dunia kertas berpetak tanpa panel, host stiker, watermark, struktur cerita, audio, alur VO, jebakan |

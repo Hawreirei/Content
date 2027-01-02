@@ -4,7 +4,16 @@ Gaya rumah untuk semua video matematika 9:16 channel Hawreirei. Berlaku untuk se
 
 Contoh lengkap: `template/` (film "Ani & Budi ke perpustakaan", KPK, 63 detik, VO suara sendiri).
 
-## 1. Prinsip
+## 0. Dua gaya, pilih satu per film
+
+| Gaya | Kapan | Berkas |
+|---|---|---|
+| **Cerita** (dipakai sekarang, sejak akhir Desember 2026) | video Ani & Budi yang bercerita: latar penuh, kamera berlapis, transisi beragam | `cerita/` dan bagian 1b |
+| **Lembar kertas** (gaya awal) | penjelasan trik/rumus di satu lembar berpetak | `template/` dan bagian 1, 2 |
+
+Bagian 3 sampai 9 berlaku untuk keduanya, kecuali disebut lain di 1b.
+
+## 1. Prinsip (gaya lembar kertas)
 
 1. **Satu dunia utuh, bukan panel.** Seluruh film terjadi di satu lembar kertas berpetak besar (grid 60 px, garis tebal tiap 300 px) di atas meja kayu. Perpindahan adegan hanya lewat kamera: geser, push-in, pull-out, whip.
 2. **Jumlah "tempat" bebas.** Tambah kartu atau area di lembar sebanyak yang dibutuhkan penjelasan. Tidak ada batas 4 panel.
@@ -12,7 +21,20 @@ Contoh lengkap: `template/` (film "Ani & Budi ke perpustakaan", KPK, 63 detik, V
 4. **Aset tanpa ElevenLabs.** Semua visual digambar oleh kode atau diambil dari stiker kreator. Narasi direkam kreator sendiri; Claude menulis naskah bertag lalu menyinkronkan.
 5. **Soal cerita harus jelas secara visual.** Konteks harus bisa dipahami dari gambar tanpa narasi. Contoh yang ditolak: dua bus "tiap 15 dan 20 menit" yang berangkat bersamaan (ambigu). Contoh yang diterima: Ani ke perpustakaan tiap 3 hari dan Budi tiap 4 hari, dengan kalender yang berjalan.
 
-## 2. Struktur cerita (45–65 detik)
+## 1b. Gaya cerita
+
+Gambar semua latar: `cerita/contoh-latar.jpg`. Cara membuat film baru dan daftar fungsi: `cerita/README.md`.
+
+1. **Setiap adegan punya tempat sendiri**, 1080×1920 penuh. Latar tersedia: taman (pagi–sore), kelas, warung bakso (senja–malam), ruang sorot, latar polos bersinar.
+2. **Kamera tidak pernah diam dan tidak monoton.** Tiap adegan punya daftar bidikan `shot`: lebar → dekat → miring. Lapisan jauh bergerak lebih lambat (`lay`). Transisi berganti tiap adegan: zoom, iris, whip, whipL, drop, tear. Jangan dua kali berturut-turut.
+3. **Ani dan Budi tokoh utama dan harus saling berinteraksi.** Pak Guru muncul seperlunya; Chella tamu.
+4. **Benda yang dihitung penonton harus selalu utuh terlihat.** Tidak terpotong tepi layar, tidak tertutup tumpukan, tokoh, atau teks. Taruh di alas berwarna terang, jauhkan dari tumpukan milik tokoh, dan pakai kamera lebar (zoom ≤ 1,05) selama dihitung.
+5. **Jawaban dan trik tidak boleh terlihat sebelum waktunya.** Untuk video tebak-tebakan, caranya tidak dijelaskan sama sekali; penonton menebak di komentar.
+6. **Alur:** hook ≤ 4 detik → aturan singkat → cerita/permainan mulai sebelum detik 15 → kejutan → pertanyaan ke penonton → **Follow**. Santai dan dramatis, ada lelucon yang logis. Jangan menutup dengan "kirim ke temanmu".
+7. **Durasi draf 45–65 detik.** Trik jangan mengulang yang sudah pernah.
+8. **Suara tidak terlalu besar:** musik ±23 dB di bawah suara, master −16 LUFS, puncak ≤ −2 dB (menggantikan angka di bagian 6).
+
+## 2. Struktur cerita (gaya lembar kertas, 45–65 detik)
 
 | Bagian | Isi | Catatan |
 |---|---|---|
@@ -88,8 +110,8 @@ Aturan pedagogis dan audit 5 pertanyaan di skill /vmath (bagian 2 dan 2b) tetap 
 
 ## 5. Tokoh pendukung
 
-- Anak SD (`chars.js` → `buildKid('ani'|'bud')`) adalah wayang kode berseragam merah-putih, dengan label nama berwarna di atas kepala. Tokoh ketiga cukup memakai warna C.
-- Rencana: sheet stiker anak dengan gaya yang sama seperti host, supaya gaya gambarnya seragam.
+- **Ani dan Budi** (`kids-sticker/ani_*.png`, `budi_*.png`): stiker anak SD bergaya sama dengan host. Pose: idle, scratch, think, idea, wow, cheer, sad, wave, give. Dipanggil `kid(g, 'budi_cheer', x, FLOOR, tinggi, t, …)`. Di belakang meja tinggi ±560–600, wajah tidak boleh tertutup benda di meja.
+- Wayang kode `chars.js` (`buildKid`) hanya untuk film lama.
 
 - **Chella** (`kids-sticker/chella_*.png`, lembar asli `sheet_chella.png`, dibuat kreator): siswa SMP. **Tamu di episode tertentu saja**, bukan tokoh tetap; tanpa latar belakang keluarga. Tenang, cerdik, sedikit jahil. Pose sama dengan Ani dan Budi. Tinggi ±1,12 × tinggi Ani/Budi (625 lawan 560).
 
