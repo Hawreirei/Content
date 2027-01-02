@@ -147,3 +147,7 @@ sh /home/claude/content/hawreirei-style/tools/new_film.sh /home/claude/<judul>
 ```
 
 Lisensi: kode mesin turunan Lemo-Opuscar (MIT); font OFL (lisensi di `template/fonts/` dan `vlog-style/fonts/`); stiker dan karakter Hawreirei milik kreator, tidak untuk dipakai ulang.
+
+## `live-math/`: kuis hitung cepat di TikTok Live
+
+Masih rencana. Mulai dari [`live-math/PLAN.md`](live-math/PLAN.md); contoh layar di `live-math/rancangan/layar.png`.
