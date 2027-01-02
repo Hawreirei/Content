@@ -133,6 +133,10 @@ sh .claude/skills/blok3d/scripts/new_film.sh /tmp/<judul>
 
 Gaya rumah dilihat dari dalam lorong: 25 soal hitung cepat, pintu kiri (Budi) atau kanan (Ani), host memberi soal. Ganti `soal.js` untuk seri berikutnya; lihat `README.md` di foldernya.
 
+## `films/angkat-jari/` — latihan "Angkat Jarimu!" (66 detik, loop, tanpa narasi)
+
+Perkalian 6–9 pakai jari, 11 soal dalam 3 babak: ikuti, duluan, sendiri. Sambungan latihan dari `films/trik-jari` yang menjelaskan caranya. Soal dan jadwal di `soal.js`; lihat `README.md` di foldernya.
+
 ## `films/kapan-terakhir/` — film pesan 43,5 detik + pengenalan akun (kinetik, loop)
 
 Hasil bedah reel "Visual Test 01 – Change": `BEDAH.md` (peta waktu dan tujuh aturan), `TREATMENT.md`, `FACTS.md`. Berdiri sendiri: Canvas 2D (`film.js`, `objects.js`), `render.mjs`, `mix.py`; tidak butuh Lemo-Opuscar.
