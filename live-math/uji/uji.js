@@ -37,14 +37,18 @@ uji('lewati membatalkan soal, akhiri tetap menerima jawaban telat', () => {
   const k = baru(); k.mulai(); k.lewati(); assert.equal(k.nomor, 1); assert.equal(k.terbuka.length, 1); const j = k.soal.jawab; k.akhiri(); assert.equal(k.komentar('a', 'A', '' + j, T + 5000).hasil, 'benar'); maju(k, 60); assert.equal(k.fase, 'selesai');
 });
 uji('follow sekali selamanya, juga setelah reset', () => {
-  const k = baru(); assert.equal(k.follow(1, 'A'), 50); assert.equal(k.follow('1', 'A'), 0); k.reset(); assert.equal(k.follow(1, 'A'), 0);
+  const k = baru(); assert.equal(k.follow(1, 'A'), 500); assert.equal(k.follow('1', 'A'), 0); k.reset(); assert.equal(k.follow(1, 'A'), 0);
   k.atur.pakaiFollow = false; assert.equal(k.follow(2, 'B'), 0);
 });
-uji('gift maksimal 100 per orang, pesan kembar tidak dihitung dua kali', () => {
-  const k = baru(); assert.equal(k.gift(1, 'A', 3, 'x'), 30); assert.equal(k.gift(1, 'A', 3, 'x'), 0); assert.equal(k.gift(1, 'A', 500, 'y'), 70); assert.equal(k.gift(1, 'A', 5, 'z'), 0); assert.equal(k.papan()[0].poin, 100);
+uji('gift tiga tingkat, tiap tingkat sekali per orang, pesan kembar tidak dihitung dua kali', () => {
+  const k = baru(); const G = (i, c, kode) => k.gift(i, i, c, kode);
+  assert.equal(G('a', 1, 'x'), 100); assert.equal(G('a', 1, 'x'), 0, 'kembar'); assert.equal(G('a', 29, 'y'), 0, 'tingkat sama'); assert.equal(G('a', 30, 'z'), 500); assert.equal(G('a', 98, 'q'), 0); assert.equal(G('a', 99, 'r'), 1000); assert.equal(G('a', 29999, 's'), 0);
+  assert.equal(k.papan()[0].poin, 1600); assert.equal(G('b', 5000, 't'), 1000); assert.equal(G('c', 0, 'u'), 0);
+  const lama = baru(), d = JSON.parse(JSON.stringify(k.simpan())); d.pemain.forEach(p => delete p.dapatGift); assert(lama.muat(d)); assert.equal(lama.gift('b', 'b', 1, 'v'), 100, 'simpanan versi lama tetap jalan');
+  const ulang = baru(); ulang.muat(JSON.parse(JSON.stringify(k.simpan()))); assert.equal(ulang.gift('b', 'b', 99, 'w'), 0, 'tetap sekali setelah dimuat ulang');
 });
 uji('poin sama: yang lebih banyak benar di atas, lalu yang lebih dulu', () => {
-  const k = baru(); k.follow('x', 'X'); k.follow('w', 'W'); const p = k.ambil('y', 'Y'); p.benar = 1; k.tambah(p, 50);
+  const k = baru(); k.follow('x', 'X'); k.follow('w', 'W'); const p = k.ambil('y', 'Y'); p.benar = 1; k.tambah(p, 500);
   assert.deepStrictEqual(k.papan().map(p => p.id), ['y', 'x', 'w']);
 });
 uji('jeda, sembunyikan, simpan dan muat', () => {
@@ -65,8 +69,8 @@ uji('200 penonton palsu, 30 menit: skor sama dengan hitungan terpisah', () => {
           const kunci = id + '/' + r.nomor; assert(!dapat.has(kunci), 'dua kali'); dapat.add(kunci); add(id, 50 + Math.round(50 * (1 - Math.min(w, Math.max(0, l - 3)) / w))); if (r.nomor !== s.nomor) nyasar++; }
         if (parseInt(e.teks) === s.jawab) { benar++; if (!(r.hasil === 'benar' && r.nomor === s.nomor)) hilang++; }
       }
-      if (e.jenis === 'follow') { k.follow(id, e.o.nama); if (!fl.has(id)) { fl.add(id); add(id, 50); } }
-      if (e.jenis === 'gift') { k.gift(id, e.o.nama, e.koin, e.kode); const g = gf.get(id) || 0, n = Math.min(100 - g, e.koin * 10); gf.set(id, g + n); add(id, n); } }
+      if (e.jenis === 'follow') { k.follow(id, e.o.nama); if (!fl.has(id)) { fl.add(id); add(id, 500); } }
+      if (e.jenis === 'gift') { k.gift(id, e.o.nama, e.koin, e.kode); const g = gf.get(id) || {}, t = e.koin >= 99 ? 1000 : e.koin >= 30 ? 500 : 100; if (!g[t]) add(id, t); g[t] = 1; gf.set(id, g); } }
     k.detak(); T += 50;
   }
   for (const p of k.pemain.values()) assert.equal(p.poin, cek.get(p.id) || 0, p.id);

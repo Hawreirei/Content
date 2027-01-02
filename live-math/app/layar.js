@@ -20,7 +20,7 @@ function ukur() {
   // Tanpa layar penuh, bar browser mendorong isi ke bawah. Posisi dihitung terhadap layar HP, bukan jendela.
   const geser = Math.max(0, H - t - (H - t > H * .07 ? H * .05 : 0)), s = $('layar').style, px = n => Math.round(n) + 'px';
   const atas = Math.max(8, H * ZONA.atas - geser), bawah = H * ZONA.bawah - geser;
-  s.setProperty('--atas', px(atas)); s.setProperty('--u', Math.min((bawah - atas) / 61, $('layar').clientWidth * .0195) + 'px');
+  s.setProperty('--atas', px(atas)); s.setProperty('--u', Math.min((bawah - atas) / 63.9, $('layar').clientWidth * .0195) + 'px');
   const c = H * (ZONA.bawah + .012) - geser, akar = document.documentElement.style; akar.setProperty('--cAtas', px(c)); akar.setProperty('--cTinggi', px(Math.max(80, Math.min(H * .25, t - c - 80))));
   s.setProperty('--tAtas', px(Math.max(0, H * ZONA.tutupAtas - geser))); s.setProperty('--tBawah', px(H * ZONA.tutupBawah - geser));
 }
@@ -40,8 +40,8 @@ const wajah = (a, b) => { $('ani').src = `gambar/ani-${a}.webp`; $('budi').src =
 // Tokoh bergantian tiap 10 detik. Posenya ganti tiap 2,5 detik, kalimatnya tiap 5 detik.
 const TOKOH = [
   { siapa: 'host', pose: ['wave', 'phone', 'point', 'thumbs'], kata: ['Ayo jawab, ketik angkanya di komentar!', 'Makin cepat, poinnya makin besar!'] },
-  { siapa: 'ani', pose: ['wave', 'idea', 'give', 'cheer'], kata: ['Hitung dulu, lalu tulis di komentar!', ['pakaiFollow', 'Follow dapat +50 poin, sekali saja']] },
-  { siapa: 'budi', pose: ['wow', 'idea', 'give', 'cheer'], kata: ['Siapa paling cepat? Jawab sekarang!', ['pakaiGift', 'Gift menambah sampai +100 poin']] },
+  { siapa: 'ani', pose: ['wave', 'idea', 'give', 'cheer'], kata: ['Hitung dulu, lalu tulis di komentar!', ['pakaiFollow', 'Follow dapat +500 poin, sekali saja']] },
+  { siapa: 'budi', pose: ['wow', 'idea', 'give', 'cheer'], kata: ['Siapa paling cepat? Jawab sekarang!', ['pakaiGift', 'Gift: Mawar +100, Donat +500, Topi +1.000', 'Tiap tingkat gift dihitung sekali per live', 'Gift lain ikut tingkat sesuai harga koinnya']] },
 ];
 const simpanGambar = [...TOKOH.flatMap(o => o.pose.map(p => `${o.siapa}-${p}`)), 'host-clap', ...['ani', 'budi'].flatMap(o => ['wave', 'think', 'wow', 'cheer', 'sad'].map(p => `${o}-${p}`))].map(n => { const g = new Image(); g.src = `gambar/${n}.webp`; return g; });
 let langkah = '', giliran = 0;
@@ -49,7 +49,7 @@ function ajak() {
   const kini = Date.now(), n = Math.floor(kini / 1e4) % 3, i = Math.floor(kini % 1e4 / 2500), kunci = `${n}/${i}/${k.fase}`, o = TOKOH[n];
   if (kunci === langkah) return; langkah = kunci;
   let kata = o.kata[i >> 1], pose = o.pose[i];
-  if (Array.isArray(kata)) kata = k.atur[kata[0]] ? kata[1] : 'Jawaban benar langsung dapat poin!';
+  if (Array.isArray(kata)) kata = k.atur[kata[0]] ? kata[1 + Math.floor(kini / 3e4) % (kata.length - 1)] : 'Jawaban benar langsung dapat poin!';
   if (k.fase === 'siap') kata = 'Sebentar lagi mulai, siap-siap ya!';
   if (k.fase === 'jeda') kata = 'Sebentar ya, kuisnya lanjut lagi';
   if (k.fase === 'selesai') { kata = 'Selamat untuk para juara!'; pose = o.siapa === 'host' ? 'clap' : 'cheer'; }
@@ -113,8 +113,8 @@ function masuk(e) {
     if (r.hasil === 'benar') { kabar(`${k.pemain.get(String(e.id)).nama} benar, +${r.poin}`); SUARA.benar(); papan(); if (k.fase === 'selesai') keterangan(); }
     return r;
   }
-  if (e.jenis === 'follow' && k.follow(e.id, e.nama)) { kabar(`${k.pemain.get(String(e.id)).nama} follow, +50`); lompat('chipFollow'); papan(); }
-  if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode); if (n) { kabar(`${k.pemain.get(String(e.id)).nama} gift, +${n}`); lompat('chipGift'); papan(); } }
+  if (e.jenis === 'follow' && k.follow(e.id, e.nama)) { kabar(`${k.pemain.get(String(e.id)).nama} follow, +${k.atur.poinFollow}`); lompat('chipFollow'); papan(); }
+  if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode); if (n) { kabar(`${k.pemain.get(String(e.id)).nama} gift, +${n.toLocaleString('id')}`); lompat('chipGift'); papan(); } }
 }
 
 function obrol(nama, teks) {
@@ -230,7 +230,7 @@ const duaKali = (id, yakin, lakukan) => $(id).onclick = e => {
   if (e.target.textContent !== yakin) { e.target.textContent = yakin; return; }
   lakukan(); antre = []; gambar(); simpan(); $('atur').close();
 };
-// Di latihan, daftar follow ikut dihapus. Saat live daftar itu tetap disimpan supaya +50 hanya sekali.
+// Di latihan, daftar follow ikut dihapus. Saat live daftar itu tetap disimpan supaya bonusnya hanya sekali.
 duaKali('ulang', 'Yakin hapus?', () => { k.reset(); if (mode === 'latihan') k.sudahFollow.clear(); });
 duaKali('akhiri', 'Yakin akhiri?', () => k.akhiri());
 

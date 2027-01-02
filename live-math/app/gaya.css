@@ -26,10 +26,14 @@ button:active{transform:translateY(1px)}button:disabled{opacity:.4}
 #bunga g{transform-box:fill-box;transform-origin:50% 100%;animation:goyang 2.4s ease-in-out infinite alternate}
 @keyframes goyang{from{rotate:-2.5deg}to{rotate:2.5deg}}
 
-header{display:flex;gap:6px;height:calc(var(--u)*5);flex:none}
-header span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--tinta);border-radius:12px;background:var(--putih);font-size:calc(var(--u)*1.75);line-height:1.1;padding-top:.2em;white-space:nowrap}
-header b{font-size:calc(var(--u)*1.85);font-weight:800}
-.c1,.c3,.c4{color:#fff}header .c1{background:var(--biru)}header .c2{background:var(--kuning)}header .c3{background:#B23A2F}header .c4{background:#3A7438}
+header{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.7) 6px;height:calc(var(--u)*7.9);flex:none;font-size:calc(var(--u)*1.85);line-height:1;white-space:nowrap}
+header>*{height:calc(var(--u)*3.6);border:2px solid var(--tinta);border-radius:11px;display:flex;align-items:center;justify-content:center;gap:.35em;padding-top:.15em}
+header>span{flex:1 1 auto}header b{font-weight:800}
+.c1,.c3,#chipGift{color:#fff}.c1{background:var(--biru)}.c2{background:var(--kuning)}.c3{background:#B23A2F}
+#chipGift{flex:1 0 100%;background:#3A7438;gap:0;justify-content:stretch}
+#chipGift i{font-style:normal;font-weight:800;padding:0 .7em}
+#chipGift span{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:.3em;border-left:2px solid #ffffff55}
+#chipGift svg{width:1.45em;height:1.45em;margin-top:-.15em}
 #kartu{position:relative;margin-top:calc(var(--u)*8);height:calc(var(--u)*14);flex:none;background:var(--putih);border:3px solid var(--tinta);border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 10px}
 /* Stiker berdiri di belakang kartu: kepala dan bahu terlihat, sisanya tertutup kartu. */
 #kartu img{position:absolute;top:calc(var(--u)*-7.9);height:calc(var(--u)*16.6);z-index:-1}

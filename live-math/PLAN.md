@@ -27,8 +27,8 @@ Halaman game tersambung langsung ke Euler Stream. Server kecil di Cloudflare men
 | Bonus cepat | 0 sampai 50 poin, turun sesuai waktu. Maksimal 100 poin per soal |
 | Kesempatan | Satu kali per orang per soal |
 | Jawaban salah | 0 poin, tidak dikurangi |
-| Follow | +50, satu kali per akun selamanya (unfollow lalu follow lagi tidak dihitung) |
-| Gift | 1 koin = 10 poin, maksimal +100 per orang per live |
+| Follow | +500, satu kali per akun selamanya (unfollow lalu follow lagi tidak dihitung) |
+| Gift | Tiga tingkat menurut total koin: **Mawar** (1–29 koin) +100, **Donat** (30–98) +500, **Topi** (99 ke atas) +1.000. Tiap tingkat dihitung sekali per orang per live, jadi paling banyak +1.600 |
 | Poin sama | Yang jawaban benarnya lebih banyak di atas, lalu yang lebih dulu mencapai poin itu |
 | Leaderboard | Mulai dari nol tiap live, riwayat tetap disimpan |
 
@@ -135,10 +135,10 @@ Selama live, jangan buka aplikasi lain: isinya ikut terlihat, dan game bisa terh
 
 ## 8. Risiko
 
-1. **Poin untuk gift dan follow bisa menurunkan jangkauan.** Pedoman Komunitas TikTok: *"Content that tries to manipulate people into giving gifts or inflating likes or follows isn't eligible for the FYF."* (FYF = halaman FYP). Pedoman itu tidak menyebut kuis berpoin secara khusus, jadi tidak ada jaminan aman. Karena itu: batas +100, tidak ada hadiah uang atau barang, tidak ada ajakan gift berulang, dan bonus follow dan gift bisa dimatikan dari **Atur**. Sebelum live pertama, baca [LIVE Monetization Guidelines](https://www.tiktok.com/live/creators/en-US/rules_and_guidance/live_monetization_guidelines); isinya tidak bisa dibuka dari sini.
+1. **Poin untuk gift dan follow bisa menurunkan jangkauan.** Pedoman Komunitas TikTok: *"Content that tries to manipulate people into giving gifts or inflating likes or follows isn't eligible for the FYF."* (FYF = halaman FYP). Pedoman itu tidak menyebut kuis berpoin secara khusus, jadi tidak ada jaminan aman. Karena itu: tiap tingkat gift hanya dihitung sekali, tidak ada hadiah uang atau barang, tidak ada ajakan gift berulang, dan bonus follow dan gift bisa dimatikan dari **Atur**. Sebelum live pertama, baca [LIVE Monetization Guidelines](https://www.tiktok.com/live/creators/en-US/rules_and_guidance/live_monetization_guidelines); isinya tidak bisa dibuka dari sini.
 2. **Library tidak resmi.** Euler Stream bukan buatan TikTok dan bisa berhenti bekerja saat TikTok berubah. Kalau putus, soal dijeda dan skor tetap tersimpan.
 3. **Jawaban terlihat orang lain.** Penonton bisa menyalin komentar. Penyalin lebih lambat sehingga bonus cepatnya lebih kecil, tetapi tetap dapat 50 poin.
-4. **Follower lama.** Event follow hanya muncul saat orang baru menekan follow. Follower lama tidak otomatis dapat +50.
+4. **Follower lama.** Event follow hanya muncul saat orang baru menekan follow. Follower lama tidak otomatis dapat +500.
 
 5. **Nama pemain di layar.** TikTok menyatakan kreator bertanggung jawab atas komentar yang ditampilkan di layar lewat alat pihak ketiga. Jadi layar hanya menampilkan nama, bukan isi komentar, dengan saringan kata kasar dan tombol sembunyikan.
 

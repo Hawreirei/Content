@@ -5,7 +5,9 @@
     waktuBiasa: 10, waktuCampuran: 15,   // detik, yang dilihat penonton
     delay: 3, toleransi: 5,             // detik jawaban masih diterima di belakang layar setelah soal berganti
     poinBenar: 50, poinCepat: 50,
-    poinFollow: 50, poinPerKoin: 10, maksGift: 100,
+    poinFollow: 500,
+    // Tingkat gift menurut total koin. Gift lain masuk tingkat sesuai harganya. Tiap tingkat sekali per orang per live.
+    tingkatGift: [{ nama: 'Mawar', koin: 1, poin: 100 }, { nama: 'Donat', koin: 30, poin: 500 }, { nama: 'Topi', koin: 99, poin: 1000 }],
     pakaiFollow: true, pakaiGift: true,
   };
   const BATAS = { mudah: { jumlah: 10, kali: 5 }, sedang: { jumlah: 50, kali: 10 }, sulit: { jumlah: 150, kali: 15 } };
@@ -137,9 +139,9 @@
     gift(id, nama, koin, kode) {
       if (!this.atur.pakaiGift || this.giftMasuk.has(kode)) return 0;
       this.giftMasuk.add(kode);
-      const p = this.ambil(id, nama), n = Math.min(this.atur.maksGift - p.gift, Math.round(koin * this.atur.poinPerKoin));
+      const p = this.ambil(id, nama), g = this.atur.tingkatGift.findLast(g => koin >= g.koin), n = g && !(p.dapatGift ||= []).includes(g.nama) ? g.poin : 0;
       if (n <= 0) return 0;
-      p.gift += n; this.tambah(p, n);
+      p.dapatGift.push(g.nama); p.gift += n; this.tambah(p, n);
       return n;
     }
     papan(n = 10) {
@@ -175,7 +177,7 @@
       }
       const pilih = () => this.orang[Math.floor(this.acak() * this.orang.length)];
       if (this.acak() < .2) out.push({ t: s.mulai + U(0, 4500), jenis: 'follow', o: pilih() });
-      if (this.acak() < .15) out.push({ t: s.mulai + U(0, 4500), jenis: 'gift', o: pilih(), koin: [1, 1, 3, 5, 10, 99][Math.floor(U(0, 6))], kode: 'g' + k.nomor + '-' + this.acak() });
+      if (this.acak() < .15) out.push({ t: s.mulai + U(0, 4500), jenis: 'gift', o: pilih(), koin: [1, 1, 5, 10, 30, 99][Math.floor(U(0, 6))], kode: 'g' + k.nomor + '-' + this.acak() });
       return out.sort((a, b) => a.t - b.t);
     }
   }
