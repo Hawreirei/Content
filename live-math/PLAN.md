@@ -2,19 +2,19 @@
 
 Penonton menjawab soal lewat komentar. Skor dihitung otomatis dan 10 pemain teratas tampil di layar.
 
-Status: **rencana**. Programnya belum dibuat. Contoh layar: `rancangan/layar.png`.
+Status: **tahap 1 selesai** (game dengan penonton palsu). Siaran memakai **satu HP Android** lewat mode **Mobile gaming** di TikTok.
 
 ## 1. Alur
 
 ```
 Komentar, follow, gift di TikTok Live
-        ↓  tiktok-live-connector (lewat server Euler Stream)
-Program di laptop: soal, timer, skor, data pemain
-        ↓                       ↓
-Layar game (1080×1920)      Panel host (hanya Anda yang lihat)
-        ↓
-OBS atau TikTok LIVE Studio → siaran
+        ↓  Euler Stream (wss://ws.eulerstream.com)
+Halaman game di Chrome HP: soal, timer, skor, 10 besar
+        ↓  TikTok Mobile gaming menyiarkan layar HP
+Penonton
 ```
+
+Halaman game tersambung langsung ke Euler Stream. Hanya ada satu fungsi kecil di internet yang menyimpan API key dan memberi tiket masuk sementara (JWT), supaya API key tidak ada di halaman.
 
 ## 2. Aturan permainan
 
@@ -32,13 +32,13 @@ OBS atau TikTok LIVE Studio → siaran
 | Poin sama | Yang jawaban benarnya lebih banyak di atas, lalu yang lebih dulu mencapai poin itu |
 | Leaderboard | Mulai dari nol tiap live, riwayat tetap disimpan |
 
-Semua angka ada di satu file `config.json`.
+Angka-angka ini ada di `AWAL`, baris atas `app/inti.js`. Tingkat soal, bonus follow, bonus gift, suara, dan delay bisa diubah dari tombol **Atur**.
 
 Komentar yang diterima: `12`, `12 kak!`, `=12`, `jawabannya 12`, `7+5=12`. Komentar tanpa angka diabaikan dan tidak menghabiskan kesempatan.
 
 ## 3. Masalah utama: delay siaran
 
-Penonton melihat soal beberapa detik setelah tampil di laptop, lalu komentarnya butuh waktu untuk kembali. Kalau program menutup jawaban tepat 5 detik, hampir semua jawaban benar tertolak.
+Penonton melihat soal beberapa detik setelah tampil di HP Anda, lalu komentarnya butuh waktu untuk kembali. Kalau program menutup jawaban tepat 5 detik, hampir semua jawaban benar tertolak.
 
 Hasil simulasi 200.000 jawaban yang diketik sebelum timer habis di HP penonton. Anggapan: delay 2 sampai 8 detik. Delay akun Anda harus diukur.
 
@@ -53,7 +53,7 @@ Solusinya:
 1. Timer di layar tetap 5 atau 15 detik.
 2. Setelah habis, layar menampilkan "Menghitung jawaban..." sekitar 7 detik. Kunci belum dibuka.
 3. Kunci dan nama tercepat tampil 4 detik, lalu soal berikutnya.
-4. Kecepatan dihitung setelah dikurangi delay dasar. Panel punya tombol **Ukur delay**: layar memunculkan angka, Anda mengetiknya dari HP kedua.
+4. Kecepatan dihitung setelah dikurangi delay dasar (awalnya 3 detik). Di tahap 3 angka ini diukur dari HP kedua, lalu diisi di **Atur**.
 
 Satu putaran soal biasa jadi sekitar 16 detik, campuran 26 detik: kira-kira 3 sampai 4 soal per menit.
 
@@ -61,72 +61,52 @@ Batasnya: delay tiap penonton berbeda dan tidak bisa diukur satu per satu. Yang 
 
 ## 4. Yang perlu disiapkan
 
-- [ ] Akun TikTok yang sudah punya akses LIVE. Usia minimal 18 tahun (aturan resmi, berlaku juga untuk pengirim gift). Artikel berita menyebut minimal 1.000 follower. Cek di aplikasi: tombol **+**, lalu **LIVE**.
-- [ ] Laptop atau PC. LIVE Studio hanya untuk Windows.
-- [ ] Node.js versi 22 atau lebih baru.
-- [ ] OBS Studio dan TikTok LIVE Studio.
-- [ ] Akun Euler Stream (eulerstream.com) dan API key-nya. Paket Community gratis tanpa kartu kredit: 1.500 permintaan per hari dan 25 sambungan sekaligus. Satu live hanya memakai satu sambungan, jadi cukup.
-- [ ] HP kedua dengan akun lain, untuk uji coba dan mengukur delay.
+- [x] Akses LIVE dengan mode **Mobile gaming** (sudah muncul di akun Anda).
+- [x] HP Android.
+- [ ] Akun Euler Stream (eulerstream.com) dan API key-nya. Paket Community gratis tanpa kartu kredit: 1.500 permintaan per hari dan 25 sambungan sekaligus. Satu live memakai satu sambungan.
+- [ ] Charger dan Wi-Fi stabil selama live.
+- [ ] HP lain dengan akun berbeda, hanya untuk uji coba dan mengukur delay.
 
-## 5. Yang akan dibuat
+## 5. File
 
 | File | Isi |
 |---|---|
-| `MULAI.bat` | Klik dua kali: program menyala, layar game dan panel terbuka |
-| `config.json` | Username, waktu, poin, tingkat soal |
-| `src/tiktok.js` | Membaca komentar, follow, gift, dan menyambung ulang saat putus |
-| `src/game.js` | Urutan soal, timer, jeda tunggu, skor |
-| `src/soal.js` | Pembuat soal dengan jawaban bulat dan tidak negatif |
-| `src/simpan.js` | Simpan skor tiap perubahan, supaya aman saat program tertutup |
-| `public/layar.html` | Layar yang disiarkan |
-| `public/panel.html` | Mulai, jeda, lewati, koreksi poin, sembunyikan nama, ukur delay, reset |
-| `src/simulasi.js` | Penonton palsu, untuk latihan tanpa live |
-
-API key disimpan di `.env` dan tidak ikut ke GitHub.
+| `app/inti.js` | Aturan: soal, waktu, skor, follow, gift, 10 besar, penonton palsu |
+| `app/layar.js`, `app/index.html`, `app/gaya.css` | Layar game dan tombol host |
+| `uji/uji.js` | Uji aturan: `node uji/uji.js` |
+| `app/tiktok.js` | Tahap 2: sambungan ke live, menyambung ulang saat putus |
+| `tiket/` | Tahap 2: fungsi penjaga API key |
 
 ## 6. Urutan pengerjaan
 
-| Tahap | Selesai kalau |
-|---|---|
-| 1. Game + penonton palsu | 200 penonton palsu bermain 30 menit tanpa salah skor |
-| 2. Sambungan TikTok | Komentar, follow, dan gift dari live sungguhan masuk ke panel |
-| 3. Panel host | Semua tombol jalan, skor kembali setelah program ditutup paksa |
-| 4. Uji live 10 menit | Delay terukur, soal terbaca di HP, leaderboard tidak tertutup komentar |
-| 5. Live pertama | 30 menit, lalu aturan disesuaikan dari datanya |
+| Tahap | Selesai kalau | Status |
+|---|---|---|
+| 1. Game dan penonton palsu | 200 penonton palsu bermain 30 menit tanpa salah skor | Selesai |
+| 2. Sambungan TikTok | Komentar, follow, dan gift dari live sungguhan masuk ke game | Butuh API key Euler Stream |
+| 3. Uji live 10 menit | Delay terukur, soal terbaca, 10 besar tidak tertutup komentar | Butuh Anda live |
+| 4. Live pertama | 30 menit, lalu aturan disesuaikan dari datanya | |
 
-Tahap 2 dan 4 harus dijalankan di laptop Anda saat akun Anda sedang live.
+## 7. Cara pakai tiap live (mulai tahap 3)
 
-## 7. Cara pakai tiap live
+1. Isi baterai atau pasang charger. Nyalakan **Jangan Ganggu**, karena notifikasi ikut tersiar.
+2. Buka link game di Chrome.
+3. Buka TikTok → **+** → **LIVE** → **Mobile gaming** → **Go LIVE**, lalu izinkan rekam layar.
+4. Kembali ke Chrome, tekan **Sambungkan** (hanya bisa setelah live berjalan), lalu **Mulai**.
+5. Selama live: terus bicara dan sapa pemain. Ketuk nama di 10 besar untuk menyembunyikan atau mengoreksi poin.
+6. Selesai: **Atur → Akhiri live**. Juara tampil di layar.
 
-**15 menit sebelum**
-1. Klik dua kali `MULAI.bat`.
-2. Di OBS: **Sources → + → Browser**, isi `http://localhost:3000/layar`, ukuran 1080 × 1920. Cukup sekali.
-3. OBS: **Start Virtual Camera**. Di LIVE Studio, pilih kamera itu sebagai sumber, posisi tegak.
-4. Tekan **Simulasi** di panel, lihat satu putaran, lalu **Reset**.
-
-**Mulai**
-1. Mulai siaran di LIVE Studio.
-2. Di panel tekan **Sambungkan**, tunggu status hijau. Ini hanya bisa setelah live berjalan.
-3. Komentar dari HP kedua, pastikan namanya muncul.
-4. Tekan **Ukur delay**, lalu **Mulai**.
-
-**Selama live:** tetap di depan kamera atau bicara, sapa pemain, dan sembunyikan nama yang tidak pantas.
-
-**Selesai:** tekan **Akhiri**. Layar menampilkan 3 besar dan skor tersimpan.
-
-**Kalau ada masalah**
+Selama live, jangan buka aplikasi lain: isinya ikut terlihat, dan game bisa terhenti saat tidak tampil.
 
 | Gejala | Tindakan |
 |---|---|
-| Status merah | Program mencoba lagi otomatis. Soal dijeda, skor aman |
-| Tidak bisa tersambung sama sekali | Cek username, cek live sudah berjalan, cek kuota Euler Stream |
-| Komentar masuk tapi banyak yang telat | Ukur delay lagi |
-| Layar hitam di LIVE Studio | Nyalakan ulang Virtual Camera di OBS |
+| Game tertutup atau dimuat ulang | Buka lagi link-nya. Skor tersimpan di HP, tekan **Lanjut** |
+| Tidak bisa tersambung | Cek username, dan pastikan live sudah berjalan |
+| Banyak jawaban dianggap telat | Naikkan **Delay siaran** di **Atur** |
 
 ## 8. Risiko
 
-1. **Poin untuk gift dan follow bisa menurunkan jangkauan.** Pedoman Komunitas TikTok: *"Content that tries to manipulate people into giving gifts or inflating likes or follows isn't eligible for the FYF."* (FYF = halaman FYP). Pedoman itu tidak menyebut kuis berpoin secara khusus, jadi tidak ada jaminan aman. Karena itu: batas +100, tidak ada hadiah uang atau barang, tidak ada ajakan gift berulang, dan tulisan serta bonus follow dan gift bisa dimatikan dari panel. Sebelum live pertama, baca [LIVE Monetization Guidelines](https://www.tiktok.com/live/creators/en-US/rules_and_guidance/live_monetization_guidelines); isinya tidak bisa dibuka dari sini.
-2. **Library tidak resmi.** `tiktok-live-connector` bukan buatan TikTok dan bisa berhenti bekerja saat TikTok berubah. Panel menyediakan input manual supaya live bisa lanjut.
+1. **Poin untuk gift dan follow bisa menurunkan jangkauan.** Pedoman Komunitas TikTok: *"Content that tries to manipulate people into giving gifts or inflating likes or follows isn't eligible for the FYF."* (FYF = halaman FYP). Pedoman itu tidak menyebut kuis berpoin secara khusus, jadi tidak ada jaminan aman. Karena itu: batas +100, tidak ada hadiah uang atau barang, tidak ada ajakan gift berulang, dan bonus follow dan gift bisa dimatikan dari **Atur**. Sebelum live pertama, baca [LIVE Monetization Guidelines](https://www.tiktok.com/live/creators/en-US/rules_and_guidance/live_monetization_guidelines); isinya tidak bisa dibuka dari sini.
+2. **Library tidak resmi.** Euler Stream bukan buatan TikTok dan bisa berhenti bekerja saat TikTok berubah. Kalau putus, soal dijeda dan skor tetap tersimpan.
 3. **Jawaban terlihat orang lain.** Penonton bisa menyalin komentar. Penyalin lebih lambat sehingga bonus cepatnya lebih kecil, tetapi tetap dapat 50 poin.
 4. **Follower lama.** Event follow hanya muncul saat orang baru menekan follow. Follower lama tidak otomatis dapat +50.
 
@@ -150,4 +130,4 @@ Belum:
 - Menerima komentar dari live sungguhan, dan delay aslinya. Jaringan tempat plan ini dibuat memblokir server penghubungnya; diuji di tahap 2.
 - Isi LIVE Monetization Guidelines.
 - Syarat jumlah follower langsung dari TikTok.
-- OBS Virtual Camera ke LIVE Studio di laptop Anda.
+- Tampilan Mobile gaming di HP Anda: apakah suara game ikut tersiar, dan bagian layar mana yang tertutup.

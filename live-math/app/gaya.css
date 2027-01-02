@@ -1,0 +1,56 @@
+@font-face{font-family:"League Spartan";src:url(league-spartan.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--kertas:#F1E9D6;--tinta:#2B2219;--merah:#C8463A;--kuning:#F2B632;--biru:#2D5F8A;--putih:#fffdf7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;color:var(--tinta);font:600 16px/1.3 "League Spartan","Trebuchet MS",sans-serif;overflow:hidden;
+  background:var(--kertas) linear-gradient(#2b221911 1px,transparent 1px) 0 0/24px 24px;
+  background-image:linear-gradient(#2b221911 1px,transparent 1px),linear-gradient(90deg,#2b221911 1px,transparent 1px)}
+/* Susunan: atas dikosongkan untuk bar TikTok, sepertiga bawah untuk komentar penonton. */
+#layar{--u:min(1vh,1.9vw);height:100%;max-width:62vh;margin:auto;padding:calc(var(--u)*9) 16px 8px;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 14px 2px;border:2px solid var(--tinta);border-radius:12px;background:var(--putih);font-weight:700;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(1px)}button:disabled{opacity:.4}
+.kuat{background:var(--tinta);color:var(--putih)}
+:focus-visible{outline:3px solid var(--biru);outline-offset:2px}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:max(13px,calc(var(--u)*1.9));position:relative;z-index:2}
+#label{background:var(--biru);color:#fff;padding:.5em .9em .3em;border-radius:99px;font-weight:700;white-space:nowrap}
+#info{text-align:end}
+#kartu{position:relative;margin-top:calc(var(--u)*7.4);height:calc(var(--u)*18);flex:none;background:var(--putih);border:3px solid var(--tinta);border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 10px}
+#kartu img{position:absolute;bottom:calc(100% - var(--u)*1.1);height:calc(var(--u)*8.6);z-index:-1}
+#ani{left:9%}#budi{right:9%}
+#soal{font-size:calc(var(--u)*9.4*var(--kecil,1));font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;padding-top:.12em;font-variant-numeric:tabular-nums}
+#ket{margin:.35em 0 0;font-size:max(14px,calc(var(--u)*2.1))}
+[data-fase=buka] #kartu{background:var(--kuning)}
+[data-fase=hitung] #soal{opacity:.45}
+#bar{position:relative;height:calc(var(--u)*3);flex:none;margin:calc(var(--u)*1.1) 0;border:3px solid var(--tinta);border-radius:99px;background:var(--putih);overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#EE9287}
+[data-fase=hitung] #bar i{background:#93BEE0}[data-fase=buka] #bar i{background:var(--kuning)}
+#detik{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--u)*1.9);line-height:1;padding-top:.15em;color:var(--tinta)}
+
+#papan{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 12px;flex:none}
+h2{margin:0;font-size:max(17px,calc(var(--u)*2.5));font-weight:800;line-height:1.2}
+#kabar{text-align:end;font-size:max(13px,calc(var(--u)*1.8));color:#8f2c22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#baris{--t:calc(var(--u)*4.5);grid-column:1/-1;position:relative;height:calc(var(--t)*5);margin:2px 0 0;padding:0;list-style:none}
+#baris li{position:absolute;width:calc(50% - 4px);height:calc(var(--t) - 5px);left:calc(var(--k)*(50% + 4px));top:calc(var(--b)*var(--t));transition:left .5s,top .5s}
+#baris button,#baris .kosong{width:100%;height:100%;min-height:0;display:flex;align-items:center;gap:7px;padding:3px 9px 0;border:2px solid var(--tinta);border-radius:10px;background:var(--putih);font-size:max(13px,calc(var(--u)*1.9));font-weight:600;text-align:start}
+#baris .kosong{border-style:dashed;border-color:#2b221955;background:none;color:#2b2219aa}
+#baris .top button{background:var(--kuning)}
+#baris b{width:1.3em;text-align:center;font-weight:800;flex:none}#baris span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#baris strong{font-weight:800;font-variant-numeric:tabular-nums}
+
+#bawah{margin-top:auto;display:grid;gap:8px}
+#coba{display:grid;grid-template-columns:1fr 96px auto;gap:8px;align-items:center}
+#coba input,#atur input[type=number],select{height:44px;width:100%;border:2px solid var(--tinta);border-radius:12px;background:var(--putih);padding:3px 10px 0;font-size:17px}
+nav{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+#palsu{margin:0;text-align:center;font-size:13px}
+[data-fase=siap] #coba,[data-fase=selesai] #coba,[data-fase=jeda] #coba{visibility:hidden}
+
+dialog{width:min(420px,calc(100vw - 24px));max-height:92vh;overflow:auto;border:3px solid var(--tinta);border-radius:20px;background:var(--kertas);color:var(--tinta);padding:18px;margin:auto auto 12px}
+dialog::backdrop{background:#2b221966}
+dialog form{display:grid;gap:12px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}legend{padding:0 0 6px}
+fieldset input{position:absolute;opacity:0}fieldset span{display:grid;place-items:center;height:44px;padding-top:4px;border:2px solid var(--tinta);border-radius:12px;background:var(--putih)}
+fieldset :checked+span{background:var(--biru);color:#fff}fieldset :focus-visible+span{outline:3px solid var(--biru);outline-offset:2px}
+.saklar{display:grid;grid-template-columns:1fr 96px;align-items:center;min-height:44px}.saklar input[type=checkbox]{justify-self:end;width:28px;height:28px;accent-color:var(--biru)}
+.tombol{display:flex;flex-wrap:wrap;gap:8px}.tombol .kuat{margin-inline-start:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

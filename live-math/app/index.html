@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis hitung cepat</title>
+<meta name="claude:search" content="Kuis hitung cepat untuk siaran live di HP. Soal tambah, kurang, kali, bagi, dan campuran muncul dengan timer, penonton menjawab lewat komentar, dan 10 pemain teratas tampil di papan skor. Versi latihan ini memakai penonton palsu. Tampilan kertas berpetak dengan wajah Ani dan Budi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F1E9D6">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<main id="layar" data-fase="siap">
+  <header><span id="label">Hitung cepat</span><span id="info">Jawab di komentar</span></header>
+
+  <section id="kartu" aria-live="polite">
+    <img id="ani" src="gambar/ani-n.webp" alt="Ani"><img id="budi" src="gambar/budi-n.webp" alt="Budi">
+    <div id="soal">Siap?</div>
+    <p id="ket">Ketik jawabannya di komentar</p>
+  </section>
+  <div id="bar"><i></i><b id="detik"></b></div>
+
+  <section id="papan">
+    <h2>10 besar</h2><span id="kabar" role="status"></span>
+    <ol id="baris"></ol>
+  </section>
+
+  <section id="bawah">
+    <form id="coba">
+      <label for="jawabku">Coba jawab sendiri</label>
+      <input id="jawabku" inputmode="numeric" autocomplete="off" enterkeyhint="send" placeholder="Angka"><button>Kirim</button>
+    </form>
+    <nav>
+      <button id="utama" class="kuat">Mulai simulasi</button>
+      <button id="lewati">Lewati</button>
+      <button id="buka">Atur</button>
+    </nav>
+    <p id="palsu">Simulasi: pemain di layar ini palsu</p>
+  </section>
+</main>
+
+<dialog id="atur" aria-labelledby="judulAtur">
+  <form method="dialog">
+    <h2 id="judulAtur">Pengaturan</h2>
+    <fieldset id="tingkat"><legend>Tingkat soal</legend>
+      <label><input type="radio" name="tingkat" value="mudah" id="t1"><span>Mudah</span></label>
+      <label><input type="radio" name="tingkat" value="sedang" id="t2"><span>Sedang</span></label>
+      <label><input type="radio" name="tingkat" value="sulit" id="t3"><span>Sulit</span></label>
+    </fieldset>
+    <label class="saklar" for="pakaiFollow"><span>Bonus follow +50</span><input type="checkbox" id="pakaiFollow"></label>
+    <label class="saklar" for="pakaiGift"><span>Bonus gift, maksimal +100</span><input type="checkbox" id="pakaiGift"></label>
+    <label class="saklar" for="suara"><span>Suara</span><input type="checkbox" id="suara"></label>
+    <label class="saklar" for="delay"><span>Delay siaran (detik)</span><input type="number" id="delay" min="0" max="15" step="0.5" inputmode="decimal"></label>
+    <label class="saklar" for="jumlah"><span>Penonton palsu</span><select id="jumlah"><option>10</option><option>40</option><option>200</option></select></label>
+    <div class="tombol"><button type="button" id="ulang">Reset skor</button><button type="button" id="akhiri">Akhiri live</button><button class="kuat">Selesai</button></div>
+  </form>
+</dialog>
+
+<dialog id="orang" aria-labelledby="namaOrang">
+  <form method="dialog">
+    <h2 id="namaOrang"></h2>
+    <div class="tombol"><button type="button" data-aksi="-50">−50</button><button type="button" data-aksi="50">+50</button><button type="button" data-aksi="sembunyi">Sembunyikan</button><button class="kuat">Tutup</button></div>
+  </form>
+</dialog>
+
+<script src="inti.js"></script>
+<script src="layar.js"></script>
+</body>
+</html>

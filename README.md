@@ -150,4 +150,4 @@ Lisensi: kode mesin turunan Lemo-Opuscar (MIT); font OFL (lisensi di `template/f
 
 ## `live-math/`: kuis hitung cepat di TikTok Live
 
-Masih rencana. Mulai dari [`live-math/PLAN.md`](live-math/PLAN.md); contoh layar di `live-math/rancangan/layar.png`.
+Game di satu HP, disiarkan lewat Mobile gaming TikTok. Tahap 1 (penonton palsu) selesai, sambungan TikTok belum. Rencana dan cara pakai: [`live-math/PLAN.md`](live-math/PLAN.md). Uji: `node live-math/uji/uji.js`.
