@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="id.kuislive.app" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- Terdaftar sebagai game dan suaranya boleh direkam aplikasi lain, supaya TikTok bisa mengambilnya langsung. -->
+  <application android:label="Kuis Live" android:icon="@mipmap/ikon" android:appCategory="game" android:isGame="true"
+    android:allowAudioPlaybackCapture="true" android:allowBackup="true" android:theme="@style/Layar" android:hardwareAccelerated="true">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|uiMode|keyboard|keyboardHidden|navigation">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+      <!-- kuislive://host/KODE dari halaman /pasang -->
+      <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="kuislive" android:host="host" /></intent-filter>
+    </activity>
+  </application>
+</manifest>

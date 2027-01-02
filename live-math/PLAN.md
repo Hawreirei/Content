@@ -97,6 +97,8 @@ Host, Ani, dan Budi bergantian tiap 10 detik di kanan bawah. Pose ganti tiap 2,5
 | File | Isi |
 |---|---|
 | `app/suara.js`, `app/musik.ogg` | Musik latar dan efek suara. Musiknya dibuat dari nada di `alat/lagu.js` lewat `node alat/buat-musik.cjs` |
+| `android/` | Aplikasi Android: menampilkan game dari situsnya, tetapi suaranya diputar aplikasi sendiri lewat jalur suara game supaya bisa direkam TikTok. Dibangun dengan `android/bangun.sh` setelah `alat/buat-musik.cjs`, hasilnya `app/kuis-live.apk`. Kunci tanda tangannya tidak ada di repo |
+| `app/pasang.html` | Halaman untuk mengunduh aplikasi dan memindahkan kode host ke dalamnya |
 | `app/inti.js` | Aturan: soal, waktu, skor, follow, gift, 10 besar, penonton palsu |
 | `app/layar.js`, `app/index.html`, `app/gaya.css` | Layar game dan tombol host |
 | `uji/uji.js` | Uji aturan: `node uji/uji.js` |

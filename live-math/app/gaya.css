@@ -95,3 +95,5 @@ fieldset :checked+span{background:var(--biru);color:#fff}fieldset :focus-visible
 #tutupLihat{position:absolute;right:3%;bottom:calc(6% + 44px);pointer-events:auto;color:var(--tinta)}
 .intip #bawah{visibility:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#versiAndroid{display:grid;place-items:center;min-height:44px;padding-top:3px;border:2px solid var(--tinta);border-radius:12px;background:var(--biru);color:#fff;text-decoration:none}
+#ukuran button{flex:none;padding-inline:12px}

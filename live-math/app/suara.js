@@ -50,10 +50,14 @@
   const JEDA = { benar: 70, mawar: 220, donat: 900, topi: 1800, follow: 260, juara: 1500 }; // ms minimal antara dua bunyi yang sama
   const REDAM = { donat: 1.5, topi: 3, akhir: 4, follow: .7, mawar: .6, campuran: .8 }; // musik dikecilkan selama sekian detik
 
+  const VARIAN = { benar: 9, detik: 3 }; // efek yang nadanya bergantung pada n
+  const HP = globalThis.HP; // ada di aplikasi Android: suaranya diputar aplikasi, lihat ../android
+
   class Suara {
     constructor() { this.efek = true; this.musik = 'sedang'; this.fase = ''; this.akhir = {}; this.n = 0; }
     // Browser hanya mengizinkan suara setelah layar diketuk.
     siapkan() {
+      if (HP) { if (!this.c) { this.c = HP; HP.mulai(); } return; }
       if (this.c) { if (this.c.state !== 'running') this.c.resume().catch(() => {}); return; }
       try { this.c = new AudioContext({ latencyHint: 'playback' }); } catch { return; }
       const c = this.c, batas = c.createDynamicsCompressor(); batas.threshold.value = -12; batas.ratio.value = 12; batas.attack.value = .003; batas.release.value = .15; const keluar = c.createGain(); keluar.gain.value = .85; batas.connect(keluar).connect(c.destination);
@@ -66,10 +70,14 @@
     }
     // Musik penuh saat soal berjalan, pelan saat jeda.
     suasana(fase) { if (fase !== this.fase) { this.fase = fase; this.atur(); } }
-    atur() { if (this.c) this.keMusik.gain.setTargetAtTime((KERAS[this.musik] ?? KERAS.sedang) * (this.fase === 'soal' ? 1 : .45), this.c.currentTime, .25); }
+    atur() {
+      if (!this.c) return; const n = (KERAS[this.musik] ?? KERAS.sedang) * (this.fase === 'soal' ? 1 : .45);
+      if (HP) { HP.jalur(this.jalur || 'game'); HP.musik(n); } else this.keMusik.gain.setTargetAtTime(n, this.c.currentTime, .25);
+    }
     main(nama, n = 0) {
-      if (!this.efek || !this.c || this.c.state !== 'running') return false;
+      if (!this.efek || !this.c || (!HP && this.c.state !== 'running')) return false;
       const kini = performance.now(); if (kini - (this.akhir[nama] ?? -1e9) < (JEDA[nama] || 0)) return false; this.akhir[nama] = kini;
+      if (HP) { HP.putar(nama + (VARIAN[nama] ? Math.min(n, VARIAN[nama]) : ''), REDAM[nama] || 0); return true; }
       const t = this.c.currentTime + .01;
       if (REDAM[nama] && t + REDAM[nama] > (this.redamSampai || 0)) {
         const g = this.redam.gain; this.redamSampai = t + REDAM[nama]; g.cancelScheduledValues(t); g.setTargetAtTime(.35, t, .04); g.setTargetAtTime(1, this.redamSampai, .3);
@@ -77,5 +85,5 @@
       EFEK[nama](this.c, this.keEfek, t, n); return true;
     }
   }
-  globalThis.Suara = Object.assign(Suara, { EFEK, KERAS, AWAL, LAMA, alat: { hz, nada, desis, marimba, lonceng, tepuk } });
+  globalThis.Suara = Object.assign(Suara, { EFEK, KERAS, AWAL, LAMA, VARIAN, alat: { hz, nada, desis, marimba, lonceng, tepuk } });
 }

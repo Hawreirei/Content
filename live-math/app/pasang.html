@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pasang Kuis Live</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="gambar/ikon-192.png">
+<link rel="stylesheet" href="gaya.css">
+<style>
+body{overflow:auto;background:#CFE9EE}main{max-width:440px;margin:0 auto;padding:28px 20px 40px;display:grid;gap:18px}
+h1{margin:0;font-size:30px;line-height:1.1}h2{margin:0 0 6px;font-size:19px}p{margin:0 0 12px}
+section{background:var(--kertas);border:3px solid var(--tinta);border-radius:20px;padding:18px}
+a.tekan{display:grid;place-items:center;min-height:50px;padding:4px 16px 0;border:2px solid var(--tinta);border-radius:12px;background:var(--biru);color:#fff;text-decoration:none;font-size:18px}
+#tanpa{color:#8f2c22}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pasang Kuis Live di Android</h1>
+  <section><h2>1. Pasang aplikasinya</h2><p>Unduh, lalu buka berkasnya. Kalau Android meminta, izinkan pemasangan dari browser ini.</p><a class="tekan" href="kuis-live.apk" download>Unduh aplikasi</a></section>
+  <section><h2>2. Buka dengan kode host Anda</h2><p>Tekan setelah aplikasinya terpasang. Kode host ikut dipindahkan, jadi cukup sekali saja.</p><a class="tekan" id="buka" href="#">Buka Kuis Live</a><p id="tanpa" hidden>Kode host tidak ada di browser ini. Buka dulu link host Anda di Chrome, lalu kembali ke halaman ini.</p></section>
+</main>
+<script>
+let kode = ''; try { kode = localStorage.getItem('live-math-kode') || ''; } catch {}
+const ada = /^[\w-]{1,64}$/.test(kode), b = document.getElementById('buka');
+b.hidden = !ada; document.getElementById('tanpa').hidden = ada;
+if (ada) b.href = `intent://host/${kode}#Intent;scheme=kuislive;package=id.kuislive.app;end`;
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id), { Kuis, Simulasi } = Inti;
 let KUNCI = 'live-math-latihan-v1', mode = 'latihan', status = '', sambungan = null, lanjutkan = false, tampilSampai = 0;
-const k = new Kuis(), opsi = { suara: true, musik: 'sedang', jumlah: 40 };
+const k = new Kuis(), opsi = { suara: true, musik: 'sedang', jalur: 'game', jumlah: 40 };
 let sim, antre = [], nomor = -1, ronde = null, kabarAkhir = 0, tickLalu = 0, hasilLalu = null, wajahSampai = 0, dipilih = null, wake = null;
 
 // ---------- simpan di HP ini
@@ -28,7 +28,7 @@ addEventListener('resize', ukur); document.addEventListener('fullscreenchange', 
 
 // ---------- suara
 const suara = new Suara(); let urutBenar = 0, pertama = null;
-const aturSuara = () => { suara.efek = opsi.suara; suara.musik = opsi.musik; suara.atur(); };
+const aturSuara = () => { suara.efek = opsi.suara; suara.musik = opsi.musik; suara.jalur = opsi.jalur; suara.atur(); };
 const bunyiSoal = () => { urutBenar = 0; suara.main(k.soal?.campuran ? 'campuran' : 'soal'); };
 // Juara baru dibunyikan hanya kalau posisi pertama direbut orang lain.
 function cekJuara() { const j = k.papan(1)[0]?.id ?? null; if (j && pertama && j !== pertama) suara.main('juara'); pertama = j; }
@@ -177,7 +177,7 @@ $('pakaiUkuran').onclick = () => { k.atur.delay = k.perkiraanDelay() ?? k.atur.d
 cariServer();
 
 // ---------- tombol
-const layarPenuh = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); };
+const layarPenuh = () => { if (!globalThis.HP && !document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); };
 // Di HP, ketukan mana pun mengembalikan layar penuh, misalnya setelah pindah ke TikTok lalu kembali.
 document.addEventListener('click', e => { if (matchMedia('(pointer: coarse)').matches && !e.target.closest('#pasang')) layarPenuh(); });
 let undangan = null;
@@ -214,7 +214,7 @@ function isiAtur() {
   document.querySelector(`[name=tingkat][value=${k.atur.tingkat}]`).checked = true;
   for (const i of ['pakaiFollow', 'pakaiGift']) $(i).checked = k.atur[i];
   const p = k.perkiraanDelay(); $('ukuran').hidden = p === null || p === k.atur.delay; $('ukuran').firstChild.textContent = `Terukur dari jawaban penonton: sekitar ${String(p).replace('.', ',')} detik`;
-  $('latihan').checked = mode === 'latihan'; $('suara').checked = opsi.suara; $('musik').value = opsi.musik; $('delay').value = k.atur.delay; $('jumlah').value = opsi.jumlah; $('ulang').textContent = 'Reset skor'; $('akhiri').textContent = 'Akhiri live';
+  $('latihan').checked = mode === 'latihan'; $('suara').checked = opsi.suara; $('musik').value = opsi.musik; $('jalur').value = opsi.jalur; $('barisJalur').hidden = !globalThis.HP; $('versiAndroid').hidden = !!globalThis.HP || !/Android/.test(navigator.userAgent); $('delay').value = k.atur.delay; $('jumlah').value = opsi.jumlah; $('ulang').textContent = 'Reset skor'; $('akhiri').textContent = 'Akhiri live';
 }
 $('buka').onclick = () => { isiAtur(); $('atur').showModal(); };
 $('atur').onchange = e => {
@@ -222,6 +222,7 @@ $('atur').onchange = e => {
   if (t.name === 'tingkat') k.atur.tingkat = t.value;
   if (t.id === 'pakaiFollow' || t.id === 'pakaiGift') { k.atur[t.id] = t.checked; gambar(); }
   if (t.id === 'suara') { opsi.suara = t.checked; aturSuara(); }
+  if (t.id === 'jalur') { opsi.jalur = t.value; aturSuara(); }
   if (t.id === 'musik') { opsi.musik = t.value; aturSuara(); }
   if (t.id === 'delay') { const n = Math.min(15, Math.max(0, parseFloat(t.value))); k.atur.delay = Number.isFinite(n) ? n : 3; t.value = k.atur.delay; }
   if (t.id === 'jumlah') { opsi.jumlah = +t.value; sim = new Simulasi(opsi.jumlah); antre = []; }
