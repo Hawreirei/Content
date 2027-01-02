@@ -59,6 +59,21 @@ Satu putaran soal biasa jadi sekitar 16 detik, campuran 26 detik: kira-kira 3 sa
 
 Batasnya: delay tiap penonton berbeda dan tidak bisa diukur satu per satu. Yang internetnya lebih lambat tetap sedikit rugi di bonus cepat. Karena itu separuh poin diberikan untuk benar saja.
 
+### Zona aman layar
+
+Diukur dari layar live TikTok di HP Android (923 × 2000):
+
+| Bagian tinggi layar | Isi TikTok | Isi game |
+|---|---|---|
+| 0–13% | Nama akun, Follow, Daily Ranking, Gallery | Kosong |
+| 13,5–62% | Bebas | Soal, timer, 10 besar |
+| 65–100% | Komentar, kolom ketik, tombol gift | Kosong untuk penonton, tombol host |
+
+- Angkanya ada di `ZONA`, `app/layar.js`. Tombol **Pratinjau** menampilkan area yang tertutup.
+- Jangan pasang stiker teks TikTok di atas game: stiker bisa menutupi soal.
+- Saat live (tahap 2), tombol host disembunyikan sendiri dan muncul kalau bagian bawah layar diketuk.
+- Di HP yang bentuk layarnya berbeda, TikTok mungkin memotong tepi siaran. Soal ditaruh di tengah supaya tetap aman; ini dicek saat uji live.
+
 ## 4. Yang perlu disiapkan
 
 - [x] Akses LIVE dengan mode **Mobile gaming** (sudah muncul di akun Anda).

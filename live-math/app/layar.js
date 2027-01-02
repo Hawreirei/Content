@@ -8,6 +8,21 @@ const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify({ kuis: 
 try { const d = JSON.parse(localStorage.getItem(KUNCI)); if (d) { Object.assign(opsi, d.opsi); k.muat(d.kuis); } } catch {}
 sim = new Simulasi(opsi.jumlah);
 
+// ---------- zona aman
+// Diukur dari layar live TikTok (923 x 2000): bar atas habis di 12,8%, komentar mulai sekitar 65%.
+const ZONA = { atas: .135, bawah: .62, tutupAtas: .128, tutupBawah: .65 };
+function ukur() {
+  if (document.activeElement === $('jawabku') && ukur.sudah) return; // keyboard terbuka, jangan geser layar
+  ukur.sudah = true;
+  const t = innerHeight, hp = innerWidth < 600 && t > innerWidth && screen.height > screen.width, H = hp ? Math.max(screen.height, t) : t;
+  // Tanpa layar penuh, bar browser mendorong isi ke bawah. Posisi dihitung terhadap layar HP, bukan jendela.
+  const geser = Math.max(0, H - t - (H - t > H * .07 ? H * .05 : 0)), s = $('layar').style, px = n => Math.round(n) + 'px';
+  const atas = Math.max(8, H * ZONA.atas - geser), bawah = H * ZONA.bawah - geser;
+  s.setProperty('--atas', px(atas)); s.setProperty('--u', Math.min((bawah - atas) / 56, $('layar').clientWidth * .0195) + 'px');
+  s.setProperty('--tAtas', px(Math.max(0, H * ZONA.tutupAtas - geser))); s.setProperty('--tBawah', px(H * ZONA.tutupBawah - geser));
+}
+addEventListener('resize', ukur); document.addEventListener('fullscreenchange', ukur); ukur();
+
 // ---------- suara
 function bunyi(f, lama = .12, mulai = 0, jenis = 'triangle', keras = .16) {
   if (!opsi.suara || !ac) return;
@@ -64,10 +79,17 @@ function papan() {
 
 // ---------- kejadian: satu pintu masuk untuk simulasi, dan nanti untuk TikTok
 function masuk(e) {
-  if (e.jenis === 'komentar') k.komentar(e.id, e.nama, e.teks, e.t);
+  if (e.jenis === 'komentar') { k.komentar(e.id, e.nama, e.teks, e.t); obrol(e.nama, e.teks); }
   if (e.jenis === 'follow' && k.follow(e.id, e.nama)) { kabar(`${k.pemain.get(String(e.id)).nama} follow, +50`); papan(); }
   if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode); if (n) { kabar(`${k.pemain.get(String(e.id)).nama} gift, +${n}`); papan(); } }
 }
+
+function obrol(nama, teks) {
+  const li = document.createElement('li'), b = document.createElement('b'); b.textContent = nama; li.append(b, teks);
+  $('obrolan').append(li); while ($('obrolan').children.length > 8) $('obrolan').firstChild.remove();
+}
+function intip(ya) { $('tiktok').hidden = !ya; $('layar').classList.toggle('intip', ya); }
+$('lihat').onclick = () => { ukur(); intip(true); }; $('tutupLihat').onclick = () => intip(false);
 
 function putar() {
   const kini = Date.now();

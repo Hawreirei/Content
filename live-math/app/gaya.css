@@ -5,25 +5,25 @@ html,body{height:100%}
 body{margin:0;color-scheme:light;color:var(--tinta);font:600 16px/1.3 "League Spartan","Trebuchet MS",sans-serif;overflow:hidden;
   background:var(--kertas) linear-gradient(#2b221911 1px,transparent 1px) 0 0/24px 24px;
   background-image:linear-gradient(#2b221911 1px,transparent 1px),linear-gradient(90deg,#2b221911 1px,transparent 1px)}
-/* Susunan: atas dikosongkan untuk bar TikTok, sepertiga bawah untuk komentar penonton. */
-#layar{--u:min(1vh,1.9vw);height:100%;max-width:62vh;margin:auto;padding:calc(var(--u)*9) 16px 8px;display:flex;flex-direction:column}
+/* Zona aman TikTok: 13,5% sampai 62% tinggi layar HP. --atas dan --u dihitung di layar.js (ukur). */
+#layar{--u:7px;--atas:13.5vh;position:relative;height:100%;max-width:62vh;margin:auto;padding:var(--atas) 4.5% 8px;display:flex;flex-direction:column}
 button,input,select{font:inherit;color:inherit}
 button{min-height:44px;padding:6px 14px 2px;border:2px solid var(--tinta);border-radius:12px;background:var(--putih);font-weight:700;cursor:pointer;touch-action:manipulation}
 button:active{transform:translateY(1px)}button:disabled{opacity:.4}
 .kuat{background:var(--tinta);color:var(--putih)}
 :focus-visible{outline:3px solid var(--biru);outline-offset:2px}
 
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:max(13px,calc(var(--u)*1.9));position:relative;z-index:2}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:max(13px,calc(var(--u)*1.9));position:relative;z-index:2;height:calc(var(--u)*4.2);flex:none}
 #label{background:var(--biru);color:#fff;padding:.5em .9em .3em;border-radius:99px;font-weight:700;white-space:nowrap}
 #info{text-align:end}
-#kartu{position:relative;margin-top:calc(var(--u)*7.4);height:calc(var(--u)*18);flex:none;background:var(--putih);border:3px solid var(--tinta);border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 10px}
-#kartu img{position:absolute;bottom:calc(100% - var(--u)*1.1);height:calc(var(--u)*8.6);z-index:-1}
-#ani{left:9%}#budi{right:9%}
+#kartu{position:relative;margin-top:calc(var(--u)*5.8);height:calc(var(--u)*16);flex:none;background:var(--putih);border:3px solid var(--tinta);border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 10px}
+#kartu img{position:absolute;bottom:calc(100% - var(--u)*1.1);height:calc(var(--u)*7.8);z-index:-1}
+#ani{left:12%}#budi{right:12%}
 #soal{font-size:calc(var(--u)*9.4*var(--kecil,1));font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;padding-top:.12em;font-variant-numeric:tabular-nums}
 #ket{margin:.35em 0 0;font-size:max(14px,calc(var(--u)*2.1))}
 [data-fase=buka] #kartu{background:var(--kuning)}
 [data-fase=hitung] #soal{opacity:.45}
-#bar{position:relative;height:calc(var(--u)*3);flex:none;margin:calc(var(--u)*1.1) 0;border:3px solid var(--tinta);border-radius:99px;background:var(--putih);overflow:hidden}
+#bar{position:relative;height:calc(var(--u)*3);flex:none;margin:calc(var(--u)*1) 0;border:3px solid var(--tinta);border-radius:99px;background:var(--putih);overflow:hidden}
 #bar i{display:block;height:100%;width:0;background:#EE9287}
 [data-fase=hitung] #bar i{background:#93BEE0}[data-fase=buka] #bar i{background:var(--kuning)}
 #detik{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--u)*1.9);line-height:1;padding-top:.15em;color:var(--tinta)}
@@ -31,7 +31,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:10px;fo
 #papan{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 12px;flex:none}
 h2{margin:0;font-size:max(17px,calc(var(--u)*2.5));font-weight:800;line-height:1.2}
 #kabar{text-align:end;font-size:max(13px,calc(var(--u)*1.8));color:#8f2c22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#baris{--t:calc(var(--u)*4.5);grid-column:1/-1;position:relative;height:calc(var(--t)*5);margin:2px 0 0;padding:0;list-style:none}
+#baris{--t:calc(var(--u)*4.35);grid-column:1/-1;position:relative;height:calc(var(--t)*5);margin:2px 0 0;padding:0;list-style:none}
 #baris li{position:absolute;width:calc(50% - 4px);height:calc(var(--t) - 5px);left:calc(var(--k)*(50% + 4px));top:calc(var(--b)*var(--t));transition:left .5s,top .5s}
 #baris button,#baris .kosong{width:100%;height:100%;min-height:0;display:flex;align-items:center;gap:7px;padding:3px 9px 0;border:2px solid var(--tinta);border-radius:10px;background:var(--putih);font-size:max(13px,calc(var(--u)*1.9));font-weight:600;text-align:start}
 #baris .kosong{border-style:dashed;border-color:#2b221955;background:none;color:#2b2219aa}
@@ -41,7 +41,7 @@ h2{margin:0;font-size:max(17px,calc(var(--u)*2.5));font-weight:800;line-height:1
 #bawah{margin-top:auto;display:grid;gap:8px}
 #coba{display:grid;grid-template-columns:1fr 96px auto;gap:8px;align-items:center}
 #coba input,#atur input[type=number],select{height:44px;width:100%;border:2px solid var(--tinta);border-radius:12px;background:var(--putih);padding:3px 10px 0;font-size:17px}
-nav{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+nav{display:grid;grid-template-columns:1fr auto auto auto;gap:6px}nav button{padding-inline:10px;white-space:nowrap}
 #palsu{margin:0;text-align:center;font-size:13px}
 [data-fase=siap] #coba,[data-fase=selesai] #coba,[data-fase=jeda] #coba{visibility:hidden}
 
@@ -53,4 +53,14 @@ fieldset input{position:absolute;opacity:0}fieldset span{display:grid;place-item
 fieldset :checked+span{background:var(--biru);color:#fff}fieldset :focus-visible+span{outline:3px solid var(--biru);outline-offset:2px}
 .saklar{display:grid;grid-template-columns:1fr 96px;align-items:center;min-height:44px}.saklar input[type=checkbox]{justify-self:end;width:28px;height:28px;accent-color:var(--biru)}
 .tombol{display:flex;flex-wrap:wrap;gap:8px}.tombol .kuat{margin-inline-start:auto}
+/* Pratinjau: tiruan tampilan TikTok di HP penonton */
+#tiktok{position:absolute;inset:0;z-index:5;pointer-events:none;font-size:13px;color:#fff;overflow:hidden}
+.bahaya{position:absolute;left:0;right:0;padding:0 3%;background:repeating-linear-gradient(135deg,#c8463a66 0 10px,#2b2219a6 10px 20px)}
+.bahaya span{background:#2b2219cc;border-radius:99px;padding:6px 12px 3px;white-space:nowrap}
+.atas{top:0;height:var(--tAtas);display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding-bottom:3px;overflow:hidden}.atas div{display:flex;justify-content:space-between}
+.bawah{top:var(--tBawah);bottom:0}.bawah>div{position:absolute;bottom:6%;left:3%;right:3%;display:grid}
+#obrolan{list-style:none;margin:0;padding:0;position:absolute;bottom:calc(6% + 40px);left:3%;right:25%;top:4px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+#obrolan li{flex:none}#obrolan b{display:block;opacity:.75;font-weight:500}
+#tutupLihat{position:absolute;right:3%;bottom:calc(6% + 44px);pointer-events:auto;color:var(--tinta)}
+.intip #bawah{visibility:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
