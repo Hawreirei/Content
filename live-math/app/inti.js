@@ -7,7 +7,7 @@
     poinBenar: 50, poinCepat: 50,
     poinFollow: 500,
     // Tingkat gift menurut total koin. Gift lain masuk tingkat sesuai harganya. Tiap tingkat sekali per orang per live.
-    tingkatGift: [{ nama: 'Mawar', koin: 1, poin: 50 }, { nama: 'Donat', koin: 30, poin: 500 }, { nama: 'Topi', koin: 99, poin: 5000 }],
+    tingkatGift: [{ nama: 'Mawar', koin: 1, poin: 50 }, { nama: 'Donat', koin: 30, poin: 1500 }, { nama: 'Topi', koin: 99, poin: 5000 }],
     pakaiFollow: true, pakaiGift: true,
   };
   const BATAS = { mudah: { jumlah: 10, kali: 5 }, sedang: { jumlah: 50, kali: 10 }, sulit: { jumlah: 150, kali: 15 } };
