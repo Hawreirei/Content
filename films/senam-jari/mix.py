@@ -39,6 +39,18 @@ def jari(t, n, akor, kanan, naik, g=1.):                                       #
     c = AK[akor]; c = [x - 12 * (c[0] >= 5) for x in c]; nada = (c + [c[0] + 12, c[1] + 12])[:n]; dasar, p = (77 + naik, .55) if kanan else (65 + naik, -.55)
     put("fx", t, kayu(1150 if kanan else 800), .22 * g, p)
     for k, x in enumerate(nada): put("fx", t + k * .0625, marimba(dasar + x), .24 * g, p, .15); put("fx", t + k * .0625, bell(dasar + x, .6), .07 * g, p, .3)
+def nada_jari(akor, k): c = AK[akor]; return c[k % 3] - 12 * (c[0] >= 5) + 12 * (k // 3)
+for q in J["TUTOR"]:                                                      # cara hitung: iringan tipis, tiap lencana satu nada naik
+    t = q["t"]; put("fx", t - .12, whoosh(.4), .3); put("fx", t, paper(.14), .3)
+    for b in range(4): bar(t + 2 * b, (0, 3, 1, 0)[b], 0, 0, .95, .4)
+    for w, x, s in ((q["kiri"], q["x"], 0), (q["kanan"], q["y"], 1)): jari(w, x, 0, s, 0)
+    for k in range(q["x"] + q["y"]): m = 65 + nada_jari(3, k); p = -.5 if k < q["x"] else .5; put("fx", q["hb"] + k * q["db"], marimba(m), .3, p, .15); put("fx", q["hb"] + k * q["db"], pop(620 + 50 * k), .12, p)
+    L = 5 - q["x"]
+    for k in range(L + 5 - q["y"]): m = 65 + nada_jari(1, k if k < L else k - L); p = -.5 if k < L else .5; put("fx", q["hl"] + k * q["dl"], marimba(m), .3, p, .15); put("fx", q["hl"] + k * q["dl"], kayu(700), .1, p)
+    for w, ak, p in ((q["pul"], 3, -.25), (q["sat"], 1, .25)): put("fx", w, paper(.12), .3, p); [put("fx", w, bell(77 + nada_jari(ak, k), 1.), .07, p, .35) for k in range(3)]
+    put("fx", q["buka"], pop(760), .2); [put("fx", q["buka"] + k * .0625, bell(77 + m, 1.4), .1, (k - 1.5) * .25, .45) for k, m in enumerate((0, 4, 7, 12))]
+Y = J["TANYA"]["t"]; put("fx", Y - .12, whoosh(.4), .32); put("fx", Y, pop(520), .2); put("fx", Y + .25, pop(820), .2)         # "Sudah bisa?": dua nada bertanya
+put("mus", Y, kick(), .5); put("mus", Y + .5, kick(), .5); [put("mus", Y + d, marimba(m), .3, rev=.3) for d, m in ((0, 65), (.25, 72), (.5, 70), (.75, 74))]; [put("mus", Y + k * .25, hat(.04), .05, .3) for k in range(4)]; [put("mus", Y + .5 * k, petik(48 + 2 * k), .28) for k in range(2)]
 for v in J["INTRO"]:                                                      # iringan: satu birama per 2 dtk sepanjang babak
     r = v["r"]; qs = [q for q in J["Q"] if q["r"] == r]; n = DASAR[r]; t0 = v["habis"]; N = round((qs[-1]["habis"] - t0) / 2)
     for b in range(N): bar(t0 + 2 * b, 0 if b == N - 1 else b % 4, n, LAPIS[r], KUAT[r], .55)

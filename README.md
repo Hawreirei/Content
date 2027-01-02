@@ -137,9 +137,9 @@ Gaya rumah dilihat dari dalam lorong: 25 soal hitung cepat, pintu kiri (Budi) at
 
 Perkalian 6–9 pakai jari, 11 soal dalam 3 babak: ikuti, duluan, sendiri. Sambungan latihan dari `films/trik-jari` yang menjelaskan caranya. Soal dan jadwal di `soal.js`; lihat `README.md` di foldernya.
 
-## `films/senam-jari/` — video motorik "Senam Jari!" (58 detik, loop, tanpa narasi)
+## `films/senam-jari/` — video motorik "Senam Jari!" (65 detik, loop, tanpa narasi)
 
-Atas perkalian, bawah tangannya; penonton menirukan. 35 gerakan dalam 5 babak, dari 2 detik sampai setengah detik per gerakan. Lihat `README.md` di foldernya.
+Cara hitung 1×, pemanasan 1×, lalu atas perkalian, bawah tangannya; penonton menirukan. 30 gerakan dalam 5 babak, dari 2 detik sampai setengah detik per gerakan. Lihat `README.md` di foldernya.
 
 ## `films/kapan-terakhir/` — film pesan 43,5 detik + pengenalan akun (kinetik, loop)
 
