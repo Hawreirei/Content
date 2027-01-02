@@ -42,9 +42,9 @@ uji('follow sekali selamanya, juga setelah reset', () => {
 });
 uji('gift tiga tingkat, tiap tingkat sekali per orang, pesan kembar tidak dihitung dua kali', () => {
   const k = baru(); const G = (i, c, kode) => k.gift(i, i, c, kode);
-  assert.equal(G('a', 1, 'x'), 100); assert.equal(G('a', 1, 'x'), 0, 'kembar'); assert.equal(G('a', 29, 'y'), 0, 'tingkat sama'); assert.equal(G('a', 30, 'z'), 500); assert.equal(G('a', 98, 'q'), 0); assert.equal(G('a', 99, 'r'), 1000); assert.equal(G('a', 29999, 's'), 0);
-  assert.equal(k.papan()[0].poin, 1600); assert.equal(G('b', 5000, 't'), 1000); assert.equal(G('c', 0, 'u'), 0);
-  const lama = baru(), d = JSON.parse(JSON.stringify(k.simpan())); d.pemain.forEach(p => delete p.dapatGift); assert(lama.muat(d)); assert.equal(lama.gift('b', 'b', 1, 'v'), 100, 'simpanan versi lama tetap jalan');
+  assert.equal(G('a', 1, 'x'), 50); assert.equal(G('a', 1, 'x'), 0, 'kembar'); assert.equal(G('a', 29, 'y'), 0, 'tingkat sama'); assert.equal(G('a', 30, 'z'), 500); assert.equal(G('a', 98, 'q'), 0); assert.equal(G('a', 99, 'r'), 5000); assert.equal(G('a', 29999, 's'), 0);
+  assert.equal(k.papan()[0].poin, 5550); assert.equal(G('b', 5000, 't'), 5000); assert.equal(G('c', 0, 'u'), 0);
+  const lama = baru(), d = JSON.parse(JSON.stringify(k.simpan())); d.pemain.forEach(p => delete p.dapatGift); assert(lama.muat(d)); assert.equal(lama.gift('b', 'b', 1, 'v'), 50, 'simpanan versi lama tetap jalan');
   const ulang = baru(); ulang.muat(JSON.parse(JSON.stringify(k.simpan()))); assert.equal(ulang.gift('b', 'b', 99, 'w'), 0, 'tetap sekali setelah dimuat ulang');
 });
 uji('poin sama: yang lebih banyak benar di atas, lalu yang lebih dulu', () => {
@@ -70,7 +70,7 @@ uji('200 penonton palsu, 30 menit: skor sama dengan hitungan terpisah', () => {
         if (parseInt(e.teks) === s.jawab) { benar++; if (!(r.hasil === 'benar' && r.nomor === s.nomor)) hilang++; }
       }
       if (e.jenis === 'follow') { k.follow(id, e.o.nama); if (!fl.has(id)) { fl.add(id); add(id, 500); } }
-      if (e.jenis === 'gift') { k.gift(id, e.o.nama, e.koin, e.kode); const g = gf.get(id) || {}, t = e.koin >= 99 ? 1000 : e.koin >= 30 ? 500 : 100; if (!g[t]) add(id, t); g[t] = 1; gf.set(id, g); } }
+      if (e.jenis === 'gift') { k.gift(id, e.o.nama, e.koin, e.kode); const g = gf.get(id) || {}, t = e.koin >= 99 ? 5000 : e.koin >= 30 ? 500 : 50; if (!g[t]) add(id, t); g[t] = 1; gf.set(id, g); } }
     k.detak(); T += 50;
   }
   for (const p of k.pemain.values()) assert.equal(p.poin, cek.get(p.id) || 0, p.id);

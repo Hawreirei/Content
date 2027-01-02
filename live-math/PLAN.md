@@ -28,7 +28,7 @@ Halaman game tersambung langsung ke Euler Stream. Server kecil di Cloudflare men
 | Kesempatan | Satu kali per orang per soal |
 | Jawaban salah | 0 poin, tidak dikurangi |
 | Follow | +500, satu kali per akun selamanya (unfollow lalu follow lagi tidak dihitung) |
-| Gift | Tiga tingkat menurut total koin: **Mawar** (1–29 koin) +100, **Donat** (30–98) +500, **Topi** (99 ke atas) +1.000. Tiap tingkat dihitung sekali per orang per live, jadi paling banyak +1.600 |
+| Gift | Tiga tingkat menurut total koin: **Mawar** (1–29 koin) +50, **Donat** (30–98) +500, **Topi** (99 ke atas) +5.000. Tiap tingkat dihitung sekali per orang per live, jadi paling banyak +5.550 |
 | Poin sama | Yang jawaban benarnya lebih banyak di atas, lalu yang lebih dulu mencapai poin itu |
 | Leaderboard | Mulai dari nol tiap live, riwayat tetap disimpan |
 
