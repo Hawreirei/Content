@@ -1,0 +1,5 @@
+// node cek.cjs: tiap soal punya tepat satu jawaban benar, jari tidak kembar dalam satu soal, soal tidak berulang, durasi cocok.
+const { Q, SELESAI } = require('./soal.js'), fs = require('fs'); let bad = 0;
+for (const q of Q) { const ok = q.o.filter(v => v[1] === q.a * q.c).length === 1 && new Set(q.o.map(v => v[0])).size === q.o.length && new Set(q.o.map(v => v[1])).size === q.o.length; bad += !ok; console.log(ok ? 'ok' : 'SALAH', `${q.a}×${q.c}=${q.hasil}`, q.o.map((v, i) => (i === q.benar ? '*' : '') + (v[2] || '') + v[0] + 'j:' + v[1]).join('  ')); }
+const pos = [0, 1, 2].map(k => Q.filter(q => q.benar === k).length); console.log('posisi jawaban', pos, 'jari jawaban', Q.map(q => q.o[q.benar][0]).join(''));
+const d = +fs.readFileSync(__dirname + '/film.js', 'utf8').match(/DUR = ([\d.]+)/)[1]; if (Q.length !== 25 || new Set(Q.map(q => [q.a, q.c].sort() + '')).size !== 25 || d !== SELESAI) bad++; console.log('durasi', d, SELESAI, bad ? 'ADA MASALAH' : 'beres'); process.exit(bad ? 1 : 0);
