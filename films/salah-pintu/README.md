@@ -1,6 +1,6 @@
 # Jangan Salah Pintu!
 
-Film tantangan gaya Hawreirei, 52 dtk, 9:16, 24 fps, berputar mulus. 20 soal dalam 5 babak (tambah, kurang, kali, bagi, pangkat); penonton menggerakkan kepala ke pintu kiri (Budi) atau kanan (Ani). Host memberi soal dan meminta skor di komentar.
+Film tantangan gaya Hawreirei, 52 dtk, 9:16, 24 fps, berputar mulus. 20 soal dalam 5 babak (tambah, kurang, kali, bagi, lalu campur semua termasuk pangkat); penonton menggerakkan kepala ke pintu kiri (Budi) atau kanan (Ani). Host memberi soal dan meminta skor di komentar.
 
 Mekanik "hindari dengan kepalamu" terinspirasi reel @mochiarrows; tokoh, dunia, judul, gambar, dan musik semuanya milik Hawreirei.
 

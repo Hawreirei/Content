@@ -101,7 +101,7 @@ function lorong() { const z0 = CAM.z + NEAR, z1 = CAM.z + FAR, cuts = [z0, ...PO
       for (let j = Math.floor(Math.min(b, CAM.z + 44) / 4); j * 4 > a - 4; j--) { const z = j * 4 + 2, jd = (j + (s > 0 ? 1 : 0)) % 2 === 0, h = jd ? 1.0 : .8; if (z - h < a || z + h > b) continue; const d = z - CAM.z, lw = clamp(26 / d, 1, 9);
         const fr = bidang([s, 1.35, z - h], [s, 2.95, z - h], [s, 2.95, z + h], [s, 1.35, z + h], jd ? S.langit : C.cream); g.lineJoin = 'round'; g.lineWidth = lw; g.strokeStyle = C.ink; jalur(fr, j + 3, 1); g.stroke();
         if (jd) { ln(P(s, 2.15, z - h), P(s, 2.15, z + h), 0, 1); g.strokeStyle = C.ink; g.lineWidth = lw * .7; for (const [p, q] of [[P(s, 2.15, z - h), P(s, 2.15, z + h)], [P(s, 1.35, z), P(s, 2.95, z)]]) { g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); } }
-        else simbol(OPS[r], s, 2.15, z, .62, [C.red, C.blue, C.green][((j % 3) + 3) % 3]); }
+        else simbol(OPS[r === 4 ? ((j % 5) + 5) % 5 : r], s, 2.15, z, .62, [C.red, C.blue, C.green][((j % 3) + 3) % 3]); }
       bidang([s, 0, a], [s, .22, a], [s, .22, b], [s, 0, b], '#D9B158'); g.strokeStyle = C.ink;
       for (const [y, lw] of [[.22, 3], [0, 4], [WH, 6]]) { const p = P(s, y, a), q = P(s, y, b); g.lineWidth = lw; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
       for (let j = Math.ceil(a / .25); j * .25 < Math.min(b, CAM.z + 11); j++) { const p = P(s, .22, j * .25), q = P(s, j % 4 ? .13 : .04, j * .25); g.lineWidth = 2; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); } } } }
@@ -165,7 +165,7 @@ function host(t) { const tq = twos(t), atas = [128, 448, 300], di = z => { const
   else { p = atas; if (!q || t < q.t0) { pose = q ? 'ide' : 'sorak'; t0 = q ? q.t0 - 1 : T.akhir; } else if (t >= q.buka) { pose = ['jempol', 'tepuk', 'sorak'][q.n % 3]; t0 = q.buka; } else { pose = 'pikir'; t0 = q.t0; } }
   const [f, badan] = HOST[pose], u = tq - t0, pop = t0 < 0 ? 1 : 1 + .12 * Math.exp(-Math.max(0, u) * 9) * Math.cos(Math.max(0, u) * 26);
   if (p !== atas && (a === 0 || b >= 1)) bayang(p[0], p[1], p[2] * .2); stiker(IMG[f], p[0], p[1], p[2], { badan, rot, sx: pop, sy: pop * (1 + .012 * Math.sin(t * Math.PI * 2)) }); }
-const CAPS = [...SOAL.map((b, r) => [G[r * 4].tampil + .15, G[r * 4].pass - .1, b.cap])];
+const CAPS = [...SOAL.map((b, r) => [G.find(q => q.r === r).tampil + .15, G.find(q => q.r === r).pass - .1, b.cap])];
 function caption(t) { const c = CAPS.find(([a, b]) => t >= a && t < b); if (c) { const [a, b, s] = c, u = out(ramp(t, a, a + .14)), v = ramp(b - t, 0, .1); g.save(); g.globalAlpha = Math.min(u, v); g.font = '56px Fell'; const wOf = q => g.measureText(q).width;
     let L = [s]; if (wOf(s) > 816) { const ws = s.split(' '), lebar = L => Math.max(...L.map(wOf)); L = ws.slice(1).map((_, i) => [ws.slice(0, i + 1).join(' '), ws.slice(i + 1).join(' ')]).sort((p, q) => lebar(p) - lebar(q))[0]; }
     const w = Math.max(...L.map(wOf)) + 84, h = L.length * 72 + 40, x = W / 2 - w / 2, y = 1480 - h + (1 - u) * 18; g.shadowColor = 'rgba(30,20,10,.38)'; g.shadowBlur = 12; g.shadowOffsetX = 5; g.shadowOffsetY = 8; g.fillStyle = C.cap; g.fillRect(x, y, w, h); g.shadowColor = 'transparent'; g.strokeStyle = C.ink; g.lineWidth = 4; g.strokeRect(x + 2, y + 2, w - 4, h - 4); L.forEach((q, i) => teks(q, W / 2, y + 74 + i * 72, 56, C.ink, { font: 'Fell' })); g.restore(); }
