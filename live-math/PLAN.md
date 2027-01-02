@@ -81,8 +81,9 @@ Diukur dari layar live TikTok di HP Android (923 × 2000):
 - [x] Akses LIVE dengan mode **Mobile gaming** (sudah muncul di akun Anda).
 - [x] HP Android.
 - [x] Akun Euler Stream (eulerstream.com) dan API key-nya. Paket Community gratis tanpa kartu kredit: 1.500 permintaan per hari dan 25 sambungan sekaligus. Satu live memakai satu sambungan.
-- [ ] API key dipasang di Cloudflare: Worker `live-math` → Settings → Variables and Secrets → Add → tipe **Secret**, nama `EULER_API_KEY` → Deploy.
+- [x] API key dipasang di Cloudflare: Worker `live-math` → Settings → Variables and Secrets → Add → tipe **Secret**, nama `EULER_API_KEY` → Deploy.
 - [ ] Link host dibuka sekali di Chrome HP. Kodenya tersimpan di HP dan hilang dari alamat. Jangan bagikan link itu.
+- [ ] Aplikasi dipasang: setelah link host dibuka di Chrome, **Atur → Pasang sebagai aplikasi di HP** (atau menu ⋮ Chrome → Instal aplikasi). Terbuka layar penuh tanpa bar Chrome.
 - [ ] Charger dan Wi-Fi stabil selama live.
 - [ ] HP lain dengan akun berbeda, hanya untuk uji coba dan mengukur delay.
 
@@ -108,9 +109,9 @@ Diukur dari layar live TikTok di HP Android (923 × 2000):
 ## 7. Cara pakai tiap live (mulai tahap 3)
 
 1. Isi baterai atau pasang charger. Nyalakan **Jangan Ganggu**, karena notifikasi ikut tersiar.
-2. Buka link game di Chrome. Pastikan **Mode latihan** di **Atur** mati.
+2. Buka aplikasi **Kuis Live**. Pastikan **Mode latihan** di **Atur** mati.
 3. Buka TikTok → **+** → **LIVE** → **Mobile gaming** → **Go LIVE**, lalu izinkan rekam layar.
-4. Kembali ke Chrome, tekan **Sambungkan**, tunggu tulisan *Tersambung ke @bukanhawreirei*, lalu tekan **Mulai**.
+4. Kembali ke **Kuis Live**, tekan **Sambungkan**, tunggu tulisan *Tersambung ke @bukanhawreirei*, lalu tekan **Mulai**.
 5. Tombol hilang sendiri setelah 5 detik. Ketuk layar untuk memunculkannya. Selama live: terus bicara dan sapa pemain. Ketuk nama di 10 besar untuk menyembunyikan atau mengoreksi poin.
 6. Selesai: **Atur → Akhiri live**. Juara tampil di layar.
 
@@ -118,7 +119,7 @@ Selama live, jangan buka aplikasi lain: isinya ikut terlihat, dan game bisa terh
 
 | Gejala | Tindakan |
 |---|---|
-| Game tertutup atau dimuat ulang | Buka lagi link-nya. Skor tersimpan di HP, tekan **Sambungkan**, lalu **Lanjut** |
+| Game tertutup atau dimuat ulang | Buka lagi aplikasinya. Skor tersimpan di HP, tekan **Sambungkan**, lalu **Lanjut** |
 | *Menunggu Anda mulai live…* | Live belum terbaca. Biarkan, dicoba lagi tiap 15 detik |
 | *Terputus, menyambung lagi…* | Biarkan. Soal dijeda dan lanjut sendiri |
 | *API key belum dipasang* atau *ditolak* | Periksa `EULER_API_KEY` di Cloudflare |

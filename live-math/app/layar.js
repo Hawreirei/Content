@@ -152,6 +152,13 @@ $('pakaiUkuran').onclick = () => { k.atur.delay = k.perkiraanDelay() ?? k.atur.d
 cariServer();
 
 // ---------- tombol
+const layarPenuh = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); };
+// Di HP, ketukan mana pun mengembalikan layar penuh, misalnya setelah pindah ke TikTok lalu kembali.
+document.addEventListener('click', e => { if (matchMedia('(pointer: coarse)').matches && !e.target.closest('#pasang')) layarPenuh(); });
+let undangan = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); undangan = e; $('pasang').hidden = false; });
+addEventListener('appinstalled', () => { undangan = null; $('pasang').hidden = true; });
+$('pasang').onclick = async () => { const u = undangan; undangan = null; $('pasang').hidden = true; await u?.prompt(); };
 async function jagaLayar() { try { wake = await navigator.wakeLock.request('screen'); } catch {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && wake) jagaLayar(); });
 $('utama').onclick = () => {
@@ -163,7 +170,7 @@ $('utama').onclick = () => {
   if (['siap', 'jeda', 'selesai'].includes(k.fase)) {
     if (k.fase === 'selesai') k.reset();
     k.mulai(); SUARA.soal(); jagaLayar();
-    document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+    layarPenuh();
   } else k.jeda();
   gambar(); simpan();
 };
