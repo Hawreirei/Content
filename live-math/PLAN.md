@@ -2,7 +2,7 @@
 
 Penonton menjawab soal lewat komentar. Skor dihitung otomatis dan 10 pemain teratas tampil di layar.
 
-Status: **tahap 1 selesai** (game dengan penonton palsu). Siaran memakai **satu HP Android** lewat mode **Mobile gaming** di TikTok.
+Status: **tahap 2 terpasang** di https://live-math.arifhariri2.workers.dev, menunggu API key Euler Stream dan uji dengan live sungguhan. Siaran memakai **satu HP Android** lewat mode **Mobile gaming** di TikTok.
 
 ## 1. Alur
 
@@ -14,7 +14,7 @@ Halaman game di Chrome HP: soal, timer, skor, 10 besar
 Penonton
 ```
 
-Halaman game tersambung langsung ke Euler Stream. Hanya ada satu fungsi kecil di internet yang menyimpan API key dan memberi tiket masuk sementara (JWT), supaya API key tidak ada di halaman.
+Halaman game tersambung langsung ke Euler Stream. Server kecil di Cloudflare menyimpan API key dan memberi tiket masuk yang berlaku 60 detik, hanya untuk akun @bukanhawreirei. API key tidak pernah ada di halaman.
 
 ## 2. Aturan permainan
 
@@ -55,7 +55,7 @@ Solusinya (versi sekarang, tanpa jeda):
 3. Poin dan 10 besar berubah saat itu juga, begitu komentar diterima.
 4. Soal yang masih terbuka tidak pernah punya kunci yang sama.
 5. Kunci soal lama baru ditulis di bawah soal setelah 8 detik itu lewat, supaya tidak bisa disalin.
-6. Kecepatan dihitung setelah dikurangi delay dasar (awalnya 3 detik). Di tahap 3 angka ini diukur dari HP kedua, lalu diisi di **Atur**.
+6. Kecepatan dihitung setelah dikurangi delay dasar (awalnya 3 detik). Setelah 20 jawaban benar, **Atur** menampilkan perkiraan delay dari jawaban penonton. Tekan **Pakai** untuk memakainya.
 
 Lajunya 5 soal per 35 detik, kira-kira 8 sampai 9 soal per menit. Dengan 200 penonton palsu (delay 2 sampai 7 detik) selama 30 menit, 99,5% jawaban benar terhitung.
 
@@ -73,14 +73,16 @@ Diukur dari layar live TikTok di HP Android (923 × 2000):
 
 - Angkanya ada di `ZONA`, `app/layar.js`. Tombol **Pratinjau** menampilkan area yang tertutup.
 - Jangan pasang stiker teks TikTok di atas game: stiker bisa menutupi soal.
-- Saat live (tahap 2), tombol host disembunyikan sendiri dan muncul kalau bagian bawah layar diketuk.
+- Saat live, tombol host disembunyikan sendiri dan muncul kalau bagian bawah layar diketuk.
 - Di HP yang bentuk layarnya berbeda, TikTok mungkin memotong tepi siaran. Soal ditaruh di tengah supaya tetap aman; ini dicek saat uji live.
 
 ## 4. Yang perlu disiapkan
 
 - [x] Akses LIVE dengan mode **Mobile gaming** (sudah muncul di akun Anda).
 - [x] HP Android.
-- [ ] Akun Euler Stream (eulerstream.com) dan API key-nya. Paket Community gratis tanpa kartu kredit: 1.500 permintaan per hari dan 25 sambungan sekaligus. Satu live memakai satu sambungan.
+- [x] Akun Euler Stream (eulerstream.com) dan API key-nya. Paket Community gratis tanpa kartu kredit: 1.500 permintaan per hari dan 25 sambungan sekaligus. Satu live memakai satu sambungan.
+- [ ] API key dipasang di Cloudflare: Worker `live-math` → Settings → Variables and Secrets → Add → tipe **Secret**, nama `EULER_API_KEY` → Deploy.
+- [ ] Link host dibuka sekali di Chrome HP. Kodenya tersimpan di HP dan hilang dari alamat. Jangan bagikan link itu.
 - [ ] Charger dan Wi-Fi stabil selama live.
 - [ ] HP lain dengan akun berbeda, hanya untuk uji coba dan mengukur delay.
 
@@ -91,33 +93,37 @@ Diukur dari layar live TikTok di HP Android (923 × 2000):
 | `app/inti.js` | Aturan: soal, waktu, skor, follow, gift, 10 besar, penonton palsu |
 | `app/layar.js`, `app/index.html`, `app/gaya.css` | Layar game dan tombol host |
 | `uji/uji.js` | Uji aturan: `node uji/uji.js` |
-| `app/tiktok.js` | Tahap 2: sambungan ke live, menyambung ulang saat putus |
-| `tiket/` | Tahap 2: fungsi penjaga API key |
+| `app/tiktok.js` | Sambungan ke live, menyambung ulang saat putus |
+| `server/worker.js`, `server/wrangler.jsonc` | Server Cloudflare: menyajikan `app/` dan menjaga API key. Secret: `EULER_API_KEY`, `KODE_HOST` |
 
 ## 6. Urutan pengerjaan
 
 | Tahap | Selesai kalau | Status |
 |---|---|---|
 | 1. Game dan penonton palsu | 200 penonton palsu bermain 30 menit tanpa salah skor | Selesai |
-| 2. Sambungan TikTok | Komentar, follow, dan gift dari live sungguhan masuk ke game | Butuh API key Euler Stream |
+| 2. Sambungan TikTok | Komentar, follow, dan gift dari live sungguhan masuk ke game | Terpasang. Lolos dengan server tiruan, belum dengan live sungguhan |
 | 3. Uji live 10 menit | Delay terukur, soal terbaca, 10 besar tidak tertutup komentar | Butuh Anda live |
 | 4. Live pertama | 30 menit, lalu aturan disesuaikan dari datanya | |
 
 ## 7. Cara pakai tiap live (mulai tahap 3)
 
 1. Isi baterai atau pasang charger. Nyalakan **Jangan Ganggu**, karena notifikasi ikut tersiar.
-2. Buka link game di Chrome.
+2. Buka link game di Chrome. Pastikan **Mode latihan** di **Atur** mati.
 3. Buka TikTok → **+** → **LIVE** → **Mobile gaming** → **Go LIVE**, lalu izinkan rekam layar.
-4. Kembali ke Chrome, tekan **Sambungkan** (hanya bisa setelah live berjalan), lalu **Mulai**.
-5. Selama live: terus bicara dan sapa pemain. Ketuk nama di 10 besar untuk menyembunyikan atau mengoreksi poin.
+4. Kembali ke Chrome, tekan **Sambungkan**, tunggu tulisan *Tersambung ke @bukanhawreirei*, lalu tekan **Mulai**.
+5. Tombol hilang sendiri setelah 5 detik. Ketuk layar untuk memunculkannya. Selama live: terus bicara dan sapa pemain. Ketuk nama di 10 besar untuk menyembunyikan atau mengoreksi poin.
 6. Selesai: **Atur → Akhiri live**. Juara tampil di layar.
 
 Selama live, jangan buka aplikasi lain: isinya ikut terlihat, dan game bisa terhenti saat tidak tampil.
 
 | Gejala | Tindakan |
 |---|---|
-| Game tertutup atau dimuat ulang | Buka lagi link-nya. Skor tersimpan di HP, tekan **Lanjut** |
-| Tidak bisa tersambung | Cek username, dan pastikan live sudah berjalan |
+| Game tertutup atau dimuat ulang | Buka lagi link-nya. Skor tersimpan di HP, tekan **Sambungkan**, lalu **Lanjut** |
+| *Menunggu Anda mulai live…* | Live belum terbaca. Biarkan, dicoba lagi tiap 15 detik |
+| *Terputus, menyambung lagi…* | Biarkan. Soal dijeda dan lanjut sendiri |
+| *API key belum dipasang* atau *ditolak* | Periksa `EULER_API_KEY` di Cloudflare |
+| *Link host salah* | Buka lagi link host yang lengkap |
+| *Live ini dibatasi* | Matikan batasan penonton (misalnya khusus 18+) di pengaturan live |
 | Banyak jawaban dianggap telat | Naikkan **Delay siaran** di **Atur** |
 
 ## 8. Risiko
@@ -133,10 +139,17 @@ Sumber: [Accounts and Features](https://www.tiktok.com/safety/en/policies-and-en
 
 ## 9. Yang sudah dan belum dicek
 
+Sudah, versi live dengan server Cloudflare lokal dan tiruan Euler Stream:
+
+- Komentar, follow ganda, gift beruntun, dan komentar host sendiri dihitung benar.
+- Putus di tengah soal: dijeda, tersambung ulang, lanjut sendiri, skor tetap.
+- Server menolak permintaan tiket tanpa kode host.
+- Format permintaan tiket diterima server Euler Stream asli (ditolak hanya karena kuncinya palsu).
+
 Sudah, dengan kode library v2.7.0 dan pesan buatan sendiri:
 
 - Komentar, follow, dan gift masuk ke event yang benar.
-- Isi komentar ada di `content`. Contoh di README library memakai `comment`, yang hasilnya kosong.
+- Isi komentar ada di `comment` (skema v2, dipakai sekarang) atau `content` (v3). Game membaca keduanya.
 - Gift beruntun 3 mawar dihitung 3 koin, bukan 1 + 2 + 3 + 3.
 - 200.000 soal acak: semua kunci benar, bulat, dan tidak negatif.
 - Library tidak menyambung ulang sendiri, jadi harus dibuat.
@@ -144,7 +157,7 @@ Sudah, dengan kode library v2.7.0 dan pesan buatan sendiri:
 
 Belum:
 
-- Menerima komentar dari live sungguhan, dan delay aslinya. Jaringan tempat plan ini dibuat memblokir server penghubungnya; diuji di tahap 2.
+- Menerima komentar dari live sungguhan, dan delay aslinya. Butuh API key terpasang dan akun Anda sedang live.
 - Isi LIVE Monetization Guidelines.
 - Syarat jumlah follower langsung dari TikTok.
 - Tampilan Mobile gaming di HP Anda: apakah suara game ikut tersiar, dan bagian layar mana yang tertutup.

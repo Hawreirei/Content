@@ -74,3 +74,22 @@ uji('200 penonton palsu, 30 menit: skor sama dengan hitungan terpisah', () => {
   console.log(`    ${k.nomor} soal, ${benar} jawaban benar, ${(100 * hilang / benar).toFixed(1)}% tidak dihitung, ${nyasar} tebakan salah yang kebetulan cocok soal lain, juara ${top[0].poin} poin`);
   assert(hilang / benar < .02);
 });
+
+const { baca } = require('../app/tiktok.js');
+uji('pesan TikTok (skema v2 dan v3) dibaca benar', () => {
+  const kini = 1.8e12, u = { userId: '77', uniqueId: 'budi_r', nickname: 'Budi' }, c = { msgId: '5', createTime: String(kini - 900) }, b = (type, d, h) => baca({ type, data: { user: u, common: c, ...d } }, kini, h);
+  assert.deepStrictEqual(b('WebcastChatMessage', { comment: '12' }), { id: '77', nama: 'Budi', t: kini, kode: '5', jenis: 'komentar', teks: '12' });
+  assert.equal(baca({ type: 'WebcastChatMessage', data: { user: { id: '8', displayId: 'x', nickname: '' }, content: '9' } }, kini).teks, '9');
+  assert.equal(b('WebcastChatMessage', { comment: '12' }, 'Budi_R'), null, 'komentar host diabaikan');
+  assert.equal(b('WebcastChatMessage', { comment: '12', common: { msgId: '1', createTime: String(kini / 1000 - 300) } }), null, 'riwayat lama');
+  assert.equal(b('WebcastSocialMessage', { common: { ...c, displayText: { displayType: 'pm_main_follow_message_viewer_2' } } }).jenis, 'follow');
+  assert.equal(b('WebcastSocialMessage', { common: { ...c, displayText: { displayType: 'pm_mt_guidance_share' } }, action: '3' }), null);
+  const mawar = { giftId: 5655, groupId: '99', giftDetails: { giftType: 1, diamondCount: 1 } };
+  assert.equal(b('WebcastGiftMessage', { ...mawar, repeatCount: 2, repeatEnd: 0 }), null); assert.equal(b('WebcastGiftMessage', { ...mawar, repeatCount: 3, repeatEnd: 1 }).koin, 3);
+  assert.equal(b('WebcastGiftMessage', { giftId: 1, giftDetails: { giftType: 2, diamondCount: 99 }, repeatCount: 1 }).koin, 99);
+  assert.equal(baca({ type: 'roomInfo', data: {} }, kini), null); assert.equal(baca(null, kini), null);
+});
+uji('delay siaran diperkirakan dari jawaban', () => {
+  for (const d of [3, 6, 10]) { const k = baru(), q = []; k.mulai(); let n = 0; for (let i = 0; i < 4000; i++) { if (k.nomor !== n) { n = k.nomor; for (let j = 0; j < 8; j++) q.push([T + (d + acak() * 2 + 2.3 + acak() * 2) * 1000, j, k.soal.jawab]); q.sort((a, b) => a[0] - b[0]); } while (q.length && q[0][0] <= T) { const e = q.shift(); k.komentar(e[1], 'x', '' + e[2], e[0]); } k.detak(); T += 50; }
+    const p = k.perkiraanDelay(); assert(Math.abs(p - d) <= 1, `${d} terbaca ${p}`); }
+});

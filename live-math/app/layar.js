@@ -1,11 +1,13 @@
 {
-const $ = id => document.getElementById(id), { Kuis, Simulasi } = Inti, KUNCI = 'live-math-latihan-v1';
+const $ = id => document.getElementById(id), { Kuis, Simulasi } = Inti;
+let KUNCI = 'live-math-latihan-v1', mode = 'latihan', status = '', sambungan = null, lanjutkan = false, tampilSampai = 0;
 const k = new Kuis(), opsi = { suara: true, jumlah: 40 };
 let sim, antre = [], nomor = -1, ronde = null, kabarAkhir = 0, tickLalu = 0, hasilLalu = null, wajahSampai = 0, dipilih = null, wake = null, ac = null;
 
 // ---------- simpan di HP ini
 const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify({ kuis: k.simpan(), opsi })); } catch {} };
-try { const d = JSON.parse(localStorage.getItem(KUNCI)); if (d) { Object.assign(opsi, d.opsi); k.muat(d.kuis); } } catch {}
+const muat = () => { try { const d = JSON.parse(localStorage.getItem(KUNCI)); if (d) { Object.assign(opsi, d.opsi); k.muat(d.kuis); } } catch {} };
+muat();
 sim = new Simulasi(opsi.jumlah);
 
 // ---------- zona aman
@@ -43,7 +45,8 @@ function gambar() {
   $('layar').dataset.fase = f;
   $('label').textContent = main ? `Soal ${s.nomor}: ${s.nama}` : f === 'selesai' ? 'Hasil akhir' : 'Hitung cepat';
   $('info').textContent = f === 'selesai' ? 'Terima kasih sudah main!' : 'Benar 50, cepat sampai +50';
-  $('utama').textContent = { siap: 'Mulai simulasi', jeda: 'Lanjut', selesai: 'Main lagi' }[f] || 'Jeda';
+  $('layar').dataset.mode = mode;
+  $('utama').textContent = mode === 'live' && !main && status !== 'tersambung' ? (status === '' || status === 'berhenti' ? 'Sambungkan' : 'Batal') : { siap: mode === 'live' ? 'Mulai' : 'Mulai simulasi', jeda: 'Lanjut', selesai: 'Main lagi' }[f] || 'Jeda';
   $('lewati').disabled = !main;
   if (main) { tulisSoal(s.teks + ' = ?'); $('soal').animate?.([{ transform: 'scale(.6)' }, { transform: 'scale(1)' }], { duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 180, easing: 'ease-out' }); }
   if (f === 'siap') { tulisSoal('Siap?'); wajah('n', 'n'); }
@@ -56,7 +59,7 @@ function gambar() {
 function keterangan() {
   const h = k.hasil, j = k.papan(1)[0];
   if (k.fase === 'selesai') { tulisSoal(j ? 'Juara 1' : 'Selesai'); $('ket').textContent = j ? `${j.nama}, ${j.poin.toLocaleString('id')} poin` : 'Belum ada skor'; }
-  else $('ket').textContent = k.fase === 'jeda' ? 'Skor tersimpan, sebentar lagi lanjut' : h ? `Soal ${h.nomor}: ${h.teks} = ${h.jawab} (${h.benar} benar)` : 'Ketik angkanya di komentar';
+  else $('ket').textContent = k.fase === 'jeda' ? (lanjutkan ? 'Menyambung ulang, skor aman' : 'Skor tersimpan, sebentar lagi lanjut') : h ? `Soal ${h.nomor}: ${h.teks} = ${h.jawab} (${h.benar} benar)` : 'Ketik angkanya di komentar';
 }
 
 const baris = new Map();
@@ -97,7 +100,7 @@ $('lihat').onclick = () => { ukur(); intip(true); }; $('tutupLihat').onclick = (
 
 function putar() {
   const kini = Date.now();
-  if (k.fase === 'soal' && k.soal !== ronde) { ronde = k.soal; antre = antre.concat(sim.untukSoal(k)).sort((a, b) => a.t - b.t); }
+  if (mode === 'latihan' && k.fase === 'soal' && k.soal !== ronde) { ronde = k.soal; antre = antre.concat(sim.untukSoal(k)).sort((a, b) => a.t - b.t); }
   while (antre.length && antre[0].t <= kini) { const e = antre.shift(); masuk({ ...e, id: e.o.id, nama: e.o.nama }); }
   const apa = k.detak();
   if (apa) {
@@ -115,11 +118,48 @@ function putar() {
 }
 setInterval(putar, 60);
 
+// ---------- mode live
+function laporan(s, teks) {
+  status = s; $('palsu').dataset.status = s; $('palsu').textContent = teks || 'Belum tersambung ke live';
+  // Kalau sambungan putus di tengah soal, permainan dijeda lalu lanjut sendiri setelah tersambung.
+  if (s === 'putus' && k.fase === 'soal') { lanjutkan = true; k.jeda(); }
+  if (s === 'berhenti') { lanjutkan = false; if (k.fase === 'soal') k.jeda(); }
+  if (s === 'tersambung' && lanjutkan) { lanjutkan = false; if (k.fase === 'jeda') k.mulai(); }
+  gambar(); simpan();
+}
+let kode = '';
+try { kode = localStorage.getItem('live-math-kode') || ''; } catch {}
+async function cariServer() {
+  let d; try { const r = await fetch('api/status'); if (!r.ok) return; d = await r.json(); } catch { return; }
+  if (!d?.live) return;
+  // Kode host dibaca dari link, disimpan di HP, lalu dihapus dari alamat supaya tidak ikut tersiar.
+  const m = /^#host-([\w-]+)$/.exec(location.hash);
+  if (m) { kode = m[1]; try { localStorage.setItem('live-math-kode', kode); } catch {} history.replaceState(null, '', location.pathname); }
+  $('barisLatihan').hidden = false; opsi.latihan ??= false; pakaiMode(opsi.latihan ? 'latihan' : 'live');
+}
+function pakaiMode(m) {
+  sambungan?.berhenti(); sambungan = null; simpan(); mode = m; antre = []; lanjutkan = false;
+  KUNCI = m === 'live' ? 'live-math-live-v1' : 'live-math-latihan-v1'; k.atur = { ...Inti.AWAL }; k.sudahFollow = new Set(); k.reset(); muat(); opsi.latihan = m === 'latihan';
+  sim = new Simulasi(opsi.jumlah); $('barisJumlah').hidden = m === 'live'; status = '';
+  if (m === 'live') laporan('', 'Belum tersambung ke live'); else { delete $('palsu').dataset.status; $('palsu').textContent = 'Simulasi: pemain di layar ini palsu'; gambar(); }
+}
+// Ketukan pertama di layar bersih hanya memunculkan tombol.
+const munculkan = () => { tampilSampai = Date.now() + 5000; };
+$('layar').addEventListener('pointerdown', munculkan);
+setInterval(() => $('layar').classList.toggle('bersih', mode === 'live' && k.fase === 'soal' && Date.now() > tampilSampai && !document.querySelector('dialog[open]')), 250);
+$('latihan').onchange = e => { e.stopPropagation(); pakaiMode(e.target.checked ? 'latihan' : 'live'); isiAtur(); };
+$('pakaiUkuran').onclick = () => { k.atur.delay = k.perkiraanDelay() ?? k.atur.delay; isiAtur(); simpan(); };
+cariServer();
+
 // ---------- tombol
 async function jagaLayar() { try { wake = await navigator.wakeLock.request('screen'); } catch {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && wake) jagaLayar(); });
 $('utama').onclick = () => {
   try { ac ??= new AudioContext(); ac.resume(); } catch {}
+  if (mode === 'live' && k.fase !== 'soal' && status !== 'tersambung') {
+    if (sambungan?.hidup) return sambungan.berhenti();
+    sambungan = new TikTok.Sambungan({ kode, terima: masuk, lapor: laporan }); return sambungan.mulai();
+  }
   if (['siap', 'jeda', 'selesai'].includes(k.fase)) {
     if (k.fase === 'selesai') k.reset();
     k.mulai(); SUARA.soal(); jagaLayar();
@@ -139,7 +179,8 @@ $('coba').onsubmit = e => {
 function isiAtur() {
   document.querySelector(`[name=tingkat][value=${k.atur.tingkat}]`).checked = true;
   for (const i of ['pakaiFollow', 'pakaiGift']) $(i).checked = k.atur[i];
-  $('suara').checked = opsi.suara; $('delay').value = k.atur.delay; $('jumlah').value = opsi.jumlah; $('ulang').textContent = 'Reset skor'; $('akhiri').textContent = 'Akhiri live';
+  const p = k.perkiraanDelay(); $('ukuran').hidden = p === null || p === k.atur.delay; $('ukuran').firstChild.textContent = `Terukur dari jawaban penonton: sekitar ${String(p).replace('.', ',')} detik`;
+  $('latihan').checked = mode === 'latihan'; $('suara').checked = opsi.suara; $('delay').value = k.atur.delay; $('jumlah').value = opsi.jumlah; $('ulang').textContent = 'Reset skor'; $('akhiri').textContent = 'Akhiri live';
 }
 $('buka').onclick = () => { isiAtur(); $('atur').showModal(); };
 $('atur').onchange = e => {
@@ -155,8 +196,8 @@ const duaKali = (id, yakin, lakukan) => $(id).onclick = e => {
   if (e.target.textContent !== yakin) { e.target.textContent = yakin; return; }
   lakukan(); antre = []; gambar(); simpan(); $('atur').close();
 };
-// Di simulasi, daftar follow ikut dihapus. Di versi live daftar itu tetap disimpan.
-duaKali('ulang', 'Yakin hapus?', () => { k.reset(); k.sudahFollow.clear(); });
+// Di latihan, daftar follow ikut dihapus. Saat live daftar itu tetap disimpan supaya +50 hanya sekali.
+duaKali('ulang', 'Yakin hapus?', () => { k.reset(); if (mode === 'latihan') k.sudahFollow.clear(); });
 duaKali('akhiri', 'Yakin akhiri?', () => k.akhiri());
 
 function pilih(id) { dipilih = k.pemain.get(id); if (!dipilih) return; $('namaOrang').textContent = dipilih.nama; $('orang').showModal(); }

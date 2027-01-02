@@ -50,7 +50,7 @@
     }
     reset() {
       this.pemain = new Map(); this.giftMasuk = new Set(); this.riwayat = [];
-      this.antre = []; this.nomor = 0; this.soal = null; this.hasil = null; this.terbuka = [];
+      this.antre = []; this.nomor = 0; this.soal = null; this.hasil = null; this.terbuka = []; this.lampau = []; this.sampel = [];
       this.urut = 0; this.fase = 'siap'; this.sejak = this.jam();
     }
     ambil(id, nama) {
@@ -83,7 +83,7 @@
       s.waktu = s.campuran ? this.atur.waktuCampuran : this.atur.waktuBiasa;
       s.nomor = ++this.nomor; s.mulai = this.jam(); s.sudah = new Map(); s.benar = 0; s.tercepat = null;
       s.tutup = s.mulai + (s.waktu + Number(this.atur.delay) + Number(this.atur.toleransi)) * 1000;
-      this.soal = s; this.terbuka.push(s); this.ganti('soal');
+      this.soal = s; this.terbuka.push(s); this.lampau.push(s); if (this.lampau.length > 8) this.lampau.shift(); this.ganti('soal');
     }
     sisa() { return this.fase === 'soal' ? Math.max(0, this.soal.waktu * 1000 - (this.jam() - this.sejak)) : 0; }
 
@@ -99,6 +99,7 @@
     komentar(id, nama, teks, t = this.jam()) {
       const n = bacaJawaban(teks);
       if (n === null) return { hasil: 'bukan angka' };
+      this.catat(n, t);
       const d = Number(this.atur.delay) * 1000, buka = this.terbuka.filter(s => t >= s.mulai + d / 2 && t <= s.tutup);
       if (!buka.length) return { hasil: 'tutup' };
       id = String(id);
@@ -114,6 +115,16 @@
       s.benar++; p.benar++; this.tambah(p, poin);
       if (!p.sembunyi && (!s.tercepat || t < s.tercepat.t)) s.tercepat = { id, t, poin };
       return { hasil: 'benar', nomor: s.nomor, poin };
+    }
+    // Delay siaran diperkirakan dari jarak antara soal tampil dan jawaban benar tiba.
+    catat(n, t) {
+      const s = this.lampau.findLast(s => !s.campuran && s.jawab === n && t - s.mulai > 1500);
+      if (s) { this.sampel.push((t - s.mulai) / 1000); if (this.sampel.length > 150) this.sampel.shift(); }
+    }
+    perkiraanDelay() {
+      if (this.sampel.length < 20) return null;
+      const a = [...this.sampel].sort((x, y) => x - y);
+      return Math.round(2 * Math.min(12, Math.max(0, a[Math.floor(a.length * .1)] - 2.5))) / 2;
     }
     follow(id, nama) {
       id = String(id);

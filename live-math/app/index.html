@@ -56,7 +56,9 @@
     <label class="saklar" for="pakaiGift"><span>Bonus gift, maksimal +100</span><input type="checkbox" id="pakaiGift"></label>
     <label class="saklar" for="suara"><span>Suara</span><input type="checkbox" id="suara"></label>
     <label class="saklar" for="delay"><span>Delay siaran (detik)</span><input type="number" id="delay" min="0" max="15" step="0.5" inputmode="decimal"></label>
-    <label class="saklar" for="jumlah"><span>Penonton palsu</span><select id="jumlah"><option>10</option><option>40</option><option>200</option></select></label>
+    <p id="ukuran" hidden><span></span> <button type="button" id="pakaiUkuran">Pakai</button></p>
+    <label class="saklar" for="latihan" id="barisLatihan" hidden><span>Mode latihan (penonton palsu)</span><input type="checkbox" id="latihan"></label>
+    <label class="saklar" for="jumlah" id="barisJumlah"><span>Penonton palsu</span><select id="jumlah"><option>10</option><option>40</option><option>200</option></select></label>
     <div class="tombol"><button type="button" id="ulang">Reset skor</button><button type="button" id="akhiri">Akhiri live</button><button class="kuat">Selesai</button></div>
   </form>
 </dialog>
@@ -69,6 +71,7 @@
 </dialog>
 
 <script src="inti.js"></script>
+<script src="tiktok.js"></script>
 <script src="layar.js"></script>
 </body>
 </html>

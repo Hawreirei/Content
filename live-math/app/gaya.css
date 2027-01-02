@@ -51,6 +51,11 @@ fieldset input{position:absolute;opacity:0}fieldset span{display:grid;place-item
 fieldset :checked+span{background:var(--biru);color:#fff}fieldset :focus-visible+span{outline:3px solid var(--biru);outline-offset:2px}
 .saklar{display:grid;grid-template-columns:1fr 96px;align-items:center;min-height:44px}.saklar input[type=checkbox]{justify-self:end;width:28px;height:28px;accent-color:var(--biru)}
 .tombol{display:flex;flex-wrap:wrap;gap:8px}.tombol .kuat{margin-inline-start:auto}
+/* Mode live: tombol host hilang sendiri, muncul kalau bagian bawah diketuk */
+[data-mode=live] #coba,[data-mode=live] #lewati:disabled{display:none}
+#bawah{transition:opacity .25s}.bersih #bawah{opacity:0;pointer-events:none}
+#palsu[data-status=tersambung]{color:#2d6a34}#palsu[data-status=putus],#palsu[data-status=berhenti]{color:#8f2c22}
+#ukuran{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}[hidden]{display:none!important}
 /* Pratinjau: tiruan tampilan TikTok di HP penonton */
 #tiktok{position:absolute;inset:0;z-index:5;pointer-events:none;font-size:13px;color:#fff;overflow:hidden}
 .bahaya{position:absolute;left:0;right:0;padding:0 3%;background:repeating-linear-gradient(135deg,#c8463a66 0 10px,#2b2219a6 10px 20px)}

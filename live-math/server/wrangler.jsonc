@@ -1,0 +1,9 @@
+{
+  "name": "live-math",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../app", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "vars": { "USERNAME": "bukanhawreirei" },
+  // Secret (bukan di file ini): EULER_API_KEY, KODE_HOST
+  "observability": { "enabled": true }
+}
