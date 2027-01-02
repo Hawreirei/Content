@@ -15,7 +15,7 @@ const LINES = {
   v11: 'Bapak satu. Budi tiga. Bapak satu. Budi dua.',
   v12: 'Bapak dua. Budi satu. Bapak... tiga. Habis!',
   v13: 'Kok aku masih kalah?!',
-  v14: 'Kenapa Pak Guru tambah satu permen? Tulis di komentar, lalu follow!',
+  v14: 'Jadi, gimana cara menangnya? Tulis di komentar, lalu follow!',
 };
 const SAY = {   // caption parts: [text, first word]
   v01: [['Budi selalu kalah main ini.', 0], ['Coba tebak kenapa!', 5]],
@@ -31,7 +31,7 @@ const SAY = {   // caption parts: [text, first word]
   v11: [['Bapak 1.', 0], ['Budi 3.', 2], ['Bapak 1.', 4], ['Budi 2.', 6]],
   v12: [['Bapak 2.', 0], ['Budi 1.', 2], ['Bapak… 3.', 4], ['Habis!', 6]],
   v13: [['“Kok aku masih kalah?!”', 0]],
-  v14: [['Kenapa Pak Guru tambah 1 permen?', 0], ['Tulis di komentar, lalu follow!', 6]],
+  v14: [['Jadi, gimana cara menangnya?', 0], ['Tulis di komentar, lalu follow!', 4]],
 };
 const syl = w => /k-pop/i.test(w) ? 2 : Math.max(1, (w.toLowerCase().match(/[aiueo]/g) || []).length - (/(ai|au|oi)$/.test(w.toLowerCase().replace(/[^a-z]/g, '')) ? 1 : 0));
 const wordsOf = id => LINES[id].split(/\s+/);
@@ -58,7 +58,7 @@ const at = (id, k = 0) => WT[id][k];
 
 function buildTimes() {
   const e = id => WT[id][WT[id].length - 1];
-  T = { pull0: -1, toSatu: at('v02') - .45, toTeori: at('v05') - .35, toDua: at('v06') - .9, toBisik: at('v08') - .4, toTiga: at('v09') - .5, toKok: at('v13') - .3, toTanya: at('v14') - .4, btn: at('v14', 10), tap: e('v14') + .45 };
+  T = { pull0: -1, toSatu: at('v02') - .45, toTeori: at('v05') - .35, toDua: at('v06') - .9, toBisik: at('v08') - .4, toTiga: at('v09') - .5, toKok: at('v13') - .3, toTanya: at('v14') - .4, btn: at('v14', 8), tap: e('v14') + .45 };
   DUR = Math.ceil((e('v14') + 2.1) * 24) / 24; window.DUR = DUR;
   CAPS = []; const ids = Object.keys(SAY);
   ids.forEach((id, i) => { const P = SAY[id], end = i + 1 < ids.length ? Math.min(at(ids[i + 1]) - .08, e(id) + 1.1) : e(id) + 1.2; P.forEach(([txt, w], k) => CAPS.push([at(id, w) - .06, k + 1 < P.length ? at(id, P[k + 1][1]) - .06 : end, txt])); });
@@ -308,9 +308,9 @@ function kokScene(g, t) {
 }
 // 8. over to the viewers
 function tanyaScene(g, t) {
-  const c = at('v14', 6) - .05, s = shot(t, [[0, 540, 800, 1.3, -4, 0], [T.toTanya + .2, 540, 800, 1, 0, .9], [c, 540, 800, 1.04, 1, .5]]), done = t > T.tap; latar(g, s, '#E9B44C'); hud(g, () => rays(g, 540, 1000, t, '#FFF1B8', .35));
+  const c = at('v14', 4) - .05, s = shot(t, [[0, 540, 800, 1.3, -4, 0], [T.toTanya + .2, 540, 800, 1, 0, .9], [c, 540, 800, 1.04, 1, .5]]), done = t > T.tap; latar(g, s, '#E9B44C'); hud(g, () => rays(g, 540, 1000, t, '#FFF1B8', .35));
   lay(g, s, .8, () => { for (let i = 0; i < 9; i++) permen(g, 70 + hash(i + 3) * 940, (hash(i + 20) * 1900 + t * 60) % 2000 - 60, .55, [YEL, RED, COLB, GRN][i % 4], t * .6 + i); }); lay(g, s, 1, () => { g.fillStyle = 'rgba(60,35,10,.2)'; g.beginPath(); g.ellipse(540, FLOOR + 6, 460, 40, 0, 0, 7); g.fill(); host(g, done ? 'thumbs' : 'palms', 540, FLOOR, 500, t); kid(g, 'budi_' + (done ? 'cheer' : 'scratch'), 215, FLOOR, 430, t, done ? T.tap : T.toTanya, 0, { jump: done ? 20 : 4 }); kid(g, 'ani_' + (done ? 'cheer' : 'idea'), 865, FLOOR, 430, t, done ? T.tap : T.toTanya, 1.3, { jump: done ? 20 : 6 }); });
-  popRich(g, 'q-1', [['Kenapa ', C.ink], ['TAMBAH 1?', RED]], 540, 300, 106, t, at('v14')); const k = popIn(t, c, .25); if (k > 0) { const n = Math.floor(clamp((t - c - .3) * 14, 0, 17)); g.save(); g.translate(540, 455); g.scale(k, k); g.fillStyle = '#FFFDF6'; g.strokeStyle = C.ink; g.lineWidth = 7; g.beginPath(); g.roundRect(-430, -62, 860, 124, 62); g.fill(); g.stroke(); rich(g, 'q-2', [['Karena...'.slice(0, n) + (Math.sin(t * 9) > 0 ? '|' : ' '), C.ink]], -370, 24, 66, 'left'); g.restore(); }
+  popRich(g, 'q-1', [['Gimana ', C.ink], ['CARANYA?', RED]], 540, 300, 112, t, at('v14')); const k = popIn(t, c, .25); if (k > 0) { const n = Math.floor(clamp((t - c - .3) * 14, 0, 17)); g.save(); g.translate(540, 455); g.scale(k, k); g.fillStyle = '#FFFDF6'; g.strokeStyle = C.ink; g.lineWidth = 7; g.beginPath(); g.roundRect(-430, -62, 860, 124, 62); g.fill(); g.stroke(); rich(g, 'q-2', [['Caranya...'.slice(0, n) + (Math.sin(t * 9) > 0 ? '|' : ' '), C.ink]], -370, 24, 66, 'left'); g.restore(); }
   const f = popIn(t, T.btn, .25) * (1 + .04 * Math.sin((t - T.btn) * 6)); if (f > 0) { g.save(); g.translate(540, 630); g.scale(f * (1 - .1 * pulse(t, T.tap - .1, .3)), f); g.fillStyle = done ? GRN : '#2F7DE1'; g.beginPath(); g.roundRect(-290, -66, 580, 132, 34); g.fill(); g.lineWidth = 6; g.strokeStyle = C.ink; g.stroke(); rich(g, 'f-b', [[done ? 'Diikuti!' : '+ Follow', CREAM]], 0, 28, 82); g.restore(); if (done) flecks(g, t, T.tap, [540, 630], [YEL, RED, COLB, CREAM], 34, 1.6); }
 }
 const DRAW = { kalah: kalahScene, satu: satuScene, teori: teoriScene, dua: duaScene, bisik: bisikScene, tiga: tigaScene, kok: kokScene, tanya: tanyaScene };
@@ -334,7 +334,7 @@ function buildEvents() {
   const p = (id, k, ty, o) => E(at(id, k), ty, o);
   E(.1, 'spark'); p('v01', 2, 'wrong'); p('v01', 6, 'slapS'); for (let i = 0; i < 12; i++) { E(T.toSatu + .35 + i * .06, 'pop'); E(T.toDua + .3 + i * .05, 'pop'); E(T.toTiga + .25 + i * .04, 'pop'); } p('v02', 3, 'slapS'); p('v02', 7, 'slapS'); p('v03', 0, 'pop');
   for (const M of [M1(), M2(), M3()]) M.forEach(([q, n, a]) => { for (let j = 0; j < n; j++) E(a + .15 + j * .12, 'note', { m: (q === 'b' ? 67 : 72) + j * 4 }); E(a, 'slapS'); });
-  for (const a of [at('v04', 2), at('v07', 4), at('v12', 6)]) { E(a, 'chime', { m: 1 }); E(a + .2, 'spark'); } p('v05', 0, 'pop'); p('v05', 4, 'pop'); for (let i = 0; i < 5; i++) E(at('v08', 1) + i * .22, 'hop'); p('v08', 4, 'chime', { m: 0 }); p('v09', 5, 'pop'); p('v10', 4, 'stamp'); E(at('v10', 4) + .1, 'coin'); p('v13', 2, 'wrong'); p('v14', 0, 'pop'); p('v14', 6, 'page'); E(T.btn, 'pop'); E(T.tap, 'coin'); E(T.tap + .05, 'chime', { m: 0 });
+  for (const a of [at('v04', 2), at('v07', 4), at('v12', 6)]) { E(a, 'chime', { m: 1 }); E(a + .2, 'spark'); } p('v05', 0, 'pop'); p('v05', 4, 'pop'); for (let i = 0; i < 5; i++) E(at('v08', 1) + i * .22, 'hop'); p('v08', 4, 'chime', { m: 0 }); p('v09', 5, 'pop'); p('v10', 4, 'stamp'); E(at('v10', 4) + .1, 'coin'); p('v13', 2, 'wrong'); p('v14', 0, 'pop'); p('v14', 4, 'page'); E(T.btn, 'pop'); E(T.tap, 'coin'); E(T.tap + .05, 'chime', { m: 0 });
   return ev.sort((a, b) => a.t - b.t);
 }
 async function boot() {

@@ -31,7 +31,7 @@ Cerita Ani, Budi, dan Pak Guru. Tiga permainan, triknya **tidak dijelaskan**. Ta
 
 [shocked] "Kok aku MASIH kalah?!"
 
-[curious] Kenapa Pak Guru tambah satu permen? [cheerfully] Tulis di komentar, lalu follow!
+[curious] Jadi, gimana cara menangnya? [cheerfully] Tulis di komentar, lalu follow!
 ```
 
 ## Caption
@@ -44,9 +44,9 @@ Aturannya:
 🟡 Setiap giliran ambil 1–3
 🏆 Yang ambil terakhir, menang!
 
-Pak Guru cuma menambah 1 permen, lalu menang. Kenapa bisa begitu? 🤔
+Jadi, gimana cara menangnya? 🤔
 
-Tonton lagi pelan-pelan, lalu tulis jawabanmu 👇
+Tonton lagi pelan-pelan, lalu tulis tebakanmu 👇
 Follow @hawreirei untuk tantangan berikutnya!
 
 #tebaktebakan #matematika #logika #permainanseru #asahotak
