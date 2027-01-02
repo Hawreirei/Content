@@ -12,23 +12,23 @@ uji('kunci 300.000 soal benar, bulat, tidak negatif', () => {
   for (let i = 0; i < 3e5; i++) { const q = buatSoal(['tambah', 'kurang', 'kali', 'bagi', 'campuran'][i % 5], ['mudah', 'sedang', 'sulit'][i % 3], acak);
     const v = eval(q.teks.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-')); assert(v === q.jawab && Number.isInteger(v) && v >= 0, q.teks); }
 });
-uji('4 soal biasa 5 detik lalu 1 campuran 15 detik, langsung berganti', () => {
+uji('4 soal biasa 10 detik lalu 1 campuran 15 detik, langsung berganti', () => {
   const k = baru(); k.mulai(); const t0 = T, ganti = []; let n = 1;
   while (ganti.length < 9) { T += 50; k.detak(); if (k.nomor !== n) { n = k.nomor; ganti.push((T - t0) / 1000); } }
-  assert.deepStrictEqual(ganti, [5, 10, 15, 20, 35, 40, 45, 50, 55]);
+  assert.deepStrictEqual(ganti, [10, 20, 30, 40, 55, 65, 75, 85, 95]);
 });
 uji('poin langsung masuk, satu kesempatan, batas telat', () => {
   const k = baru(); k.mulai(); const t0 = T, q = k.soal, j = '' + q.jawab, K = (i, x, d) => k.komentar(i, i, x, t0 + d);
   assert.equal(K('z', j, 1000).hasil, 'tutup');
   assert.deepStrictEqual(K('a', j, 3000), { hasil: 'benar', nomor: 1, poin: 100 });
   assert.equal(k.papan()[0].poin, 100, 'papan langsung berubah');
-  assert.equal(K('b', j, 5500).poin, 75);
+  assert.equal(K('b', j, 8000).poin, 75);
   assert.equal(K('e', '' + (q.jawab + 1), 4500).hasil, 'salah'); assert.equal(K('e', j, 4600).hasil, 'sudah jawab');
   assert.equal(K('f', 'halo', 4500).hasil, 'bukan angka'); assert.equal(K('a', j, 4700).hasil, 'sudah jawab');
-  maju(k, 5.1); assert.equal(k.nomor, 2);
-  assert.deepStrictEqual(K('c', j, 12000), { hasil: 'benar', nomor: 1, poin: 50 }, 'jawaban telat masuk ke soal lama');
-  assert.equal(K('a', '' + k.soal.jawab, 9000).nomor, 2, 'soal baru tetap bisa dijawab'); assert.equal(k.hasil, null, 'kunci belum tampil selama jawaban masih diterima');
-  maju(k, 8); assert.equal(k.hasil.nomor, 1); assert.equal(k.hasil.benar, 3); assert.equal(k.hasil.tercepat.id, 'a'); assert.notEqual(K('d', j, 13001).nomor, 1);
+  maju(k, 10.1); assert.equal(k.nomor, 2);
+  assert.deepStrictEqual(K('c', j, 17000), { hasil: 'benar', nomor: 1, poin: 50 }, 'jawaban telat masuk ke soal lama');
+  assert.equal(K('a', '' + k.soal.jawab, 14000).nomor, 2, 'soal baru tetap bisa dijawab'); assert.equal(k.hasil, null, 'kunci belum tampil selama jawaban masih diterima');
+  maju(k, 8); assert.equal(k.hasil.nomor, 1); assert.equal(k.hasil.benar, 3); assert.equal(k.hasil.tercepat.id, 'a'); assert.notEqual(K('d', j, 18001).nomor, 1);
 });
 uji('soal yang terbuka bersamaan tidak pernah punya kunci sama', () => {
   for (const tingkat of ['mudah', 'sedang', 'sulit']) { const k = baru({ tingkat, delay: 8 }); k.mulai(); for (let i = 0; i < 20000; i++) { T += 500; k.detak(); const a = k.terbuka.map(q => q.jawab); assert.equal(new Set(a).size, a.length, tingkat + a); } }

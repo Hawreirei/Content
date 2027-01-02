@@ -2,7 +2,7 @@
 (function (root) {
   const AWAL = {
     tingkat: 'sedang',
-    waktuBiasa: 5, waktuCampuran: 15,   // detik, yang dilihat penonton
+    waktuBiasa: 10, waktuCampuran: 15,   // detik, yang dilihat penonton
     delay: 3, toleransi: 5,             // detik jawaban masih diterima di belakang layar setelah soal berganti
     poinBenar: 50, poinCepat: 50,
     poinFollow: 50, poinPerKoin: 10, maksGift: 100,

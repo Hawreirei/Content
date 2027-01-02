@@ -20,7 +20,7 @@ Halaman game tersambung langsung ke Euler Stream. Server kecil di Cloudflare men
 
 | Hal | Aturan |
 |---|---|
-| Soal biasa (+, −, ×, ÷) | 5 detik |
+| Soal biasa (+, −, ×, ÷) | 10 detik |
 | Soal campuran, misalnya `6 + 4 × 3` | 15 detik |
 | Urutan | 4 soal biasa, lalu 1 campuran, berulang |
 | Jawaban benar | 50 poin |
@@ -38,7 +38,7 @@ Komentar yang diterima: `12`, `12 kak!`, `=12`, `jawabannya 12`, `7+5=12`. Komen
 
 ## 3. Masalah utama: delay siaran
 
-Penonton melihat soal beberapa detik setelah tampil di HP Anda, lalu komentarnya butuh waktu untuk kembali. Kalau program menutup jawaban tepat 5 detik, hampir semua jawaban benar tertolak.
+Penonton melihat soal beberapa detik setelah tampil di HP Anda, lalu komentarnya butuh waktu untuk kembali. Waktu itu soal biasa masih 5 detik. Kalau program menutup jawaban tepat 5 detik, hampir semua jawaban benar tertolak.
 
 Hasil simulasi 200.000 jawaban yang diketik sebelum timer habis di HP penonton. Anggapan: delay 2 sampai 8 detik. Delay akun Anda harus diukur.
 
@@ -50,14 +50,14 @@ Hasil simulasi 200.000 jawaban yang diketik sebelum timer habis di HP penonton. 
 
 Solusinya (versi sekarang, tanpa jeda):
 
-1. Begitu 5 atau 15 detik habis, soal **langsung berganti**.
+1. Begitu 10 atau 15 detik habis, soal **langsung berganti**.
 2. Soal lama tetap menerima jawaban di belakang layar selama 8 detik (delay 3 + toleransi 5). Komentar dicocokkan ke soal yang kuncinya sama, jadi jawaban yang telat masuk ke soal yang benar.
 3. Poin dan 10 besar berubah saat itu juga, begitu komentar diterima.
 4. Soal yang masih terbuka tidak pernah punya kunci yang sama.
 5. Kunci soal lama baru ditulis di bawah soal setelah 8 detik itu lewat, supaya tidak bisa disalin.
 6. Kecepatan dihitung setelah dikurangi delay dasar (awalnya 3 detik). Setelah 20 jawaban benar, **Atur** menampilkan perkiraan delay dari jawaban penonton. Tekan **Pakai** untuk memakainya.
 
-Lajunya 5 soal per 35 detik, kira-kira 8 sampai 9 soal per menit. Dengan 200 penonton palsu (delay 2 sampai 7 detik) selama 30 menit, 99,5% jawaban benar terhitung.
+Lajunya 5 soal per 55 detik, kira-kira 5 sampai 6 soal per menit. Dengan 200 penonton palsu (delay 2 sampai 7 detik) selama 30 menit, semua jawaban benar terhitung (164 soal).
 
 Batasnya: delay tiap penonton berbeda dan tidak bisa diukur satu per satu. Yang internetnya lebih lambat tetap sedikit rugi di bonus cepat. Karena itu separuh poin diberikan untuk benar saja.
 
