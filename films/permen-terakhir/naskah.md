@@ -1,5 +1,7 @@
 # Permen terakhir (tebak triknya)
 
+**Final**, 70 detik, suara kreator terpasang (waktu kata di `vo/align.json`).
+
 Cerita Ani, Budi, dan Pak Guru. Tiga permainan, triknya **tidak dijelaskan**. Target tayang Sabtu 2 Januari 2027, 18.00 WIB. Menggantikan draf `permen-12` dan `permen-asam`.
 
 ## Naskah siap rekam
