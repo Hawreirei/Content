@@ -4,6 +4,8 @@ Aset dan mesin video matematika 9:16 channel **Hawreirei**.
 
 ## `hawreirei-style/` — gaya rumah (terkunci)
 
+**Gaya yang dipakai sekarang (cerita Ani & Budi, latar penuh): [`hawreirei-style/cerita/`](hawreirei-style/cerita/README.md).**
+
 | Path | Isi |
 |---|---|
 | `STYLE.md` | Spesifikasi gaya: dunia kertas berpetak tanpa panel, host stiker, watermark, struktur cerita, audio, alur VO, jebakan |
@@ -50,6 +52,10 @@ Beberapa foto jadi satu video 9:16 yang berputar mulus. Foto tempat/benda: benda
 | `template/film.py` | Storyboard 30 detik untuk foto orang, jalan untuk 3 foto atau lebih |
 
 Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`. Contoh jadi: `edits/kamar-kaset/`. Proyek disimpan di `edits/<slug>/`; foto dan render tidak ikut commit.
+
+## `library-instagram/` — library konten Instagram
+
+Katalog 21 reel dengan tayangan, susunan waktu, dan catatan perbaikan; panduan algoritma, jadwal uji, dan bank ide. Mulai dari `library-instagram/README.md`; hitung ulang dengan `python3 library-instagram/alat/bangun.py`.
 
 ## `kilat-style/` — gaya Kilat (klip → video)
 
