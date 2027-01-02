@@ -16,7 +16,7 @@
       const g = d.giftDetails || d.gift || {}, beruntun = (g.giftType ?? g.type) === 1 || g.combo === true;
       if (beruntun && !d.repeatEnd) return null; // tunggu sampai gift beruntun selesai
       const grup = d.groupId && d.groupId !== '0' ? `${id}/${d.giftId}/${d.groupId}` : '';
-      return { ...o, jenis: 'gift', koin: (Number(g.diamondCount) || 0) * Math.max(1, Number(d.repeatCount) || 1), kode: (beruntun && grup) || o.kode || `${id}/${kini}` };
+      return { ...o, jenis: 'gift', koin: Number(g.diamondCount) || 0, jumlah: Math.max(1, Number(d.repeatCount) || 1), kode: (beruntun && grup) || o.kode || `${id}/${kini}` };
     }
     return null;
   }

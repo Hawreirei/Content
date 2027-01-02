@@ -41,7 +41,7 @@ const wajah = (a, b) => { $('ani').src = `gambar/ani-${a}.webp`; $('budi').src =
 const TOKOH = [
   { siapa: 'host', pose: ['wave', 'phone', 'point', 'thumbs'], kata: ['Ayo jawab, ketik angkanya di komentar!', 'Makin cepat, poinnya makin besar!'] },
   { siapa: 'ani', pose: ['wave', 'idea', 'give', 'cheer'], kata: ['Hitung dulu, lalu tulis di komentar!', ['pakaiFollow', 'Follow dapat +500 poin, sekali saja']] },
-  { siapa: 'budi', pose: ['wow', 'idea', 'give', 'cheer'], kata: ['Siapa paling cepat? Jawab sekarang!', ['pakaiGift', 'Gift: Mawar +50, Donat +1.500, Topi +5.000', 'Tiap tingkat gift dihitung sekali per live', 'Gift lain ikut tingkat sesuai harga koinnya']] },
+  { siapa: 'budi', pose: ['wow', 'idea', 'give', 'cheer'], kata: ['Siapa paling cepat? Jawab sekarang!', ['pakaiGift', 'Gift: Mawar +50, Donat +1.500, Topi +5.000', 'Setiap gift langsung menambah poin', 'Gift lain ikut tingkat sesuai harga koinnya']] },
 ];
 const simpanGambar = [...TOKOH.flatMap(o => o.pose.map(p => `${o.siapa}-${p}`)), 'host-clap', ...['ani', 'budi'].flatMap(o => ['wave', 'think', 'wow', 'cheer', 'sad'].map(p => `${o}-${p}`))].map(n => { const g = new Image(); g.src = `gambar/${n}.webp`; return g; });
 let langkah = '', giliran = 0;
@@ -114,7 +114,7 @@ function masuk(e) {
     return r;
   }
   if (e.jenis === 'follow' && k.follow(e.id, e.nama)) { kabar(`${k.pemain.get(String(e.id)).nama} follow, +${k.atur.poinFollow}`); lompat('chipFollow'); papan(); }
-  if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode); if (n) { kabar(`${k.pemain.get(String(e.id)).nama} gift, +${n.toLocaleString('id')}`); lompat('chipGift'); papan(); } }
+  if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode, e.jumlah); if (n) { kabar(`${k.pemain.get(String(e.id)).nama}${e.jumlah > 1 ? ' ' + e.jumlah : ''} gift, +${n.toLocaleString('id')}`); lompat('chipGift'); papan(); } }
 }
 
 function obrol(nama, teks) {

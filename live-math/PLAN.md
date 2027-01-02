@@ -28,7 +28,7 @@ Halaman game tersambung langsung ke Euler Stream. Server kecil di Cloudflare men
 | Kesempatan | Satu kali per orang per soal |
 | Jawaban salah | 0 poin, tidak dikurangi |
 | Follow | +500, satu kali per akun selamanya (unfollow lalu follow lagi tidak dihitung) |
-| Gift | Tiga tingkat menurut total koin: **Mawar** (1–29 koin) +50, **Donat** (30–98) +1.500, **Topi** (99 ke atas) +5.000. Tiap tingkat dihitung sekali per orang per live, jadi paling banyak +6.550 |
+| Gift | Tiga tingkat menurut harga satu gift: **Mawar** (1–29 koin) +50, **Donat** (30–98) +1.500, **Topi** (99 ke atas) +5.000. Setiap gift menambah poin tanpa batas, dan gift beruntun dihitung per buah (10 Mawar = +500) |
 | Poin sama | Yang jawaban benarnya lebih banyak di atas, lalu yang lebih dulu mencapai poin itu |
 | Leaderboard | Mulai dari nol tiap live, riwayat tetap disimpan |
 
@@ -107,7 +107,7 @@ Host, Ani, dan Budi bergantian tiap 10 detik di kanan bawah. Pose ganti tiap 2,5
 | Tahap | Selesai kalau | Status |
 |---|---|---|
 | 1. Game dan penonton palsu | 200 penonton palsu bermain 30 menit tanpa salah skor | Selesai |
-| 2. Sambungan TikTok | Komentar, follow, dan gift dari live sungguhan masuk ke game | Terpasang. Lolos dengan server tiruan, belum dengan live sungguhan |
+| 2. Sambungan TikTok | Komentar, follow, dan gift dari live sungguhan masuk ke game | Terpasang. Follow dan Mawar asli dari live publik terbaca benar; belum diuji di live sendiri |
 | 3. Uji live 10 menit | Delay terukur, soal terbaca, 10 besar tidak tertutup komentar | Butuh Anda live |
 | 4. Live pertama | 30 menit, lalu aturan disesuaikan dari datanya | |
 
@@ -135,7 +135,7 @@ Selama live, jangan buka aplikasi lain: isinya ikut terlihat, dan game bisa terh
 
 ## 8. Risiko
 
-1. **Poin untuk gift dan follow bisa menurunkan jangkauan.** Pedoman Komunitas TikTok: *"Content that tries to manipulate people into giving gifts or inflating likes or follows isn't eligible for the FYF."* (FYF = halaman FYP). Pedoman itu tidak menyebut kuis berpoin secara khusus, jadi tidak ada jaminan aman. Karena itu: tiap tingkat gift hanya dihitung sekali, tidak ada hadiah uang atau barang, tidak ada ajakan gift berulang, dan bonus follow dan gift bisa dimatikan dari **Atur**. Sebelum live pertama, baca [LIVE Monetization Guidelines](https://www.tiktok.com/live/creators/en-US/rules_and_guidance/live_monetization_guidelines); isinya tidak bisa dibuka dari sini.
+1. **Poin untuk gift dan follow bisa menurunkan jangkauan.** Pedoman Komunitas TikTok: *"Content that tries to manipulate people into giving gifts or inflating likes or follows isn't eligible for the FYF."* (FYF = halaman FYP). Pedoman itu tidak menyebut kuis berpoin secara khusus, jadi tidak ada jaminan aman. Karena itu: tidak ada hadiah uang atau barang, tidak ada ajakan gift berulang, dan bonus follow dan gift bisa dimatikan dari **Atur**. Sebelum live pertama, baca [LIVE Monetization Guidelines](https://www.tiktok.com/live/creators/en-US/rules_and_guidance/live_monetization_guidelines); isinya tidak bisa dibuka dari sini.
 2. **Library tidak resmi.** Euler Stream bukan buatan TikTok dan bisa berhenti bekerja saat TikTok berubah. Kalau putus, soal dijeda dan skor tetap tersimpan.
 3. **Jawaban terlihat orang lain.** Penonton bisa menyalin komentar. Penyalin lebih lambat sehingga bonus cepatnya lebih kecil, tetapi tetap dapat 50 poin.
 4. **Follower lama.** Event follow hanya muncul saat orang baru menekan follow. Follower lama tidak otomatis dapat +500.
@@ -157,7 +157,7 @@ Sudah, dengan kode library v2.7.0 dan pesan buatan sendiri:
 
 - Komentar, follow, dan gift masuk ke event yang benar.
 - Isi komentar ada di `comment` (skema v2, dipakai sekarang) atau `content` (v3). Game membaca keduanya.
-- Gift beruntun 3 mawar dihitung 3 koin, bukan 1 + 2 + 3 + 3.
+- Gift beruntun 3 mawar dihitung 3 gift, bukan 1 + 2 + 3 + 3.
 - 200.000 soal acak: semua kunci benar, bulat, dan tidak negatif.
 - Library tidak menyambung ulang sendiri, jadi harus dibuat.
 - Library bisa mengenali akun yang sedang live (dicoba ke satu siaran berita publik).
