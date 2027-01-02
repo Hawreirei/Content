@@ -129,6 +129,10 @@ Film cerita bergaya figur blok (aset orisinal, terinspirasi format animasi "In T
 sh .claude/skills/blok3d/scripts/new_film.sh /tmp/<judul>
 ```
 
+## `films/salah-pintu/` — tantangan "Jangan Salah Pintu!" (52 detik, loop)
+
+Gaya rumah dilihat dari dalam lorong: 20 soal hitung cepat, pintu kiri (Budi) atau kanan (Ani), host memberi soal. Ganti `soal.js` untuk seri berikutnya; lihat `README.md` di foldernya.
+
 ## `films/kapan-terakhir/` — film pesan 43,5 detik + pengenalan akun (kinetik, loop)
 
 Hasil bedah reel "Visual Test 01 – Change": `BEDAH.md` (peta waktu dan tujuh aturan), `TREATMENT.md`, `FACTS.md`. Berdiri sendiri: Canvas 2D (`film.js`, `objects.js`), `render.mjs`, `mix.py`; tidak butuh Lemo-Opuscar.
