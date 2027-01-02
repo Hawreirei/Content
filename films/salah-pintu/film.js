@@ -1,9 +1,9 @@
-// HAWREIREI — "Jangan Salah Pintu!" 20 soal, pilih pintu kiri (Budi) atau kanan (Ani). 9:16, gaya rumah: satu dunia kertas
+// HAWREIREI — "Jangan Salah Pintu!" 25 soal, pilih pintu kiri (Budi) atau kanan (Ani). 9:16, gaya rumah: satu dunia kertas
 // berpetak, tapi dilihat dari dalam. Lorongnya perspektif yang dihitung sendiri di Canvas 2D; semua gambar hanya bergantung pada t.
-const DUR = 52.0, B = .5;              // 120 bpm: 1 ketuk = 0,5 dtk = 12 frame
+const DUR = 62.0, B = .5;              // 120 bpm: 1 ketuk = 0,5 dtk = 12 frame
 window.DURATION = DUR;
 const T = {
-  lari: 2.5, soal1: 4.0, akhir: 48.0, mendarat: 49.0, kartu: 48.75, balik: 51.55,
+  lari: 2.5, soal1: 4.0, akhir: 58.0, mendarat: 59.0, kartu: 58.75, balik: 61.55,
   buka: 1.5
 };                                     // buka = detik setelah soal tampil ketika pintu yang benar terungkap (0,5 dtk sebelum lewat)
 const W = 1080, H = 1920, C = { ink: '#2B2219', cream: '#FBF3DF', cap: '#F5E9C4', red: '#C8463A', yel: '#F2B632', blue: '#2D5F8A', green: '#5E9A5A', ani: '#E2A93B', budi: '#4F86B5' };
@@ -29,7 +29,7 @@ const mix = (a, b, u) => '#' + [1, 3, 5].map(i => Math.round(lerp(parseInt(a.sli
 const LX = 1.38, WALL = 3.15, G = [], PORTAL = [], KEY = [[0, 0, .1], [T.lari, .3, .3]];   // KEY: [t, z, kecepatan/dtk]
 { let t = 3, z = 7; KEY.push([t, z, 22]);
   SOAL.forEach((b, r) => { PORTAL.push({ r, z: z + 9, t: 0 });
-    b.q.forEach((q, i) => { const t0 = t + (i ? 0 : 1), Z = z + (i ? 12 : 27), pass = t0 + 2;
+    b.q.forEach((q, i) => { const t0 = t + (i ? 0 : 1), Z = z + (i ? 14 : 31), pass = t0 + 2;
       if (!i) KEY.push([t0, Z - 9.5, 12]);
       KEY.push([t0 + .5, Z - 7.2, .6], [t0 + T.buka + .12, Z - 6.35, 1.2], [pass, Z, 24]);
       G.push({ r, i, n: G.length + 1, z: Z, t0, buka: t0 + T.buka, pass, s: q[0], kiri: q[1], kanan: q[2], jwb: q[3], sisi: q[1] === q[3] ? -1 : 1, tampil: i ? t0 : t }); t = pass; z = Z; }); });
@@ -144,15 +144,15 @@ const KX = 612, KY = 300;
 function kartu(w, h, rot, isi, x = KX, y = KY, sy = 1) { g.save(); g.translate(x, y); g.rotate(rot * Math.PI / 180); g.scale(1, sy); g.save(); g.shadowColor = 'rgba(30,20,10,.45)'; g.shadowBlur = 16; g.shadowOffsetX = 7; g.shadowOffsetY = 11; g.fillStyle = C.cream; g.fillRect(-w / 2, -h / 2, w, h); g.restore();
   g.save(); g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.clip(); g.fillStyle = '#F6EEDB'; g.fillRect(-w / 2 + 9, -h / 2 + 9, w - 18, h - 18); g.strokeStyle = 'rgba(95,147,166,.22)'; g.lineWidth = 1.6; for (let i = -w / 2 + 40; i < w / 2; i += 40) { g.beginPath(); g.moveTo(i, -h / 2); g.lineTo(i, h / 2); g.stroke(); } for (let i = -h / 2 + 40; i < h / 2; i += 40) { g.beginPath(); g.moveTo(-w / 2, i); g.lineTo(w / 2, i); g.stroke(); } g.restore();
   jalur(rect(-w / 2 + 9, -h / 2 + 9, w - 18, h - 18), 51, 1); g.lineWidth = 5; g.strokeStyle = C.ink; g.stroke(); isi(); g.restore(); }
-function judul(sy, turun = 0) { kartu(930, 520, -1.5, () => { pil('20 SOAL · HITUNG CEPAT', 0, -178, 40, C.ink); teks('JANGAN', 0, -42, 122, C.ink); teks('SALAH PINTU!', 0, 90, 134, C.red, { tepi: C.ink, tw: .12 }); teks('Gerakkan kepalamu, kiri atau kanan!', 0, 190, 47, C.ink); }, 540, 440 - turun, sy); }
-function kartuAkhir(sy) { kartu(930, 520, -1.5, () => { pil('KOMENTAR', 0, -178, 42, C.blue); teks('Berapa yang benar?', 0, -48, 94, C.ink); rumus([['? ', C.red], ['/ 20', C.yel]], 0, 92, 140); teks('tulis skormu di komentar ↓', 0, 192, 52, C.ink); }, 540, 440, sy); }
+function judul(sy, turun = 0) { kartu(930, 520, -1.5, () => { pil(G.length + ' SOAL · HITUNG CEPAT', 0, -178, 40, C.ink); teks('JANGAN', 0, -42, 122, C.ink); teks('SALAH PINTU!', 0, 90, 134, C.red, { tepi: C.ink, tw: .12 }); teks('Gerakkan kepalamu, kiri atau kanan!', 0, 190, 47, C.ink); }, 540, 440 - turun, sy); }
+function kartuAkhir(sy) { kartu(930, 520, -1.5, () => { pil('KOMENTAR', 0, -178, 42, C.blue); teks('Berapa yang benar?', 0, -48, 94, C.ink); rumus([['? ', C.red], ['/ ' + G.length, C.yel]], 0, 92, 140); teks('tulis skormu di komentar ↓', 0, 192, 52, C.ink); }, 540, 440, sy); }
 function hud(t) { const tq = twos(t);
   if (t < 3) judul(1, 950 * Math.pow(ramp(t, T.lari, T.lari + .4), 2));
-  if (t >= 2.95 && t < T.akhir + .45) { const q = G.find(q => t < q.pass) || G[19], last = t >= T.akhir, intro = t < q.t0, mulai = q.i ? q.t0 : intro ? q.tampil : q.t0, u = t - mulai, sy = q.n === 1 && intro ? 1 : lerp(.35, 1, el(ramp(u + .04, 0, .3)));
-    const masuk = (q.n === 1 && intro ? (1 - el(ramp(t, 2.95, 3.35))) * 600 : 0) + Math.pow(ramp(t, T.akhir + .1, T.akhir + .45), 2) * 700, b = t >= q.buka, pr = last ? 20 : q.n - (b ? 0 : 1);
+  if (t >= 2.95 && t < T.akhir + .45) { const q = G.find(q => t < q.pass) || G[G.length - 1], last = t >= T.akhir, intro = t < q.t0, mulai = q.i ? q.t0 : intro ? q.tampil : q.t0, u = t - mulai, sy = q.n === 1 && intro ? 1 : lerp(.35, 1, el(ramp(u + .04, 0, .3)));
+    const masuk = (q.n === 1 && intro ? (1 - el(ramp(t, 2.95, 3.35))) * 600 : 0) + Math.pow(ramp(t, T.akhir + .1, T.akhir + .45), 2) * 700, b = t >= q.buka, pr = last ? G.length : q.n - (b ? 0 : 1);
     kartu(740, 250, .8, () => { if (intro && !last) { teks('BABAK ' + (q.r + 1), 0, -28, 58, C.ink, { sp: 4 }); teks(SOAL[q.r].nama, 0, 82, 116, C.red, { tepi: C.ink, sp: 4, tw: .12 }); }
       else { const pk = b ? 1 + .1 * Math.exp(-(t - q.buka) * 9) * Math.cos((t - q.buka) * 26) : 1; g.save(); g.scale(pk, pk); const p = potong(q.s, b ? String(q.jwb) : '?', b ? '#7CC076' : C.red); rumus(p, 0, 46, q.s.includes('^') ? 158 : q.s.length > 6 ? 122 : 134); g.restore(); } }, KX, KY - masuk, sy);
-    g.save(); g.translate(0, -masuk); pil(`${pr} / 20`, KX + 235, KY - 138, 38, C.ink); if (!intro || last) pil(SOAL[q.r].nama, KX - 235, KY - 138, 38, C.red);
+    g.save(); g.translate(0, -masuk); pil(`${pr} / ${G.length}`, KX + 235, KY - 138, 38, C.ink); if (!intro || last) pil(SOAL[q.r].nama, KX - 235, KY - 138, 38, C.red);
     if (!intro && !last) { const v = 1 - ramp(t, q.t0 + .1, q.buka), w = 660; g.fillStyle = 'rgba(43,34,25,.25)'; g.beginPath(); g.roundRect(KX - w / 2, KY + 134, w, 22, 11); g.fill(); if (v > 0) { g.fillStyle = v < .35 ? C.red : C.yel; g.beginPath(); g.roundRect(KX - w / 2, KY + 134, Math.max(22, w * v), 22, 11); g.fill(); g.lineWidth = 4; g.strokeStyle = C.ink; g.stroke(); } }
     g.restore(); }
   if (t >= T.kartu) { const m = T.balik, a = clamp((t - T.kartu) / .3); if (t < m) { g.save(); g.translate(0, (1 - el(a)) * -700); kartuAkhir(1 - ramp(t, m - .12, m)); g.restore(); } else judul(out(ramp(t, m, m + .22))); }
@@ -169,14 +169,14 @@ const CAPS = [...SOAL.map((b, r) => [G.find(q => q.r === r).tampil + .15, G.find
 function caption(t) { const c = CAPS.find(([a, b]) => t >= a && t < b); if (c) { const [a, b, s] = c, u = out(ramp(t, a, a + .14)), v = ramp(b - t, 0, .1); g.save(); g.globalAlpha = Math.min(u, v); g.font = '56px Fell'; const wOf = q => g.measureText(q).width;
     let L = [s]; if (wOf(s) > 816) { const ws = s.split(' '), lebar = L => Math.max(...L.map(wOf)); L = ws.slice(1).map((_, i) => [ws.slice(0, i + 1).join(' '), ws.slice(i + 1).join(' ')]).sort((p, q) => lebar(p) - lebar(q))[0]; }
     const w = Math.max(...L.map(wOf)) + 84, h = L.length * 72 + 40, x = W / 2 - w / 2, y = 1480 - h + (1 - u) * 18; g.shadowColor = 'rgba(30,20,10,.38)'; g.shadowBlur = 12; g.shadowOffsetX = 5; g.shadowOffsetY = 8; g.fillStyle = C.cap; g.fillRect(x, y, w, h); g.shadowColor = 'transparent'; g.strokeStyle = C.ink; g.lineWidth = 4; g.strokeRect(x + 2, y + 2, w - 4, h - 4); L.forEach((q, i) => teks(q, W / 2, y + 74 + i * 72, 56, C.ink, { font: 'Fell' })); g.restore(); }
-  const a = .4 * ramp(t, 3, 3.5) * (1 - ramp(t, 51.4, 51.9)); if (a > 0) { g.save(); g.globalAlpha = a; const m = t > PORTAL[4].t && t < PORTAL[5].t; teks('HAWREIREI', W / 2 + 5, 1544, 40, m ? C.cream : C.ink, { tepi: m ? C.ink : C.cream, tw: .18, sp: 10 }); g.restore(); } }
+  const a = .4 * ramp(t, 3, 3.5) * (1 - ramp(t, DUR - .6, DUR - .1)); if (a > 0) { g.save(); g.globalAlpha = a; const m = t > PORTAL[4].t && t < PORTAL[5].t; teks('HAWREIREI', W / 2 + 5, 1544, 40, m ? C.cream : C.ink, { tepi: m ? C.ink : C.cream, tw: .18, sp: 10 }); g.restore(); } }
 function serpih(t) { for (const q of G) { const u = t - q.pass + .06; if (u < 0 || u > .5) continue; const r = rng(q.n * 77); for (let i = 0; i < 16; i++) { const a = r() * 6.28, v = 500 + r() * 900, x = W / 2 + Math.cos(a) * (120 + v * u), y = HY + Math.sin(a) * (120 + v * u) + 700 * u * u, s = 14 + r() * 18; g.save(); g.globalAlpha = 1 - ramp(u, .3, .5); g.translate(x, y); g.rotate(a + u * 12); g.fillStyle = [C.yel, C.red, C.green, C.budi, C.cream][i % 5]; g.fillRect(-s / 2, -s / 3, s, s * .66); g.lineWidth = 3; g.strokeStyle = C.ink; g.strokeRect(-s / 2, -s / 3, s, s * .66); g.restore(); } } }
 
 // ---------------------------------------------------------------- satu frame
 let TEX = [];
 function dunia(t) { kamera(t); NOW = t; const c = CAM.z; g.save(); g.translate(W / 2, HY); g.rotate(-CAM.roll); g.scale(1.04, 1.04); g.translate(-W / 2, -HY); langit(t); lorong();
   const L = [], ada = z => z > c + NEAR && z < c + FAR - 4, tambah = (z, f) => ada(z) && L.push([z, f]);
-  for (let j = Math.floor((c + 40) / 4); j * 4 > c; j--) { tambah(j * 4, () => { pensil(-1, j * 4); pensil(1, j * 4); }); if (j % 2) tambah(j * 4 + .1, () => umbul(j * 4 + .1, t)); }
+  for (let j = Math.floor((c + 40) / 4); j * 4 > c; j--) { tambah(j * 4, () => { pensil(-1, j * 4); pensil(1, j * 4); }); if (j % 2 && !G.some(q => [0, ZE].some(o => q.z + o > j * 4 && q.z + o < j * 4 + 7.8))) tambah(j * 4 + .1, () => umbul(j * 4 + .1, t)); }
   for (const o of [0, ZE]) { PORTAL.forEach(p => { if (!o || p.r === 0 && !p.akhir) tambah(p.z + o, () => portal({ ...p, z: p.z + o })); }); G.forEach(q => { if (!o || q.n < 3) tambah(q.z + o, () => gerbang(o ? { ...q, z: q.z + o, buka: 1e3 } : q, t)); }); tambah(4.3 + o, () => pembuka(4.3 + o, t, null, o > 0)); }
   L.sort((a, b) => b[0] - a[0]).forEach(q => q[1]()); g.restore(); }
 const LAP = mk(W, H), LG = LAP.getContext('2d');
