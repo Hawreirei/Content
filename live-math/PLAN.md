@@ -67,14 +67,19 @@ Diukur dari layar live TikTok di HP Android (923 × 2000):
 
 | Bagian tinggi layar | Isi TikTok | Isi game |
 |---|---|---|
-| 0–13% | Nama akun, Follow, Daily Ranking, Gallery | Kosong |
-| 13,5–62% | Bebas | Soal, timer, 10 besar |
-| 65–100% | Komentar, kolom ketik, tombol gift | Kosong untuk penonton, tombol host |
+| 0–13% | Nama akun, Follow, Daily Ranking, Gallery | Langit dan bendera (hiasan) |
+| 13,5–64% | Bebas | Baris poin, soal, timer, 10 besar, balon ajakan |
+| 65–90% | Komentar di kiri, kanan biasanya bebas | Tokoh di kanan, papan tulis hiasan di kiri |
+| 90–100% | Kolom ketik, tombol gift | Rumput, tombol host |
 
 - Angkanya ada di `ZONA`, `app/layar.js`. Tombol **Pratinjau** menampilkan area yang tertutup.
 - Jangan pasang stiker teks TikTok di atas game: stiker bisa menutupi soal.
 - Saat live, tombol host disembunyikan sendiri dan muncul kalau bagian bawah layar diketuk.
 - Di HP yang bentuk layarnya berbeda, TikTok mungkin memotong tepi siaran. Soal ditaruh di tengah supaya tetap aman; ini dicek saat uji live.
+
+### Tokoh dan stiker
+
+Host, Ani, dan Budi bergantian tiap 10 detik di kanan bawah. Pose ganti tiap 2,5 detik dan kalimat tiap 5 detik; semuanya ada di `TOKOH`, `app/layar.js`. Gambar berasal dari `hawreirei-style/kids-sticker` dan `template/sprites30`. Ani dan Budi di atas soal: berpikir saat soal berjalan, kaget di 3 detik terakhir, bersorak kalau ada yang benar, sedih kalau tidak ada. Kalau bonus follow atau gift dimatikan di **Atur**, keterangan dan ajakannya ikut hilang.
 
 ## 4. Yang perlu disiapkan
 

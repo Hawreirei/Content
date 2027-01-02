@@ -12,11 +12,24 @@
 <link rel="stylesheet" href="gaya.css">
 </head>
 <body>
+<div id="latar" aria-hidden="true">
+  <svg class="bendera" viewBox="0 0 400 46"><path d="M0 8Q200 34 400 8" fill="none" stroke="#2B2219" stroke-width="2"/><g stroke="#2B2219" stroke-width="1.5" stroke-linejoin="round"><path fill="#C8463A" d="M14 10h26l-13 22zM174 20h26l-13 22zM334 15h26l-13 22z"/><path fill="#F2B632" d="M54 14h26L67 36zM214 20h26l-13 22zM374 10h26l-13 22z"/><path fill="#5E9A5A" d="M94 17h26l-13 22zM254 19h26l-13 22z"/><path fill="#4F86B5" d="M134 19h26l-13 22zM294 17h26l-13 22z"/></g></svg>
+  <i class="matahari"></i><i class="awan a"></i><i class="awan b"></i>
+  <svg class="bukit" viewBox="0 0 400 130"><path fill="#A9D79A" d="M0 60Q70 6 160 48T330 30T400 46V130H0z"/><path fill="#8CC97C" d="M0 84Q110 40 220 78T400 66V130H0z"/>
+    <g fill="#FFFDF7" stroke="#2B2219" stroke-width="2" stroke-linejoin="round"><path d="M-4 86h408v8H-4zM-4 106h408v8H-4z"/><path d="M6 124V80l9-10 9 10v44zM46 124V80l9-10 9 10v44zM86 124V80l9-10 9 10v44zM126 124V80l9-10 9 10v44zM166 124V80l9-10 9 10v44zM206 124V80l9-10 9 10v44zM246 124V80l9-10 9 10v44zM286 124V80l9-10 9 10v44zM326 124V80l9-10 9 10v44zM366 124V80l9-10 9 10v44z"/></g>
+    <path fill="#62AD55" d="M0 120Q100 110 200 118T400 116V131H0z"/></svg>
+  <div class="rumput"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice"><g fill="none" stroke="#3F8A3B" stroke-width="3" stroke-linecap="round"><path d="M30 30l-5-12M34 30l2-14M150 60l-5-12M154 60l2-14M84 128l-5-12M88 128l2-14M210 150l-5-12M214 150l2-14M36 214l-5-12M40 214l2-14M170 240l-5-12M174 240l2-14M330 250l-5-12M334 250l2-14"/></g>
+    <g id="bunga"></g></svg></div>
+  <svg id="papantulis" viewBox="0 0 210 206"><ellipse cx="105" cy="198" rx="92" ry="8" fill="#1f4a1d" opacity=".33"/>
+    <g stroke="#2B2219" stroke-width="3" stroke-linejoin="round"><path fill="#9A6236" d="M40 130h12l-12 68H28zM158 130h12l12 68h-12z"/><rect x="6" y="6" width="198" height="140" rx="8" fill="#B87A45"/><rect x="17" y="17" width="176" height="116" rx="3" fill="#2C5545"/><rect x="26" y="142" width="158" height="11" rx="4" fill="#9A6236"/></g>
+    <path d="M44 139h22M78 139h14" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round"/>
+    <g fill="none" stroke="#CFE3D6" stroke-width="6" stroke-linecap="round" opacity=".5"><path d="M46 50h26M59 37v26M138 50h26M48 90l22 22M70 90l-22 22M138 101h26M151 88v1M151 113v1"/><path d="M105 30v90M30 75h150" stroke-width="2" stroke-dasharray="1 9"/></g></svg>
+</div>
 <main id="layar" data-fase="siap">
-  <header><span id="label">Hitung cepat</span><span id="info">Jawab di komentar</span></header>
+  <header aria-label="Cara mendapat poin"><span class="c1">Benar<b>+50</b></span><span class="c2">Cepat<b>sampai +50</b></span><span class="c3" id="chipFollow">Follow<b>+50</b></span><span class="c4" id="chipGift">Gift<b>sampai +100</b></span></header>
 
   <section id="kartu" aria-live="polite">
-    <img id="ani" src="gambar/ani-n.webp" alt="Ani"><img id="budi" src="gambar/budi-n.webp" alt="Budi">
+    <img id="ani" src="gambar/ani-wave.webp" alt="Ani"><span id="label">Hitung cepat</span><img id="budi" src="gambar/budi-wave.webp" alt="Budi">
     <div id="soal">Siap?</div>
     <p id="ket">Ketik jawabannya di komentar</p>
   </section>
@@ -26,6 +39,9 @@
     <h2>10 besar</h2><span id="kabar" role="status"></span>
     <ol id="baris"></ol>
   </section>
+
+  <p id="balon"><span>Ayo jawab, ketik angkanya di komentar!</span></p>
+  <div id="tokoh" aria-hidden="true"><div><img src="gambar/host-wave.webp" alt=""></div></div>
 
   <section id="bawah">
     <form id="coba">

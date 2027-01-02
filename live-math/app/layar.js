@@ -12,7 +12,7 @@ sim = new Simulasi(opsi.jumlah);
 
 // ---------- zona aman
 // Diukur dari layar live TikTok (923 x 2000): bar atas habis di 12,8%, komentar mulai sekitar 65%.
-const ZONA = { atas: .135, bawah: .62, tutupAtas: .128, tutupBawah: .65 };
+const ZONA = { atas: .135, bawah: .638, tutupAtas: .128, tutupBawah: .65 };
 function ukur() {
   if (document.activeElement === $('jawabku') && ukur.sudah) return; // keyboard terbuka, jangan geser layar
   ukur.sudah = true;
@@ -20,7 +20,8 @@ function ukur() {
   // Tanpa layar penuh, bar browser mendorong isi ke bawah. Posisi dihitung terhadap layar HP, bukan jendela.
   const geser = Math.max(0, H - t - (H - t > H * .07 ? H * .05 : 0)), s = $('layar').style, px = n => Math.round(n) + 'px';
   const atas = Math.max(8, H * ZONA.atas - geser), bawah = H * ZONA.bawah - geser;
-  s.setProperty('--atas', px(atas)); s.setProperty('--u', Math.min((bawah - atas) / 56, $('layar').clientWidth * .0195) + 'px');
+  s.setProperty('--atas', px(atas)); s.setProperty('--u', Math.min((bawah - atas) / 61, $('layar').clientWidth * .0195) + 'px');
+  const c = H * (ZONA.bawah + .012) - geser, akar = document.documentElement.style; akar.setProperty('--cAtas', px(c)); akar.setProperty('--cTinggi', px(Math.max(80, Math.min(H * .25, t - c - 80))));
   s.setProperty('--tAtas', px(Math.max(0, H * ZONA.tutupAtas - geser))); s.setProperty('--tBawah', px(H * ZONA.tutupBawah - geser));
 }
 addEventListener('resize', ukur); document.addEventListener('fullscreenchange', ukur); ukur();
@@ -36,7 +37,31 @@ const SUARA = { soal: () => { bunyi(523); bunyi(784, .2, .1); }, benar: () => bu
 
 // ---------- tampilan
 const wajah = (a, b) => { $('ani').src = `gambar/ani-${a}.webp`; $('budi').src = `gambar/budi-${b}.webp`; };
-for (const o of ['ani', 'budi']) for (const m of ['n', 'wow', 'shout', 'worried']) new Image().src = `gambar/${o}-${m}.webp`;
+// Tokoh bergantian tiap 10 detik. Posenya ganti tiap 2,5 detik, kalimatnya tiap 5 detik.
+const TOKOH = [
+  { siapa: 'host', pose: ['wave', 'phone', 'point', 'thumbs'], kata: ['Ayo jawab, ketik angkanya di komentar!', 'Makin cepat, poinnya makin besar!'] },
+  { siapa: 'ani', pose: ['wave', 'idea', 'give', 'cheer'], kata: ['Hitung dulu, lalu tulis di komentar!', ['pakaiFollow', 'Follow dapat +50 poin, sekali saja']] },
+  { siapa: 'budi', pose: ['wow', 'idea', 'give', 'cheer'], kata: ['Siapa paling cepat? Jawab sekarang!', ['pakaiGift', 'Gift menambah sampai +100 poin']] },
+];
+const simpanGambar = [...TOKOH.flatMap(o => o.pose.map(p => `${o.siapa}-${p}`)), 'host-clap', ...['ani', 'budi'].flatMap(o => ['wave', 'think', 'wow', 'cheer', 'sad'].map(p => `${o}-${p}`))].map(n => { const g = new Image(); g.src = `gambar/${n}.webp`; return g; });
+let langkah = '', giliran = 0;
+function ajak() {
+  const kini = Date.now(), n = Math.floor(kini / 1e4) % 3, i = Math.floor(kini % 1e4 / 2500), kunci = `${n}/${i}/${k.fase}`, o = TOKOH[n];
+  if (kunci === langkah) return; langkah = kunci;
+  let kata = o.kata[i >> 1], pose = o.pose[i];
+  if (Array.isArray(kata)) kata = k.atur[kata[0]] ? kata[1] : 'Jawaban benar langsung dapat poin!';
+  if (k.fase === 'siap') kata = 'Sebentar lagi mulai, siap-siap ya!';
+  if (k.fase === 'jeda') kata = 'Sebentar ya, kuisnya lanjut lagi';
+  if (k.fase === 'selesai') { kata = 'Selamat untuk para juara!'; pose = o.siapa === 'host' ? 'clap' : 'cheer'; }
+  const e = $('tokoh').querySelector('img'), b = $('balon').firstElementChild, src = `gambar/${o.siapa}-${pose}.webp`;
+  const ganti = () => { e.src = src; if (b.textContent !== kata) { b.textContent = kata; b.animate([{ scale: .85, opacity: .3 }, { scale: 1, opacity: 1 }], { duration: 220, easing: 'ease-out' }); } };
+  if (n === giliran) { ganti(); e.animate([{ scale: '1.06 .9' }, { scale: '.97 1.04', offset: .5 }, { scale: '1 1' }], { duration: 320, easing: 'ease-out' }); return; }
+  giliran = n; // tokoh lama keluar ke kanan, tokoh baru melompat masuk
+  e.animate([{ translate: '0 0' }, { translate: '130% 0' }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = a => { ganti(); a.target.cancel(); e.animate([{ translate: '130% 0' }, { translate: '30% -14%', offset: .5 }, { translate: '0 0', offset: .8 }, { translate: '0 -3%', offset: .9 }, { translate: '0 0' }], { duration: 620, easing: 'ease-out' }); };
+}
+$('bunga').innerHTML = [[22, 74, '#C8463A'], [112, 30, '#FFFDF7'], [196, 96, '#F2B632'], [60, 168, '#FFFDF7'], [138, 196, '#C8463A'], [232, 214, '#FFFDF7'], [16, 262, '#F2B632'], [104, 276, '#C8463A'], [262, 24, '#C8463A'], [376, 40, '#FFFDF7'], [384, 190, '#F2B632'], [300, 276, '#FFFDF7']]
+  .map(([x, y, w], i) => `<g style="animation-delay:-${i * .37}s"><path d="M${x} ${y}v20" stroke="#2F6F2D" stroke-width="3"/><g fill="${w}" stroke="#2B2219" stroke-width="1.2" style="animation:none">${[0, 72, 144, 216, 288].map(a => `<circle cx="${x + 6 * Math.sin(a / 57.3)}" cy="${y - 6 * Math.cos(a / 57.3)}" r="4.6"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="3.6" fill="${w === '#F2B632' ? '#FFFDF7' : '#F2B632'}"/></g>`).join('');
+const lompat = id => $(id).animate([{ scale: 1 }, { scale: 1.16 }, { scale: 1 }], { duration: 450 });
 function kabar(t) { $('kabar').textContent = t; kabarAkhir = Date.now() + 3500; }
 function tulisSoal(t) { const e = $('soal'); e.textContent = t; e.style.setProperty('--kecil', Math.min(1, 9.2 / t.length)); }
 
@@ -44,14 +69,15 @@ function gambar() {
   const f = k.fase, s = k.soal, main = f === 'soal';
   $('layar').dataset.fase = f;
   $('label').textContent = main ? `Soal ${s.nomor}: ${s.nama}` : f === 'selesai' ? 'Hasil akhir' : 'Hitung cepat';
-  $('info').textContent = f === 'selesai' ? 'Terima kasih sudah main!' : 'Benar 50, cepat sampai +50';
+  $('chipFollow').hidden = !k.atur.pakaiFollow; $('chipGift').hidden = !k.atur.pakaiGift;
   $('layar').dataset.mode = mode;
   $('utama').textContent = mode === 'live' && !main && status !== 'tersambung' ? (status === '' || status === 'berhenti' ? 'Sambungkan' : 'Batal') : { siap: mode === 'live' ? 'Mulai' : 'Mulai simulasi', jeda: 'Lanjut', selesai: 'Main lagi' }[f] || 'Jeda';
   $('lewati').disabled = !main;
   if (main) { tulisSoal(s.teks + ' = ?'); $('soal').animate?.([{ transform: 'scale(.6)' }, { transform: 'scale(1)' }], { duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 180, easing: 'ease-out' }); }
-  if (f === 'siap') { tulisSoal('Siap?'); wajah('n', 'n'); }
-  if (f === 'jeda') { tulisSoal('Jeda'); wajah('n', 'n'); }
-  if (f === 'selesai') wajah('shout', 'shout');
+  if (f === 'siap') { tulisSoal('Siap?'); wajah('wave', 'wave'); }
+  if (f === 'jeda') { tulisSoal('Jeda'); wajah('wave', 'wave'); }
+  if (f === 'selesai') wajah('cheer', 'cheer');
+  if (main && !wajahSampai) wajah('think', 'think');
   if (!main) { $('bar').firstChild.style.width = 0; $('detik').textContent = ''; }
   keterangan(); papan();
 }
@@ -87,8 +113,8 @@ function masuk(e) {
     if (r.hasil === 'benar') { kabar(`${k.pemain.get(String(e.id)).nama} benar, +${r.poin}`); SUARA.benar(); papan(); if (k.fase === 'selesai') keterangan(); }
     return r;
   }
-  if (e.jenis === 'follow' && k.follow(e.id, e.nama)) { kabar(`${k.pemain.get(String(e.id)).nama} follow, +50`); papan(); }
-  if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode); if (n) { kabar(`${k.pemain.get(String(e.id)).nama} gift, +${n}`); papan(); } }
+  if (e.jenis === 'follow' && k.follow(e.id, e.nama)) { kabar(`${k.pemain.get(String(e.id)).nama} follow, +50`); lompat('chipFollow'); papan(); }
+  if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode); if (n) { kabar(`${k.pemain.get(String(e.id)).nama} gift, +${n}`); lompat('chipGift'); papan(); } }
 }
 
 function obrol(nama, teks) {
@@ -105,15 +131,16 @@ function putar() {
   const apa = k.detak();
   if (apa) {
     if (apa === 'soal') { SUARA.soal(); gambar(); tickLalu = 0; } else keterangan();
-    if (k.hasil && k.hasil !== hasilLalu) { hasilLalu = k.hasil; k.hasil.benar ? wajah('shout', 'shout') : wajah('worried', 'worried'); wajahSampai = kini + 1500; }
+    if (k.hasil && k.hasil !== hasilLalu) { hasilLalu = k.hasil; k.hasil.benar ? wajah('cheer', 'cheer') : wajah('sad', 'sad'); wajahSampai = kini + 1800; }
     simpan();
   }
-  if (wajahSampai && kini > wajahSampai && k.fase !== 'selesai') { wajah('n', 'n'); wajahSampai = 0; }
+  if (wajahSampai && kini > wajahSampai && k.fase !== 'selesai') { k.fase === 'soal' ? wajah('think', 'think') : wajah('wave', 'wave'); wajahSampai = 0; }
   if (k.fase === 'soal') {
     const s = k.sisa(), d = Math.ceil(s / 1000);
     $('bar').firstChild.style.width = s / k.soal.waktu / 10 + '%'; $('detik').textContent = d + ' detik';
-    if (d <= 3 && d !== tickLalu) { tickLalu = d; bunyi(880, .07, 0, 'square', .05); }
+    if (d <= 3 && d !== tickLalu) { tickLalu = d; if (!wajahSampai) wajah('wow', 'wow'); bunyi(880, .07, 0, 'square', .05); }
   }
+  ajak();
   if (kabarAkhir && kini > kabarAkhir) { $('kabar').textContent = ''; kabarAkhir = 0; }
 }
 setInterval(putar, 60);
@@ -193,7 +220,7 @@ $('buka').onclick = () => { isiAtur(); $('atur').showModal(); };
 $('atur').onchange = e => {
   const t = e.target;
   if (t.name === 'tingkat') k.atur.tingkat = t.value;
-  if (t.id === 'pakaiFollow' || t.id === 'pakaiGift') k.atur[t.id] = t.checked;
+  if (t.id === 'pakaiFollow' || t.id === 'pakaiGift') { k.atur[t.id] = t.checked; gambar(); }
   if (t.id === 'suara') opsi.suara = t.checked;
   if (t.id === 'delay') { const n = Math.min(15, Math.max(0, parseFloat(t.value))); k.atur.delay = Number.isFinite(n) ? n : 3; t.value = k.atur.delay; }
   if (t.id === 'jumlah') { opsi.jumlah = +t.value; sim = new Simulasi(opsi.jumlah); antre = []; }
