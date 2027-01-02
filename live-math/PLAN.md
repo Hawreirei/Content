@@ -110,7 +110,7 @@ Diukur dari layar live TikTok di HP Android (923 × 2000):
 
 1. Isi baterai atau pasang charger. Nyalakan **Jangan Ganggu**, karena notifikasi ikut tersiar.
 2. Buka aplikasi **Kuis Live**. Pastikan **Mode latihan** di **Atur** mati.
-3. Buka TikTok → **+** → **LIVE** → **Mobile gaming** → **Go LIVE**, lalu izinkan rekam layar.
+3. Buka TikTok → **+** → **LIVE** → **Mobile gaming**. Atur siaran ke **tegak** lewat tombol **Landscape/Portrait** (di atas **Settings**), lalu **Go LIVE** dan izinkan rekam layar.
 4. Kembali ke **Kuis Live**, tekan **Sambungkan**, tunggu tulisan *Tersambung ke @bukanhawreirei*, lalu tekan **Mulai**.
 5. Tombol hilang sendiri setelah 5 detik. Ketuk layar untuk memunculkannya. Selama live: terus bicara dan sapa pemain. Ketuk nama di 10 besar untuk menyembunyikan atau mengoreksi poin.
 6. Selesai: **Atur → Akhiri live**. Juara tampil di layar.
@@ -120,6 +120,7 @@ Selama live, jangan buka aplikasi lain: isinya ikut terlihat, dan game bisa terh
 | Gejala | Tindakan |
 |---|---|
 | Game tertutup atau dimuat ulang | Buka lagi aplikasinya. Skor tersimpan di HP, tekan **Sambungkan**, lalu **Lanjut** |
+| Siaran tampil mendatar, game kecil di tengah | Akhiri live, ubah arah ke tegak di layar persiapan TikTok, lalu mulai lagi. Kalau tetap mendatar, pilih game tegak di **Select topic** |
 | *Menunggu Anda mulai live…* | Live belum terbaca. Biarkan, dicoba lagi tiap 15 detik |
 | *Terputus, menyambung lagi…* | Biarkan. Soal dijeda dan lanjut sendiri |
 | *API key belum dipasang* atau *ditolak* | Periksa `EULER_API_KEY` di Cloudflare |
