@@ -32,7 +32,7 @@ Halaman game tersambung langsung ke Euler Stream. Server kecil di Cloudflare men
 | Poin sama | Yang jawaban benarnya lebih banyak di atas, lalu yang lebih dulu mencapai poin itu |
 | Leaderboard | Mulai dari nol tiap live, riwayat tetap disimpan |
 
-Angka-angka ini ada di `AWAL`, baris atas `app/inti.js`. Tingkat soal, bonus follow, bonus gift, suara, dan delay bisa diubah dari tombol **Atur**.
+Angka-angka ini ada di `AWAL`, baris atas `app/inti.js`. Tingkat soal, bonus follow, bonus gift, efek suara, volume musik latar, dan delay bisa diubah dari tombol **Atur**.
 
 Komentar yang diterima: `12`, `12 kak!`, `=12`, `jawabannya 12`, `7+5=12`. Komentar tanpa angka diabaikan dan tidak menghabiskan kesempatan.
 
@@ -96,6 +96,7 @@ Host, Ani, dan Budi bergantian tiap 10 detik di kanan bawah. Pose ganti tiap 2,5
 
 | File | Isi |
 |---|---|
+| `app/suara.js`, `app/musik.ogg` | Musik latar dan efek suara. Musiknya dibuat dari nada di `alat/lagu.js` lewat `node alat/buat-musik.cjs` |
 | `app/inti.js` | Aturan: soal, waktu, skor, follow, gift, 10 besar, penonton palsu |
 | `app/layar.js`, `app/index.html`, `app/gaya.css` | Layar game dan tombol host |
 | `uji/uji.js` | Uji aturan: `node uji/uji.js` |

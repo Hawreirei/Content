@@ -76,7 +76,8 @@ dialog form{display:grid;gap:12px}
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}legend{padding:0 0 6px}
 fieldset input{position:absolute;opacity:0}fieldset span{display:grid;place-items:center;height:44px;padding-top:4px;border:2px solid var(--tinta);border-radius:12px;background:var(--putih)}
 fieldset :checked+span{background:var(--biru);color:#fff}fieldset :focus-visible+span{outline:3px solid var(--biru);outline-offset:2px}
-.saklar{display:grid;grid-template-columns:1fr 96px;align-items:center;min-height:44px}.saklar input[type=checkbox]{justify-self:end;width:28px;height:28px;accent-color:var(--biru)}
+.saklar select,.saklar input[type=number]{width:124px!important}
+.saklar{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:44px}.saklar input[type=checkbox]{justify-self:end;width:28px;height:28px;accent-color:var(--biru)}
 .tombol{display:flex;flex-wrap:wrap;gap:8px}.tombol .kuat{margin-inline-start:auto}
 /* Mode live: tombol host hilang sendiri, muncul kalau bagian bawah diketuk */
 [data-mode=live] #coba,[data-mode=live] #lewati:disabled{display:none}

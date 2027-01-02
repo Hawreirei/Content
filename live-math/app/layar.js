@@ -1,8 +1,8 @@
 {
 const $ = id => document.getElementById(id), { Kuis, Simulasi } = Inti;
 let KUNCI = 'live-math-latihan-v1', mode = 'latihan', status = '', sambungan = null, lanjutkan = false, tampilSampai = 0;
-const k = new Kuis(), opsi = { suara: true, jumlah: 40 };
-let sim, antre = [], nomor = -1, ronde = null, kabarAkhir = 0, tickLalu = 0, hasilLalu = null, wajahSampai = 0, dipilih = null, wake = null, ac = null;
+const k = new Kuis(), opsi = { suara: true, musik: 'sedang', jumlah: 40 };
+let sim, antre = [], nomor = -1, ronde = null, kabarAkhir = 0, tickLalu = 0, hasilLalu = null, wajahSampai = 0, dipilih = null, wake = null;
 
 // ---------- simpan di HP ini
 const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify({ kuis: k.simpan(), opsi })); } catch {} };
@@ -27,13 +27,11 @@ function ukur() {
 addEventListener('resize', ukur); document.addEventListener('fullscreenchange', ukur); ukur();
 
 // ---------- suara
-function bunyi(f, lama = .12, mulai = 0, jenis = 'triangle', keras = .16) {
-  if (!opsi.suara || !ac) return;
-  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + mulai;
-  o.type = jenis; o.frequency.value = f; g.gain.setValueAtTime(keras, t); g.gain.exponentialRampToValueAtTime(.001, t + lama);
-  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + lama);
-}
-const SUARA = { soal: () => { bunyi(523); bunyi(784, .2, .1); }, benar: () => bunyi(1047, .08, 0, 'sine', .07) };
+const suara = new Suara(); let urutBenar = 0, pertama = null;
+const aturSuara = () => { suara.efek = opsi.suara; suara.musik = opsi.musik; suara.atur(); };
+const bunyiSoal = () => { urutBenar = 0; suara.main(k.soal?.campuran ? 'campuran' : 'soal'); };
+// Juara baru dibunyikan hanya kalau posisi pertama direbut orang lain.
+function cekJuara() { const j = k.papan(1)[0]?.id ?? null; if (j && pertama && j !== pertama) suara.main('juara'); pertama = j; }
 
 // ---------- tampilan
 const wajah = (a, b) => { $('ani').src = `gambar/ani-${a}.webp`; $('budi').src = `gambar/budi-${b}.webp`; };
@@ -110,11 +108,11 @@ function papan() {
 function masuk(e) {
   if (e.jenis === 'komentar') {
     const r = k.komentar(e.id, e.nama, e.teks, e.t); obrol(e.nama, e.teks);
-    if (r.hasil === 'benar') { kabar(`${k.pemain.get(String(e.id)).nama} benar, +${r.poin}`); SUARA.benar(); papan(); if (k.fase === 'selesai') keterangan(); }
+    if (r.hasil === 'benar') { kabar(`${k.pemain.get(String(e.id)).nama} benar, +${r.poin}`); suara.main('benar', urutBenar++); papan(); cekJuara(); if (k.fase === 'selesai') keterangan(); }
     return r;
   }
-  if (e.jenis === 'follow' && k.follow(e.id, e.nama)) { kabar(`${k.pemain.get(String(e.id)).nama} follow, +${k.atur.poinFollow}`); lompat('chipFollow'); papan(); }
-  if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode, e.jumlah); if (n) { kabar(`${k.pemain.get(String(e.id)).nama}${e.jumlah > 1 ? ' ' + e.jumlah : ''} gift, +${n.toLocaleString('id')}`); lompat('chipGift'); papan(); } }
+  if (e.jenis === 'follow' && k.follow(e.id, e.nama)) { kabar(`${k.pemain.get(String(e.id)).nama} follow, +${k.atur.poinFollow}`); lompat('chipFollow'); suara.main('follow'); papan(); cekJuara(); }
+  if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode, e.jumlah); if (n) { kabar(`${k.pemain.get(String(e.id)).nama}${e.jumlah > 1 ? ' ' + e.jumlah : ''} gift, +${n.toLocaleString('id')}`); lompat('chipGift'); suara.main(n >= 5000 ? 'topi' : n >= 1500 ? 'donat' : 'mawar'); papan(); cekJuara(); } }
 }
 
 function obrol(nama, teks) {
@@ -130,7 +128,7 @@ function putar() {
   while (antre.length && antre[0].t <= kini) { const e = antre.shift(); masuk({ ...e, id: e.o.id, nama: e.o.nama }); }
   const apa = k.detak();
   if (apa) {
-    if (apa === 'soal') { SUARA.soal(); gambar(); tickLalu = 0; } else keterangan();
+    if (apa === 'soal') { bunyiSoal(); gambar(); tickLalu = 0; } else keterangan();
     if (k.hasil && k.hasil !== hasilLalu) { hasilLalu = k.hasil; k.hasil.benar ? wajah('cheer', 'cheer') : wajah('sad', 'sad'); wajahSampai = kini + 1800; }
     simpan();
   }
@@ -138,9 +136,9 @@ function putar() {
   if (k.fase === 'soal') {
     const s = k.sisa(), d = Math.ceil(s / 1000);
     $('bar').firstChild.style.width = s / k.soal.waktu / 10 + '%'; $('detik').textContent = d + ' detik';
-    if (d <= 3 && d !== tickLalu) { tickLalu = d; if (!wajahSampai) wajah('wow', 'wow'); bunyi(880, .07, 0, 'square', .05); }
+    if (d <= 3 && d !== tickLalu) { tickLalu = d; if (!wajahSampai) wajah('wow', 'wow'); suara.main('detik', d); }
   }
-  ajak();
+  ajak(); suara.suasana(k.fase);
   if (kabarAkhir && kini > kabarAkhir) { $('kabar').textContent = ''; kabarAkhir = 0; }
 }
 setInterval(putar, 60);
@@ -167,7 +165,7 @@ async function cariServer() {
 function pakaiMode(m) {
   sambungan?.berhenti(); sambungan = null; simpan(); mode = m; antre = []; lanjutkan = false;
   KUNCI = m === 'live' ? 'live-math-live-v1' : 'live-math-latihan-v1'; k.atur = { ...Inti.AWAL }; k.sudahFollow = new Set(); k.reset(); muat(); opsi.latihan = m === 'latihan';
-  sim = new Simulasi(opsi.jumlah); $('barisJumlah').hidden = m === 'live'; status = '';
+  aturSuara(); pertama = null; sim = new Simulasi(opsi.jumlah); $('barisJumlah').hidden = m === 'live'; status = '';
   if (m === 'live') laporan('', 'Belum tersambung ke live'); else { delete $('palsu').dataset.status; $('palsu').textContent = 'Simulasi: pemain di layar ini palsu'; gambar(); }
 }
 // Ketukan pertama di layar bersih hanya memunculkan tombol.
@@ -187,21 +185,23 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); undangan = e;
 addEventListener('appinstalled', () => { undangan = null; $('pasang').hidden = true; });
 $('pasang').onclick = async () => { const u = undangan; undangan = null; $('pasang').hidden = true; await u?.prompt(); };
 async function jagaLayar() { try { wake = await navigator.wakeLock.request('screen'); } catch {} }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && wake) jagaLayar(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (wake) jagaLayar(); if (suara.c) suara.siapkan(); });
+// Panggilan telepon bisa menghentikan suara. Ketukan berikutnya menyalakannya lagi.
+document.addEventListener('pointerdown', () => { if (suara.c) suara.siapkan(); });
 $('utama').onclick = () => {
-  try { ac ??= new AudioContext(); ac.resume(); } catch {}
+  suara.siapkan(); aturSuara();
   if (mode === 'live' && k.fase !== 'soal' && status !== 'tersambung') {
     if (sambungan?.hidup) return sambungan.berhenti();
     sambungan = new TikTok.Sambungan({ kode, terima: masuk, lapor: laporan }); return sambungan.mulai();
   }
   if (['siap', 'jeda', 'selesai'].includes(k.fase)) {
     if (k.fase === 'selesai') k.reset();
-    k.mulai(); SUARA.soal(); jagaLayar();
+    k.mulai(); bunyiSoal(); jagaLayar();
     layarPenuh();
   } else k.jeda();
   gambar(); simpan();
 };
-$('lewati').onclick = () => { k.lewati(); SUARA.soal(); gambar(); };
+$('lewati').onclick = () => { k.lewati(); bunyiSoal(); gambar(); };
 $('coba').onsubmit = e => {
   e.preventDefault(); const t = $('jawabku').value.trim(); if (!t) return;
   // Anda melihat layar tanpa delay, jadi delay siaran ditambahkan supaya adil dengan penonton palsu.
@@ -214,14 +214,15 @@ function isiAtur() {
   document.querySelector(`[name=tingkat][value=${k.atur.tingkat}]`).checked = true;
   for (const i of ['pakaiFollow', 'pakaiGift']) $(i).checked = k.atur[i];
   const p = k.perkiraanDelay(); $('ukuran').hidden = p === null || p === k.atur.delay; $('ukuran').firstChild.textContent = `Terukur dari jawaban penonton: sekitar ${String(p).replace('.', ',')} detik`;
-  $('latihan').checked = mode === 'latihan'; $('suara').checked = opsi.suara; $('delay').value = k.atur.delay; $('jumlah').value = opsi.jumlah; $('ulang').textContent = 'Reset skor'; $('akhiri').textContent = 'Akhiri live';
+  $('latihan').checked = mode === 'latihan'; $('suara').checked = opsi.suara; $('musik').value = opsi.musik; $('delay').value = k.atur.delay; $('jumlah').value = opsi.jumlah; $('ulang').textContent = 'Reset skor'; $('akhiri').textContent = 'Akhiri live';
 }
 $('buka').onclick = () => { isiAtur(); $('atur').showModal(); };
 $('atur').onchange = e => {
   const t = e.target;
   if (t.name === 'tingkat') k.atur.tingkat = t.value;
   if (t.id === 'pakaiFollow' || t.id === 'pakaiGift') { k.atur[t.id] = t.checked; gambar(); }
-  if (t.id === 'suara') opsi.suara = t.checked;
+  if (t.id === 'suara') { opsi.suara = t.checked; aturSuara(); }
+  if (t.id === 'musik') { opsi.musik = t.value; aturSuara(); }
   if (t.id === 'delay') { const n = Math.min(15, Math.max(0, parseFloat(t.value))); k.atur.delay = Number.isFinite(n) ? n : 3; t.value = k.atur.delay; }
   if (t.id === 'jumlah') { opsi.jumlah = +t.value; sim = new Simulasi(opsi.jumlah); antre = []; }
   simpan();
@@ -231,8 +232,8 @@ const duaKali = (id, yakin, lakukan) => $(id).onclick = e => {
   lakukan(); antre = []; gambar(); simpan(); $('atur').close();
 };
 // Di latihan, daftar follow ikut dihapus. Saat live daftar itu tetap disimpan supaya bonusnya hanya sekali.
-duaKali('ulang', 'Yakin hapus?', () => { k.reset(); if (mode === 'latihan') k.sudahFollow.clear(); });
-duaKali('akhiri', 'Yakin akhiri?', () => k.akhiri());
+duaKali('ulang', 'Yakin hapus?', () => { k.reset(); pertama = null; if (mode === 'latihan') k.sudahFollow.clear(); });
+duaKali('akhiri', 'Yakin akhiri?', () => { k.akhiri(); suara.main('akhir'); });
 
 function pilih(id) { dipilih = k.pemain.get(id); if (!dipilih) return; $('namaOrang').textContent = dipilih.nama; $('orang').showModal(); }
 $('orang').onclick = e => {
