@@ -1,0 +1,18 @@
+# waktu di T | yang diucapkan | teks subtitle (kosong = sama). Satu baris = satu potongan suara yang ditaruh tepat di waktunya. Rekam berurutan, jeda jelas antarbaris.
+q.0 | Pukul tiga lima belas, | Pukul 3.15,
+q.1 | berapa sudut antara kedua jarumnya?
+nol | Nol derajat? | 0 derajat?
+bukan | Bukan.
+panjang | Jarum panjang tepat di angka tiga. | Jarum panjang tepat di angka 3.
+pendek | Jarum pendek sudah jalan.
+l1.0 | Jarak antarangka:
+l1.2 | tiga ratus enam puluh derajat dibagi dua belas, | 360° dibagi 12,
+l1.4 | tiga puluh derajat. | 30°.
+l2.0 | Lima belas menit | 15 menit
+l2.2 | itu seperempat jam. | itu ¼ jam.
+l3.0 | Berarti, seperempat dari tiga puluh: | Berarti, ¼ dari 30°:
+jawab.0 | tujuh koma lima derajat. | 7,5°.
+giliran | Giliranmu.
+kapan.0 | Kapan saja, sudut antara kedua jarumnya
+kapan.3 | nol derajat? | 0 derajat?
+tulis | Jawab di komentar.

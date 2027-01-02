@@ -57,9 +57,87 @@ Cara pakai: buka sesi Claude Code di repo ini, lampirkan foto, tulis `/masking`.
 
 Katalog 21 reel dengan tayangan, susunan waktu, dan catatan perbaikan; panduan algoritma, jadwal uji, dan bank ide. Mulai dari `library-instagram/README.md`; hitung ulang dengan `python3 library-instagram/alat/bangun.py`.
 
+## `kilat-style/` — gaya Kilat (klip → video)
+
+Tiga sampai enam klip berkamera diam jadi satu video ±14 detik yang berputar mulus. Setiap adegan dibangun di atas adegan sebelumnya: kisi 3×3, benda muncul satu per satu sambil latar kehilangan warna, zoom-blur mengitari benda yang sama di dua klip, sapuan kamera, kupasan, dan lajur negatif, semuanya di ¼ ketukan.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Enam jurus, irama, warna, cara merekam bahan, format `edit.json`, resep edit manual (CapCut/Premiere/AE), jebakan |
+| `engine/` | `render.py` (perintah utama), `klip.py` (baca klip, HDR → SDR, kunci kamera), `warna.py` (6 preset), `pejalan.py` (orang lampu berjalan), `nada.py` (musik orisinal yang mengikuti kejadian). Masker memakai `masking-style/engine/masks.py` |
+| `tools/` | `setup.sh`, `new_edit.sh` (klip → draf + peta koordinat), `contoh.sh` (contoh Jakarta) |
+| `template/contoh/` | Enam klip contoh yang digambar kode, dan `edit.json` lengkapnya |
+| `notes/referensi.md` | Bedah reel referensi per frame |
+| `demo/sheet.jpg` | Still contoh, satu per kejadian |
+
+Cara pakai: buka sesi Claude Code di repo ini, lampirkan klip, tulis `/kilat`. Proyek disimpan di `edits/<slug>/`; klip dan render tidak ikut commit.
+
+## `vlog-style/` — gaya Vlog Masking (klip HP → vlog "day in my life")
+
+±19 detik, setiap perpindahan adegan punya trik: bingkai jari jadi portal, nama kota tersingkap di belakang orang berjalan, piring masuk duluan lalu mejanya menyusul, dunia lain di belakang badan, belanjaan jatuh ke tas, makanan habis stop motion, mundur dari layar laptop. HUD `vlog` + jam terkunci di tengah layar.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Bedah referensi per detik, aturan gaya, **daftar syuting**, format `film.json`, jebakan |
+| `engine/` | `vlog.py` (perintah utama), `klip.py` (video, matting orang, pelacak tangan; masker benda dari `masking-style`), `huruf.py`, `bunyi.py` |
+| `tools/` | `setup.sh`, `siap.py` (klip HP → proyek siap edit) |
+| `template/film.json` | Resep lengkap 19 adegan |
+
+Cara pakai: lampirkan klip, tulis `/vlog`.
+
+## `talkinghead-style/` — gaya Talking Head (wajah bicara + tipografi gerak)
+
+Orang bicara ke kamera lalu suaranya jalan di atas b-roll; kata besar berdiri di belakang orangnya, huruf kecil datang berserakan, garis tepi dan coretan tangan. Biru, kuning, putih tulang.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Font, warna, resep gerak per frame, pindah shot, irama, tata letak 16:9 dan 9:16, bentuk naskah, jebakan |
+| `notes/referensi.md` | Peta 30 shot video referensi dan angka ukurnya |
+| `demo/index.html` | Semua gerak dibangun ulang di Canvas dengan tokoh pengganti; bisa dimajukan per frame |
+| `engine/` | Mesin untuk rekaman asli, 9:16 30 fps: `align.py` (waktu tiap kata), `prep.py` (potongan orang + latar biru malam), `engine.js` (teks, garis tepi, coretan, pindah shot), `render.mjs`, `mix.py` (suara, musik, efek) |
+
+Contoh jadi: `edits/lampu-pohon-natal/` (naskah, waktu kata, dan `film.js`). Rekaman, potongan orang, dan video tidak ikut commit. Langkahnya ada di `STYLE.md` bagian 11.
+
+## `garis-merah-style/` — gaya Garis Merah (kinetik cetak saring, untuk membahas soal)
+
+Satu soal, satu benda sehari-hari, satu garis merah: matematika yang tersembunyi di benda itu. Kertas, tinta, merah, kuning; host halftone; potongan di ketukan; berputar mulus. Lahir dari `films/kapan-terakhir/`.
+
+| Path | Isi |
+|---|---|
+| `STYLE.md` | Kapan dipakai, alur soal (soal → jebakan → kunci → langkah → jawaban → cek → tantangan → loop), tampilan, benda + ide soal, tempo baca, suara, narasi, jebakan |
+| `template/` | Film contoh "Pukul 3.15, berapa sudut antara kedua jarumnya?" yang bisa langsung dirender: `gaya.js` (mesin), `objects.js` (benda), `film.js`, `render.mjs`, `suara.py` + `mix.py`, `cek.py` |
+| `template/vo/susun.py` | mp3 narasi → potongan suara di waktu yang tepat + `.srt`; `--cek` memeriksa posisinya |
+| `template/duotone.py` | Stiker host → halftone merah-kuning tanpa pinggir putih |
+| `tools/` | `setup.sh`, `new_film.sh` |
+| `demo/sheet.jpg` | Still film contoh |
+
+Cara pakai: buka sesi Claude Code di repo ini, tulis `/garis-merah <soal atau topik>`.
+
 ## `.claude/skills/in-this-town/` — cerita Roblox "In This Town"
 
-Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
+Enam babak, ritme shot, dan aturan kamera tetap; fungsi di dalam tiap babak selalu kombinasi baru. Narator: host Hawreirei. Videonya dianimasikan dengan `/blok3d`. Kombinasi terpakai dicatat di `films/in-this-town/KOMBINASI.md`. Terbaca otomatis di Claude Code, atau panggil `/in-this-town <ide>`. Cerita jadi disimpan di `films/in-this-town/`.
+
+## `.claude/skills/blok3d/` — gaya Blok 3D ("Di dunia ini…")
+
+Film cerita bergaya figur blok (aset orisinal, terinspirasi format animasi "In This World") dengan host Hawreirei sebagai narator: kota Indonesia berskala nyata yang hidup, figur plastik berwajah 2D, garis tinta tipis, rim light, vibrance, caption per frasa dua bahasa. Dikembangkan lewat film `films/kue-tak-habis`.
+
+| Path | Isi |
+|---|---|
+| `SKILL.md` | Alur `/blok3d`: premis → treatment/fakta → `src/head.js` + `src/scene.js` → cek still dan caption → render per potongan → kirim. Caption per kata, ritme potong ±2 dtk, dan roll babak krisis mengikuti `in-this-town` |
+| `references/STYLE.md` | Tampilan, skala, tokoh, set, kamera 9:16, caption, gerak, bahasa, render, jebakan, API |
+| `references/format.md` | Struktur cerita "In This World" untuk matematika (lengkapnya di `riset/in-this-world-roblox.md`) |
+| `assets/template/` | Film demo "berbagi = 1/2" (12,5 dtk) yang bisa langsung dirender: `engine.js`, `blok.js`, `src/` (lang, head, kit, scene), `make.sh`, `render.mjs`, three.js, font |
+| `assets/example/kue-tak-habis/` | Sumber film penuh 104 dtk sebagai contoh |
+| `scripts/` | `new_film.sh`, `captions.mjs` (cek lebar dan durasi tiap kata + SRT), `render_chunks.sh` (render tahan restart) |
+| `skill-packages/blok3d.skill` (di akar repo) | Paket skill untuk diunggah ke claude.ai (Settings → Capabilities → Skills) |
+
+```
+sh .claude/skills/blok3d/scripts/new_film.sh /tmp/<judul>
+```
+
+## `films/kapan-terakhir/` — film pesan 43,5 detik + pengenalan akun (kinetik, loop)
+
+Hasil bedah reel "Visual Test 01 – Change": `BEDAH.md` (peta waktu dan tujuh aturan), `TREATMENT.md`, `FACTS.md`. Berdiri sendiri: Canvas 2D (`film.js`, `objects.js`), `render.mjs`, `mix.py`; tidak butuh Lemo-Opuscar.
 
 Gaya rumah dan CPNS butuh pustaka [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT) di `/root/lemo-opuscar` untuk render, events, readcheck, dan instrumen musik.
 
@@ -68,4 +146,4 @@ git clone https://github.com/Hawreirei/Content /home/claude/content
 sh /home/claude/content/hawreirei-style/tools/new_film.sh /home/claude/<judul>
 ```
 
-Lisensi: kode mesin turunan Lemo-Opuscar (MIT); font OFL (lisensi di `template/fonts/`); stiker dan karakter Hawreirei milik kreator, tidak untuk dipakai ulang.
+Lisensi: kode mesin turunan Lemo-Opuscar (MIT); font OFL (lisensi di `template/fonts/` dan `vlog-style/fonts/`); stiker dan karakter Hawreirei milik kreator, tidak untuk dipakai ulang.

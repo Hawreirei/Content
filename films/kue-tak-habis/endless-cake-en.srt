@@ -1,0 +1,263 @@
+1
+00:00:00,300 --> 00:00:01,252
+In this world,
+
+2
+00:00:01,252 --> 00:00:02,252
+when you share,
+
+3
+00:00:02,252 --> 00:00:03,395
+you must give away
+
+4
+00:00:03,395 --> 00:00:04,205
+exactly 1/2
+
+5
+00:00:04,205 --> 00:00:05,300
+of what you have.
+
+6
+00:00:05,800 --> 00:00:07,072
+Mom has 10 candies.
+
+7
+00:00:07,072 --> 00:00:08,700
+My little brother
+gets 5.
+
+8
+00:00:09,200 --> 00:00:10,922
+The pizza man
+has 1 pizza.
+
+9
+00:00:10,922 --> 00:00:12,800
+The first customer
+gets half.
+
+10
+00:00:13,600 --> 00:00:15,628
+This rule is
+centuries old.
+
+11
+00:00:15,628 --> 00:00:17,000
+Nobody complains.
+
+12
+00:00:17,600 --> 00:00:19,492
+Today is
+my birthday.
+
+13
+00:00:19,492 --> 00:00:21,722
+Mom baked me
+1 layer cake.
+
+14
+00:00:21,722 --> 00:00:22,600
+Just 1.
+
+15
+00:00:23,000 --> 00:00:23,900
+The problem is,
+
+16
+00:00:23,900 --> 00:00:25,400
+I invited
+the whole village.
+
+17
+00:00:26,000 --> 00:00:27,268
+Everyone came.
+
+18
+00:00:27,268 --> 00:00:28,600
+Everyone hoped.
+
+19
+00:00:29,800 --> 00:00:31,115
+Raka, my best friend,
+
+20
+00:00:31,115 --> 00:00:31,846
+gets 1/2.
+
+21
+00:00:31,846 --> 00:00:33,600
+The biggest piece
+of the day.
+
+22
+00:00:34,000 --> 00:00:35,467
+The second, 1/4.
+
+23
+00:00:35,467 --> 00:00:36,867
+The third, 1/8.
+
+24
+00:00:36,867 --> 00:00:38,400
+The fourth, 1/16.
+
+25
+00:00:38,800 --> 00:00:40,037
+Noon turns
+to evening.
+
+26
+00:00:40,037 --> 00:00:42,000
+The line reaches
+the end of the street.
+
+27
+00:00:42,400 --> 00:00:44,206
+The pieces
+get thinner.
+
+28
+00:00:44,206 --> 00:00:46,493
+Friend number ten
+gets 1/1,024.
+
+29
+00:00:46,493 --> 00:00:48,600
+He needs
+a magnifying glass.
+
+30
+00:00:49,000 --> 00:00:50,550
+People start
+to whisper.
+
+31
+00:00:50,550 --> 00:00:52,400
+Your cake
+must be gone by now.
+
+32
+00:00:52,800 --> 00:00:54,148
+The neighborhood
+chief shows up
+
+33
+00:00:54,148 --> 00:00:55,000
+with a calculator.
+
+34
+00:00:55,400 --> 00:00:56,508
+Night falls.
+
+35
+00:00:56,508 --> 00:00:58,600
+20 people
+have had a piece.
+
+36
+00:00:59,400 --> 00:01:01,400
+But my cake
+is still here.
+
+37
+00:01:02,600 --> 00:01:03,950
+The chief is puzzled.
+
+38
+00:01:03,950 --> 00:01:05,650
+If the cake
+never runs out,
+
+39
+00:01:05,650 --> 00:01:07,400
+where did
+all the pieces go?
+
+40
+00:01:07,800 --> 00:01:09,603
+So every friend
+came back
+
+41
+00:01:09,603 --> 00:01:11,800
+and put their piece
+on the tray.
+
+42
+00:01:12,200 --> 00:01:13,500
+1/2,
+
+43
+00:01:13,500 --> 00:01:14,900
+plus 1/4,
+
+44
+00:01:14,900 --> 00:01:16,000
+plus 1/8,
+
+45
+00:01:16,000 --> 00:01:17,100
+plus 1/16.
+
+46
+00:01:17,400 --> 00:01:18,300
+Piece by piece,
+
+47
+00:01:18,300 --> 00:01:19,800
+the cake
+became whole again.
+
+48
+00:01:20,400 --> 00:01:21,992
+The conclusion:
+
+49
+00:01:21,992 --> 00:01:23,659
+1/2 + 1/4 + 1/8,
+
+50
+00:01:23,659 --> 00:01:25,857
+on and on
+to infinity,
+
+51
+00:01:25,857 --> 00:01:27,600
+equals exactly 1.
+
+52
+00:01:28,200 --> 00:01:30,000
+One whole cake.
+
+53
+00:01:30,400 --> 00:01:31,089
+But wait.
+
+54
+00:01:31,089 --> 00:01:32,054
+It is exactly 1
+
+55
+00:01:32,054 --> 00:01:33,800
+only if I keep
+cutting forever.
+
+56
+00:01:34,200 --> 00:01:35,020
+Knock, knock.
+
+57
+00:01:35,020 --> 00:01:36,400
+Friend number 21
+is here.
+
+58
+00:01:36,800 --> 00:01:39,000
+So I have to
+cut again.
+
+59
+00:01:39,600 --> 00:01:42,800
+How long do I
+have to keep cutting?
