@@ -29,6 +29,9 @@ Halaman game tersambung langsung ke Euler Stream. Server kecil di Cloudflare men
 | Jawaban salah | 0 poin, tidak dikurangi |
 | Follow | +500, satu kali per akun selamanya (unfollow lalu follow lagi tidak dihitung) |
 | Gift | Tiga tingkat menurut harga satu gift: **Mawar** (1–29 koin) +50, **Donat** (30–98) +1.500, **Topi** (99 ke atas) +5.000. Setiap gift menambah poin tanpa batas, dan gift beruntun dihitung per buah (10 Mawar = +500) |
+| Power-up | Benar 3 soal berturut-turut membuat satu soal berikutnya berpoin double (benar + cepat), lalu hitungan mulai dari nol lagi. Soal double yang salah atau terlewat hangus |
+| Sesi | 450 soal, sekitar 83 menit. Juara tampil 10 detik, lalu skor direset dan sesi berikutnya mulai sendiri. Follow atau gift di jeda itu masuk ke sesi berikutnya |
+| All time high | Skor tertinggi satu sesi sepanjang masa, termasuk poin gift dan follow. Bertahan setelah reset; dihapus lewat **Atur → Hapus rekor** |
 | Poin sama | Yang jawaban benarnya lebih banyak di atas, lalu yang lebih dulu mencapai poin itu |
 | Leaderboard | Mulai dari nol tiap live, riwayat tetap disimpan |
 
@@ -97,6 +100,7 @@ Host, Ani, dan Budi bergantian tiap 10 detik di kanan bawah. Pose ganti tiap 2,5
 | File | Isi |
 |---|---|
 | `app/suara.js`, `app/musik.ogg` | Musik latar dan efek suara. Musiknya dibuat dari nada di `alat/lagu.js` lewat `node alat/buat-musik.cjs` |
+| `app/ucapan/` | 12 ucapan terima kasih untuk popup follow dan gift (ElevenLabs, suara Rara dan Rafandra). Teksnya di `UCAPAN`, `app/suara.js` |
 | `android/` | Aplikasi Android: menampilkan game dari situsnya, tetapi suaranya diputar aplikasi sendiri lewat jalur suara game supaya bisa direkam TikTok. Dibangun dengan `android/bangun.sh` setelah `alat/buat-musik.cjs`, hasilnya `app/kuis-live.apk`. Kunci tanda tangannya tidak ada di repo |
 | `app/pasang.html` | Halaman untuk mengunduh aplikasi dan memindahkan kode host ke dalamnya |
 | `app/inti.js` | Aturan: soal, waktu, skor, follow, gift, 10 besar, penonton palsu |

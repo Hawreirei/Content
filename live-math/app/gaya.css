@@ -26,38 +26,56 @@ button:active{transform:translateY(1px)}button:disabled{opacity:.4}
 #bunga g{transform-box:fill-box;transform-origin:50% 100%;animation:goyang 2.4s ease-in-out infinite alternate}
 @keyframes goyang{from{rotate:-2.5deg}to{rotate:2.5deg}}
 
-header{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.7) 6px;height:calc(var(--u)*7.9);flex:none;font-size:calc(var(--u)*1.85);line-height:1;white-space:nowrap}
-header>*{height:calc(var(--u)*3.6);border:2px solid var(--tinta);border-radius:11px;display:flex;align-items:center;justify-content:center;gap:.35em;padding-top:.15em}
+header{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.7) 6px;height:calc(var(--u)*7.7);flex:none;font-size:calc(var(--u)*1.85);line-height:1;white-space:nowrap}
+header>*{height:calc(var(--u)*3.5);border:2px solid var(--tinta);border-radius:11px;display:flex;align-items:center;justify-content:center;gap:.35em;padding-top:.15em}
 header>span{flex:1 1 auto}header b{font-weight:800}
 .c1,.c3,#chipGift{color:#fff}.c1{background:var(--biru)}.c2{background:var(--kuning)}.c3{background:#B23A2F}
 #chipGift{flex:1 0 100%;background:#3A7438;gap:0;justify-content:stretch}
 #chipGift i{font-style:normal;font-weight:800;padding:0 .7em}
 #chipGift span{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:.3em;border-left:2px solid #ffffff55}
 #chipGift svg{width:1.45em;height:1.45em;margin-top:-.15em}
-#kartu{position:relative;margin-top:calc(var(--u)*8);height:calc(var(--u)*14);flex:none;background:var(--putih);border:3px solid var(--tinta);border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 10px}
+#kartu{position:relative;margin-top:calc(var(--u)*7.8);height:calc(var(--u)*12.6);flex:none;background:var(--putih);border:3px solid var(--tinta);border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 10px}
 /* Stiker berdiri di belakang kartu: kepala dan bahu terlihat, sisanya tertutup kartu. */
 #kartu img{position:absolute;top:calc(var(--u)*-7.9);height:calc(var(--u)*16.6);z-index:-1}
 #ani{left:0}#budi{right:0}
 #label{position:absolute;bottom:calc(100% + var(--u)*.9);left:50%;translate:-50%;background:var(--biru);color:#fff;border:2px solid var(--tinta);font-size:calc(var(--u)*2);padding:.45em .9em .25em;border-radius:99px;font-weight:700;white-space:nowrap}
-#soal{font-size:calc(var(--u)*9*var(--kecil,1));font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;padding-top:.12em;font-variant-numeric:tabular-nums}
-#ket{margin:.35em 0 0;font-size:max(14px,calc(var(--u)*2.1))}
+#soal{font-size:calc(var(--u)*8.3*var(--kecil,1));font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;padding-top:.12em;font-variant-numeric:tabular-nums}
+#ket{margin:.2em 0 0;font-size:max(14px,calc(var(--u)*2.1))}
 [data-fase=selesai] #kartu{background:var(--kuning)}
-#bar{position:relative;height:calc(var(--u)*3);flex:none;margin:calc(var(--u)*.8) 0;border:3px solid var(--tinta);border-radius:99px;background:var(--putih);overflow:hidden}
+#bar{position:relative;height:calc(var(--u)*2.9);flex:none;margin:calc(var(--u)*.7) 0;border:3px solid var(--tinta);border-radius:99px;background:var(--putih);overflow:hidden}
 #bar i{display:block;height:100%;width:0;background:#EE9287}
 #detik{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--u)*1.9);line-height:1;padding-top:.15em;color:var(--tinta)}
 
 #papan{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 12px;flex:none}
 h2{margin:0;font-size:max(17px,calc(var(--u)*2.5));font-weight:800;line-height:1.2}
 #kabar{text-align:end;font-size:max(13px,calc(var(--u)*1.8));color:#8f2c22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#baris{--t:calc(var(--u)*4.1);grid-column:1/-1;position:relative;height:calc(var(--t)*5);margin:2px 0 0;padding:0;list-style:none}
-#baris li{position:absolute;width:calc(50% - 4px);height:calc(var(--t) - 5px);left:calc(var(--k)*(50% + 4px));top:calc(var(--b)*var(--t));transition:left .5s,top .5s}
-#baris button,#baris .kosong{width:100%;height:100%;min-height:0;display:flex;align-items:center;gap:7px;padding:3px 9px 0;border:2px solid var(--tinta);border-radius:10px;background:var(--putih);font-size:max(13px,calc(var(--u)*1.9));font-weight:600;text-align:start}
+#baris{--t:calc(var(--u)*3.75);grid-column:1/-1;position:relative;height:calc(var(--t)*5);margin:2px 0 0;padding:0;list-style:none}
+#baris li{position:absolute;width:calc(50% - 4px);height:calc(var(--t) - 4px);left:calc(var(--k)*(50% + 4px));top:calc(var(--b)*var(--t));transition:left .5s,top .5s}
+#baris button,#baris .kosong{width:100%;height:100%;min-height:0;display:flex;align-items:center;gap:7px;padding:3px 9px 0;border:2px solid var(--tinta);border-radius:10px;background:var(--putih);font-size:max(12px,calc(var(--u)*1.9));line-height:1;font-weight:600;text-align:start}
 #baris .kosong{border-style:dashed;border-color:#2b221988;background:#fffdf7a6;color:#2b2219cc}
 #baris .top button{background:var(--kuning)}
 #baris b{width:1.3em;text-align:center;font-weight:800;flex:none}#baris span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#baris strong{font-weight:800;font-variant-numeric:tabular-nums}
+#baris .dobel strong::before,#daya em{content:"2x";font-style:normal;font-weight:800;background:#6B3FA0;color:#fff;border-radius:6px}
+#baris .dobel strong::before{padding:.15em .35em 0;margin-inline-end:.35em;font-size:.85em}
+/* Rekor sepanjang masa dan power-up */
+#info{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;height:calc(var(--u)*5.2);margin-top:calc(var(--u)*.6)}
+#info>div{display:flex;align-items:center;gap:7px;padding:0 9px;border:2px solid var(--tinta);border-radius:12px;background:var(--putih)}
+#info #rekor{background:#FFE08A}#daya em{flex:none;font-size:calc(var(--u)*2);line-height:1;padding:.4em .35em .25em}
+#info p{flex:1;margin:0;display:grid;gap:.1em;line-height:1.05;font-size:max(11px,calc(var(--u)*1.75));padding-top:.15em}
+#info b{font-weight:800}#info b,#isiDaya,#namaRekor{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#namaRekor{font-style:normal}#rekor strong{font-weight:800;flex:none;font-size:calc(var(--u)*2.2);padding-top:.15em}
+#info .ada{background:#E6D8F5}
+/* Popup follow dan gift: menutupi keterangan poin di atas, tidak menutupi soal, waktu, atau papan skor */
+#notif{position:absolute;z-index:3;left:3.7%;right:3.7%;top:calc(var(--atas) - 4px);height:calc(var(--u)*15.3 + 4px);pointer-events:none;display:flex;align-items:center;gap:10px;padding:0 14px 0 calc(var(--u)*13.5);border:3px solid var(--tinta);border-radius:20px;background:#B23A2F;color:#fff;box-shadow:0 5px 0 #2b221940}
+#notif img{position:absolute;left:4px;bottom:0;height:calc(var(--u)*16)}
+#notif p{flex:1;margin:0;display:grid;gap:.25em;font-size:calc(var(--u)*2.15);line-height:1.12}
+#notif b{font-size:calc(var(--u)*2.7);font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#notif strong{flex:none;font-size:calc(var(--u)*3.5);font-weight:800;line-height:1;padding-top:.15em}
+#notif[data-jenis=gift]{background:#3A7438}#notif[data-jenis=besar]{background:#6B3FA0}#notif[data-jenis=rekor]{background:var(--kuning);color:var(--tinta)}
 
 /* Ajakan: balon di zona aman, tokoh di kanan bawah (jarang tertutup komentar). */
-#balon{position:relative;flex:none;margin:calc(var(--u)*.8) 0 0;height:calc(var(--u)*5);background:var(--putih);border:3px solid var(--tinta);border-radius:16px;display:grid;place-items:center;text-align:center;font-size:calc(var(--u)*2.25);font-weight:700;line-height:1.1;white-space:nowrap;padding:.15em 8px 0}
+#balon{position:relative;flex:none;margin:calc(var(--u)*.7) 0 0;height:calc(var(--u)*4.5);background:var(--putih);border:3px solid var(--tinta);border-radius:16px;display:grid;place-items:center;text-align:center;font-size:calc(var(--u)*2.25);font-weight:700;line-height:1.1;white-space:nowrap;padding:.15em 8px 0}
+#balon span{position:relative;z-index:1}
 #balon::after{content:"";position:absolute;right:17%;top:calc(100% - 7px);width:14px;height:14px;background:inherit;border:solid var(--tinta);border-width:0 3px 3px 0;rotate:45deg}
 #tokoh{position:absolute;right:3%;top:var(--cAtas);height:var(--cTinggi);width:42%;pointer-events:none}
 #tokoh::before{content:"";position:absolute;right:8%;bottom:-3px;width:62%;height:16px;border-radius:50%;background:#1f4a1d55}

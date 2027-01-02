@@ -26,9 +26,12 @@ final class Suara {
   private static short[] baca(AssetManager a, String f) throws IOException {
     try (DataInputStream d = new DataInputStream(a.open(f))) {
       java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(1 << 16); byte[] b = new byte[1 << 16]; int n; while ((n = d.read(b)) > 0) o.write(b, 0, n);
-      short[] s = new short[o.size() / 2]; ByteBuffer.wrap(o.toByteArray()).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(s); return s;
+      return pendek(o.toByteArray());
     }
   }
+  private static short[] pendek(byte[] b) { short[] s = new short[b.length / 2]; ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(s); return s; }
+
+  void muat(String nama, byte[] pcm) { if (pcm.length > 1) campur.muat(nama, pendek(pcm)); }
 
   void keras(float k) { campur.keras(k); }
   void putar(String nama, float redam) { if (jalan != null) campur.putar(nama, redam); }

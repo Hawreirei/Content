@@ -21,6 +21,8 @@ final class Pencampur {
 
   synchronized void keras(float k) { tujuan = Math.max(0, Math.min(1, k)); }
 
+  synchronized void muat(String nama, short[] pcm) { efek.put(nama, pcm); }
+
   synchronized boolean putar(String nama, float redamDetik) {
     short[] p = efek.get(nama); if (p == null) return false;
     if (main.size() >= 24) main.remove(0);

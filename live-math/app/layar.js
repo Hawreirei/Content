@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id), { Kuis, Simulasi } = Inti;
 let KUNCI = 'live-math-latihan-v1', mode = 'latihan', status = '', sambungan = null, lanjutkan = false, tampilSampai = 0;
-const k = new Kuis(), opsi = { suara: true, musik: 'sedang', jalur: 'game', jumlah: 40 };
+const k = new Kuis(), opsi = { suara: true, ucapan: true, musik: 'sedang', jalur: 'game', jumlah: 40 };
 let sim, antre = [], nomor = -1, ronde = null, kabarAkhir = 0, tickLalu = 0, hasilLalu = null, wajahSampai = 0, dipilih = null, wake = null;
 
 // ---------- simpan di HP ini
@@ -20,7 +20,7 @@ function ukur() {
   // Tanpa layar penuh, bar browser mendorong isi ke bawah. Posisi dihitung terhadap layar HP, bukan jendela.
   const geser = Math.max(0, H - t - (H - t > H * .07 ? H * .05 : 0)), s = $('layar').style, px = n => Math.round(n) + 'px';
   const atas = Math.max(8, H * ZONA.atas - geser), bawah = H * ZONA.bawah - geser;
-  s.setProperty('--atas', px(atas)); s.setProperty('--u', Math.min((bawah - atas) / 63.9, $('layar').clientWidth * .0195) + 'px');
+  s.setProperty('--atas', px(atas)); s.setProperty('--u', Math.min((bawah - atas) / 65, $('layar').clientWidth * .0195) + 'px');
   const c = H * (ZONA.bawah + .012) - geser, akar = document.documentElement.style; akar.setProperty('--cAtas', px(c)); akar.setProperty('--cTinggi', px(Math.max(80, Math.min(H * .25, t - c - 80))));
   s.setProperty('--tAtas', px(Math.max(0, H * ZONA.tutupAtas - geser))); s.setProperty('--tBawah', px(H * ZONA.tutupBawah - geser));
 }
@@ -28,7 +28,7 @@ addEventListener('resize', ukur); document.addEventListener('fullscreenchange', 
 
 // ---------- suara
 const suara = new Suara(); let urutBenar = 0, pertama = null;
-const aturSuara = () => { suara.efek = opsi.suara; suara.musik = opsi.musik; suara.jalur = opsi.jalur; suara.atur(); };
+const aturSuara = () => { suara.efek = opsi.suara; suara.ucapan = opsi.ucapan; suara.musik = opsi.musik; suara.jalur = opsi.jalur; suara.atur(); };
 const bunyiSoal = () => { urutBenar = 0; suara.main(k.soal?.campuran ? 'campuran' : 'soal'); };
 // Juara baru dibunyikan hanya kalau posisi pertama direbut orang lain.
 function cekJuara() { const j = k.papan(1)[0]?.id ?? null; if (j && pertama && j !== pertama) suara.main('juara'); pertama = j; }
@@ -37,7 +37,7 @@ function cekJuara() { const j = k.papan(1)[0]?.id ?? null; if (j && pertama && j
 const wajah = (a, b) => { $('ani').src = `gambar/ani-${a}.webp`; $('budi').src = `gambar/budi-${b}.webp`; };
 // Tokoh bergantian tiap 10 detik. Posenya ganti tiap 2,5 detik, kalimatnya tiap 5 detik.
 const TOKOH = [
-  { siapa: 'host', pose: ['wave', 'phone', 'point', 'thumbs'], kata: ['Ayo jawab, ketik angkanya di komentar!', 'Makin cepat, poinnya makin besar!'] },
+  { siapa: 'host', pose: ['wave', 'phone', 'point', 'thumbs'], kata: ['Ayo jawab, ketik angkanya di komentar!', 'Makin cepat, poinnya makin besar!', 'Benar 3x beruntun, soal berikutnya double!'] },
   { siapa: 'ani', pose: ['wave', 'idea', 'give', 'cheer'], kata: ['Hitung dulu, lalu tulis di komentar!', ['pakaiFollow', 'Follow dapat +500 poin, sekali saja']] },
   { siapa: 'budi', pose: ['wow', 'idea', 'give', 'cheer'], kata: ['Siapa paling cepat? Jawab sekarang!', ['pakaiGift', 'Gift: Mawar +50, Donat +1.500, Topi +5.000', 'Setiap gift langsung menambah poin', 'Gift lain ikut tingkat sesuai harga koinnya']] },
 ];
@@ -46,7 +46,7 @@ let langkah = '', giliran = 0;
 function ajak() {
   const kini = Date.now(), n = Math.floor(kini / 1e4) % 3, i = Math.floor(kini % 1e4 / 2500), kunci = `${n}/${i}/${k.fase}`, o = TOKOH[n];
   if (kunci === langkah) return; langkah = kunci;
-  let kata = o.kata[i >> 1], pose = o.pose[i];
+  let kata = o.siapa === 'host' && i > 1 ? o.kata[1 + Math.floor(kini / 3e4) % 2] : o.kata[i >> 1], pose = o.pose[i];
   if (Array.isArray(kata)) kata = k.atur[kata[0]] ? kata[1 + Math.floor(kini / 3e4) % (kata.length - 1)] : 'Jawaban benar langsung dapat poin!';
   if (k.fase === 'siap') kata = 'Sebentar lagi mulai, siap-siap ya!';
   if (k.fase === 'jeda') kata = 'Sebentar ya, kuisnya lanjut lagi';
@@ -82,12 +82,49 @@ function gambar() {
 // Kunci soal lama baru ditulis setelah tidak ada lagi jawaban yang diterima, supaya tidak bisa disalin.
 function keterangan() {
   const h = k.hasil, j = k.papan(1)[0];
-  if (k.fase === 'selesai') { tulisSoal(j ? 'Juara 1' : 'Selesai'); $('ket').textContent = j ? `${j.nama}, ${j.poin.toLocaleString('id')} poin` : 'Belum ada skor'; }
+  if (k.fase === 'selesai') { tulisSoal(j ? `Juara sesi ${k.sesi}` : 'Selesai'); $('ket').textContent = j ? `${j.nama}, ${j.poin.toLocaleString('id')} poin` : 'Belum ada skor'; }
   else $('ket').textContent = k.fase === 'jeda' ? (lanjutkan ? 'Menyambung ulang, skor aman' : 'Skor tersimpan, sebentar lagi lanjut') : h ? `Soal ${h.nomor}: ${h.teks} = ${h.jawab} (${h.benar} benar)` : 'Ketik angkanya di komentar';
+}
+
+// ---------- popup follow, gift, dan rekor. Tampil bergantian supaya ucapannya tidak bertumpuk.
+const popup = []; let tampil = null, jamPopup = 0; const terakhir = {};
+const JEDA_UCAP = { follow: 550, mawar: 600, donat: 1300, topi: 2600 }; // menunggu puncak efek suaranya lewat
+function beri(o) {
+  // Yang masih menunggu digabung: gift dari orang yang sama, semua follow, dan gift kalau antreannya sudah panjang.
+  const gift = popup.filter(x => x.jenis === 'gift'), sama = o.jenis === 'rekor' ? null : o.jenis === 'follow' ? popup.find(x => x.jenis === 'follow') : gift.find(x => x.id === o.id && !x.lain) || (gift.length >= 3 && gift.at(-1));
+  if (sama) { if (sama.id !== o.id) sama.lain++; if (o.jenis === 'gift') { sama.poin += o.poin; sama.jumlah += o.jumlah; if (o.harga > sama.harga) { sama.harga = o.harga; sama.efek = o.efek; } } }
+  else { const i = o.jenis === 'follow' ? -1 : popup.findIndex(x => x.jenis === 'follow'); popup.splice(i < 0 ? popup.length : i, 0, { lain: 0, ...o }); }
+  if (!tampil) popupBaru();
+}
+function popupBaru() {
+  clearTimeout(jamPopup); const o = tampil = popup.shift() || null, e = $('notif'); if (!o) { e.hidden = true; return; }
+  const jenis = o.efek === 'topi' ? 'besar' : o.jenis, [img, p, angka] = e.children, siapa = o.nama + (o.lain ? ` dan ${o.lain} lainnya` : ''); let lama = 4200;
+  e.dataset.jenis = jenis; suara.main(o.efek); if (o.jenis !== 'rekor') lompat(o.jenis === 'gift' ? 'chipGift' : 'chipFollow');
+  angka.textContent = o.jenis === 'gift' ? '+' + o.poin.toLocaleString('id') : o.jenis === 'follow' ? '+' + k.atur.poinFollow : o.poin.toLocaleString('id');
+  if (o.jenis === 'rekor') { p.firstChild.textContent = siapa; p.lastChild.textContent = 'Rekor baru! All time high!'; img.src = 'gambar/host-clap.webp'; }
+  else {
+    const semua = Suara.UCAPAN[jenis], pilihan = semua.filter(u => u[0] !== terakhir[jenis]), [kunci, tokoh, kata] = pilihan[Math.floor(Math.random() * pilihan.length)], tunggu = opsi.suara ? JEDA_UCAP[o.efek] : 200;
+    terakhir[jenis] = kunci; p.firstChild.textContent = siapa + (o.jenis === 'follow' ? ' follow' : o.jumlah > 1 ? ` kirim ${o.jumlah} gift` : ' kirim gift'); p.lastChild.textContent = kata; img.src = `gambar/${tokoh}-cheer.webp`;
+    setTimeout(() => suara.ucap(kunci), tunggu); lama = tunggu + 1000 * (suara.kata?.[kunci]?.lama || 2.2) + 700;
+  }
+  e.hidden = false; e.animate([{ translate: '0 -60%', opacity: 0 }, { translate: '0 4%', opacity: 1, offset: .7 }, { translate: '0 0', opacity: 1 }], { duration: 320, easing: 'ease-out' });
+  img.animate([{ rotate: '-4deg' }, { rotate: '4deg' }], { duration: 420, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+  jamPopup = setTimeout(popupBaru, lama);
+}
+
+// ---------- rekor sepanjang masa dan power-up
+function info() {
+  const r = k.rekor(), d = k.daftarDobel();
+  $('namaRekor').textContent = r ? r.nama : 'Belum ada'; $('poinRekor').textContent = r ? r.poin.toLocaleString('id') : '';
+  $('daya').className = d.length ? 'ada' : ''; $('judulDaya').textContent = d.length > 1 ? `Double untuk ${d.length} orang` : d.length ? 'Double untuk' : 'Benar 3x beruntun';
+  $('isiDaya').textContent = d.length ? d.slice(0, 4).map(p => p.nama).join(', ') : 'lalu poin double';
+  $('judulPapan').textContent = `10 besar sesi ${k.sesi}`;
+  if (k.cekRekor()) beri({ jenis: 'rekor', id: r.id, nama: r.nama, poin: r.poin, efek: 'juara' });
 }
 
 const baris = new Map();
 function papan() {
+  info();
   const p = k.papan(), ol = $('baris'), ada = new Set();
   for (let i = 0; i < 10; i++) {
     const o = p[i], id = o ? 'p' + o.id : 'kosong' + i; ada.add(id);
@@ -97,7 +134,7 @@ function papan() {
       if (o) { isi.type = 'button'; isi.onclick = () => pilih(o.id); } else isi.className = 'kosong';
       isi.append(document.createElement('b'), document.createElement('span'), document.createElement('strong')); li.append(isi); ol.append(li); baris.set(id, li);
     }
-    li.style.setProperty('--k', i < 5 ? 0 : 1); li.style.setProperty('--b', i % 5); li.className = o && i < 3 ? 'top' : '';
+    li.style.setProperty('--k', i < 5 ? 0 : 1); li.style.setProperty('--b', i % 5); li.className = (o && i < 3 ? 'top' : '') + (o && k.siapDobel(o) ? ' dobel' : '');
     const [n, nama, poin] = li.firstChild.children;
     n.textContent = i + 1; nama.textContent = o ? o.nama : ''; poin.textContent = o ? o.poin.toLocaleString('id') : '';
   }
@@ -108,11 +145,15 @@ function papan() {
 function masuk(e) {
   if (e.jenis === 'komentar') {
     const r = k.komentar(e.id, e.nama, e.teks, e.t); obrol(e.nama, e.teks);
-    if (r.hasil === 'benar') { kabar(`${k.pemain.get(String(e.id)).nama} benar, +${r.poin}`); suara.main('benar', urutBenar++); papan(); cekJuara(); if (k.fase === 'selesai') keterangan(); }
+    if (r.hasil === 'benar') { kabar(`${k.pemain.get(String(e.id)).nama} benar${r.dobel ? ', double' : ''} +${r.poin}`); suara.main('benar', urutBenar++); papan(); cekJuara(); if (k.fase === 'selesai') keterangan(); }
     return r;
   }
-  if (e.jenis === 'follow' && k.follow(e.id, e.nama)) { kabar(`${k.pemain.get(String(e.id)).nama} follow, +${k.atur.poinFollow}`); lompat('chipFollow'); suara.main('follow'); papan(); cekJuara(); }
-  if (e.jenis === 'gift') { const n = k.gift(e.id, e.nama, e.koin, e.kode, e.jumlah); if (n) { kabar(`${k.pemain.get(String(e.id)).nama}${e.jumlah > 1 ? ' ' + e.jumlah : ''} gift, +${n.toLocaleString('id')}`); lompat('chipGift'); suara.main(n >= 5000 ? 'topi' : n >= 1500 ? 'donat' : 'mawar'); papan(); cekJuara(); } }
+  const nama = Inti.bersihNama(e.nama, e.id), id = String(e.id);
+  if (e.jenis === 'follow' && k.follow(id, e.nama)) { beri({ jenis: 'follow', id, nama, efek: 'follow' }); papan(); cekJuara(); }
+  if (e.jenis === 'gift') {
+    const jumlah = e.jumlah || 1, n = k.gift(id, e.nama, e.koin, e.kode, jumlah);
+    if (n) { beri({ jenis: 'gift', id, nama, poin: n, jumlah, harga: e.koin, efek: e.koin >= 99 ? 'topi' : e.koin >= 30 ? 'donat' : 'mawar' }); papan(); cekJuara(); }
+  }
 }
 
 function obrol(nama, teks) {
@@ -128,7 +169,12 @@ function putar() {
   while (antre.length && antre[0].t <= kini) { const e = antre.shift(); masuk({ ...e, id: e.o.id, nama: e.o.nama }); }
   const apa = k.detak();
   if (apa) {
-    if (apa === 'soal') { bunyiSoal(); gambar(); tickLalu = 0; } else keterangan();
+    if (apa === 'usai') { suara.main('akhir'); gambar(); }
+    else if (apa === 'hasil') keterangan();
+    else {
+      if (apa === 'sesi') { pertama = null; hasilLalu = null; if (mode === 'live' && status !== 'tersambung') { lanjutkan = status !== 'berhenti'; k.jeda(); } }
+      if (k.fase === 'soal') bunyiSoal(); gambar(); tickLalu = 0;
+    }
     if (k.hasil && k.hasil !== hasilLalu) { hasilLalu = k.hasil; k.hasil.benar ? wajah('cheer', 'cheer') : wajah('sad', 'sad'); wajahSampai = kini + 1800; }
     simpan();
   }
@@ -138,6 +184,7 @@ function putar() {
     $('bar').firstChild.style.width = s / k.soal.waktu / 10 + '%'; $('detik').textContent = d + ' detik';
     if (d <= 3 && d !== tickLalu) { tickLalu = d; if (!wajahSampai) wajah('wow', 'wow'); suara.main('detik', d); }
   }
+  if (k.fase === 'selesai' && k.lanjut) $('detik').textContent = `Sesi ${k.sesi + 1} mulai ${Math.max(1, Math.ceil((k.lanjut - kini) / 1000))} detik lagi`;
   ajak(); suara.suasana(k.fase);
   if (kabarAkhir && kini > kabarAkhir) { $('kabar').textContent = ''; kabarAkhir = 0; }
 }
@@ -164,7 +211,7 @@ async function cariServer() {
 }
 function pakaiMode(m) {
   sambungan?.berhenti(); sambungan = null; simpan(); mode = m; antre = []; lanjutkan = false;
-  KUNCI = m === 'live' ? 'live-math-live-v1' : 'live-math-latihan-v1'; k.atur = { ...Inti.AWAL }; k.sudahFollow = new Set(); k.reset(); muat(); opsi.latihan = m === 'latihan';
+  KUNCI = m === 'live' ? 'live-math-live-v1' : 'live-math-latihan-v1'; k.atur = { ...Inti.AWAL }; k.kosongkan(); popup.length = 0; muat(); opsi.latihan = m === 'latihan';
   aturSuara(); pertama = null; sim = new Simulasi(opsi.jumlah); $('barisJumlah').hidden = m === 'live'; status = '';
   if (m === 'live') laporan('', 'Belum tersambung ke live'); else { delete $('palsu').dataset.status; $('palsu').textContent = 'Simulasi: pemain di layar ini palsu'; gambar(); }
 }
@@ -214,7 +261,7 @@ function isiAtur() {
   document.querySelector(`[name=tingkat][value=${k.atur.tingkat}]`).checked = true;
   for (const i of ['pakaiFollow', 'pakaiGift']) $(i).checked = k.atur[i];
   const p = k.perkiraanDelay(); $('ukuran').hidden = p === null || p === k.atur.delay; $('ukuran').firstChild.textContent = `Terukur dari jawaban penonton: sekitar ${String(p).replace('.', ',')} detik`;
-  $('latihan').checked = mode === 'latihan'; $('suara').checked = opsi.suara; $('musik').value = opsi.musik; $('jalur').value = opsi.jalur; $('barisJalur').hidden = !globalThis.HP; $('versiAndroid').hidden = !!globalThis.HP || !/Android/.test(navigator.userAgent); $('delay').value = k.atur.delay; $('jumlah').value = opsi.jumlah; $('ulang').textContent = 'Reset skor'; $('akhiri').textContent = 'Akhiri live';
+  $('latihan').checked = mode === 'latihan'; $('suara').checked = opsi.suara; $('ucapan').checked = opsi.ucapan; $('musik').value = opsi.musik; $('jalur').value = opsi.jalur; $('barisJalur').hidden = !globalThis.HP; $('versiAndroid').hidden = !!globalThis.HP || !/Android/.test(navigator.userAgent); $('delay').value = k.atur.delay; $('jumlah').value = opsi.jumlah; $('ulang').textContent = 'Reset skor'; $('akhiri').textContent = 'Akhiri live'; $('hapusRekor').textContent = 'Hapus rekor';
 }
 $('buka').onclick = () => { isiAtur(); $('atur').showModal(); };
 $('atur').onchange = e => {
@@ -222,6 +269,7 @@ $('atur').onchange = e => {
   if (t.name === 'tingkat') k.atur.tingkat = t.value;
   if (t.id === 'pakaiFollow' || t.id === 'pakaiGift') { k.atur[t.id] = t.checked; gambar(); }
   if (t.id === 'suara') { opsi.suara = t.checked; aturSuara(); }
+  if (t.id === 'ucapan') { opsi.ucapan = t.checked; aturSuara(); }
   if (t.id === 'jalur') { opsi.jalur = t.value; aturSuara(); }
   if (t.id === 'musik') { opsi.musik = t.value; aturSuara(); }
   if (t.id === 'delay') { const n = Math.min(15, Math.max(0, parseFloat(t.value))); k.atur.delay = Number.isFinite(n) ? n : 3; t.value = k.atur.delay; }
@@ -236,10 +284,12 @@ const duaKali = (id, yakin, lakukan) => $(id).onclick = e => {
 duaKali('ulang', 'Yakin hapus?', () => { k.reset(); pertama = null; if (mode === 'latihan') k.sudahFollow.clear(); });
 duaKali('akhiri', 'Yakin akhiri?', () => { k.akhiri(); suara.main('akhir'); });
 
+duaKali('hapusRekor', 'Yakin hapus rekor?', () => k.hapusRekor());
+
 function pilih(id) { dipilih = k.pemain.get(id); if (!dipilih) return; $('namaOrang').textContent = dipilih.nama; $('orang').showModal(); }
 $('orang').onclick = e => {
   const a = e.target.dataset.aksi; if (!a || !dipilih) return;
-  if (a === 'sembunyi') { dipilih.sembunyi = true; $('orang').close(); } else k.tambah(dipilih, +a);
+  if (a === 'sembunyi') { dipilih.sembunyi = true; if (k.rekorLama?.id === dipilih.id) k.hapusRekor(); $('orang').close(); } else k.tambah(dipilih, +a);
   papan(); simpan();
 };
 gambar();

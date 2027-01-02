@@ -53,17 +53,24 @@
   const VARIAN = { benar: 9, detik: 3 }; // efek yang nadanya bergantung pada n
   const HP = globalThis.HP; // ada di aplikasi Android: suaranya diputar aplikasi, lihat ../android
 
+  // Ucapan terima kasih yang direkam lebih dulu. Teksnya sama dengan yang tertulis di popup.
+  const UCAPAN = {
+    follow: [['follow1', 'ani', 'Terima kasih sudah follow!'], ['follow2', 'ani', 'Hore, teman baru! Makasih sudah follow!'], ['follow3', 'budi', 'Makasih ya, sudah follow! Selamat bermain!'], ['follow4', 'budi', 'Selamat datang! Terima kasih sudah follow!']],
+    gift: [['gift1', 'ani', 'Asyik, dapat gift! Terima kasih, ya!'], ['gift2', 'ani', 'Makasih banyak! Kamu baik sekali!'], ['gift3', 'ani', 'Wah, keren! Terima kasih gift-nya!'], ['gift4', 'budi', 'Terima kasih gift-nya, mantap!'], ['gift5', 'budi', 'Makasih dukungannya! Semangat terus, ya!'], ['gift6', 'budi', 'Hore! Gift-nya keren, terima kasih banyak!']],
+    besar: [['besar1', 'ani', 'Wow, gift besar! Terima kasih banyak, kamu luar biasa!'], ['besar2', 'budi', 'Luar biasa! Terima kasih banyak, kamu hebat sekali!']],
+  };
+
   class Suara {
-    constructor() { this.efek = true; this.musik = 'sedang'; this.fase = ''; this.akhir = {}; this.n = 0; }
+    constructor() { this.efek = this.ucapan = true; this.musik = 'sedang'; this.fase = ''; this.akhir = {}; this.n = 0; }
     // Browser hanya mengizinkan suara setelah layar diketuk.
     siapkan() {
-      if (HP) { if (!this.c) { this.c = HP; HP.mulai(); } return; }
+      if (HP) { if (!this.c) { this.c = HP; HP.mulai(); this.muatUcapan(); } return; }
       if (this.c) { if (this.c.state !== 'running') this.c.resume().catch(() => {}); return; }
       try { this.c = new AudioContext({ latencyHint: 'playback' }); } catch { return; }
       const c = this.c, batas = c.createDynamicsCompressor(); batas.threshold.value = -12; batas.ratio.value = 12; batas.attack.value = .003; batas.release.value = .15; const keluar = c.createGain(); keluar.gain.value = .85; batas.connect(keluar).connect(c.destination);
       this.keEfek = c.createGain(); this.keEfek.gain.value = 1.8; this.keEfek.connect(batas);
       this.redam = c.createGain(); this.keMusik = c.createGain(); this.keMusik.gain.value = 0; this.keMusik.connect(this.redam).connect(batas);
-      c.resume().catch(() => {});
+      c.resume().catch(() => {}); this.muatUcapan();
       fetch('musik.ogg').then(r => r.arrayBuffer()).then(d => c.decodeAudioData(d)).then(b => {
         const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = AWAL; s.loopEnd = AWAL + LAMA; s.connect(this.keMusik); s.start(0, AWAL); this.lagu = true; this.atur();
       }).catch(() => {});
@@ -79,11 +86,30 @@
       const kini = performance.now(); if (kini - (this.akhir[nama] ?? -1e9) < (JEDA[nama] || 0)) return false; this.akhir[nama] = kini;
       if (HP) { HP.putar(nama + (VARIAN[nama] ? Math.min(n, VARIAN[nama]) : ''), REDAM[nama] || 0); return true; }
       const t = this.c.currentTime + .01;
-      if (REDAM[nama] && t + REDAM[nama] > (this.redamSampai || 0)) {
-        const g = this.redam.gain; this.redamSampai = t + REDAM[nama]; g.cancelScheduledValues(t); g.setTargetAtTime(.35, t, .04); g.setTargetAtTime(1, this.redamSampai, .3);
-      }
-      EFEK[nama](this.c, this.keEfek, t, n); return true;
+      this.kecilkan(t, REDAM[nama] || 0); EFEK[nama](this.c, this.keEfek, t, n); return true;
+    }
+    // Musik dikecilkan selama sekian detik.
+    kecilkan(t, lama) {
+      if (!lama || t + lama <= (this.redamSampai || 0)) return;
+      const g = this.redam.gain; this.redamSampai = t + lama; g.cancelScheduledValues(t); g.setTargetAtTime(.35, t, .04); g.setTargetAtTime(1, this.redamSampai, .3);
+    }
+    // Aplikasi Android versi 1.1 menerima suara baru lewat HP.muat. Di versi 1.0 ucapan diputar oleh halaman ini sendiri.
+    async muatUcapan() {
+      if (this.kata) return; this.kata = {};
+      const kirim = HP && typeof HP.muat === 'function', c = kirim ? new OfflineAudioContext(1, 1, 32000) : HP ? (this.cadangan = new AudioContext()) : this.c;
+      for (const [nama] of Object.values(UCAPAN).flat()) try {
+        const b = await c.decodeAudioData(await (await fetch(`ucapan/${nama}.ogg`)).arrayBuffer());
+        if (kirim) { const u = new Uint8Array(Int16Array.from(b.getChannelData(0), x => Math.max(-1, Math.min(1, x)) * 32767).buffer); let z = ''; for (let i = 0; i < u.length; i += 32768) z += String.fromCharCode(...u.subarray(i, i + 32768)); HP.muat(nama, btoa(z)); }
+        this.kata[nama] = { lama: b.duration, b: kirim ? null : b };
+      } catch {}
+    }
+    ucap(nama) {
+      const k = this.kata?.[nama]; if (!this.ucapan || !this.c || !k) return false;
+      if (!k.b) { HP.putar(nama, k.lama + .2); return true; }
+      const c = this.cadangan || this.c, s = c.createBufferSource(); s.buffer = k.b;
+      if (this.cadangan) { c.resume().catch(() => {}); const g = c.createGain(); g.gain.value = 1.5; s.connect(g).connect(c.destination); } else { s.connect(this.keEfek); this.kecilkan(c.currentTime, k.lama + .2); }
+      s.start(); return true;
     }
   }
-  globalThis.Suara = Object.assign(Suara, { EFEK, KERAS, AWAL, LAMA, VARIAN, alat: { hz, nada, desis, marimba, lonceng, tepuk } });
+  globalThis.Suara = Object.assign(Suara, { EFEK, UCAPAN, KERAS, AWAL, LAMA, VARIAN, alat: { hz, nada, desis, marimba, lonceng, tepuk } });
 }

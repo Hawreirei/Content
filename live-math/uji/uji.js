@@ -56,9 +56,43 @@ uji('jeda, sembunyikan, simpan dan muat', () => {
   const d = JSON.parse(JSON.stringify(k.simpan())); d.atur.toleransi = 4; d.atur.delay = 6; const b = baru(); assert(b.muat(d)); assert.deepStrictEqual([b.atur.toleransi, b.atur.delay], [5, 6]); assert.equal(b.papan().length, 2); assert.equal(b.fase, 'jeda'); assert.equal(b.follow('x', 'X'), 0);
   b.pemain.get('x').sembunyi = true; assert.deepStrictEqual(b.papan().map(p => p.id), ['q']); b.mulai(); assert.equal(b.nomor, 2);
 });
+// Menjawab soal yang sedang tampil, 4 detik setelah muncul. Lalu maju ke soal berikutnya.
+const jawab = (k, ...o) => { const s = k.soal, r = o.map(([id, ok]) => k.komentar(id, id, '' + (ok ? s.jawab : 99999), s.mulai + 4000)); while (k.soal === s && k.fase === 'soal') { T += 50; k.detak(); } return r; };
+uji('power-up: benar 3x beruntun, hanya soal ke-4 yang dobel, lalu 5-6-7 membuka ke-8', () => {
+  const k = baru(); k.mulai(); const d = []; for (let i = 1; i <= 13; i++) { assert.equal(k.daftarDobel().length, i % 4 === 0 ? 1 : 0, 'daftar ' + i); d.push(jawab(k, ['a', true])[0]); }
+  assert.deepStrictEqual(d.map(r => !!r.dobel), [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0].map(Boolean)); assert.deepStrictEqual(d.slice(2, 5).map(r => r.poin), [95, 190, 97]);
+  const b = baru(); b.mulai(); const pola = (x) => [...x].map(c => c === '-' ? (jawab(b), '-') : (r => r.hasil === 'salah' ? 'x' : r.dobel ? 'D' : 'b')(jawab(b, ['p', c === 'b'])[0])).join('');
+  assert.equal(pola('bbxbbbb'), 'bbxbbbD', 'salah memutus'); assert.equal(pola('bb-bbbb'), 'bb-bbbD', 'tidak menjawab memutus');
+  assert.equal(pola('bbbxbbbb'), 'bbbxbbbD', 'dobel hangus kalau soal ke-4 salah'); assert.equal(pola('bbb-bbbb'), 'bbb-bbbD', 'hangus kalau dilewatkan');
+  k.pemain.get('a').sembunyi = true; assert.equal(k.daftarDobel().length, 0);
+});
+uji('power-up: jawaban telat dan soal yang diulang host tidak merusak hitungan', () => {
+  const k = baru(); k.mulai(); jawab(k, ['a', true]); jawab(k, ['a', true]); const s3 = k.soal; maju(k, 11); assert.equal(k.nomor, 4);
+  assert.equal(k.komentar('a', 'a', '' + s3.jawab, s3.mulai + 14000).hasil, 'benar'); assert.equal(k.daftarDobel()[0].id, 'a', 'jawaban soal 3 tiba saat soal 4'); 
+  k.lewati(); assert.equal(k.nomor, 4); assert.equal(jawab(k, ['a', true])[0].dobel, true);
+});
+uji('sesi 450 soal: reset sendiri, juara jadi rekor, bonus di antara sesi tidak hilang', () => {
+  const k = baru(), apa = []; k.mulai(); const t0 = T, lihat = () => { T += 50; const a = k.detak(); if (a === 'usai' || a === 'sesi') apa.push([a, k.nomor, k.sesi, Math.round((T - t0) / 1000)]); return a; };
+  k.follow('a', 'Ana'); let n = 0, akhir; while (lihat() !== 'usai') { if (k.nomor !== n) { n = k.nomor; akhir = k.soal; if (n % 2) k.komentar('b', 'Budi', '' + k.soal.jawab, k.soal.mulai + 3000); } }
+  assert.equal(k.fase, 'selesai'); assert.equal(k.komentar('c', 'Citra', '' + akhir.jawab, T + 5000).hasil, 'benar', 'jawaban telat soal 450'); const juara = k.papan(1)[0]; assert.equal(juara.nama, 'Budi'); assert.equal(juara.poin, 22500);
+  assert.equal(k.follow('d', 'Dedi'), 500); assert.equal(k.gift('a', 'Ana', 30, 'g1'), 1500); assert.equal(k.papan(1)[0].poin, 22500);
+  while (lihat() !== 'sesi'); assert.deepStrictEqual(apa, [['usai', 450, 1, 4950], ['sesi', 1, 2, 4960]]);
+  assert.deepStrictEqual(k.papan().map(p => [p.nama, p.poin]), [['Ana', 1500], ['Dedi', 500]]); assert.equal(k.fase, 'soal'); assert.equal(k.follow('a', 'Ana'), 0); assert.equal(k.gift('a', 'Ana', 30, 'g1'), 0);
+  assert.deepStrictEqual(k.rekor(), { id: 'b', nama: 'Budi', poin: 22500, sesi: 1 });
+});
+uji('rekor: hanya naik, bertahan setelah reset dan muat ulang, diberi tahu sekali', () => {
+  const k = baru(); assert.equal(k.rekor(), null); k.mulai(); k.gift('a', 'Ana', 99, '1'); assert.equal(k.rekor().poin, 5000); assert.equal(k.cekRekor(), false, 'sesi pertama belum punya rekor lama');
+  k.reset(); k.mulai(); k.gift('b', 'Budi', 30, '2'); assert.equal(k.rekor().nama, 'Ana'); assert.equal(k.cekRekor(), false); k.gift('b', 'Budi', 99, '3'); assert.equal(k.rekor().poin, 6500); assert.equal(k.cekRekor(), true); assert.equal(k.cekRekor(), false);
+  const m = baru(); m.muat(JSON.parse(JSON.stringify(k.simpan()))); assert.deepStrictEqual([m.rekor().nama, m.sesi, m.cekRekor()], ['Budi', 2, false]); m.pemain.get('b').sembunyi = true; assert.equal(m.rekor().nama, 'Ana');
+  m.hapusRekor(); assert.equal(m.rekor(), null);
+  const lama = baru(), d = JSON.parse(JSON.stringify(k.simpan())); for (const i of ['sesi', 'rekor', 'pecah', 'titip']) delete d[i]; d.nomor = 700; assert(lama.muat(d)); assert.equal(lama.papan(1)[0].poin, 6500, 'data versi lama tetap terbaca'); lama.mulai(); assert.deepStrictEqual([lama.nomor, lama.sesi, lama.rekor().poin, lama.papan().length], [1, 2, 6500, 0]);
+  const t = baru({ soalSesi: 1 }); t.mulai(); while (t.detak() !== 'usai') T += 50; t.follow('z', 'Zed'); const u = baru(); u.muat(JSON.parse(JSON.stringify(t.simpan()))); assert.deepStrictEqual([u.papan(1)[0].nama, u.nomor, u.fase], ['Zed', 0, 'jeda'], 'bonus titipan selamat');
+});
 uji('nama kasar dan kosong diganti', () => { assert.equal(bersihNama('b4bi', 12345), 'b4bi'); assert.equal(bersihNama('an.jing', 12345), 'Pemain 2345'); assert.equal(bersihNama('', 9), 'Pemain 9'); });
 uji('200 penonton palsu, 30 menit: skor sama dengan hitungan terpisah', () => {
-  const k = baru(), sim = new Simulasi(200, acak), cek = new Map(), add = (i, n) => cek.set(i, (cek.get(i) || 0) + n), fl = new Set(), dapat = new Set();
+  const k = baru(), sim = new Simulasi(200, acak), cek = new Map(), add = (i, n) => cek.set(i, (cek.get(i) || 0) + n), fl = new Set(), dapat = new Set(), urut = new Map(); let ganda = 0;
+  // hitungan dobel yang ditulis terpisah dari inti.js: tiga nomor sebelum soal ini benar semua, dan belum dipakai untuk dobel lain
+  const dobel = (id, n) => { const u = urut.get(id) || { a: [], m: 0 }; urut.set(id, u); if (n < u.m) return 1; u.m = n; const t = u.a.slice(-3).join(); if (t === [n - 3, n - 2, n - 1].join()) { u.a = []; ganda++; return 2; } u.a.push(n); return 1; };
   let q = [], no = 0, benar = 0, hilang = 0, nyasar = 0; k.mulai(); const akhir = T + 30 * 60e3;
   while (T < akhir) {
     if (k.nomor !== no) { no = k.nomor; const s = k.soal; q.push(...sim.untukSoal(k).map(e => ({ ...e, s }))); q.sort((a, b) => a.t - b.t); }
@@ -66,7 +100,7 @@ uji('200 penonton palsu, 30 menit: skor sama dengan hitungan terpisah', () => {
       if (e.jenis === 'komentar') {
         const r = k.komentar(id, e.o.nama, e.teks, e.t);
         if (r.hasil === 'benar') { const l = (e.t - (r.nomor === s.nomor ? s : k.terbuka.find(x => x.nomor === r.nomor)).mulai) / 1000, w = r.nomor === s.nomor ? s.waktu : k.terbuka.find(x => x.nomor === r.nomor).waktu;
-          const kunci = id + '/' + r.nomor; assert(!dapat.has(kunci), 'dua kali'); dapat.add(kunci); add(id, 50 + Math.round(50 * (1 - Math.min(w, Math.max(0, l - 3)) / w))); if (r.nomor !== s.nomor) nyasar++; }
+          const kunci = id + '/' + r.nomor; assert(!dapat.has(kunci), 'dua kali'); dapat.add(kunci); add(id, dobel(id, r.nomor) * (50 + Math.round(50 * (1 - Math.min(w, Math.max(0, l - 3)) / w)))); if (r.nomor !== s.nomor) nyasar++; }
         if (parseInt(e.teks) === s.jawab) { benar++; if (!(r.hasil === 'benar' && r.nomor === s.nomor)) hilang++; }
       }
       if (e.jenis === 'follow') { k.follow(id, e.o.nama); if (!fl.has(id)) { fl.add(id); add(id, 500); } }
@@ -75,7 +109,7 @@ uji('200 penonton palsu, 30 menit: skor sama dengan hitungan terpisah', () => {
   }
   for (const p of k.pemain.values()) assert.equal(p.poin, cek.get(p.id) || 0, p.id);
   const top = k.papan(); assert.equal(top.length, 10); for (let i = 1; i < 10; i++) assert(top[i - 1].poin >= top[i].poin);
-  console.log(`    ${k.nomor} soal, ${benar} jawaban benar, ${(100 * hilang / benar).toFixed(1)}% tidak dihitung, ${nyasar} tebakan salah yang kebetulan cocok soal lain, juara ${top[0].poin} poin`);
+  console.log(`    ${k.nomor} soal, ${benar} jawaban benar, ${(100 * hilang / benar).toFixed(1)}% tidak dihitung, ${nyasar} tebakan salah yang kebetulan cocok soal lain, juara ${top[0].poin} poin, ${ganda} kali dobel`); assert(ganda > 500);
   assert(hilang / benar < .02);
 });
 

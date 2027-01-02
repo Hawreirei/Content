@@ -74,6 +74,8 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void mulai() { runOnUiThread(() -> { diminta = true; if (suara != null) suara.mulai(); }); }
     @JavascriptInterface public void musik(float keras) { if (suara != null) suara.keras(keras); }
     @JavascriptInterface public void putar(String nama, float redam) { if (suara != null) suara.putar(nama, redam); }
+    /** Suara baru dari situs: PCM 16 bit, mono, 32 kHz, dalam base64. Suara tambahan tidak memerlukan pemasangan ulang. */
+    @JavascriptInterface public void muat(String nama, String pcm) { if (suara != null) suara.muat(nama, android.util.Base64.decode(pcm, android.util.Base64.DEFAULT)); }
     @JavascriptInterface public void jalur(String j) { runOnUiThread(() -> { if (suara != null) suara.jalur(j); }); }
   }
 }
